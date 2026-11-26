@@ -109,3 +109,29 @@ $callout-color-caution: $fle-rouge;
   padding: 0 .3em;
   border-radius: 10px;
 }
+
+// Plan de la séance, discret, en pied de page (classe .plan) ; l'étape en cours : .ici
+.reveal .slides section .plan {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 15px;
+  margin: 0;
+  color: #8a8da3;
+}
+.reveal .slides section .plan p { margin: 0; font-size: 15px; color: inherit; }
+.reveal .slides section .plan .ici { color: #451963; font-weight: 700; }
+
+// Grille à remplir (logique, tableaux à cocher) : cases visibles (classe .grille)
+.reveal .grille table { border-collapse: collapse; }
+.reveal .grille table th, .reveal .grille table td { border: 2px solid #8e7cc3; padding: 0.45em 0.6em; }
+.reveal .grille table thead th { background: #eee9f7; }
+.reveal .grille table tbody tr:last-child td, .reveal .grille table tbody tr:last-child th { border-bottom: 2px solid #8e7cc3; }
+
+// Petits symboles dans le texte (recettes en rébus) : ![](img/x.svg){.sym}
+.reveal img.sym { display: inline-block; height: 1.7em; width: auto; margin: 0 0.08em; vertical-align: -0.45em; border: 0; box-shadow: none; background: none; max-width: none; }
+.reveal .recette p { margin: 0.12em 0; }
+.reveal .recette ul, .reveal .recette ol { margin: 0.05em 0 0.1em 1.3em; }
+.reveal .recette li { margin: 0.02em 0; }

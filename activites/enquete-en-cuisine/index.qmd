@@ -1,0 +1,1271 @@
+---
+title: "Panique au Petit Bistrot, une enquête en cuisine"
+description: "Une enquête autour de la cuisine française : spécialités régionales en photos, ingrédients, analyse d'image, recette à deviner, partitifs, impératif, recette à remettre dans l'ordre, fouille de la cuisine, dessin et écriture."
+categories: [enquête, cuisine]
+image: img/crepes.jpg
+order: 20
+resources:
+  - img/*
+---
+
+```{=html}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap">
+<style>
+/* Mise en page : une colonne ; bandeau en nappe vichy, plan de mission sur une ardoise de bistrot, chaque mission gagne une toque */
+.pb {
+  --encre: #2b2320;
+  --doux: #6f625a;
+  --creme: #fbf6ec;
+  --carte: #ffffff;
+  --trait: #e6dccb;
+  --rouge: #b8322a;
+  --rouge-pale: #f9e4e1;
+  --vert: #2f5d50;
+  --vert-pale: #e3efe9;
+  --moutarde: #d9a43a;
+  --moutarde-pale: #fbf0d6;
+  --ardoise: #263a33;
+  --ok: #2e7d4f;
+  --ok-pale: #e2f3e8;
+  --faux: #c0392b;
+  --faux-pale: #fbe6e3;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  --craie: "Caveat", "Comic Sans MS", cursive;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.pb * { box-sizing: border-box; }
+.pb h2, .pb h3 { font-family: var(--titre); color: var(--encre); text-wrap: balance; }
+.pb h2 { font-size: 1.55rem; margin: 0; padding: 0; border: 0; }
+.pb h3 { font-size: 1.15rem; margin: 1.4rem 0 .5rem; }
+.pb p { margin: 0 0 .8rem; }
+.pb button { font-family: var(--texte); cursor: pointer; }
+.pb button:focus-visible, .pb input:focus-visible, .pb textarea:focus-visible, .pb [tabindex]:focus-visible { outline: 3px solid var(--moutarde); outline-offset: 2px; }
+.pb .pb-consigne { color: var(--doux); font-style: italic; }
+.pb img { display: block; max-width: 100%; }
+
+/* Bandeau nappe vichy */
+.pb-hero {
+  border-radius: 18px; overflow: hidden; border: 3px solid var(--encre);
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(90deg, rgba(184, 50, 42, .55) 50%, transparent 50%),
+    linear-gradient(rgba(184, 50, 42, .55) 50%, transparent 50%);
+  background-size: 36px 36px;
+}
+.pb-hero-titre { text-align: center; padding: 1.2rem 1rem .8rem; }
+.pb-hero-titre span {
+  display: inline-block; background: var(--creme); border: 3px solid var(--encre); border-radius: 12px;
+  padding: .4rem 1.2rem; font-family: var(--titre); font-weight: 700; font-size: clamp(1.3rem, 4vw, 2.2rem); color: var(--rouge);
+}
+.pb-hero-titre small { display: block; font-family: var(--texte); font-weight: 700; font-size: .95rem; color: var(--encre); margin-top: .2rem; }
+.pb-bande { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 10px 10px; }
+.pb-bande img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 3px solid #ffffff; }
+
+/* Barre : chrono, toques, indices */
+.pb-barre { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: .8rem; padding: .7rem 1rem; border-radius: 14px; background: var(--moutarde-pale); }
+.pb-chrono { display: flex; align-items: center; gap: .5rem; }
+.pb-chrono output { font-family: "Courier New", monospace; font-weight: 700; font-size: 1.6rem; font-variant-numeric: tabular-nums; min-width: 5.2ch; }
+.pb-chrono button { border: 2px solid var(--encre); background: var(--carte); color: var(--encre); border-radius: 8px; padding: .15rem .7rem; font-weight: 700; }
+.pb-toques { display: flex; gap: .15rem; flex-wrap: wrap; }
+.pb-toques svg { width: 26px; height: 26px; }
+.pb-toque path { fill: #ffffff; stroke: #b9ad9c; stroke-width: 2; transition: fill .5s, stroke .5s; }
+.pb-toque.on path { fill: var(--moutarde); stroke: var(--encre); }
+.pb-compteur { font-weight: 700; }
+
+/* Ardoise : menu de l'enquête */
+.pb-ardoise { margin-top: 1rem; background: var(--ardoise); color: #f4f1e8; border-radius: 14px; border: 8px solid #8a5a2b; padding: 1rem 1.3rem; }
+.pb-ardoise h3 { font-family: var(--craie); color: #ffffff; font-size: 2rem; margin: 0 0 .4rem; text-align: center; }
+.pb-ardoise ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .1rem 1.6rem; }
+.pb-ardoise li { display: flex; justify-content: space-between; gap: .6rem; font-family: var(--craie); font-size: 1.35rem; line-height: 1.5; border-bottom: 1px dashed rgba(255, 255, 255, .25); }
+.pb-ardoise a { color: #ffffff; text-decoration: none; }
+.pb-ardoise a:hover { text-decoration: underline; }
+.pb-ardoise .min { color: #f2d48a; white-space: nowrap; }
+.pb-ardoise li.fait a::after { content: " ✓"; color: #9fe0b5; }
+
+/* Missions */
+.pb-mission { margin-top: 2.6rem; scroll-margin-top: 70px; }
+.pb-tete { display: flex; align-items: center; gap: .8rem; padding-bottom: .6rem; margin-bottom: 1rem; border-bottom: 3px solid var(--trait); flex-wrap: wrap; }
+.pb-num { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--rouge); color: #ffffff; font-family: var(--titre); font-weight: 700; font-size: 1.1rem; }
+.pb-mission.fait .pb-num { background: var(--ok); }
+.pb-duree { margin-left: auto; color: var(--doux); font-size: .95rem; white-space: nowrap; }
+
+/* Message de la cheffe */
+.pb-message { display: grid; grid-template-columns: 150px 1fr; gap: 1.2rem; align-items: start; }
+.pb-message > svg { width: 100%; height: auto; }
+.pb-message > div { min-width: 0; }
+.pb-bulle { background: var(--creme); border: 2px solid var(--trait); border-radius: 16px; padding: 1rem 1.2rem; font-size: 1.12rem; line-height: 1.8; }
+
+/* Haut-parleur */
+.pb-hp { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; vertical-align: middle; border: 2px solid var(--trait); background: var(--carte); color: var(--rouge); padding: 0; flex: none; }
+.pb .pb-hp svg { width: 1.05rem; height: 1.05rem; }
+.pb-hp:hover { border-color: var(--rouge); }
+
+/* Suspects et carnet */
+.pb-enquete { display: grid; grid-template-columns: 1fr 290px; gap: 1rem; align-items: start; }
+.pb-enquete > * { min-width: 0; }
+.pb-suspects { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: .7rem; }
+.pb-suspect { position: relative; background: var(--carte); border: 2px solid var(--trait); border-radius: 14px; padding: .5rem .6rem .7rem; display: flex; flex-direction: column; gap: .2rem; }
+.pb-suspect > svg { width: 100%; height: 150px; }
+.pb-suspect h4 { margin: 0; font-family: var(--titre); font-size: 1.08rem; color: var(--encre); display: flex; align-items: center; justify-content: space-between; gap: .3rem; }
+.pb-suspect ul { margin: 0; padding-left: 1rem; font-size: .9rem; line-height: 1.4; flex: 1; }
+.pb-suspect .pb-barrer { margin-top: .4rem; border: 2px solid var(--trait); background: var(--carte); color: var(--doux); border-radius: 8px; padding: .2rem; font-weight: 700; font-size: .9rem; }
+.pb-suspect.innocent > *:not(.pb-barrer) { opacity: .4; }
+.pb-suspect.innocent::after {
+  content: ""; position: absolute; inset: 6% 10% 45%; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 3px), var(--faux) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)),
+              linear-gradient(to top left, transparent calc(50% - 3px), var(--faux) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px));
+}
+.pb-carnet { background: var(--ardoise); color: #f4f1e8; border-radius: 14px; border: 6px solid #8a5a2b; padding: .9rem 1rem; }
+.pb-carnet h3 { margin: 0 0 .4rem; font-family: var(--craie); color: #ffffff; font-size: 1.7rem; }
+.pb-carnet ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .45rem; font-size: .95rem; line-height: 1.4; }
+.pb-carnet li.vide { color: #9fb3aa; font-style: italic; }
+
+/* Indice gagné */
+.pb-indice { margin-top: 1rem; padding: .8rem 1rem; border-radius: 14px; background: var(--moutarde-pale); border: 2px solid var(--moutarde); display: flex; gap: .7rem; align-items: center; }
+.pb-indice strong { font-family: var(--titre); }
+.pb-indice > svg { width: 38px; height: 38px; flex: none; }
+
+/* Boutons et retours */
+.pb-btn { border: none; border-radius: 10px; padding: .55rem 1.2rem; font-size: 1rem; font-weight: 700; background: var(--rouge); color: #ffffff; }
+.pb-btn:hover { filter: brightness(1.08); }
+.pb-btn.sec { background: transparent; color: var(--encre); border: 2px solid var(--trait); }
+.pb-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.pb-retour { font-weight: 700; min-height: 1.5em; margin-top: .6rem; }
+.pb-retour.ok { color: var(--ok); }
+.pb-retour.faux { color: var(--faux); }
+
+/* Je retiens */
+.pb-memo { border: 2px dashed var(--vert); background: var(--vert-pale); border-radius: 14px; padding: 1rem 1.2rem; margin: .3rem 0 1.2rem; }
+.pb-memo-titre { font-family: var(--titre); font-weight: 700; color: var(--vert); text-transform: uppercase; letter-spacing: .08em; font-size: .88rem; margin-bottom: .4rem; }
+.pb-memo table { border-collapse: collapse; margin: .3rem 0 .6rem; }
+.pb-memo td, .pb-memo th { padding: .25rem 1rem .25rem 0; text-align: left; vertical-align: top; }
+.pb-memo b { color: var(--rouge); }
+.pb-tableaux { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin-top: .4rem; }
+.pb-tableau { background: var(--carte); border-radius: 10px; border: 1px solid var(--trait); padding: .6rem .9rem; }
+.pb-tableau strong { font-family: var(--titre); display: block; margin-bottom: .2rem; }
+
+/* Spécialités : carte + fiches */
+.pb-france { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+.pb-france > svg { width: 100%; max-width: 560px; height: auto; justify-self: center; border-radius: 16px; border: 2px solid var(--trait); }
+.pb-repere { cursor: pointer; }
+.pb-repere circle { transition: r .2s; }
+.pb-repere:hover circle.pt, .pb-repere.actif circle.pt { r: 19; }
+.pb-specialites { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; }
+.pb-spe { background: var(--carte); border: 2px solid var(--trait); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, box-shadow .2s; }
+.pb-spe.actif { border-color: var(--rouge); box-shadow: 0 0 0 3px var(--rouge-pale); }
+.pb-spe img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pb-spe div { padding: .6rem .8rem .8rem; font-size: .98rem; line-height: 1.5; }
+.pb-spe h4 { margin: 0 0 .2rem; font-family: var(--titre); font-size: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.pb-spe .reg { display: inline-block; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--vert); margin-bottom: .2rem; }
+
+/* Listes de questions à boutons */
+.pb-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.pb-liste li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .45rem .7rem; border-radius: 12px; background: var(--carte); border: 1px solid var(--trait); }
+.pb-liste li > img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; flex: none; }
+.pb-liste .phrase { flex: 1 1 15rem; min-width: 0; }
+.pb-liste .trou { display: inline-block; min-width: 3rem; border-bottom: 3px dashed var(--rouge); text-align: center; font-weight: 700; color: var(--rouge); }
+.pb-liste li.ok { background: var(--ok-pale); border-color: var(--ok); }
+.pb-liste li.ok .trou { color: var(--ok); border-bottom-style: solid; border-color: var(--ok); }
+.pb-choix { display: flex; flex-wrap: wrap; gap: .35rem; }
+.pb-choix button { border: 2px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 999px; padding: .2rem .9rem; font-size: 1rem; font-weight: 700; }
+.pb-choix button:hover { border-color: var(--rouge); }
+.pb-choix button.faux { border-color: var(--faux); color: var(--faux); background: var(--faux-pale); text-decoration: line-through; }
+.pb-choix button.ok { border-color: var(--ok); color: #ffffff; background: var(--ok); }
+
+/* Ingrédients et memory */
+.pb-ingr { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .6rem; }
+.pb-ingr button { background: var(--carte); border: 2px solid var(--trait); border-radius: 14px; padding: .35rem; display: grid; gap: .25rem; color: var(--encre); font-weight: 700; font-size: 1rem; text-align: center; }
+.pb-ingr button img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.pb-ingr button:hover { border-color: var(--rouge); }
+.pb-memory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; max-width: 620px; }
+.pb-memory button { aspect-ratio: 1; border-radius: 12px; border: 3px solid var(--encre); padding: 0; overflow: hidden; display: grid; place-items: center; font-weight: 700; font-size: 1.05rem; color: var(--encre);
+  background-color: #ffffff;
+  background-image: linear-gradient(90deg, rgba(184, 50, 42, .5) 50%, transparent 50%), linear-gradient(rgba(184, 50, 42, .5) 50%, transparent 50%);
+  background-size: 20px 20px; }
+.pb-memory button.vu, .pb-memory button.paire { background: var(--carte); }
+.pb-memory button img { width: 100%; height: 100%; object-fit: cover; }
+.pb-memory button.paire { border-color: var(--ok); }
+.pb-memory button span { padding: .3rem; }
+
+/* Analyse d'image */
+.pb-analyses { display: grid; gap: 1rem; }
+.pb-analyse { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1rem; align-items: start; background: var(--carte); border: 2px solid var(--trait); border-radius: 16px; padding: .8rem; }
+.pb-analyse.ok { border-color: var(--ok); }
+.pb-analyse img { width: 100%; border-radius: 10px; }
+.pb-puces { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
+.pb-puces button { border: 2px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 999px; padding: .2rem .85rem; font-size: 1rem; }
+.pb-puces button[aria-pressed="true"] { border-color: var(--encre); background: var(--moutarde-pale); font-weight: 700; }
+.pb-puces button.bon { border-color: var(--ok); background: var(--ok-pale); color: var(--ok); font-weight: 700; }
+.pb-puces button.mauvais { border-color: var(--faux); background: var(--faux-pale); color: var(--faux); text-decoration: line-through; }
+.pb-puces button.oublie { border-style: dashed; border-color: var(--ok); }
+.pb-tel { max-width: 330px; background: var(--encre); border-radius: 26px; padding: 14px 12px 18px; }
+.pb-tel-ecran { background: #f2efe9; border-radius: 16px; padding: .7rem; display: grid; gap: .5rem; }
+.pb-tel-haut { font-size: .82rem; color: var(--doux); text-align: center; }
+.pb-tel-bulle { background: #ffffff; border-radius: 14px 14px 14px 4px; padding: .5rem .7rem; font-size: .98rem; line-height: 1.45; }
+.pb-tel-bulle img { border-radius: 10px; margin-bottom: .4rem; }
+.pb-tel-bulle small { display: block; text-align: right; color: var(--doux); }
+
+/* Recette à deviner */
+.pb-jeu { background: var(--creme); border: 2px solid var(--trait); border-radius: 16px; padding: 1rem; }
+.pb-jeu-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.pb-liste-ingr { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.pb-liste-ingr span { background: var(--carte); border: 1px solid var(--trait); border-radius: 999px; padding: .2rem .8rem; font-weight: 700; }
+.pb-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: .6rem; }
+.pb-options button { background: var(--carte); border: 3px solid var(--trait); border-radius: 14px; padding: .3rem; display: grid; gap: .2rem; color: var(--encre); font-weight: 700; }
+.pb-options button img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.pb-options button.ok { border-color: var(--ok); background: var(--ok-pale); }
+.pb-options button.faux { border-color: var(--faux); background: var(--faux-pale); animation: pb-non .35s; }
+@keyframes pb-non { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.pb-prog { color: var(--doux); font-variant-numeric: tabular-nums; }
+
+/* Recette dans l'ordre */
+.pb-ordre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.pb-ordre h4 { font-family: var(--titre); margin: 0 0 .4rem; }
+.pb-ordre ol, .pb-ordre ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; min-height: 4rem; }
+.pb-ordre li button { width: 100%; text-align: left; border: 2px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 10px; padding: .45rem .7rem; font-size: 1rem; line-height: 1.4; display: flex; gap: .6rem; align-items: baseline; }
+.pb-ordre li button:hover { border-color: var(--rouge); }
+.pb-ordre ol li button .n { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--rouge); color: #ffffff; font-weight: 700; font-size: .9rem; }
+.pb-ordre li.ok button { border-color: var(--ok); background: var(--ok-pale); }
+.pb-ordre li.ok button .n { background: var(--ok); }
+.pb-ordre li.faux button { border-color: var(--faux); background: var(--faux-pale); }
+.pb-ordre .zone { background: var(--creme); border: 2px dashed var(--trait); border-radius: 14px; padding: .6rem; }
+
+/* Fouille de la cuisine */
+.pb-cuisine { border-radius: 16px; overflow: hidden; border: 3px solid var(--encre); background: var(--encre); }
+.pb-cuisine svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.pb-zone { cursor: zoom-in; }
+.pb-zone circle { fill: transparent; }
+.pb-zone.indice.trouve circle { stroke: var(--moutarde); stroke-width: 6; fill: rgba(217, 164, 58, .15); }
+.pb-zone:focus { outline: none; }
+.pb-zone:focus-visible circle { stroke: var(--rouge); stroke-width: 4; stroke-dasharray: 8 6; }
+.pb-loupe { margin-top: .8rem; padding: .8rem 1rem; border-radius: 12px; background: var(--moutarde-pale); min-height: 3.2rem; display: flex; gap: .6rem; align-items: center; }
+
+/* Dessin */
+.pb-dessin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem; align-items: start; }
+.pb-dictee { display: grid; gap: .45rem; }
+.pb-dictee p { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .35rem .7rem; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; font-size: 1.05rem; }
+.pb-toile { background: var(--carte); border: 2px solid var(--trait); border-radius: 16px; padding: .6rem; }
+.pb-toile canvas { display: block; width: 100%; height: 340px; border-radius: 10px; background: #ffffff; border: 1px solid var(--trait); touch-action: none; cursor: crosshair; }
+.pb-palette { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-bottom: .5rem; }
+.pb-palette button.c { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 0 0 2px var(--trait); padding: 0; }
+.pb-palette button.c[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--encre); }
+.pb-palette button.t { border: 2px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 8px; padding: .1rem .6rem; font-weight: 700; }
+.pb-palette button.t[aria-pressed="true"] { border-color: var(--encre); }
+.pb-modele { margin-top: .8rem; max-width: 300px; }
+.pb-modele svg { width: 100%; height: auto; }
+
+/* Écriture */
+.pb-fiche-recette { background: var(--creme); border: 2px solid var(--trait); border-radius: 16px; padding: 1rem 1.2rem; }
+.pb-mots { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .7rem; }
+.pb-mots .cat { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--doux); align-self: center; margin-right: .2rem; }
+.pb-mots button { border: 1px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 999px; padding: .15rem .7rem; font-size: .95rem; }
+.pb-mots button:hover { border-color: var(--rouge); }
+.pb textarea {
+  width: 100%; min-height: 15rem; font-family: var(--texte); font-size: 1.08rem; line-height: 1.8; padding: .8rem 1rem;
+  border: 2px solid var(--trait); border-radius: 12px; background: #ffffff; color: var(--encre);
+}
+.pb-verif { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .3rem; }
+.pb-verif label { display: flex; gap: .5rem; align-items: center; cursor: pointer; }
+.pb-verif input { width: 1.2rem; height: 1.2rem; accent-color: var(--rouge); }
+
+/* Accusation */
+.pb-accuser { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .6rem; }
+.pb-accuser button { background: var(--carte); border: 3px solid var(--trait); border-radius: 14px; padding: .4rem; display: grid; justify-items: center; gap: .1rem; font-weight: 700; color: var(--encre); font-size: 1.02rem; }
+.pb-accuser button > svg { width: 84px; height: 116px; }
+.pb-accuser button:hover { border-color: var(--rouge); }
+.pb-fin { margin-top: 1rem; padding: 1.1rem 1.3rem; border-radius: 16px; background: var(--ok-pale); border: 2px solid var(--ok); }
+.pb-fin h3 { margin-top: 0; color: var(--ok); }
+
+/* Corrigé et crédits */
+.pb-corrige { margin-top: 3rem; border-top: 3px solid var(--trait); padding-top: 1rem; }
+.pb-corrige summary { cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.2rem; color: var(--encre); }
+.pb-corrige ul { padding-left: 1.2rem; }
+.pb-credits { font-size: .85rem; color: var(--doux); }
+.pb-credits a { color: var(--doux); }
+
+@media (max-width: 760px) {
+  .pb-enquete, .pb-france, .pb-dessin, .pb-analyse, .pb-ordre { grid-template-columns: 1fr; }
+  .pb-france > svg { max-width: 320px; }
+  .pb-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .pb-message { grid-template-columns: 1fr; }
+  .pb-message > svg { width: 120px; justify-self: center; }
+  .pb-bande { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-suspects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-memory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb *, .pb *::before, .pb *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="pb" id="pb">
+
+<div class="pb-hero">
+  <div class="pb-hero-titre"><span>Panique au Petit Bistrot !</span><small>Une enquête en cuisine · Lyon · mardi 14 novembre</small></div>
+  <div class="pb-bande">
+    <img src="img/crepes.jpg" alt="Des crêpes sur une table">
+    <img src="img/ratatouille.jpg" alt="Une ratatouille dans une poêle">
+    <img src="img/quiche.jpg" alt="Une part de quiche lorraine">
+    <img src="img/tatin.jpg" alt="Une tarte Tatin">
+  </div>
+</div>
+
+<div class="pb-barre">
+  <div class="pb-toques" id="pb-toques" aria-hidden="true"></div>
+  <div class="pb-compteur" id="pb-compteur" aria-live="polite">Indices : 0 / 9</div>
+</div>
+
+<div class="pb-ardoise">
+  <h3>Au menu de l'enquête</h3>
+  <ol id="pb-plan">
+    <li data-m="0"><a href="#pb-m0">Le message de la cheffe</a></li>
+    <li data-m="1"><a href="#pb-m1">1. Le tour de France des spécialités</a></li>
+    <li data-m="2"><a href="#pb-m2">2. Les ingrédients</a></li>
+    <li data-m="3"><a href="#pb-m3">3. Analyse d'image</a></li>
+    <li data-m="4"><a href="#pb-m4">4. Recette mystère</a></li>
+    <li data-m="5"><a href="#pb-m5">5. Grammaire : du, de la, des</a></li>
+    <li data-m="6"><a href="#pb-m6">6. Conjugaison : l'impératif</a></li>
+    <li data-m="7"><a href="#pb-m7">7. La recette en désordre</a></li>
+    <li data-m="8"><a href="#pb-m8">8. On fouille la cuisine</a></li>
+    <li data-m="9"><a href="#pb-m9">9. Dessin : l'assiette de la cheffe</a></li>
+    <li data-m="10"><a href="#pb-m10">10. J'écris ma recette</a></li>
+    <li data-m="11"><a href="#pb-m11">11. Qui a pris le carnet ?</a></li>
+  </ol>
+</div>
+
+<!-- 0. MESSAGE -->
+<section class="pb-mission" id="pb-m0">
+  <div class="pb-tete"><span class="pb-num">0</span><h2>Le message de la cheffe</h2></div>
+  <div class="pb-message">
+    <svg id="pb-cheffe" viewBox="0 0 160 220" role="img" aria-label="Amélie, la cheffe du Petit Bistrot"></svg>
+    <div>
+      <div class="pb-bulle" id="pb-texte-message">
+        <p>Bonjour ! Je m'appelle Amélie. Je suis la cheffe du Petit Bistrot, un restaurant à Lyon. Ma femme, Nora, travaille avec moi : elle s'occupe de la salle.</p>
+        <p>Ce soir, à 20 heures, un critique gastronomique très important vient dîner ici.</p>
+        <p>Mais aujourd'hui, mardi 14 novembre, entre 18 h et 18 h 30, quelqu'un a pris mon carnet de recettes secret ! Ce sont les recettes de ma grand-mère.</p>
+        <p>Il y a cinq suspects. Faites les missions, trouvez les indices et barrez les innocents. Vite !</p>
+      </div>
+      <div class="pb-actions"><button type="button" class="pb-btn sec" id="pb-lire-message">🔊 Écouter le message</button></div>
+    </div>
+  </div>
+  <h3>Les cinq suspects</h3>
+  <div class="pb-enquete">
+    <div class="pb-suspects" id="pb-suspects"></div>
+    <div class="pb-carnet">
+      <h3>Le carnet d'enquête</h3>
+      <ol id="pb-carnet"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 1. SPÉCIALITÉS -->
+<section class="pb-mission" id="pb-m1">
+  <div class="pb-tete"><span class="pb-num">1</span><h2>Le tour de France des spécialités</h2></div>
+  <p class="pb-consigne">Lis les fiches. Clique sur un numéro de la carte pour trouver la spécialité.</p>
+  <div class="pb-france">
+    <svg id="pb-carte" viewBox="0 0 640 620" role="img" aria-label="Carte de France avec les régions des spécialités"></svg>
+    <div class="pb-specialites" id="pb-specialites"></div>
+  </div>
+  <h3>Exercice : as-tu bien lu ?</h3>
+  <ul class="pb-liste" id="pb-lecture"></ul>
+  <div class="pb-indice" id="pb-indice-1" hidden></div>
+</section>
+
+<!-- 2. INGRÉDIENTS -->
+<section class="pb-mission" id="pb-m2">
+  <div class="pb-tete"><span class="pb-num">2</span><h2>Les ingrédients</h2></div>
+  <p class="pb-consigne">Clique sur une photo pour écouter le mot.</p>
+  <div class="pb-ingr" id="pb-ingr"></div>
+  <h3>Jeu de memory : trouve les paires photo + mot</h3>
+  <div class="pb-memory" id="pb-memory"></div>
+  <div class="pb-actions"><span class="pb-prog" id="pb-memory-info"></span><button type="button" class="pb-btn sec" id="pb-memory-rejouer">Nouvelle partie</button></div>
+  <p class="pb-retour" id="pb-retour-2" aria-live="polite"></p>
+</section>
+
+<!-- 3. ANALYSE D'IMAGE -->
+<section class="pb-mission" id="pb-m3">
+  <div class="pb-tete"><span class="pb-num">3</span><h2>Analyse d'image</h2></div>
+  <p class="pb-consigne">Regarde bien la photo. Clique sur tout ce que tu vois, puis vérifie.</p>
+  <div class="pb-analyses" id="pb-analyses"></div>
+  <h3>Un message sur le téléphone de Tom</h3>
+  <div class="pb-analyse" id="pb-tom">
+    <div class="pb-tel"><div class="pb-tel-ecran">
+      <div class="pb-tel-haut">Tom · mardi 14 novembre</div>
+      <div class="pb-tel-bulle"><img src="img/fondue.jpg" alt="Une fondue savoyarde : du fromage fondu et du pain">Salut tout le monde ! Je suis à Annecy, à la montagne, avec mon copain, Julien. Ce soir : fondue savoyarde ! 😋<small>18 h 05</small></div>
+    </div></div>
+    <ul class="pb-liste" id="pb-tom-q"></ul>
+  </div>
+  <div class="pb-indice" id="pb-indice-2" hidden></div>
+</section>
+
+<!-- 4. RECETTE MYSTÈRE -->
+<section class="pb-mission" id="pb-m4">
+  <div class="pb-tete"><span class="pb-num">4</span><h2>Recette mystère</h2></div>
+  <p class="pb-consigne">Lis les ingrédients. Quelle est la recette ? Clique sur la bonne photo.</p>
+  <div class="pb-jeu">
+    <div class="pb-jeu-haut"><strong id="pb-dev-titre">Ingrédients :</strong><span class="pb-prog" id="pb-dev-prog"></span></div>
+    <div class="pb-liste-ingr" id="pb-dev-ingr"></div>
+    <div class="pb-options" id="pb-dev-options"></div>
+  </div>
+  <p class="pb-retour" id="pb-retour-4" aria-live="polite"></p>
+  <div class="pb-indice" id="pb-indice-3" hidden></div>
+</section>
+
+<!-- 5. GRAMMAIRE -->
+<section class="pb-mission" id="pb-m5">
+  <div class="pb-tete"><span class="pb-num">5</span><h2>Grammaire : du, de la, de l', des</h2></div>
+  <div class="pb-memo">
+    <div class="pb-memo-titre">Je retiens : les articles partitifs</div>
+    <p>Pour une quantité qu'on ne compte pas, on utilise <b>du</b>, <b>de la</b>, <b>de l'</b>, <b>des</b>.</p>
+    <table>
+      <tr><td>masculin</td><td><b>du</b> lait, <b>du</b> beurre</td></tr>
+      <tr><td>féminin</td><td><b>de la</b> farine, <b>de la</b> crème</td></tr>
+      <tr><td>devant a, e, i, o, u, h</td><td><b>de l'</b>ail, <b>de l'</b>eau</td></tr>
+      <tr><td>pluriel</td><td><b>des</b> œufs, <b>des</b> pommes</td></tr>
+    </table>
+    <p>Avec une quantité précise ou avec la négation, on utilise <b>de</b> (ou <b>d'</b>) :<br>
+      250 g <b>de</b> farine · un litre <b>de</b> lait · beaucoup <b>de</b> sucre · un peu <b>d'</b>huile<br>
+      Je ne mange <b>pas de</b> viande. · Il n'y a <b>plus de</b> beurre !</p>
+  </div>
+  <h3>Exercice 1 : du, de la, de l' ou des ?</h3>
+  <ul class="pb-liste" id="pb-part"></ul>
+  <h3>Exercice 2 : de ou du / de la ?</h3>
+  <ul class="pb-liste" id="pb-quant"></ul>
+  <p class="pb-retour" id="pb-retour-5" aria-live="polite"></p>
+  <div class="pb-indice" id="pb-indice-4" hidden></div>
+</section>
+
+<!-- 6. CONJUGAISON -->
+<section class="pb-mission" id="pb-m6">
+  <div class="pb-tete"><span class="pb-num">6</span><h2>Conjugaison : l'impératif</h2></div>
+  <div class="pb-memo">
+    <div class="pb-memo-titre">Je retiens</div>
+    <p>Dans une recette, on donne des instructions avec l'<strong>impératif</strong>. Il y a 3 personnes : <strong>tu</strong>, <strong>nous</strong>, <strong>vous</strong>, mais <strong>sans le pronom</strong>.</p>
+    <div class="pb-tableaux" id="pb-imp-tableaux"></div>
+    <p style="margin-top:.6rem">Attention : avec les verbes en <strong>-er</strong>, pas de <b>-s</b> pour « tu » : tu mélanges → <strong>Mélange</strong> !</p>
+  </div>
+  <h3>Exercice : écris le verbe à l'impératif</h3>
+  <p class="pb-consigne">Écris le verbe conjugué avec la personne entre parenthèses, puis vérifie.</p>
+  <ul class="pb-liste" id="pb-imp"></ul>
+  <div class="pb-actions"><button type="button" class="pb-btn" id="pb-imp-verif">Vérifier</button></div>
+  <p class="pb-retour" id="pb-retour-6" aria-live="polite"></p>
+  <div class="pb-indice" id="pb-indice-5" hidden></div>
+</section>
+
+<!-- 7. ORDRE -->
+<section class="pb-mission" id="pb-m7">
+  <div class="pb-tete"><span class="pb-num">7</span><h2>La recette en désordre</h2></div>
+  <p>Quelqu'un a mélangé les étapes de la recette des crêpes ! Clique sur les étapes <strong>dans le bon ordre</strong>. Pour enlever une étape, clique dessus dans « Ma recette ».</p>
+  <div class="pb-ordre">
+    <div class="zone"><h4>Les étapes</h4><ul id="pb-ordre-pool"></ul></div>
+    <div class="zone"><h4>Ma recette des crêpes</h4><ol id="pb-ordre-rep"></ol></div>
+  </div>
+  <div class="pb-actions"><button type="button" class="pb-btn" id="pb-ordre-verif">Vérifier</button></div>
+  <p class="pb-retour" id="pb-retour-7" aria-live="polite"></p>
+</section>
+
+<!-- 8. CUISINE -->
+<section class="pb-mission" id="pb-m8">
+  <div class="pb-tete"><span class="pb-num">8</span><h2>On fouille la cuisine</h2></div>
+  <p>La cheffe ouvre la porte de la cuisine. Le carnet était sur l'étagère. <strong>Clique partout pour chercher 4 indices.</strong> Attention : il y a aussi des objets sans indice !</p>
+  <div class="pb-cuisine"><svg id="pb-cuisine" viewBox="0 0 1000 560" role="img" aria-label="La cuisine provençale du Petit Bistrot : une étagère, un planning, des casseroles en cuivre, une fenêtre sur la lavande, un plan de travail, une cuisinière, un frigo et un chat qui dort"></svg></div>
+  <div class="pb-loupe" id="pb-loupe" aria-live="polite">Clique sur un objet de la cuisine.</div>
+</section>
+
+<!-- 9. DESSIN -->
+<section class="pb-mission" id="pb-m9">
+  <div class="pb-tete"><span class="pb-num">9</span><h2>Dessin : l'assiette de la cheffe</h2></div>
+  <p>Pour le critique, la cheffe prépare un dessert. Écoute la description et <strong>dessine l'assiette</strong>, ici ou sur une feuille. Puis compare avec le modèle.</p>
+  <div class="pb-dessin">
+    <div>
+      <div class="pb-dictee" id="pb-dictee"></div>
+      <div class="pb-actions"><button type="button" class="pb-btn sec" id="pb-modele-btn">Voir le modèle</button></div>
+      <div class="pb-modele" id="pb-modele" hidden></div>
+    </div>
+    <div class="pb-toile">
+      <div class="pb-palette" id="pb-palette"></div>
+      <canvas id="pb-canvas" aria-label="Zone de dessin"></canvas>
+    </div>
+  </div>
+  <div class="pb-actions"><button type="button" class="pb-btn" id="pb-dessin-fini">J'ai fini mon dessin</button></div>
+  <p class="pb-retour" id="pb-retour-9" aria-live="polite"></p>
+</section>
+
+<!-- 10. ÉCRITURE -->
+<section class="pb-mission" id="pb-m10">
+  <div class="pb-tete"><span class="pb-num">10</span><h2>J'écris ma recette</h2></div>
+  <p>La cheffe veut une nouvelle recette pour son carnet. Écris la recette de <strong>ton plat préféré</strong> (un plat de ton pays ou un plat français).</p>
+  <div class="pb-fiche-recette">
+    <p><strong>Modèle :</strong> <em>Le croque-monsieur — pour 2 personnes. Ingrédients : 4 tranches de pain, du jambon, du fromage, du beurre. D'abord, mets du beurre sur le pain. Ensuite, ajoute le jambon et le fromage. Puis, ferme avec une tranche de pain. Enfin, fais cuire 10 minutes au four. Bon appétit !</em></p>
+    <div class="pb-mots"><span class="cat">verbes</span><button type="button">Mets</button><button type="button">Ajoute</button><button type="button">Mélange</button><button type="button">Coupe</button><button type="button">Verse</button><button type="button">Fais cuire</button><button type="button">Laisse reposer</button></div>
+    <div class="pb-mots"><span class="cat">mots pour l'ordre</span><button type="button">D'abord,</button><button type="button">Ensuite,</button><button type="button">Puis,</button><button type="button">Enfin,</button></div>
+    <div class="pb-mots"><span class="cat">quantités</span><button type="button">du</button><button type="button">de la</button><button type="button">des</button><button type="button">200 g de</button><button type="button">un litre de</button><button type="button">une cuillère de</button><button type="button">une pincée de</button></div>
+    <label for="pb-recette" class="pb-consigne">Ton texte reste enregistré sur cet ordinateur.</label>
+    <textarea id="pb-recette" placeholder="Le nom de mon plat : …&#10;Pour … personnes.&#10;Ingrédients : …&#10;D'abord, …"></textarea>
+    <ul class="pb-verif" id="pb-verif">
+      <li><label><input type="checkbox" id="pb-c1"> J'ai écrit le nom du plat et le nombre de personnes.</label></li>
+      <li><label><input type="checkbox" id="pb-c2"> J'ai écrit au moins 4 ingrédients avec du, de la, des ou une quantité.</label></li>
+      <li><label><input type="checkbox" id="pb-c3"> J'ai écrit au moins 4 étapes à l'impératif.</label></li>
+      <li><label><input type="checkbox" id="pb-c4"> J'ai utilisé d'abord, ensuite, puis, enfin.</label></li>
+    </ul>
+  </div>
+  <p class="pb-retour" id="pb-retour-10" aria-live="polite"></p>
+</section>
+
+<!-- 11. ACCUSATION -->
+<section class="pb-mission" id="pb-m11">
+  <div class="pb-tete"><span class="pb-num">11</span><h2>Qui a pris le carnet ?</h2></div>
+  <p>Relis le carnet d'enquête et regarde bien les dessins des suspects (les chaussures !). Puis clique sur le suspect et dis : « C'est… qui a pris le carnet ! »</p>
+  <div class="pb-accuser" id="pb-accuser"></div>
+  <p class="pb-retour" id="pb-retour-11" aria-live="polite"></p>
+  <div class="pb-fin" id="pb-fin" hidden>
+    <h3>Bravo, détectives ! C'est Léa qui a pris le carnet.</h3>
+    <p>Léa est toute rouge : « Pardon, cheffe ! Samedi, c'est l'anniversaire de ma grand-mère. Elle adore les crêpes. Je voulais copier votre recette, et puis… j'ai eu peur. J'ai caché le carnet dans mon sac. »</p>
+    <p>Amélie et Nora sourient : « Léa, tu peux demander ! Viens, on fait les crêpes ensemble pour ta grand-mère. » À 20 heures, le critique arrive. Il goûte la tarte Tatin et il dit : « Délicieux ! »</p>
+  </div>
+</section>
+
+<details class="pb-corrige">
+  <summary>Pour l'enseignant : déroulé et corrigé</summary>
+  <ul>
+    <li><strong>Déroulé :</strong> les missions 1 à 7 donnent des indices et des toques ; la mission 8 (cuisine) donne les 4 indices décisifs. Travail possible en équipes de 3 ou 4, une équipe = une brigade de cuisine.</li>
+    <li><strong>Logique de l'enquête :</strong> indice 1 → Mme Rival est à Marseille · indice 2 → Tom est à Annecy · indice 3 → la personne voulait la recette des crêpes · indice 4 → Malik ne mange pas de chocolat · indice 5 → Hugo porte des sabots · indice 6 → traces de baskets (Léa, Malik, Tom) · indice 7 → papier de chocolat (la personne mange du chocolat : pas Malik) · indice 8 → bracelet rouge (Léa) · indice 9 → Léa est en cuisine de 14 h à 19 h. Coupable : <strong>Léa</strong>.</li>
+    <li><strong>Lecture :</strong> crêpes · bouillabaisse · des légumes · chaud, avec du fromage · pommes · haricots.</li>
+    <li><strong>Analyse d'image :</strong> ratatouille : courgettes, poivrons, tomates, aubergines · quiche : œufs, lardons, salade · table : crêpes, beurre, confiture, fleurs · Tom est à Annecy.</li>
+    <li><strong>Recette mystère :</strong> crêpes · tarte Tatin · ratatouille · fondue · quiche lorraine · bouillabaisse.</li>
+    <li><strong>Grammaire 1 :</strong> du lait, de la farine, de l'ail, des œufs, du beurre, de la crème, de l'eau, des tomates.</li>
+    <li><strong>Grammaire 2 :</strong> de · de · du · de l' · pas de · de la.</li>
+    <li><strong>Impératif :</strong> Mélangez · Ajoute · Faites · Mets · Versons · Prends · Coupez · Regardez.</li>
+    <li><strong>Recette des crêpes :</strong> farine et sel → trou et œufs → mélanger et lait → reposer → poêle et beurre → louche de pâte → sucre ou confiture.</li>
+    <li><strong>Prolongement :</strong> lire les recettes à voix haute ; faire de vraies crêpes en classe avec la recette de la mission 7.</li>
+  </ul>
+</details>
+
+<details class="pb-corrige">
+  <summary>Crédits des photos</summary>
+  <p class="pb-credits">Photos de Wikimedia Commons, réduites pour le web.</p><ul class="pb-credits"><li>crepes : <a href="https://commons.wikimedia.org/wiki/File:Cr%C3%AApes_faites_maison,_%C3%A0_Guingamp.jpg">Crêpes faites maison, à Guingamp.jpg</a>, Syced, CC0</li><li>quiche : <a href="https://commons.wikimedia.org/wiki/File:Quiche_lorraine_04.jpg">Quiche lorraine 04.jpg</a>, Arnaud 25, CC0</li><li>ratatouille : <a href="https://commons.wikimedia.org/wiki/File:Ratatouille.jpg">Ratatouille.jpg</a>, Marcus Guimarães, CC BY 2.0</li><li>bouillabaisse : <a href="https://commons.wikimedia.org/wiki/File:20250903_Bouillabaisse_in_Khimki.jpg">20250903 Bouillabaisse in Khimki.jpg</a>, Sergey A. Demidov, CC BY 4.0</li><li>fondue : <a href="https://commons.wikimedia.org/wiki/File:Fondue_savoyarde.JPG">Fondue savoyarde.JPG</a>, Camille Gévaudan, CC BY-SA 3.0</li><li>cassoulet : <a href="https://commons.wikimedia.org/wiki/File:Bowl_of_cassoulet.JPG">Bowl of cassoulet.JPG</a>, BrokenSphere, CC BY-SA 3.0</li><li>tatin : <a href="https://commons.wikimedia.org/wiki/File:Tarte_Tatin_a_la_Michalak.jpg">Tarte Tatin a la Michalak.jpg</a>, Shani Evenstein (שני אבנשטיין), CC BY-SA 4.0</li><li>creme-brulee : <a href="https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_br%C3%BBl%C3%A9e_at_restaurant_in_Zushi.jpg">Crème brûlée at restaurant in Zushi.jpg</a>, Syced, CC0</li><li>oeufs : <a href="https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg">6-Pack-Chicken-Eggs.jpg</a>, Evan-Amos, Public domain</li><li>farine : <a href="https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg">All-Purpose Flour (4107895947).jpg</a>, Veganbaking.net from USA, CC BY-SA 2.0</li><li>lait : <a href="https://commons.wikimedia.org/wiki/File:Bouteilles_commerce_lait_cru_vache_Aveyron_sud.JPG">Bouteilles commerce lait cru vache Aveyron sud.JPG</a>, Lesyeuxpourvoir, CC BY-SA 3.0</li><li>beurre : <a href="https://commons.wikimedia.org/wiki/File:Block_of_butter_20200928_080207.jpg">Block of butter 20200928 080207.jpg</a>, Salicyna, CC BY-SA 4.0</li><li>sucre : <a href="https://commons.wikimedia.org/wiki/File:W%C3%BCrfelzucker_--_2018_--_3582.jpg">Würfelzucker -- 2018 -- 3582.jpg</a>, Dietmar Rabich, CC BY-SA 4.0</li><li>sel : <a href="https://commons.wikimedia.org/wiki/File:Salt_shaker_on_white_background.jpg">Salt shaker on white background.jpg</a>, Dubravko Sorić SoraZG on Flickr, CC BY 2.0</li><li>tomate : <a href="https://commons.wikimedia.org/wiki/File:Tomato_je.jpg">Tomato je.jpg</a>, Softeis, CC BY-SA 3.0</li><li>oignon : <a href="https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg">Mixed onions.jpg</a>, Colin, CC BY-SA 3.0</li><li>fromage : <a href="https://commons.wikimedia.org/wiki/File:Comte_AOP.jpg">Comte AOP.jpg</a>, Myrabella, CC BY-SA 3.0</li><li>pomme : <a href="https://commons.wikimedia.org/wiki/File:Red_Apple.jpg">Red Apple.jpg</a>, Abhijit Tembhekar from Mumbai, India, CC BY 2.0</li><li>aubergine : <a href="https://commons.wikimedia.org/wiki/File:Aubergine-Varianten.JPG">Aubergine-Varianten.JPG</a>, Grey Geezer, CC BY-SA 3.0</li><li>poivron : <a href="https://commons.wikimedia.org/wiki/File:Capsicum_annuum_fruits_IMGP0049.jpg">Capsicum annuum fruits IMGP0049.jpg</a>, Nikodem Nijaki, CC BY-SA 3.0</li><li>ail : <a href="https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg">Garlic bulbs and cloves.jpg</a>, Ivar Leidus, CC BY-SA 4.0</li><li>chocolat : <a href="https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg">Green and Black&#x27;s dark chocolate bar 2.jpg</a>, Mx. Granger, CC0</li></ul>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('pb');
+  if (!R) return;
+  var K = '#2b2320';
+  var ST = ' stroke="' + K + '" stroke-width="2.5"';
+  var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  var TOQUE = '<path d="M7 18h10v3H7z M7 17c-3 0-5-2-5-5 0-2.6 2.2-4.6 4.6-4.4C7.3 5 9.5 3.5 12 3.5s4.7 1.5 5.4 4.1c2.4-.2 4.6 1.8 4.6 4.4 0 3-2 5-5 5z"/>';
+  var LOUPE = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><path d="M24 24 L36 36" stroke="' + K + '" stroke-width="6" stroke-linecap="round"/></svg>';
+
+  /* ---------- Outils ---------- */
+  function dire(t) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = 'fr-FR'; u.rate = 0.88;
+      var v = speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0];
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function hp(t) { return '<button type="button" class="pb-hp" data-dire="' + t.replace(/"/g, '&quot;') + '" aria-label="Écouter">' + HP + '</button>'; }
+  R.addEventListener('click', function (ev) { var b = ev.target.closest('[data-dire]'); if (b) dire(b.getAttribute('data-dire')); });
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function svg(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>'; }
+  function retour(id, ok, t) { var r = document.getElementById(id); r.textContent = t; r.className = 'pb-retour ' + (ok ? 'ok' : 'faux'); }
+  function norme(s) { return (s || '').trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/[!.]+$/, ''); }
+
+  /* ---------- Personnages ---------- */
+  function personne(o) {
+    var s = '';
+    var h = o.cheveux || {};
+    if (h.style === 'long') s += '<path d="M54 50 Q50 100 60 112 L100 112 Q110 100 106 50 Z" fill="' + h.col + '"/>';
+    s += '<rect x="63" y="146" width="14" height="52" fill="' + o.bas + '"' + ST + '/><rect x="83" y="146" width="14" height="52" fill="' + o.bas + '"' + ST + '/>';
+    if (o.chaussures === 'baskets') {
+      s += '<path d="M78 196 v12 h-30 q-2 -10 6 -12 z" fill="#ffffff"' + ST + '/><path d="M82 196 v12 h30 q2 -10 -6 -12 z" fill="#ffffff"' + ST + '/>';
+      s += '<path d="M48 207 h30 M82 207 h30" stroke="' + (o.semelle || '#3a86ff') + '" stroke-width="4"/><path d="M60 200 l6 4 M86 200 l6 4" stroke="' + K + '" stroke-width="1.5"/>';
+    } else if (o.chaussures === 'sabots') {
+      s += '<path d="M78 196 v14 h-24 q-8 0 -8 -7 q0 -7 8 -7 z" fill="#3c6e47"' + ST + '/><path d="M82 196 v14 h24 q8 0 8 -7 q0 -7 -8 -7 z" fill="#3c6e47"' + ST + '/>';
+    } else {
+      s += '<path d="M77 198 v8 l-27 4 q0 -6 8 -8 z" fill="#b8322a"' + ST + '/><rect x="72" y="205" width="5" height="11" fill="#b8322a"/>';
+      s += '<path d="M83 198 v8 l27 4 q0 -6 -8 -8 z" fill="#b8322a"' + ST + '/><rect x="83" y="205" width="5" height="11" fill="#b8322a"/>';
+    }
+    s += '<path d="M50 96 Q38 120 40 146" stroke="' + K + '" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M50 96 Q38 120 40 146" stroke="' + o.haut + '" stroke-width="11" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M110 96 Q122 120 120 146" stroke="' + K + '" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M110 96 Q122 120 120 146" stroke="' + o.haut + '" stroke-width="11" fill="none" stroke-linecap="round"/>';
+    s += '<rect x="72" y="72" width="16" height="16" fill="' + o.peau + '"/>';
+    s += '<path d="M48 92 Q80 82 112 92 L116 150 L44 150 Z" fill="' + o.haut + '"' + ST + '/>';
+    if (o.tablier) s += '<path d="M60 100 H100 V162 Q80 168 60 162 Z" fill="#ffffff"' + ST + '/><path d="M60 104 L52 94 M100 104 L108 94" stroke="' + K + '" stroke-width="2"/><rect x="72" y="128" width="16" height="12" rx="2" fill="none" stroke="' + K + '" stroke-width="2"/>';
+    if (o.collier) s += '<path d="M66 90 Q80 104 94 90" fill="none" stroke="' + o.collier + '" stroke-width="4" stroke-dasharray="1 5" stroke-linecap="round"/>';
+    s += '<circle cx="40" cy="150" r="7.5" fill="' + o.peau + '"' + ST + '/><circle cx="120" cy="150" r="7.5" fill="' + o.peau + '"' + ST + '/>';
+    if (o.bracelet) s += '<rect x="31" y="138" width="18" height="6" rx="3" fill="' + o.bracelet + '"' + ST + '/>';
+    s += '<circle cx="80" cy="54" r="24" fill="' + o.peau + '"' + ST + '/>';
+    if (h.style === 'long') s += '<path d="M55 52 Q54 26 80 26 Q106 26 105 52 Q96 36 80 35 Q64 36 55 52 Z" fill="' + h.col + '"/>';
+    else if (h.style === 'court') s += '<path d="M57 46 Q57 27 80 27 Q103 27 103 46 Q97 36 80 36 Q63 36 57 46 Z" fill="' + h.col + '"/>';
+    else if (h.style === 'boucles') { [58, 66, 74, 82, 90, 98].forEach(function (x, i) { s += '<circle cx="' + x + '" cy="' + (i % 2 ? 31 : 35) + '" r="8" fill="' + h.col + '"/>'; }); s += '<circle cx="56" cy="44" r="6" fill="' + h.col + '"/><circle cx="104" cy="44" r="6" fill="' + h.col + '"/>'; }
+    else if (h.style === 'chignon') s += '<circle cx="80" cy="24" r="10" fill="' + h.col + '"/><path d="M57 48 Q57 28 80 28 Q103 28 103 48 Q96 38 80 37 Q64 38 57 48 Z" fill="' + h.col + '"/>';
+    if (o.casquette) s += '<path d="M56 44 Q56 24 80 24 Q104 24 104 44 Z" fill="' + o.casquette + '"' + ST + '/><path d="M100 42 h20 q2 5 -3 6 h-18 z" fill="' + o.casquette + '"' + ST + '/>';
+    if (o.toque) s += '<path d="M60 40 V30 Q46 28 50 16 Q56 6 66 12 Q72 2 80 2 Q88 2 94 12 Q104 6 110 16 Q114 28 100 30 V40 Z" fill="#ffffff"' + ST + '/><path d="M60 34 H100" stroke="' + K + '" stroke-width="2"/>';
+    s += '<circle cx="72" cy="54" r="2.8" fill="' + K + '"/><circle cx="88" cy="54" r="2.8" fill="' + K + '"/>';
+    if (o.lunettes) s += '<circle cx="72" cy="54" r="7" fill="none" stroke="' + K + '" stroke-width="2.5"/><circle cx="88" cy="54" r="7" fill="none" stroke="' + K + '" stroke-width="2.5"/><path d="M79 54 h2" stroke="' + K + '" stroke-width="2.5"/>';
+    s += '<path d="M73 64 Q80 70 87 64" stroke="' + (o.levres || K) + '" stroke-width="' + (o.levres ? 3.5 : 2.5) + '" fill="none" stroke-linecap="round"/>';
+    return s;
+  }
+  var SUSPECTS = [
+    { id: 'lea', nom: 'Léa', traits: ['16 ans', 'stagiaire en cuisine', 'Elle adore le chocolat.'],
+      d: { peau: '#ffd23f', cheveux: { style: 'long', col: '#6b3e1f' }, haut: '#5aa36f', bas: '#3b4a7a', tablier: true, chaussures: 'baskets', semelle: '#3a86ff', bracelet: '#d62828' } },
+    { id: 'hugo', nom: 'Hugo', traits: ['28 ans', 'pâtissier', 'Il adore le chocolat.'],
+      d: { peau: '#ffd23f', cheveux: { style: 'court', col: '#2b2320' }, haut: '#ffffff', bas: '#2b2320', toque: true, lunettes: true, chaussures: 'sabots' } },
+    { id: 'malik', nom: 'Malik', traits: ['19 ans', 'serveur', 'Il adore les crêpes.'],
+      d: { peau: '#ffd23f', cheveux: { style: 'boucles', col: '#1b1410' }, haut: '#2b2320', bas: '#2b2320', chaussures: 'baskets', semelle: '#d62828' } },
+    { id: 'rival', nom: 'Mme Rival', traits: ['52 ans', 'cheffe de « La Grande Fourchette »', 'Elle déteste Amélie !'],
+      d: { peau: '#ffd23f', cheveux: { style: 'chignon', col: '#9a9a9a' }, haut: '#7b2d8b', bas: '#2b2320', chaussures: 'talons', collier: '#f2d48a', levres: '#b8322a' } },
+    { id: 'tom', nom: 'Tom', traits: ['22 ans', 'livreur de légumes', 'Il adore le chocolat.'],
+      d: { peau: '#ffd23f', cheveux: { style: 'court', col: '#8a5a2b' }, haut: '#2f8f5b', bas: '#5a4a3a', casquette: '#d62828', chaussures: 'baskets', semelle: '#ff8c2b' } }
+  ];
+  document.getElementById('pb-cheffe').innerHTML = personne({ peau: '#ffd23f', cheveux: { style: 'court', col: '#3b2a1a' }, haut: '#ffffff', bas: '#2b2320', toque: true, tablier: true, chaussures: 'sabots' });
+  var boite = document.getElementById('pb-suspects');
+  boite.innerHTML = SUSPECTS.map(function (s) {
+    return '<div class="pb-suspect" data-id="' + s.id + '">' + svg('0 0 160 220', personne(s.d)) +
+      '<h4>' + s.nom + hp(s.nom + '. ' + s.traits.join('. ')) + '</h4><ul>' + s.traits.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<button type="button" class="pb-barrer">Barrer</button></div>';
+  }).join('');
+  boite.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.pb-barrer');
+    if (!b) return;
+    var on = b.parentElement.classList.toggle('innocent');
+    b.textContent = on ? 'Innocent(e) ! (annuler)' : 'Barrer';
+  });
+  document.getElementById('pb-lire-message').addEventListener('click', function () { dire(document.getElementById('pb-texte-message').innerText); });
+
+  /* ---------- Progression ---------- */
+  var INDICES = [
+    'Mme Rival : « Mardi à 18 h, je suis à Marseille. Je mange une bouillabaisse avec ma femme. »',
+    'À 18 h 05, Tom est à Annecy. Il mange une fondue avec son copain, Julien.',
+    'Dans le carnet, il manque une page : la recette des crêpes !',
+    'Malik : « Je ne mange pas de chocolat : je suis allergique ! »',
+    'Hugo : « Regardez mes chaussures : en cuisine, je porte toujours des sabots. »',
+    'Dans la farine, par terre : des traces de baskets.',
+    'À côté de l’étagère du carnet : un papier de chocolat. La personne qui a pris le carnet mange du chocolat.',
+    'Sous l’étagère : un petit bracelet rouge.',
+    'Le planning du mardi 14 novembre : Léa travaille en cuisine de 14 h à 19 h.'
+  ];
+  var carnet = document.getElementById('pb-carnet');
+  carnet.innerHTML = INDICES.map(function () { return '<li class="vide">à trouver…</li>'; }).join('');
+  var toques = document.getElementById('pb-toques');
+  for (var t = 1; t <= 11; t++) toques.insertAdjacentHTML('beforeend', '<svg class="pb-toque" viewBox="0 0 24 24">' + TOQUE + '</svg>');
+  var trouves = {}, finies = {};
+  function finir(m) {
+    if (finies[m]) return;
+    finies[m] = true;
+    var sec = document.getElementById('pb-m' + m);
+    if (sec) sec.classList.add('fait');
+    var li = R.querySelector('#pb-plan li[data-m="' + m + '"]');
+    if (li) li.classList.add('fait');
+    if (m > 0 && toques.children[m - 1]) toques.children[m - 1].classList.add('on');
+  }
+  function indice(n, boxId) {
+    if (trouves[n]) return;
+    trouves[n] = true;
+    var li = carnet.children[n - 1];
+    li.textContent = INDICES[n - 1]; li.classList.remove('vide');
+    if (boxId) {
+      var box = document.getElementById(boxId);
+      box.innerHTML = LOUPE + '<div><strong>Indice ' + n + ' :</strong> ' + INDICES[n - 1] + '<br><span class="pb-consigne">Il est dans le carnet d’enquête, en haut de la page.</span></div>';
+      box.hidden = false;
+    }
+    document.getElementById('pb-compteur').textContent = 'Indices : ' + Object.keys(trouves).length + ' / 9';
+  }
+  finir(0);
+
+  /* ---------- Listes de questions à boutons ---------- */
+  function liste(id, items, quandFini) {
+    var ul = document.getElementById(id);
+    ul.innerHTML = items.map(function (it, i) {
+      return '<li data-i="' + i + '">' + (it.img ? '<img src="img/' + it.img + '.jpg" alt="">' : '') + '<span class="phrase">' + it.q.replace('___', '<span class="trou">…</span>') + '</span><span class="pb-choix">' +
+        it.choix.map(function (c) { return '<button type="button">' + c + '</button>'; }).join('') + '</span></li>';
+    }).join('');
+    ul.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.pb-choix button');
+      if (!b) return;
+      var li = b.closest('li');
+      if (li.classList.contains('ok')) return;
+      var it = items[Number(li.dataset.i)];
+      if (b.textContent === it.bon) {
+        b.classList.add('ok'); li.classList.add('ok');
+        var trou = li.querySelector('.trou');
+        if (trou) trou.textContent = it.bon;
+        dire(li.querySelector('.phrase').textContent);
+        if (ul.querySelectorAll('li.ok').length === items.length) quandFini();
+      } else b.classList.add('faux');
+    });
+  }
+
+  /* ---------- 1. Spécialités ---------- */
+  var SPE = [
+    { id: 'crepes', nom: 'Les crêpes', reg: 'Bretagne', lat: 48.1, lon: -3.0, txt: 'En Bretagne, on mange des crêpes avec du beurre, du sucre ou de la confiture. Les galettes, elles, sont salées.' },
+    { id: 'quiche', nom: 'La quiche lorraine', reg: 'Lorraine', lat: 48.75, lon: 6.2, txt: 'C’est une tarte salée avec des œufs, de la crème et des lardons. On la mange chaude avec de la salade.' },
+    { id: 'creme-brulee', nom: 'La crème brûlée', reg: 'Paris', lat: 48.86, lon: 2.35, txt: 'Un dessert avec de la crème, des œufs et du sucre. Sur le dessus, le sucre est caramélisé : il fait « crac » !' },
+    { id: 'tatin', nom: 'La tarte Tatin', reg: 'Centre', lat: 47.45, lon: 1.5, txt: 'C’est une tarte aux pommes à l’envers : les pommes et le caramel sont en bas, la pâte est en haut.' },
+    { id: 'fondue', nom: 'La fondue savoyarde', reg: 'Alpes', lat: 45.85, lon: 6.45, txt: 'Dans les Alpes, en hiver, on mange du fromage fondu chaud avec du pain. C’est un plat pour les amis.' },
+    { id: 'ratatouille', nom: 'La ratatouille', reg: 'Provence', lat: 44.05, lon: 5.75, txt: 'Un plat de légumes du soleil : des tomates, des courgettes, des aubergines, des poivrons et de l’ail.' },
+    { id: 'bouillabaisse', nom: 'La bouillabaisse', reg: 'Marseille', lat: 43.3, lon: 5.37, txt: 'À Marseille, la bouillabaisse est une soupe de poissons avec des tomates, de l’ail et du safran.' },
+    { id: 'cassoulet', nom: 'Le cassoulet', reg: 'Toulouse', lat: 43.6, lon: 1.44, txt: 'Un plat chaud avec des haricots blancs, de la saucisse et du canard. Il cuit très longtemps !' }
+  ];
+  function P(lat, lon) { return [10 + (lon + 5.2) * 41.8, 8 + (51.2 - lat) * 61]; }
+  function chemin(pts, ferme) { return pts.map(function (p, i) { var q = P(p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ') + (ferme ? ' Z' : ''); }
+  var FRANCE = [[51.05, 2.37], [50.95, 1.85], [50.73, 1.6], [50.2, 1.55], [49.95, 1.2], [49.7, 0.2], [49.45, 0.1], [49.3, -0.2], [49.35, -1.1], [49.7, -1.3], [49.68, -1.9], [49.35, -1.8], [48.85, -1.6], [48.65, -1.5], [48.65, -2.0], [48.85, -3.0], [48.7, -3.6], [48.65, -4.4], [48.4, -4.8], [48.05, -4.7], [47.85, -4.2], [47.75, -3.4], [47.5, -2.9], [47.3, -2.5], [47.1, -2.1], [46.8, -2.1], [46.4, -1.6], [46.15, -1.2], [45.7, -1.25], [45.1, -1.2], [44.6, -1.25], [44.0, -1.35], [43.5, -1.55], [43.37, -1.78], [43.05, -1.4], [42.85, -0.6], [42.8, 0.3], [42.7, 0.9], [42.55, 1.5], [42.45, 2.1], [42.4, 2.7], [42.44, 3.15], [42.85, 3.05], [43.2, 3.25], [43.42, 3.7], [43.55, 4.1], [43.4, 4.6], [43.35, 5.0], [43.28, 5.35], [43.1, 5.9], [43.18, 6.4], [43.4, 6.85], [43.65, 7.2], [43.78, 7.5], [44.15, 7.65], [44.4, 6.9], [44.85, 7.0], [45.25, 6.95], [45.6, 7.0], [45.92, 6.95], [46.2, 6.8], [46.4, 6.6], [46.25, 6.15], [46.6, 6.1], [47.0, 6.7], [47.3, 7.0], [47.5, 7.0], [47.58, 7.55], [48.1, 7.6], [48.6, 7.8], [48.97, 8.2], [49.05, 7.5], [49.2, 6.8], [49.45, 6.4], [49.52, 5.8], [49.8, 4.9], [50.15, 4.85], [49.95, 4.2], [50.3, 4.0], [50.55, 3.3], [50.78, 2.9], [50.85, 2.6]];
+  var CORSE = [[43.0, 9.4], [42.7, 9.48], [42.3, 9.55], [41.85, 9.4], [41.4, 9.2], [41.6, 8.8], [41.9, 8.6], [42.2, 8.55], [42.5, 8.7], [42.7, 9.1]];
+  var FLEUVES = [
+    { n: 'la Loire', p: [[47.28, -2.2], [47.4, 0.7], [47.9, 1.9], [47.0, 3.0], [45.9, 4.0]], l: [47.95, -0.6] },
+    { n: 'la Seine', p: [[49.45, 0.15], [49.4, 1.1], [48.86, 2.35], [48.4, 3.5], [47.8, 4.6]], l: [49.55, 0.9] },
+    { n: 'la Garonne', p: [[45.3, -0.8], [44.84, -0.58], [44.2, 0.6], [43.6, 1.44], [43.0, 0.6]], l: [44.6, 0.1] },
+    { n: 'le Rhône', p: [[46.2, 6.1], [45.76, 4.84], [44.9, 4.85], [43.68, 4.63], [43.45, 4.65]], l: [44.95, 3.55] }
+  ];
+  var carte = '<rect width="640" height="620" fill="#cfe6f3"/>';
+  carte += '<g stroke="#a9d0e6" stroke-width="2" fill="none" stroke-linecap="round">' + [[60, 300], [90, 470], [30, 200], [560, 560], [470, 600], [150, 60]].map(function (v) { return '<path d="M' + v[0] + ' ' + v[1] + ' q8 -6 16 0 t16 0 t16 0"/>'; }).join('') + '</g>';
+  carte += '<g font-family="Andika, sans-serif" font-size="13" fill="#7b8a99" font-weight="700" letter-spacing="2"><text x="600" y="60" text-anchor="end">BELGIQUE</text><text x="632" y="100" text-anchor="end">ALLEMAGNE</text><text x="622" y="300" text-anchor="end">SUISSE</text><text x="626" y="410" text-anchor="end">ITALIE</text><text x="140" y="606">ESPAGNE</text><text x="30" y="40">ROYAUME-UNI</text></g>';
+  carte += '<g font-family="Andika, sans-serif" font-size="14" fill="#3f78a8" font-style="italic"><text x="120" y="96">la Manche</text><text x="40" y="380">l’océan</text><text x="40" y="397">Atlantique</text><text x="400" y="600">la mer Méditerranée</text></g>';
+  carte += '<path d="' + chemin(FRANCE, true) + '" fill="#f4ead2" stroke="#8a7a5c" stroke-width="2"/><path d="' + chemin(CORSE, true) + '" fill="#f4ead2" stroke="#8a7a5c" stroke-width="2"/>';
+  var lac = P(46.42, 6.5); carte += '<ellipse cx="' + lac[0] + '" cy="' + lac[1] + '" rx="16" ry="6" fill="#9fd0ec" transform="rotate(-12 ' + lac[0] + ' ' + lac[1] + ')"/>';
+  [P(45.9, 6.75), P(45.3, 6.6), P(44.7, 6.6), P(42.75, 0.4), P(42.65, 1.4)].forEach(function (a) { carte += '<path d="M' + (a[0] - 10) + ' ' + (a[1] + 6) + ' l10 -14 l10 14 z" fill="#c9bfa8"/><path d="M' + (a[0] - 4) + ' ' + (a[1] - 2) + ' l4 -6 l4 6 z" fill="#ffffff"/>'; });
+  /* petit décor : un bateau */
+  var bat = P(47.6, -4.6); carte += '<g transform="translate(' + bat[0] + ' ' + bat[1] + ')"><path d="M-14 0 h28 l-5 7 h-18 z" fill="#b8322a" stroke="#2b2320" stroke-width="1.5"/><path d="M0 0 v-20 l12 16 z" fill="#ffffff" stroke="#2b2320" stroke-width="1.5"/></g>';
+  FLEUVES.forEach(function (f) {
+    carte += '<path d="' + chemin(f.p) + '" stroke="#5aa0d6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    var l = P(f.l[0], f.l[1]); carte += '<text x="' + l[0] + '" y="' + l[1] + '" font-family="Andika, sans-serif" font-size="11" fill="#3f78a8" font-style="italic">' + f.n + '</text>';
+  });
+  /* rose des vents */
+  carte += '<g transform="translate(588 520)"><circle r="22" fill="#ffffff" stroke="#8a7a5c" stroke-width="1.5"/><path d="M0 -18 L5 0 L0 18 L-5 0 Z" fill="#b8322a"/><path d="M-18 0 L0 5 L18 0 L0 -5 Z" fill="#8a7a5c"/><text y="-26" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" fill="#2b2320">N</text></g>';
+  var paris = P(48.86, 2.35), lyon = P(45.76, 4.84);
+  carte += '<text x="' + (paris[0] + 20) + '" y="' + (paris[1] - 14) + '" font-family="Andika, sans-serif" font-size="14" font-weight="700" fill="#2b2320">Paris</text>';
+  carte += '<g transform="translate(' + lyon[0] + ' ' + lyon[1] + ')"><polygon points="0,-13 3.5,-4 13,-4 5.5,2 8,12 0,6 -8,12 -5.5,2 -13,-4 -3.5,-4" fill="#d9a43a" stroke="#2b2320" stroke-width="1.5"/><text x="-16" y="5" text-anchor="end" font-family="Andika, sans-serif" font-size="13" font-weight="700" fill="#2b2320">Lyon</text><text x="-16" y="20" text-anchor="end" font-family="Andika, sans-serif" font-size="11" fill="#6f625a">le Petit Bistrot</text></g>';
+  /* petits dessins des recettes, centrés sur (0, 0) */
+  var T = ' stroke="#2b2320" stroke-width="1.5"';
+  var ICO = {
+    crepes: '<ellipse cx="0" cy="6" rx="14" ry="5" fill="#ffffff"' + T + '/><path d="M-11 4 L0 -10 L11 4 Z" fill="#e8b04a"' + T + '/><path d="M-6 0 L5 -3 M-3 -5 L4 -6" stroke="#c98a2e" stroke-width="1.5"/><circle cx="0" cy="-1" r="2" fill="#b8322a"/>',
+    quiche: '<path d="M-12 8 L12 8 L12 2 L-12 -10 Z" fill="#f3d36b"' + T + '/><path d="M12 8 V2" stroke="#c98f52" stroke-width="4"/><g fill="#e07a7a"><circle cx="-3" cy="1" r="1.8"/><circle cx="4" cy="4" r="1.8"/><circle cx="7" cy="1" r="1.5"/></g><path d="M-14 9 h28" stroke="#3d8a4a" stroke-width="3" stroke-linecap="round"/>',
+    'creme-brulee': '<path d="M-12 -2 h24 v8 q0 5 -12 5 q-12 0 -12 -5 z" fill="#ffffff"' + T + '/><ellipse cx="0" cy="-2" rx="12" ry="4" fill="#c98a2e"' + T + '/><path d="M-6 -3 l4 1 M2 -3 l4 0" stroke="#f3d36b" stroke-width="1.5"/><path d="M8 -9 l6 -5" stroke="#9aa3ad" stroke-width="2.5" stroke-linecap="round"/>',
+    tatin: '<ellipse cx="0" cy="2" rx="14" ry="9" fill="#a85a22"' + T + '/><g fill="#e8a33a"' + T.replace('1.5', '1') + '><ellipse cx="-6" cy="0" rx="5" ry="3.5"/><ellipse cx="5" cy="-1" rx="5" ry="3.5"/><ellipse cx="0" cy="5" rx="5" ry="3.5"/></g>',
+    fondue: '<path d="M-11 -3 h22 l-3 12 q-8 4 -16 0 z" fill="#c0392b"' + T + '/><ellipse cx="0" cy="-3" rx="11" ry="3.5" fill="#f6d77a"' + T + '/><path d="M2 -5 L12 -15" stroke="#9aa3ad" stroke-width="2"/><rect x="-2" y="-8" width="6" height="5" rx="1" fill="#e8c27a"' + T.replace('1.5', '1') + '/>',
+    ratatouille: '<path d="M-14 -2 h28 q-2 12 -14 12 q-12 0 -14 -12 z" fill="#f6efe0"' + T + '/><g' + T.replace('1.5', '0.8') + '><circle cx="-7" cy="-3" r="3.5" fill="#e23b2e"/><circle cx="0" cy="-4" r="3.5" fill="#3d8a4a"/><circle cx="7" cy="-3" r="3.5" fill="#7a3a8a"/><circle cx="-3" cy="1" r="3" fill="#f4c430"/><circle cx="4" cy="1" r="3" fill="#e23b2e"/></g>',
+    bouillabaisse: '<path d="M-14 -2 h28 q-2 12 -14 12 q-12 0 -14 -12 z" fill="#3e7fb8"' + T + '/><ellipse cx="0" cy="-2" rx="14" ry="4" fill="#e2762e"' + T + '/><path d="M2 -5 l8 -4 v8 z M-6 -4 a4 2.5 0 1 0 8 0 a4 2.5 0 1 0 -8 0" fill="#c9d3d8"' + T.replace('1.5', '1') + '/>',
+    cassoulet: '<path d="M-14 -3 h28 l-2 10 q-12 5 -24 0 z" fill="#a85a2a"' + T + '/><ellipse cx="0" cy="-3" rx="14" ry="4.5" fill="#c98a4a"' + T + '/><g fill="#f3e3c0"><ellipse cx="-7" cy="-3" rx="2" ry="1.5"/><ellipse cx="-2" cy="-1" rx="2" ry="1.5"/><ellipse cx="7" cy="-2" rx="2" ry="1.5"/></g><rect x="0" y="-6" width="9" height="4" rx="2" fill="#7a2f1a"/>'
+  };
+  var DEC = { crepes: [44, 0], quiche: [0, 44], 'creme-brulee': [-38, 30], tatin: [44, 0], fondue: [44, 4], ratatouille: [44, -4], bouillabaisse: [0, 44], cassoulet: [44, 0] };
+  SPE.forEach(function (s) {
+    var q = P(s.lat, s.lon), d = DEC[s.id];
+    carte += '<g transform="translate(' + (q[0] + d[0]).toFixed(1) + ' ' + (q[1] + d[1]).toFixed(1) + ') scale(1.3)" pointer-events="none"><circle r="19" fill="#ffffff" fill-opacity=".9" stroke="#8a7a5c" stroke-width="1.5"/>' + ICO[s.id] + '</g>';
+  });
+  SPE.forEach(function (s, i) {
+    var q = P(s.lat, s.lon);
+    carte += '<g class="pb-repere" data-id="' + s.id + '" tabindex="0" role="button" aria-label="' + s.nom + '"><circle class="pt" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="15" fill="#b8322a" stroke="#ffffff" stroke-width="3"/><text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 6).toFixed(1) + '" font-family="Andika, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle" pointer-events="none">' + (i + 1) + '</text></g>';
+  });
+  var carteEl = document.getElementById('pb-carte');
+  carteEl.innerHTML = carte;
+  document.getElementById('pb-specialites').innerHTML = SPE.map(function (s, i) {
+    return '<article class="pb-spe" id="pb-spe-' + s.id + '"><img src="img/' + s.id + '.jpg" alt="' + s.nom + '" loading="lazy"><div><span class="reg">' + (i + 1) + ' · ' + s.reg + '</span><h4>' + s.nom + hp(s.nom + '. ' + s.txt) + '</h4>' + s.txt + '</div></article>';
+  }).join('');
+  function montrerSpe(id) {
+    R.querySelectorAll('.pb-spe.actif, .pb-repere.actif').forEach(function (e) { e.classList.remove('actif'); });
+    var c = document.getElementById('pb-spe-' + id);
+    c.classList.add('actif');
+    carteEl.querySelector('[data-id="' + id + '"]').classList.add('actif');
+    c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  carteEl.addEventListener('click', function (ev) { var g = ev.target.closest('.pb-repere'); if (g) montrerSpe(g.dataset.id); });
+  carteEl.addEventListener('keydown', function (ev) { var g = ev.target.closest('.pb-repere'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); montrerSpe(g.dataset.id); } });
+  liste('pb-lecture', [
+    { q: 'En Bretagne, on mange des ___.', choix: ['fondues', 'crêpes', 'cassoulets'], bon: 'crêpes' },
+    { q: 'La ___ est une soupe de poissons de Marseille.', choix: ['ratatouille', 'quiche', 'bouillabaisse'], bon: 'bouillabaisse' },
+    { q: 'Dans la ratatouille, il y a ___.', choix: ['du poisson', 'des légumes', 'du chocolat'], bon: 'des légumes' },
+    { q: 'La fondue savoyarde, c’est un plat ___.', choix: ['froid, avec des fruits', 'chaud, avec du fromage', 'sucré, avec de la crème'], bon: 'chaud, avec du fromage' },
+    { q: 'La tarte Tatin est une tarte aux ___.', choix: ['pommes', 'tomates', 'poissons'], bon: 'pommes' },
+    { q: 'Le cassoulet est un plat avec des ___ blancs.', choix: ['œufs', 'oignons', 'haricots'], bon: 'haricots' }
+  ], function () { finir(1); indice(1, 'pb-indice-1'); });
+
+  /* ---------- 2. Ingrédients ---------- */
+  var INGR = [
+    ['oeufs', 'des œufs'], ['farine', 'de la farine'], ['lait', 'du lait'], ['beurre', 'du beurre'], ['sucre', 'du sucre'], ['sel', 'du sel'], ['tomate', 'des tomates'],
+    ['oignon', 'des oignons'], ['fromage', 'du fromage'], ['pomme', 'des pommes'], ['aubergine', 'des aubergines'], ['poivron', 'des poivrons'], ['ail', 'de l’ail'], ['chocolat', 'du chocolat']
+  ];
+  document.getElementById('pb-ingr').innerHTML = INGR.map(function (g) {
+    return '<button type="button" data-dire="' + g[1] + '"><img src="img/' + g[0] + '.jpg" alt="" loading="lazy">' + g[1] + '</button>';
+  }).join('');
+  var mem = document.getElementById('pb-memory'), memPremier = null, memBloque = false, memCoups = 0;
+  function memNouvelle() {
+    var six = melanger(INGR).slice(0, 6), cartes = [];
+    six.forEach(function (g) { cartes.push({ k: g[0], type: 'img' }); cartes.push({ k: g[0], type: 'mot', mot: g[1] }); });
+    cartes = melanger(cartes);
+    memPremier = null; memBloque = false; memCoups = 0;
+    mem.innerHTML = cartes.map(function (c, i) {
+      return '<button type="button" data-k="' + c.k + '" data-type="' + c.type + '" data-mot="' + (c.mot || '') + '" aria-label="Carte ' + (i + 1) + '"></button>';
+    }).join('');
+    document.getElementById('pb-memory-info').textContent = '0 essai';
+  }
+  function memMontrer(b) {
+    b.classList.add('vu');
+    b.innerHTML = b.dataset.type === 'img' ? '<img src="img/' + b.dataset.k + '.jpg" alt="">' : '<span>' + b.dataset.mot + '</span>';
+  }
+  function memCacher(b) { b.classList.remove('vu'); b.innerHTML = ''; }
+  mem.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || memBloque || b.classList.contains('vu') || b.classList.contains('paire')) return;
+    memMontrer(b);
+    if (b.dataset.type === 'mot') dire(b.dataset.mot);
+    if (!memPremier) { memPremier = b; return; }
+    memCoups++;
+    document.getElementById('pb-memory-info').textContent = memCoups + ' essai' + (memCoups > 1 ? 's' : '');
+    var a = memPremier; memPremier = null;
+    if (a.dataset.k === b.dataset.k && a.dataset.type !== b.dataset.type) {
+      a.classList.add('paire'); b.classList.add('paire');
+      if (mem.querySelectorAll('.paire').length === 12) { retour('pb-retour-2', true, 'Bravo ! Toutes les paires en ' + memCoups + ' essais.'); finir(2); }
+    } else {
+      memBloque = true;
+      setTimeout(function () { memCacher(a); memCacher(b); memBloque = false; }, 950);
+    }
+  });
+  document.getElementById('pb-memory-rejouer').addEventListener('click', memNouvelle);
+  memNouvelle();
+
+  /* ---------- 3. Analyse d'image ---------- */
+  var ANALYSES = [
+    { img: 'ratatouille', q: 'Dans cette ratatouille, je vois…', bons: ['des courgettes', 'des poivrons', 'des tomates', 'des aubergines'], faux: ['du chocolat', 'du fromage', 'des pommes', 'des œufs'] },
+    { img: 'quiche', q: 'Avec cette quiche lorraine, je vois…', bons: ['des œufs', 'des lardons', 'de la salade'], faux: ['des tomates', 'du chocolat', 'du poisson', 'des pommes'] },
+    { img: 'crepes', q: 'Sur la table, je vois…', bons: ['des crêpes', 'du beurre', 'de la confiture', 'des fleurs'], faux: ['du fromage', 'du chocolat', 'une fondue', 'du poisson'] }
+  ];
+  var analysesFinies = 0, tomFini = false;
+  function verifM3() { if (analysesFinies === ANALYSES.length && tomFini) finir(3); }
+  document.getElementById('pb-analyses').innerHTML = ANALYSES.map(function (a, i) {
+    var puces = melanger(a.bons.concat(a.faux));
+    return '<div class="pb-analyse" data-i="' + i + '"><img src="img/' + a.img + '.jpg" alt="Photo à analyser"><div><p><strong>' + a.q + '</strong></p><div class="pb-puces">' +
+      puces.map(function (p) { return '<button type="button" aria-pressed="false">' + p + '</button>'; }).join('') +
+      '</div><button type="button" class="pb-btn sec pb-analyse-verif">Vérifier</button><p class="pb-retour"></p></div></div>';
+  }).join('');
+  document.getElementById('pb-analyses').addEventListener('click', function (ev) {
+    var carteA = ev.target.closest('.pb-analyse');
+    if (!carteA || carteA.classList.contains('ok')) return;
+    var a = ANALYSES[Number(carteA.dataset.i)];
+    var p = ev.target.closest('.pb-puces button');
+    if (p) {
+      p.classList.remove('bon', 'mauvais', 'oublie');
+      p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      if (p.getAttribute('aria-pressed') === 'true') dire(p.textContent);
+      return;
+    }
+    if (ev.target.closest('.pb-analyse-verif')) {
+      var erreurs = 0;
+      carteA.querySelectorAll('.pb-puces button').forEach(function (b) {
+        var choisi = b.getAttribute('aria-pressed') === 'true', bon = a.bons.indexOf(b.textContent) !== -1;
+        b.classList.remove('bon', 'mauvais', 'oublie');
+        if (choisi && bon) b.classList.add('bon');
+        else if (choisi && !bon) { b.classList.add('mauvais'); erreurs++; }
+        else if (!choisi && bon) { b.classList.add('oublie'); erreurs++; }
+      });
+      var r = carteA.querySelector('.pb-retour');
+      if (erreurs === 0) { r.textContent = 'Parfait ! Tu as tout vu.'; r.className = 'pb-retour ok'; carteA.classList.add('ok'); analysesFinies++; verifM3(); }
+      else { r.textContent = erreurs + ' erreur' + (erreurs > 1 ? 's' : '') + '. Les mots en pointillés sont sur la photo. Regarde encore !'; r.className = 'pb-retour faux'; }
+    }
+  });
+  liste('pb-tom-q', [
+    { q: 'Tom envoie le message à ___.', choix: ['18 h 05', '20 h', '14 h'], bon: '18 h 05' },
+    { q: 'Sur la photo, il y a ___.', choix: ['du fromage et du pain', 'des crêpes', 'de la soupe'], bon: 'du fromage et du pain' },
+    { q: 'À 18 h, Tom est ___.', choix: ['à Lyon', 'à Annecy', 'à Marseille'], bon: 'à Annecy' }
+  ], function () { tomFini = true; indice(2, 'pb-indice-2'); verifM3(); });
+
+  /* ---------- 4. Recette mystère ---------- */
+  var DEV = [
+    { ingr: ['de la farine', 'des œufs', 'du lait', 'du beurre', 'du sucre'], bon: 'crepes' },
+    { ingr: ['des pommes', 'du beurre', 'du sucre', 'de la pâte'], bon: 'tatin' },
+    { ingr: ['des tomates', 'des courgettes', 'des aubergines', 'des poivrons', 'de l’ail'], bon: 'ratatouille' },
+    { ingr: ['du fromage', 'du vin blanc', 'de l’ail', 'du pain'], bon: 'fondue' },
+    { ingr: ['des œufs', 'de la crème', 'des lardons', 'de la pâte'], bon: 'quiche' },
+    { ingr: ['des poissons', 'des tomates', 'de l’ail', 'du safran'], bon: 'bouillabaisse' }
+  ];
+  var devIdx = 0;
+  function speNom(id) { return SPE.filter(function (s) { return s.id === id; })[0].nom; }
+  function poserDev() {
+    var d = DEV[devIdx];
+    document.getElementById('pb-dev-prog').textContent = 'Recette ' + (devIdx + 1) + ' / ' + DEV.length;
+    document.getElementById('pb-dev-ingr').innerHTML = d.ingr.map(function (g) { return '<span>' + g + '</span>'; }).join('') + hp('Ingrédients : ' + d.ingr.join(', '));
+    var autres = melanger(SPE.filter(function (s) { return s.id !== d.bon; })).slice(0, 3).map(function (s) { return s.id; });
+    document.getElementById('pb-dev-options').innerHTML = melanger([d.bon].concat(autres)).map(function (id, i) {
+      return '<button type="button" data-id="' + id + '" aria-label="Photo ' + (i + 1) + '"><img src="img/' + id + '.jpg" alt=""><span class="nom"></span></button>';
+    }).join('');
+  }
+  document.getElementById('pb-dev-options').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || this.dataset.attente) return;
+    var d = DEV[devIdx];
+    if (b.dataset.id === d.bon) {
+      b.classList.add('ok'); b.querySelector('.nom').textContent = speNom(d.bon);
+      dire('Oui ! ' + speNom(d.bon));
+      var zone = this; zone.dataset.attente = '1';
+      setTimeout(function () {
+        delete zone.dataset.attente;
+        devIdx++;
+        if (devIdx < DEV.length) poserDev();
+        else {
+          document.getElementById('pb-dev-ingr').innerHTML = '';
+          document.getElementById('pb-dev-prog').textContent = '';
+          document.getElementById('pb-dev-titre').textContent = 'Bravo, tu as trouvé les 6 recettes !';
+          zone.innerHTML = '';
+          finir(4); indice(3, 'pb-indice-3');
+        }
+      }, 1100);
+    } else {
+      b.classList.remove('faux'); void b.offsetWidth; b.classList.add('faux');
+      b.querySelector('.nom').textContent = speNom(b.dataset.id);
+      retour('pb-retour-4', false, 'Non, ça, c’est ' + speNom(b.dataset.id).toLowerCase() + '.');
+    }
+  });
+  poserDev();
+
+  /* ---------- 5. Grammaire ---------- */
+  var gram = { a: false, b: false };
+  function gramFin() { if (gram.a && gram.b) { retour('pb-retour-5', true, 'Excellent ! Tu maîtrises les partitifs.'); finir(5); indice(4, 'pb-indice-4'); } }
+  var P4 = ['du', 'de la', 'de l’', 'des'];
+  liste('pb-part', [
+    { img: 'lait', q: '___ lait', choix: P4, bon: 'du' },
+    { img: 'farine', q: '___ farine', choix: P4, bon: 'de la' },
+    { img: 'ail', q: '___ ail', choix: P4, bon: 'de l’' },
+    { img: 'oeufs', q: '___ œufs', choix: P4, bon: 'des' },
+    { img: 'beurre', q: '___ beurre', choix: P4, bon: 'du' },
+    { q: '___ crème', choix: P4, bon: 'de la' },
+    { q: '___ eau', choix: P4, bon: 'de l’' },
+    { img: 'tomate', q: '___ tomates', choix: P4, bon: 'des' }
+  ], function () { gram.a = true; gramFin(); });
+  liste('pb-quant', [
+    { q: 'Pour les crêpes, il faut 250 g ___ farine.', choix: ['de', 'de la'], bon: 'de' },
+    { q: 'Il y a beaucoup ___ sucre dans la crème brûlée.', choix: ['de', 'du'], bon: 'de' },
+    { q: 'Tu veux ___ fromage sur tes pâtes ?', choix: ['de', 'du'], bon: 'du' },
+    { q: 'Je voudrais ___ eau, s’il vous plaît.', choix: ['de l’', 'd’'], bon: 'de l’' },
+    { q: 'Malik ne mange ___ chocolat : il est allergique !', choix: ['pas du', 'pas de'], bon: 'pas de' },
+    { q: 'Hugo met ___ crème dans la quiche.', choix: ['de', 'de la'], bon: 'de la' }
+  ], function () { gram.b = true; gramFin(); });
+
+  /* ---------- 6. Impératif ---------- */
+  var IMP = [
+    ['mélanger', 'Mélange', 'Mélangeons', 'Mélangez'], ['mettre', 'Mets', 'Mettons', 'Mettez'],
+    ['faire', 'Fais', 'Faisons', 'Faites'], ['prendre', 'Prends', 'Prenons', 'Prenez']
+  ];
+  document.getElementById('pb-imp-tableaux').innerHTML = IMP.map(function (v) {
+    return '<div class="pb-tableau"><strong>' + v[0] + '</strong>(tu) <b>' + v[1] + '</b><br>(nous) <b>' + v[2] + '</b><br>(vous) <b>' + v[3] + '</b> ' + hp(v[1] + ' ! ' + v[2] + ' ! ' + v[3] + ' !') + '</div>';
+  }).join('');
+  var EXIMP = [
+    ['(vous, mélanger)', 'la farine et les œufs.', 'mélangez'],
+    ['(tu, ajouter)', 'le lait petit à petit.', 'ajoute'],
+    ['(vous, faire)', 'chauffer la poêle.', 'faites'],
+    ['(tu, mettre)', 'un peu de beurre.', 'mets'],
+    ['(nous, verser)', 'une louche de pâte.', 'versons'],
+    ['(tu, prendre)', 'une assiette.', 'prends'],
+    ['(vous, couper)', 'les pommes en morceaux.', 'coupez'],
+    ['Hugo : « (vous, regarder)', 'mes chaussures ! »', 'regardez']
+  ];
+  document.getElementById('pb-imp').innerHTML = EXIMP.map(function (e, i) {
+    return '<li><span class="phrase">' + e[0] + ' <input type="text" id="pb-imp-' + i + '" autocomplete="off" spellcheck="false" style="width:9rem;font-family:inherit;font-size:1rem;padding:.2rem .5rem;border:2px solid var(--trait);border-radius:8px"> ' + e[1] + '</span></li>';
+  }).join('');
+  document.getElementById('pb-imp-verif').addEventListener('click', function () {
+    var bons = 0;
+    EXIMP.forEach(function (e, i) {
+      var inp = document.getElementById('pb-imp-' + i), li = inp.closest('li');
+      var ok = norme(inp.value) === e[2];
+      li.classList.toggle('ok', ok);
+      li.style.borderColor = inp.value.trim() && !ok ? 'var(--faux)' : '';
+      li.style.background = inp.value.trim() && !ok ? 'var(--faux-pale)' : '';
+      if (ok) bons++;
+    });
+    if (bons === EXIMP.length) { retour('pb-retour-6', true, 'Bravo, chef ! Tout est juste.'); finir(6); indice(5, 'pb-indice-5'); }
+    else retour('pb-retour-6', false, bons + ' sur ' + EXIMP.length + '. Attention : pas de pronom et pas de -s avec « tu » pour les verbes en -er.');
+  });
+
+  /* ---------- 7. Recette dans l'ordre ---------- */
+  var ETAPES = [
+    'Mets 250 g de farine et une pincée de sel dans un saladier.',
+    'Fais un trou au milieu et casse 4 œufs dedans.',
+    'Mélange, puis verse un demi-litre de lait, petit à petit.',
+    'Laisse reposer la pâte pendant une heure.',
+    'Fais chauffer une poêle avec un peu de beurre.',
+    'Verse une louche de pâte et fais cuire une minute de chaque côté.',
+    'Mets du sucre ou de la confiture sur ta crêpe. Bon appétit !'
+  ];
+  var pool = document.getElementById('pb-ordre-pool'), rep = document.getElementById('pb-ordre-rep');
+  var reponse = [];
+  var dispo = melanger(ETAPES.map(function (e, i) { return i; }));
+  function dessinerOrdre() {
+    pool.innerHTML = dispo.filter(function (i) { return reponse.indexOf(i) === -1; }).map(function (i) { return '<li><button type="button" data-i="' + i + '">' + ETAPES[i] + '</button></li>'; }).join('');
+    rep.innerHTML = reponse.map(function (i, k) { return '<li><button type="button" data-i="' + i + '"><span class="n">' + (k + 1) + '</span><span>' + ETAPES[i] + '</span></button></li>'; }).join('');
+  }
+  pool.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; reponse.push(Number(b.dataset.i)); dessinerOrdre(); });
+  rep.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; reponse.splice(reponse.indexOf(Number(b.dataset.i)), 1); dessinerOrdre(); });
+  document.getElementById('pb-ordre-verif').addEventListener('click', function () {
+    if (reponse.length < ETAPES.length) { retour('pb-retour-7', false, 'Place toutes les étapes d’abord (' + reponse.length + ' / ' + ETAPES.length + ').'); return; }
+    var bons = 0;
+    rep.querySelectorAll('li').forEach(function (li, k) { var ok = reponse[k] === k; li.className = ok ? 'ok' : 'faux'; if (ok) bons++; });
+    if (bons === ETAPES.length) { retour('pb-retour-7', true, 'Parfait ! La cheffe ouvre la porte de la cuisine : va à la mission 8.'); finir(7); }
+    else retour('pb-retour-7', false, bons + ' étapes à la bonne place. Clique sur les étapes rouges pour les enlever et recommence.');
+  });
+  dessinerOrdre();
+
+  /* ---------- 8. La cuisine ---------- */
+  function cuisine() {
+    var s = '', i, j, x, y;
+    /* mur ocre et poutre */
+    s += '<rect width="1000" height="400" fill="#f2c879"/>';
+    [[120, 330, 90], [520, 180, 120], [860, 360, 80], [640, 40, 70], [300, 30, 60]].forEach(function (t) { s += '<ellipse cx="' + t[0] + '" cy="' + t[1] + '" rx="' + t[2] + '" ry="' + (t[2] / 2.5) + '" fill="#f7d898" opacity=".6"/>'; });
+    s += '<rect width="1000" height="24" fill="#8a5a2b"/><path d="M0 24 H1000" stroke="' + K + '" stroke-width="2.5"/>';
+    for (x = 60; x < 1000; x += 160) s += '<path d="M' + x + ' 4 h40 M' + (x + 70) + ' 14 h50" stroke="#6b4420" stroke-width="2" stroke-linecap="round"/>';
+    /* sol en tomettes */
+    s += '<rect y="400" width="1000" height="160" fill="#bf5a33"/>';
+    var hx = [[-12, 0], [-6, -10.4], [6, -10.4], [12, 0], [6, 10.4], [-6, 10.4]];
+    for (i = 0; i <= 56; i++) for (j = 0; j <= 8; j++) {
+      x = i * 18; y = 404 + j * 20.8 + (i % 2 ? 10.4 : 0);
+      var col = ['#c8643a', '#bb5730', '#d0703f', '#c25d35'][(i * 7 + j * 3) % 4];
+      s += '<path d="M' + hx.map(function (v) { return (x + v[0]).toFixed(1) + ' ' + (y + v[1]).toFixed(1); }).join(' L') + ' Z" fill="' + col + '" stroke="#9c4426" stroke-width="1.5"/>';
+    }
+    s += '<path d="M0 400 H1000" stroke="' + K + '" stroke-width="2.5"/>';
+    /* crédence en carreaux provençaux */
+    for (i = 0; i < 18; i++) for (j = 0; j < 4; j++) {
+      x = 280 + i * 25; y = 200 + j * 25; var bleu = (i + j) % 2;
+      s += '<rect x="' + x + '" y="' + y + '" width="25" height="25" fill="' + (bleu ? '#2f6db5' : '#fbf3df') + '" stroke="#e8dcc0" stroke-width="1"/>';
+      if (bleu) s += '<g fill="#f4c430"><circle cx="' + (x + 12.5) + '" cy="' + (y + 7) + '" r="3.2"/><circle cx="' + (x + 12.5) + '" cy="' + (y + 18) + '" r="3.2"/><circle cx="' + (x + 7) + '" cy="' + (y + 12.5) + '" r="3.2"/><circle cx="' + (x + 18) + '" cy="' + (y + 12.5) + '" r="3.2"/></g><circle cx="' + (x + 12.5) + '" cy="' + (y + 12.5) + '" r="2.4" fill="#ffffff"/>';
+      else s += '<path d="M' + (x + 12.5) + ' ' + (y + 5) + ' l7.5 7.5 l-7.5 7.5 l-7.5 -7.5 z" fill="#5b9bd5"/>';
+    }
+    /* fenêtre sur la lavande */
+    s += '<rect x="722" y="56" width="26" height="174" fill="#4a90b8"' + ST + '/><rect x="864" y="56" width="26" height="174" fill="#4a90b8"' + ST + '/>';
+    for (y = 70; y < 225; y += 14) s += '<path d="M726 ' + y + ' h18 M868 ' + y + ' h18" stroke="#2f6d90" stroke-width="2"/>';
+    s += '<rect x="752" y="60" width="108" height="164" fill="#9fd3f0"/>';
+    s += '<circle cx="836" cy="88" r="14" fill="#ffd23f"/>';
+    s += '<path d="M752 160 Q790 132 830 150 Q850 140 860 146 V224 H752 Z" fill="#9cc48a"/>';
+    for (i = 0; i < 7; i++) s += '<path d="M' + (806 + (i - 3) * 6) + ' 162 L' + (752 + i * 18) + ' 224" stroke="#8e6cc4" stroke-width="7" stroke-linecap="round"/>';
+    s += '<path d="M776 160 v-22" stroke="#6b4420" stroke-width="4"/><ellipse cx="776" cy="132" rx="18" ry="11" fill="#7d9b6a"/><ellipse cx="768" cy="126" rx="9" ry="6" fill="#93b37f"/>';
+    s += '<rect x="752" y="60" width="108" height="164" fill="none" stroke="#ffffff" stroke-width="8"/><path d="M806 60 V224 M752 142 H860" stroke="#ffffff" stroke-width="6"/><rect x="746" y="54" width="120" height="176" fill="none"' + ST + '/>';
+    s += '<rect x="740" y="224" width="132" height="12" rx="3" fill="#fbf3df"' + ST + '/>';
+    s += '<path d="M770 224 l4 -18 h24 l4 18 z" fill="#c8643a"' + ST + '/><g fill="#d62828"><circle cx="778" cy="200" r="6"/><circle cx="790" cy="194" r="6"/><circle cx="800" cy="202" r="5"/></g><g fill="#3d8a4a"><circle cx="772" cy="206" r="4"/><circle cx="804" cy="208" r="4"/></g>';
+    /* tresse d'ail */
+    s += '<circle cx="262" cy="32" r="3" fill="' + K + '"/><path d="M262 32 V170" stroke="#c9a46a" stroke-width="4"/>';
+    for (i = 0; i < 6; i++) { y = 52 + i * 22; x = 262 + (i % 2 ? 7 : -7); s += '<path d="M' + (x - 11) + ' ' + y + ' q11 -18 22 0 q-2 13 -11 13 q-9 0 -11 -13 z" fill="#fbf7ec"' + ST.replace('2.5', '1.8') + '/><path d="M' + x + ' ' + (y - 8) + ' v18" stroke="#d9cfb4" stroke-width="1.5"/>'; }
+    /* bouquet de lavande séchée */
+    s += '<circle cx="442" cy="32" r="3" fill="' + K + '"/><path d="M442 32 v12" stroke="#c9a46a" stroke-width="3"/>';
+    for (i = -3; i <= 3; i++) s += '<path d="M442 44 L' + (442 + i * 6) + ' 110" stroke="#6f8f4f" stroke-width="2.5"/><path d="M' + (442 + i * 5.2) + ' 96 L' + (442 + i * 6.2) + ' 116" stroke="#8e6cc4" stroke-width="6" stroke-linecap="round"/>';
+    s += '<rect x="434" y="44" width="16" height="8" rx="2" fill="#d62828"/>';
+    /* étagère */
+    [90, 190, 290].forEach(function (y) {
+      s += '<rect x="40" y="' + y + '" width="200" height="10" fill="#8a5a2b"' + ST + '/>';
+      for (var k = 0; k < 10; k++) s += '<path d="M' + (44 + k * 19.2) + ' ' + (y + 10) + ' a9.6 7 0 0 0 19.2 0" fill="#a46a32"' + ST.replace('2.5', '1.5') + '/>';
+    });
+    s += '<path d="M48 100 V400 M232 100 V400" stroke="#8a5a2b" stroke-width="8"/>';
+    [[56, 48, 34, 42, '#f2d48a', 'MIEL'], [98, 40, 34, 50, '#b9a3e3', 'LAVANDE'], [140, 52, 30, 38, '#c4553c', 'ÉPICES'], [178, 44, 40, 46, '#9cc48a', 'HERBES']].forEach(function (b) {
+      s += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="6" fill="' + b[4] + '"' + ST + '/><rect x="' + (b[0] + 2) + '" y="' + (b[1] - 6) + '" width="' + (b[2] - 4) + '" height="8" rx="2" fill="#d62828"' + ST.replace('2.5', '1.5') + '/><path d="M' + (b[0] + 2) + ' ' + (b[1] + 2) + ' h' + (b[2] - 4) + '" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 3"/>';
+      s += '<rect x="' + (b[0] + 3) + '" y="' + (b[1] + b[3] / 2 - 5) + '" width="' + (b[2] - 6) + '" height="12" fill="#fbf7ec"/><text x="' + (b[0] + b[2] / 2) + '" y="' + (b[1] + b[3] / 2 + 4) + '" font-family="Andika, sans-serif" font-size="' + (b[5].length > 5 ? 6.5 : 8) + '" font-weight="700" fill="' + K + '" text-anchor="middle">' + b[5] + '</text>';
+    });
+    s += '<path d="M60 190 v-52 q0 -10 7 -14 v-10 h6 v10 q7 4 7 14 v52 z" fill="#5b8a3a"' + ST + '/><rect x="62" y="150" width="16" height="18" fill="#f4c430"/>';
+    s += '<path d="M88 190 v-56 q0 -8 6 -12 v-8 h6 v8 q6 4 6 12 v56 z" fill="#f29e9a"' + ST + '/>';
+    s += '<rect x="110" y="140" width="16" height="50" rx="3" fill="#2f6db5"' + ST + '/><circle cx="118" cy="160" r="5" fill="#f4c430"/>';
+    s += '<rect x="130" y="126" width="64" height="62" rx="4" fill="none" stroke="#b8322a" stroke-width="3" stroke-dasharray="7 5"/><text x="162" y="162" font-family="Andika, sans-serif" font-size="15" font-weight="700" fill="#b8322a" text-anchor="middle">?</text>';
+    s += '<path d="M200 190 l4 -26 h24 l4 26 z" fill="#c8643a"' + ST + '/><g fill="#3d8a4a"' + ST.replace('2.5', '1.2') + '><ellipse cx="208" cy="156" rx="7" ry="5"/><ellipse cx="222" cy="152" rx="7" ry="5"/><ellipse cx="215" cy="144" rx="6" ry="5"/></g>';
+    s += '<ellipse cx="90" cy="282" rx="34" ry="8" fill="#a46a32"' + ST + '/><path d="M60 282 q30 -40 60 0" fill="#e8f4f8" fill-opacity=".85"' + ST + '/><path d="M74 276 l12 -10 l14 10 z" fill="#f4d47a"/><circle cx="90" cy="244" r="4" fill="' + K + '"/>';
+    s += '<rect x="150" y="236" width="56" height="54" rx="6" fill="#fbf3df"' + ST + '/><path d="M150 248 h56" stroke="#2f6db5" stroke-width="5"/><text x="178" y="272" font-family="Andika, sans-serif" font-size="12" font-weight="700" fill="' + K + '" text-anchor="middle">SEL</text>';
+    /* bracelet sous l'étagère */
+    s += '<ellipse cx="120" cy="462" rx="15" ry="7" fill="none" stroke="#d62828" stroke-width="5"/><ellipse cx="120" cy="462" rx="15" ry="7" fill="none" stroke="#ff8a8a" stroke-width="1.5" stroke-dasharray="3 6"/>';
+    /* papier de chocolat */
+    s += '<g transform="translate(232 420) rotate(-12)"><path d="M0 0 L44 -4 L50 16 L4 22 Z" fill="#6b3e1f"' + ST + '/><path d="M8 4 L40 1 L44 13 L10 16 Z" fill="#d9a43a"/><text x="26" y="13" font-family="Andika, sans-serif" font-size="9" font-weight="700" fill="#6b3e1f" text-anchor="middle">CHOCO</text></g>';
+    /* planning sur un panneau en liège */
+    s += '<rect x="282" y="44" width="146" height="136" rx="6" fill="#c99a5e"' + ST + '/><g fill="#b5844a">' + [[292, 60], [410, 70], [300, 168], [418, 160]].map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="2"/>'; }).join('') + '</g>';
+    s += '<rect x="290" y="52" width="130" height="120" rx="4" fill="#ffffff"' + ST + '/><circle cx="355" cy="58" r="5" fill="#b8322a"/>';
+    s += '<text x="355" y="82" font-family="Andika, sans-serif" font-size="14" font-weight="700" fill="' + K + '" text-anchor="middle">PLANNING</text>';
+    s += '<path d="M304 100 H406 M304 118 H396 M304 136 H402 M304 154 H390" stroke="#9a8f84" stroke-width="5" stroke-linecap="round"/>';
+    /* casseroles en cuivre */
+    s += '<path d="M460 70 H700" stroke="' + K + '" stroke-width="5"/><circle cx="460" cy="70" r="5" fill="' + K + '"/><circle cx="700" cy="70" r="5" fill="' + K + '"/>';
+    [[490, 34, '#c77b3f'], [560, 28, '#d4894b'], [630, 38, '#b86c33']].forEach(function (p) {
+      s += '<path d="M' + p[0] + ' 70 v18" stroke="' + K + '" stroke-width="3"/><rect x="' + (p[0] - 4) + '" y="86" width="8" height="' + (p[1] - 2) + '" fill="#8a5a2b"' + ST.replace('2.5', '1.5') + '/><circle cx="' + p[0] + '" cy="' + (90 + p[1]) + '" r="' + p[1] + '" fill="' + p[2] + '"' + ST + '/>';
+      s += '<circle cx="' + p[0] + '" cy="' + (90 + p[1]) + '" r="' + (p[1] - 7) + '" fill="none" stroke="#e8a66a" stroke-width="3"/><path d="M' + (p[0] - p[1] * .5) + ' ' + (90 + p[1] * .55) + ' q' + (p[1] * .2) + ' -' + (p[1] * .3) + ' ' + (p[1] * .5) + ' -' + (p[1] * .35) + '" stroke="#ffe0b8" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    });
+    s += '<path d="M672 70 v14 M672 84 v50" stroke="#9aa3ad" stroke-width="4"/><ellipse cx="672" cy="140" rx="12" ry="8" fill="#9aa3ad"' + ST + '/>';
+    /* plan de travail et meuble peint */
+    s += '<rect x="270" y="300" width="460" height="18" fill="#c99a5e"' + ST + '/><path d="M280 309 h440" stroke="#b5844a" stroke-width="2"/>';
+    s += '<rect x="280" y="318" width="440" height="152" fill="#8fb8a8"' + ST + '/>';
+    [[290, 92], [610, 100]].forEach(function (d) { s += '<rect x="' + (d[0] + 8) + '" y="330" width="' + (d[1] - 16) + '" height="128" rx="8" fill="#a7cbbc"' + ST.replace('2.5', '2') + '/><circle cx="' + (d[0] + d[1] / 2) + '" cy="394" r="5" fill="#d9a43a"' + ST.replace('2.5', '1.5') + '/>'; });
+    s += '<path d="M390 318 V470 M610 318 V470" stroke="' + K + '" stroke-width="2.5"/>';
+    /* rideau en tissu provençal */
+    s += '<path d="M392 326 H608" stroke="#8a5a2b" stroke-width="4"/>';
+    s += '<path d="M394 328 H606 V468 q-13 6 -26.5 0 q-13 6 -26.5 0 q-13 6 -26.5 0 q-13 6 -26.5 0 q-13 6 -26.5 0 q-13 6 -26.5 0 q-13 6 -26.5 0 q-13 6 -26.5 0 Z" fill="#f4c430"' + ST.replace('2.5', '2') + '/>';
+    for (x = 420; x < 600; x += 26.5) s += '<path d="M' + x + ' 330 V466" stroke="#e0a91c" stroke-width="3"/>';
+    for (i = 0; i < 7; i++) for (j = 0; j < 5; j++) { x = 407 + i * 27; y = 348 + j * 26 + (i % 2 ? 13 : 0); if (y > 458) continue; s += '<g transform="translate(' + x + ' ' + y + ')"><circle r="4.5" fill="' + ((i + j) % 2 ? '#b8322a' : '#2f6db5') + '"/><circle r="1.6" fill="#ffffff"/><path d="M-7 0 h-2 M7 0 h2 M0 -7 v-2 M0 7 v2" stroke="#3d8a4a" stroke-width="2"/></g>'; }
+    s += '<path d="M394 328 H606" stroke="#b8322a" stroke-width="6"/>';
+    /* sur le plan de travail */
+    s += '<path d="M330 300 q40 -50 80 0 z" fill="#2f6db5"' + ST + '/><path d="M338 290 q32 -30 64 0" fill="none" stroke="#f4c430" stroke-width="3" stroke-dasharray="4 5"/><ellipse cx="370" cy="290" rx="34" ry="6" fill="#f2d48a"/><path d="M392 286 l26 -34" stroke="#c99a5e" stroke-width="5" stroke-linecap="round"/>';
+    s += '<path d="M446 300 q-4 -26 10 -30 h44 q14 4 10 30 z" fill="#c99a5e"' + ST + '/><path d="M450 284 h56 M452 292 h52" stroke="#a7783f" stroke-width="2"/>';
+    [[460, 266], [478, 262], [496, 266], [469, 252], [487, 252]].forEach(function (t) { s += '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="10" fill="#e23b2e"' + ST.replace('2.5', '1.8') + '/><path d="M' + (t[0] - 4) + ' ' + (t[1] - 9) + ' l4 3 l4 -3" stroke="#3d8a4a" stroke-width="2.5" fill="none"/>'; });
+    s += '<path d="M522 300 v-40 q0 -8 6 -12 v-14 h8 v14 q6 4 6 12 v40 z" fill="#8ea33a"' + ST + '/><rect x="524" y="268" width="16" height="16" fill="#fbf3df"/><text x="532" y="279" font-family="Andika, sans-serif" font-size="6" font-weight="700" fill="' + K + '" text-anchor="middle">HUILE</text>';
+    s += '<path d="M560 300 l20 -60 h44 l12 60 z" fill="#efe7d6"' + ST + '/><text x="602" y="282" font-family="Andika, sans-serif" font-size="13" font-weight="700" fill="' + K + '" text-anchor="middle">FARINE</text>';
+    s += '<path d="M632 300 q30 6 40 22 q4 30 -10 80 q-6 40 20 60 q60 10 90 -10 q30 -26 -20 -40 q-60 -10 -60 -60 z" fill="#ffffff" stroke="#e1d8c8" stroke-width="2"/>';
+    s += '<path d="M640 470 q60 -10 130 0 q30 30 -30 50 q-80 10 -110 -20 z" fill="#ffffff" stroke="#e1d8c8" stroke-width="2"/>';
+    [[668, 478, -10], [705, 498, 15], [742, 478, -10], [790, 508, 20], [830, 486, 0], [872, 512, 15]].forEach(function (p) {
+      s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + (80 + p[2]) + ')"><rect x="-7" y="-15" width="14" height="30" rx="7" fill="#b6a68a"/><path d="M-5 -6 H5 M-5 0 H5 M-5 6 H5" stroke="#d9c7a7" stroke-width="2"/></g>';
+    });
+    /* le chat qui dort */
+    s += '<ellipse cx="470" cy="528" rx="56" ry="10" fill="#9c4426" opacity=".35"/>';
+    s += '<path d="M420 524 q-28 -2 -24 -22 q4 -12 14 -6" fill="none" stroke="#e8913a" stroke-width="9" stroke-linecap="round"/>';
+    s += '<ellipse cx="462" cy="508" rx="48" ry="22" fill="#e8913a"' + ST + '/><path d="M440 492 q4 10 0 22 M456 488 q4 12 0 26 M472 488 q4 12 0 26" stroke="#c46a22" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    s += '<circle cx="508" cy="510" r="17" fill="#e8913a"' + ST + '/><path d="M496 498 l2 -14 l10 9 z M512 494 l10 -9 l2 14 z" fill="#e8913a"' + ST.replace('2.5', '2') + '/><path d="M499 494 l1 -5 l4 4 z M516 491 l4 -4 l1 5 z" fill="#f6b3a5"/>';
+    s += '<path d="M500 512 q4 3 8 0 M512 512 q4 3 8 0" stroke="' + K + '" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M509 517 l-2 2 h4 z" fill="#d6604d"/><path d="M522 516 h12 M522 520 h11 M494 516 h-12 M494 520 h-11" stroke="' + K + '" stroke-width="1.2"/>';
+    s += '<text x="534" y="490" font-family="Caveat, cursive" font-size="20" font-weight="700" fill="#6b3e1f">z</text><text x="546" y="476" font-family="Caveat, cursive" font-size="16" font-weight="700" fill="#6b3e1f">z</text>';
+    /* cuisinière « piano » */
+    s += '<rect x="745" y="290" width="130" height="180" rx="4" fill="#f1e3c2"' + ST + '/><rect x="745" y="290" width="130" height="16" fill="#2b2f3c"' + ST.replace('2.5', '1.5') + '/>';
+    s += '<rect x="760" y="336" width="100" height="70" rx="8" fill="#2b2f3c"' + ST + '/><rect x="772" y="346" width="76" height="40" rx="6" fill="#4a4f60"/><path d="M780 352 l18 0" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/><path d="M768 326 h84" stroke="#d9a43a" stroke-width="6" stroke-linecap="round"/>';
+    [770, 795, 820, 845].forEach(function (x) { s += '<circle cx="' + (x + 5) + '" cy="316" r="5" fill="#d9a43a"' + ST.replace('2.5', '1.5') + '/>'; });
+    s += '<rect x="760" y="420" width="100" height="38" rx="5" fill="#e6d4ad"' + ST.replace('2.5', '2') + '/><path d="M790 432 h40" stroke="#d9a43a" stroke-width="5" stroke-linecap="round"/>';
+    s += '<ellipse cx="785" cy="286" rx="30" ry="7" fill="#2b2320"/><path d="M815 286 h40" stroke="#2b2320" stroke-width="8" stroke-linecap="round"/>';
+    s += '<rect x="830" y="250" width="34" height="36" rx="4" fill="#c77b3f"' + ST + '/><path d="M826 258 h-6 M868 258 h6" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/><path d="M838 244 q-4 -8 2 -14 M852 244 q-4 -8 2 -14" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>';
+    /* frigo rétro */
+    s += '<rect x="890" y="130" width="100" height="340" rx="22" fill="#bfe0cf"' + ST + '/><path d="M890 250 H990" stroke="' + K + '" stroke-width="2.5"/><path d="M904 170 v40 M904 270 v60" stroke="#9aa3ad" stroke-width="7" stroke-linecap="round"/><path d="M904 170 v40 M904 270 v60" stroke="#e8eef2" stroke-width="3" stroke-linecap="round"/>';
+    s += '<rect x="925" y="290" width="40" height="30" rx="2" fill="#f2d48a" transform="rotate(4 945 305)"/><path d="M930 300 h28 M930 308 h22" stroke="#b5844a" stroke-width="2" transform="rotate(4 945 305)"/>';
+    s += '<circle cx="950" cy="168" r="9" fill="#ffd23f"' + ST.replace('2.5', '1.5') + '/><g stroke="#ffd23f" stroke-width="2.5">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { var r = a * Math.PI / 180; return '<path d="M' + (950 + 12 * Math.cos(r)).toFixed(1) + ' ' + (168 + 12 * Math.sin(r)).toFixed(1) + ' L' + (950 + 16 * Math.cos(r)).toFixed(1) + ' ' + (168 + 16 * Math.sin(r)).toFixed(1) + '"/>'; }).join('') + '</g>';
+    s += '<ellipse cx="932" cy="214" rx="11" ry="8" fill="#f4e04d"' + ST.replace('2.5', '1.5') + '/><path d="M936 207 q4 -5 9 -3" stroke="#3d8a4a" stroke-width="2.5" fill="none"/>';
+    return s;
+  }
+  var ZONES = [
+    { id: 'farine', x: 750, y: 495, r: 110, indice: 6, txt: 'De la farine par terre… et des traces de chaussures. Ce sont des baskets !' },
+    { id: 'choco', x: 258, y: 428, r: 40, indice: 7, txt: 'Un papier de chocolat, à côté de l’étagère du carnet. La personne qui a pris le carnet mange du chocolat !' },
+    { id: 'bracelet', x: 120, y: 462, r: 34, indice: 8, txt: 'Sous l’étagère, il y a un petit bracelet rouge…' },
+    { id: 'planning', x: 355, y: 112, r: 72, indice: 9, txt: 'Le planning du mardi 14 novembre : Léa (cuisine) 14 h–19 h · Hugo (pâtisserie) 15 h–23 h · Malik (salle) 18 h–23 h.' },
+    { id: 'frigo', x: 940, y: 240, r: 60, txt: 'C’est le frigo. Il y a du lait et du fromage. Pas d’indice ici.' },
+    { id: 'poele', x: 800, y: 286, r: 34, txt: 'C’est une poêle. Pas d’indice ici.' },
+    { id: 'saladier', x: 370, y: 284, r: 40, txt: 'C’est un saladier avec de la pâte à crêpes. Pas d’indice ici.' },
+    { id: 'casseroles', x: 560, y: 116, r: 70, txt: 'Ce sont des casseroles. Pas d’indice ici.' },
+    { id: 'bocaux', x: 136, y: 66, r: 70, txt: 'Ce sont des bocaux : du sucre, du miel, des épices. Pas d’indice ici.' },
+    { id: 'four', x: 810, y: 380, r: 46, txt: 'C’est le four. La tarte Tatin cuit pour ce soir. Pas d’indice ici.' },
+    { id: 'fenetre', x: 806, y: 142, r: 62, txt: 'C’est la fenêtre. Dehors, il y a un champ de lavande et un olivier. Pas d’indice ici.' },
+    { id: 'ail', x: 262, y: 104, r: 22, txt: 'C’est une tresse d’ail. Pas d’indice ici.' },
+    { id: 'lavande', x: 442, y: 82, r: 22, txt: 'C’est un bouquet de lavande. Ça sent bon ! Pas d’indice ici.' },
+    { id: 'tomates', x: 478, y: 276, r: 30, txt: 'Ce sont des tomates de Provence, pour la ratatouille. Pas d’indice ici.' },
+    { id: 'chat', x: 476, y: 508, r: 46, txt: 'C’est Olive, le chat. Chut ! Il dort. Pas d’indice ici.' }
+  ];
+  var cz = document.getElementById('pb-cuisine');
+  cz.innerHTML = cuisine() + ZONES.map(function (z) {
+    return '<g class="pb-zone' + (z.indice ? ' indice' : '') + '" data-id="' + z.id + '" tabindex="0" role="button" aria-label="Chercher ici"><circle cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/></g>';
+  }).join('');
+  var cuisineTrouves = 0;
+  function fouiller(g) {
+    var z = ZONES.filter(function (x) { return x.id === g.dataset.id; })[0];
+    var loupe = document.getElementById('pb-loupe');
+    loupe.innerHTML = LOUPE + '<div>' + (z.indice ? '<strong>Indice ' + z.indice + ' !</strong> ' : '') + z.txt + '</div>';
+    dire(z.txt);
+    if (z.indice && !g.classList.contains('trouve')) {
+      g.classList.add('trouve');
+      indice(z.indice);
+      cuisineTrouves++;
+      if (cuisineTrouves === 4) {
+        loupe.innerHTML += '<div><strong>Tu as trouvé les 4 indices de la cuisine. Barre les innocents !</strong></div>';
+        finir(8);
+      }
+    }
+  }
+  cz.addEventListener('click', function (ev) { var g = ev.target.closest('.pb-zone'); if (g) fouiller(g); });
+  cz.addEventListener('keydown', function (ev) { var g = ev.target.closest('.pb-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); fouiller(g); } });
+
+  /* ---------- 9. Dessin ---------- */
+  var DICTEE = [
+    'Dessine une grande assiette ronde et blanche.',
+    'Au milieu de l’assiette, dessine une crêpe pliée en triangle.',
+    'Sur la crêpe, dessine trois fraises rouges.',
+    'À gauche de la crêpe, dessine une boule de glace blanche.',
+    'À droite de la crêpe, dessine deux feuilles de menthe vertes.',
+    'En haut de l’assiette, écris « Miam » avec du chocolat.'
+  ];
+  document.getElementById('pb-dictee').innerHTML = DICTEE.map(function (t, i) { return '<p>' + hp(t) + '<span>' + (i + 1) + '. ' + t + '</span></p>'; }).join('');
+  var MODELE = '<circle cx="100" cy="100" r="90" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><circle cx="100" cy="100" r="70" fill="none" stroke="#e6dccb" stroke-width="3"/>' +
+    '<path d="M70 135 L100 70 L135 135 Z" fill="#e8b86a" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M88 108 q6 -10 12 0 q-2 12 -6 14 q-4 -2 -6 -14z M100 94 q6 -10 12 0 q-2 12 -6 14 q-4 -2 -6 -14z M108 112 q6 -10 12 0 q-2 12 -6 14 q-4 -2 -6 -14z" fill="#d62828" stroke="' + K + '" stroke-width="1.5"/>' +
+    '<circle cx="45" cy="112" r="17" fill="#fffaf0" stroke="' + K + '" stroke-width="3"/>' +
+    '<path d="M150 104 q14 -16 22 -2 q-10 10 -22 2z M150 118 q16 -6 18 8 q-12 4 -18 -8z" fill="#3a9a5b" stroke="' + K + '" stroke-width="1.5"/>' +
+    '<text x="100" y="48" font-family="Caveat, cursive" font-size="28" font-weight="700" fill="#6b3e1f" text-anchor="middle">Miam</text>';
+  document.getElementById('pb-modele').innerHTML = svg('0 0 200 200', MODELE);
+  document.getElementById('pb-modele-btn').addEventListener('click', function () {
+    var m = document.getElementById('pb-modele'); m.hidden = !m.hidden; this.textContent = m.hidden ? 'Voir le modèle' : 'Cacher le modèle';
+  });
+  var COUL = { rouge: '#d62828', vert: '#3a9a5b', jaune: '#e8b86a', marron: '#6b3e1f', bleu: '#3a86ff', noir: '#2b2320', rose: '#ff8fc7' };
+  var cv = document.getElementById('pb-canvas'), ctx = cv.getContext('2d');
+  var couleur = COUL.noir, epais = 5, dessine = false, dernier = null;
+  function tailleCanvas() {
+    var img = null;
+    if (cv.width) { try { img = ctx.getImageData(0, 0, cv.width, cv.height); } catch (e) {} }
+    var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (!r.width) return;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+    if (img) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.putImageData(img, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  }
+  var pal = document.getElementById('pb-palette');
+  pal.innerHTML = Object.keys(COUL).map(function (k) {
+    return '<button type="button" class="c" data-c="' + COUL[k] + '" style="background:' + COUL[k] + '" aria-label="' + k + '" aria-pressed="' + (k === 'noir') + '"></button>';
+  }).join('') + '<button type="button" class="t" data-e="3" aria-pressed="false">fin</button><button type="button" class="t" data-e="5" aria-pressed="true">moyen</button><button type="button" class="t" data-e="14" aria-pressed="false">gros</button><button type="button" class="t" data-efface="1">Tout effacer</button>';
+  pal.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.c) { couleur = b.dataset.c; pal.querySelectorAll('.c').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); dire(b.getAttribute('aria-label')); }
+    else if (b.dataset.e) { epais = Number(b.dataset.e); pal.querySelectorAll('[data-e]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
+    else if (b.dataset.efface) { var r = cv.getBoundingClientRect(); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height); }
+  });
+  function pt(ev) { var r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }
+  function trait(a, b) { ctx.strokeStyle = couleur; ctx.lineWidth = epais; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0] + 0.01, b[1]); ctx.stroke(); }
+  cv.addEventListener('pointerdown', function (ev) { dessine = true; dernier = pt(ev); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} trait(dernier, dernier); });
+  cv.addEventListener('pointermove', function (ev) { if (!dessine) return; var p = pt(ev); trait(dernier, p); dernier = p; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { cv.addEventListener(n, function () { dessine = false; }); });
+  tailleCanvas();
+  window.addEventListener('resize', tailleCanvas);
+  document.getElementById('pb-dessin-fini').addEventListener('click', function () { retour('pb-retour-9', true, 'Bravo ! Compare ton assiette avec le modèle et avec ton voisin.'); finir(9); });
+
+  /* ---------- 10. Écriture ---------- */
+  var zone = document.getElementById('pb-recette');
+  var CLE = 'fle-petit-bistrot-recette';
+  try { var b0 = localStorage.getItem(CLE); if (b0) zone.value = b0; } catch (e) {}
+  function verifEcrit() {
+    try { localStorage.setItem(CLE, zone.value); } catch (e) {}
+    var coches = document.querySelectorAll('#pb-verif input:checked').length;
+    var mots = zone.value.trim() ? zone.value.trim().split(/\s+/).length : 0;
+    if (coches === 4 && mots >= 40) { retour('pb-retour-10', true, 'Bravo ! Ta recette entre dans le carnet de la cheffe. Lis-la à la classe !'); finir(10); }
+    else if (coches === 4) retour('pb-retour-10', false, 'Ta recette est un peu courte : écris au moins 40 mots (' + mots + ' maintenant).');
+  }
+  zone.addEventListener('input', verifEcrit);
+  document.getElementById('pb-verif').addEventListener('change', verifEcrit);
+  R.querySelectorAll('.pb-mots button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mot = b.textContent, d = zone.selectionStart, f = zone.selectionEnd, v = zone.value, avant = v.slice(0, d);
+      var esp = avant && !/\s$/.test(avant) ? ' ' : '';
+      zone.value = avant + esp + mot + ' ' + v.slice(f);
+      var pos = (avant + esp + mot + ' ').length;
+      zone.focus(); zone.setSelectionRange(pos, pos); verifEcrit();
+    });
+  });
+
+  /* ---------- 11. Accusation ---------- */
+  var POURQUOI = {
+    hugo: 'Hugo porte des sabots, pas des baskets. Regarde les indices 5 et 6 !',
+    malik: 'Malik porte des baskets, mais il ne mange pas de chocolat. Regarde les indices 4 et 7 !',
+    rival: 'Mme Rival est à Marseille à 18 h. Et elle porte des chaussures à talons ! Regarde l’indice 1.',
+    tom: 'Tom est à Annecy à 18 h 05. Regarde l’indice 2 !'
+  };
+  document.getElementById('pb-accuser').innerHTML = SUSPECTS.map(function (s) { return '<button type="button" data-id="' + s.id + '">' + svg('0 0 160 220', personne(s.d)) + s.nom + '</button>'; }).join('');
+  document.getElementById('pb-accuser').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    if (cuisineTrouves < 4) { retour('pb-retour-11', false, 'Attends ! Fouille d’abord la cuisine : tu as ' + cuisineTrouves + ' indice(s) sur 4 (mission 8).'); return; }
+    if (b.dataset.id === 'lea') {
+      retour('pb-retour-11', true, 'Oui ! Léa porte des baskets, elle adore le chocolat, elle a un bracelet rouge et elle est en cuisine à 18 h.');
+      document.getElementById('pb-fin').hidden = false;
+      finir(11);
+      dire('Bravo ! C’est Léa qui a pris le carnet !');
+    } else retour('pb-retour-11', false, 'Non ! ' + POURQUOI[b.dataset.id]);
+  });
+})();
+</script>
+```

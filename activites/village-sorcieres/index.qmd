@@ -1,0 +1,54 @@
+---
+title: "Les lumières de Brumeval"
+description: "Une enquête au village des sorcières pour le CM1 : des lumières vertes et une musique dans la forêt. Lecture, conjugaison, géométrie, recette, carte, logique, dessin, texte à trous et écriture créative."
+categories: [cm1, enquête, sorcières]
+image: img/titre.svg
+order: 14
+---
+
+#cm1 #enquête #sorcières · ⏱ 1 h 30 à 2 h
+
+## L'histoire
+
+À Brumeval, un village de sorcières au bord de la forêt des Murmures, des **lumières vertes** dansent dans la forêt depuis trois nuits, et une **musique de flûte** s'élève des rochers. Sept suspects : Hortense Sauge (l'herboriste), Agathe Corbeau (la marchande de potions), Octave Lunette (l'astronome), Barnabé Brindille (le fabricant de balais), et trois enfants : Mila (la dompteuse de grimoires, qui range les livres de la bibliothèque qui s'envolent la nuit), Gaspard (le livreur de potions à balai) et Lou (la chasseuse de lucioles).
+
+Chaque exercice cache un indice. On découvre que la lumière verte du lundi et du mardi, c'est la **lanterne d'Hortense** : elle cueille des champignons-lune pour préparer une potion qui rendra son ombre au petit frère de Mila : son ombre s'est enfuie dans la forêt. Mais le mystère n'est **qu'à moitié résolu** : mercredi, Hortense était malade et avait perdu sa lanterne, et pourtant des lumières dansaient encore. Personne ne sait qui joue de la flûte, ni qui a dessiné les formes à la craie. (Les lucioles de Lou ? Elles sont jaunes… à moins que…)
+
+## Le déroulé et les indices
+
+| Exercice | Indice caché | Suspects barrés |
+|---|---|---|
+| Lecture et conjugaison : le journal de Mila | la personne marche avec un bâton, porte un châle ; Barnabé tape au marteau dans son atelier ; la musique vient des rochers | Mila, Barnabé |
+| Logique et géométrie : les formes à la craie | les formes manquantes, avec le code secret, donnent **HERBES** | (on pense à Hortense ou à Agathe) |
+| Lecture : la recette en symboles | une potion pour rattraper une ombre qui s'est enfuie ; les champignons-lune se cueillent à pied et à la lumière verte seulement | Gaspard, Lou |
+| Se repérer sur une carte : les champignons-lune | ils poussent autour des grands chênes ; on place les traces de pas (avec les petits trous d'un bâton) du pont jusqu'à la clairière | |
+| Logique : qui était où ? | Hortense est la seule dans la forêt mardi soir | Agathe, Octave |
+| Dessin : l'objet trouvé | une lanterne verte, avec une feuille de **sauge** gravée et un ruban **violet** (le châle d'Hortense) | |
+| Texte à trous : la lettre d'Hortense | l'explication… et ce qui reste mystérieux | |
+
+## Corrigé
+
+**Indice 1, conjugaison** : ai regardé · est sortie · a traversé · est entrée · marchait · avait · entendais · venait. Avec *être*, le participe s'accorde avec *la lumière* (féminin) : sortie, entrée.
+
+**Indice 1, lecture** : 1. À sa fenêtre, tout en haut de la bibliothèque ; non, elle regardait la lumière. 2. Elle marchait lentement, en s'appuyant sur un bâton, avec un grand châle sur les épaules. 3. Au même moment, on entendait ses coups de marteau dans son atelier. (Dans le journal, on apprend aussi que la musique vient des rochers, pas de la lumière.)
+
+**Indice 2, logique et géométrie** : 1. triangle (la suite alterne carré, triangle) → H · 2. cercle (deux cercles, un triangle) → E · 3. carré (4 côtés égaux et 4 angles droits ; le losange n'a pas d'angle droit, le rectangle n'a pas 4 côtés égaux) → R · 4. losange (un carré, deux losanges) → B · 5. cercle → E · 6. hexagone (3, 4, 5, puis 6 côtés) → S. Le mot est **HERBES**. Le rectangle, l'étoile et le pentagone du code ne servent pas : ce sont des pièges. Les herbes, c'est le métier de l'herboriste (Hortense) et, peut-être, de la marchande de potions (Agathe).
+
+**Indice 3, la recette** : 1. C'est la potion de l'Ombre retrouvée : elle sert à rattraper une ombre qui s'est enfuie. 2. Les champignons-lune doivent être cueillis **à pied** (Gaspard se déplace sur son balai) et **à la lumière verte seulement** (les lucioles de Lou font une lumière jaune) : ils ne peuvent pas les avoir cueillis. C'est aussi pourquoi la lanterne d'Hortense a un verre vert. 3. Fais chauffer l'eau dans le chaudron. Ajoute le miel et remue sept fois. Mets les feuilles de sauge, puis les champignons-lune, un par un. Laisse frémir jusqu'à ce que la potion devienne verte. Verse trois gouttes sur les pieds de celui qui a perdu son ombre. Fais, ajoute, remue, mets, laisse, verse : ces verbes sont à l'**impératif**, comme dans toutes les recettes.
+
+**Indice 3, la carte** : 1. E2 · F1 · G1 · H2 · G3. 2. Ils poussent tout autour des grands chênes (F2 et G2). 3. Les traces ne sont pas dessinées sur la carte : les élèves les placent eux-mêmes. Dans l'ordre, en partant du pont (B5) : C4, D4, puis E3. Elles mènent à la clairière du chaudron (F4). Les petits trous sont faits par un **bâton** (une canne) : la personne marche en s'appuyant dessus, comme Hortense.
+
+**Indice 4, logique** : Octave → l'observatoire (en haut de la colline) · Mila → la bibliothèque · Agathe → la boutique (Plume dort au milieu des fioles) · Barnabé → l'atelier (ni la forêt, ni la boutique) · **Hortense → la forêt**.
+
+**Indice 5, dessin** : on compare avec le modèle. La feuille gravée est une feuille de **sauge** : Hortense **Sauge**. Le ruban est violet, comme le châle d'Hortense. La lumière était verte à cause du verre vert.
+
+**La lettre d'Hortense** : cueillir · champignons · pleine · potion · ombre · lanterne · verte · malade · lit · flûte.
+
+## Ce qui reste mystérieux (pour l'écriture et le débat)
+
+- Mercredi, Hortense était malade et sa lanterne était perdue : qui portait les lumières ?
+- Qui joue de la flûte près des rochers ?
+- Qui a dessiné les formes à la craie ?
+- Où se cache l'ombre du petit frère de Mila ? Et si c'était elle qui jouait de la flûte, ou qui portait les lumières mercredi ?
+
+Dans la clairière du chaudron, une petite flûte est oubliée sur une souche. Sur la dernière image, on voit des petites traces de pas qui vont des champignons-lune jusqu'aux rochers, des yeux qui brillent et une petite flûte posée sur un rocher : de quoi nourrir les hypothèses des élèves.

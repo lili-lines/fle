@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420">
+<defs><radialGradient id="g" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#6fd3ff" stop-opacity=".9"/><stop offset="1" stop-color="#2c3270" stop-opacity=".2"/></radialGradient></defs>
+<rect width="1200" height="420" fill="#1b1f4b"/>
+<g fill="#ffffff" opacity=".8"><circle cx="80" cy="60" r="2"/><circle cx="260" cy="140" r="1.5"/><circle cx="390" cy="40" r="2"/><circle cx="720" cy="70" r="1.5"/><circle cx="860" cy="30" r="2"/><circle cx="980" cy="120" r="1.5"/><circle cx="1130" cy="60" r="2"/><circle cx="330" cy="330" r="1.5"/><circle cx="90" cy="250" r="2"/></g>
+<circle cx="1050" cy="330" r="190" fill="#f08a3c"/>
+<circle cx="170" cy="90" r="34" fill="#c9c6ff"/>
+<rect x="280" y="250" width="640" height="46" rx="20" fill="#9aa3c7" stroke="#22243a" stroke-width="3"/>
+<rect x="200" y="236" width="80" height="74" fill="#5f8de0" stroke="#22243a" stroke-width="3"/><rect x="920" y="236" width="80" height="74" fill="#5f8de0" stroke="#22243a" stroke-width="3"/>
+<path d="M400 252 Q400 110 600 110 Q800 110 800 252 Z" fill="url(#g)" stroke="#22243a" stroke-width="3"/>
+<circle cx="600" cy="190" r="50" fill="#6fd3ff" opacity=".35"/>
+<path d="M600 250 V205" stroke="#3fae49" stroke-width="6"/>
+<path d="M600 210 Q560 200 554 160 Q580 168 600 196 Z M600 210 Q640 200 646 160 Q620 168 600 196 Z M600 204 Q580 168 588 130 Q604 152 600 196 Z M600 204 Q620 168 612 130 Q596 152 600 196 Z" fill="#9b6cf0" stroke="#22243a" stroke-width="3"/>
+<circle cx="600" cy="186" r="12" fill="#bff0ff" stroke="#22243a" stroke-width="2"/>
+<text x="600" y="370" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#ffffff" text-anchor="middle">Le mystère de la serre qui brille</text>
+<text x="600" y="402" font-family="sans-serif" font-size="20" fill="#c9c6ff" text-anchor="middle">une enquête CE2 à bord de la station Orbis 7</text>
+</svg>

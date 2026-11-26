@@ -2,7 +2,7 @@
 title: "La salle secrète de l'école"
 subtitle: "Une enquête d'automne, CE2"
 description: "Une enquête d'une heure, façon Cluedo : retrouver la porte de la salle secrète cachée dans l'école, grâce au carnet d'une élève de 1954."
-categories: [ce2, enquête, halloween]
+categories: [ce2, enquête, école, halloween]
 order: 5
 title-slide-attributes:
   data-background-image: img/cle.svg

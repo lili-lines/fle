@@ -1,0 +1,1169 @@
+---
+title: "Les couleurs de Kolora, enquête A1"
+description: "Une enquête d'une heure sur une exoplanète : couleurs, formes, date, objets de la classe et ville. Lecture de mots, grammaire, conjugaison, devinettes, jeu visuel, dessin les yeux bandés et portrait-robot."
+categories: [a1, enquête, espace, science-fiction]
+image: img/kolora.svg
+order: 19
+---
+
+```{=html}
+<style>
+/* Mise en page : une colonne ; chaque mission a une pastille grise qui prend une couleur de Kolora quand elle est réussie */
+.ko {
+  --encre: #2a2350;
+  --doux: #6a6590;
+  --fond: #fbf9ff;
+  --carte: #ffffff;
+  --trait: #dcd6f0;
+  --lilas: #efe9ff;
+  --accent: #6c4cd6;
+  --ok: #1f9d63;
+  --ok-pale: #e2f6ec;
+  --faux: #d0433b;
+  --faux-pale: #fde9e7;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.ko * { box-sizing: border-box; }
+.ko h2, .ko h3 { font-family: var(--titre); color: var(--encre); text-wrap: balance; }
+.ko h2 { font-size: 1.55rem; margin: 0; padding: 0; border: 0; }
+.ko h3 { font-size: 1.15rem; margin: 1.4rem 0 .5rem; }
+.ko p { margin: 0 0 .8rem; }
+.ko button { font-family: var(--texte); cursor: pointer; }
+.ko button:focus-visible, .ko input:focus-visible, .ko [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ko .ko-consigne { color: var(--doux); font-style: italic; }
+
+/* Bandeau : la ville grise */
+.ko-hero { position: relative; border-radius: 18px; overflow: hidden; border: 3px solid var(--encre); background: var(--encre); }
+.ko-hero svg { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(.85) brightness(1.05); transition: filter 2.5s ease; }
+.ko.ko-gagne .ko-hero svg { filter: none; }
+.ko-hero-titre {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: max-content; max-width: 90%;
+  background: var(--encre); color: #ffffff; font-family: var(--titre); font-weight: 700; font-size: clamp(1.1rem, 3.6vw, 2rem);
+  padding: .4rem 1.1rem; border-radius: 12px; text-align: center; transition: opacity 1s;
+}
+.ko.ko-gagne .ko-hero-titre { opacity: 0; }
+
+/* Barre de mission */
+.ko-barre {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: .8rem;
+  padding: .7rem 1rem; border-radius: 14px; background: var(--lilas);
+}
+.ko-chrono { display: flex; align-items: center; gap: .5rem; }
+.ko-chrono output { font-family: "Courier New", monospace; font-weight: 700; font-size: 1.6rem; font-variant-numeric: tabular-nums; min-width: 5.2ch; }
+.ko-chrono button { border: 2px solid var(--encre); background: var(--carte); color: var(--encre); border-radius: 8px; padding: .15rem .7rem; font-weight: 700; }
+.ko-pastilles { display: flex; gap: .3rem; flex-wrap: wrap; }
+.ko-pastilles span { width: 22px; height: 22px; border-radius: 50%; background: #c9c6d6; border: 2px solid var(--encre); transition: background .6s; }
+.ko-compteur { font-weight: 700; }
+
+/* Plan de mission */
+.ko-plan { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .3rem 1.2rem; font-size: .98rem; }
+.ko-plan li { display: flex; justify-content: space-between; gap: .6rem; border-bottom: 1px dotted var(--trait); padding: .15rem 0; }
+.ko-plan a { color: var(--encre); text-decoration: none; }
+.ko-plan a:hover { text-decoration: underline; }
+.ko-plan .min { color: var(--doux); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ko-plan li.fait a::after { content: " ✓"; color: var(--ok); font-weight: 700; }
+
+/* Missions */
+.ko-mission { margin-top: 2.6rem; scroll-margin-top: 70px; }
+.ko-tete { display: flex; align-items: center; gap: .8rem; padding-bottom: .6rem; margin-bottom: 1rem; border-bottom: 3px solid var(--trait); flex-wrap: wrap; }
+.ko-num {
+  flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center;
+  background: #c9c6d6; color: #ffffff; border: 3px solid var(--encre);
+  font-family: var(--titre); font-weight: 700; font-size: 1.15rem; transition: background .6s;
+}
+.ko-duree { margin-left: auto; color: var(--doux); font-size: .95rem; white-space: nowrap; }
+
+/* Message d'introduction */
+.ko-message { display: grid; grid-template-columns: 140px 1fr; gap: 1.2rem; align-items: start; }
+.ko-message > svg { width: 100%; height: auto; }
+.ko-message > div { min-width: 0; }
+.ko-bulle { background: var(--lilas); border-radius: 16px; padding: 1rem 1.2rem; font-size: 1.12rem; line-height: 1.8; }
+
+/* Bouton haut-parleur */
+.ko-hp {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; vertical-align: middle;
+  border: 2px solid var(--trait); background: var(--carte); color: var(--accent); padding: 0; flex: none;
+}
+.ko .ko-hp svg { width: 1.05rem; height: 1.05rem; }
+.ko-hp:hover { border-color: var(--accent); }
+
+/* Suspects et carnet */
+.ko-enquete { display: grid; grid-template-columns: 1fr 260px; gap: 1rem; align-items: start; }
+.ko-enquete > * { min-width: 0; }
+.ko-suspects { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .7rem; }
+.ko-suspect { position: relative; background: var(--carte); border: 2px solid var(--trait); border-radius: 14px; padding: .5rem .6rem .7rem; display: flex; flex-direction: column; gap: .2rem; }
+.ko-suspect > svg { width: 100%; height: 120px; }
+.ko-suspect h4 { margin: 0; font-family: var(--titre); font-size: 1.1rem; color: var(--encre); display: flex; align-items: center; justify-content: space-between; gap: .3rem; }
+.ko-suspect ul { margin: 0; padding-left: 1rem; font-size: .9rem; line-height: 1.4; flex: 1; }
+.ko-suspect .ko-barrer { margin-top: .4rem; border: 2px solid var(--trait); background: var(--carte); color: var(--doux); border-radius: 8px; padding: .2rem; font-weight: 700; font-size: .9rem; }
+.ko-suspect.innocent > *:not(.ko-barrer) { opacity: .4; }
+.ko-suspect.innocent::after {
+  content: ""; position: absolute; inset: 8% 10% 40%; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 3px), var(--faux) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)),
+              linear-gradient(to top left, transparent calc(50% - 3px), var(--faux) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px));
+}
+.ko-carnet { background: #fffdf2; border: 1px solid #eadcae; border-radius: 14px; padding: .9rem 1rem; }
+.ko-carnet h3 { margin-top: 0; }
+.ko-carnet ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .4rem; font-size: .98rem; line-height: 1.4; }
+.ko-carnet li.vide { color: var(--doux); font-style: italic; }
+
+/* Indice gagné en fin de mission */
+.ko-indice { margin-top: 1rem; padding: .8rem 1rem; border-radius: 14px; background: #fff4d6; border: 2px solid #f0c64a; display: flex; gap: .7rem; align-items: center; }
+.ko-indice strong { font-family: var(--titre); }
+.ko-indice svg { width: 36px; height: 36px; flex: none; }
+
+/* Retours */
+.ko-btn { border: none; border-radius: 10px; padding: .55rem 1.2rem; font-size: 1rem; font-weight: 700; background: var(--accent); color: #ffffff; }
+.ko-btn:hover { filter: brightness(1.08); }
+.ko-btn.sec { background: transparent; color: var(--encre); border: 2px solid var(--trait); }
+.ko-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.ko-retour { font-weight: 700; min-height: 1.5em; margin-top: .6rem; }
+.ko-retour.ok { color: var(--ok); }
+.ko-retour.faux { color: var(--faux); }
+
+/* Encadré « Je retiens » */
+.ko-memo { border: 2px dashed var(--accent); background: var(--lilas); border-radius: 14px; padding: 1rem 1.2rem; margin: .3rem 0 1.2rem; }
+.ko-memo-titre { font-family: var(--titre); font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: .88rem; margin-bottom: .4rem; }
+.ko-memo table { border-collapse: collapse; margin: .4rem 0; }
+.ko-memo td, .ko-memo th { padding: .25rem .9rem .25rem 0; text-align: left; vertical-align: top; }
+.ko-memo .m { color: #2b6fd6; font-weight: 700; }
+.ko-memo .f { color: #d6337a; font-weight: 700; }
+.ko-memo .x { color: var(--accent); font-weight: 700; }
+.ko-tableaux { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; }
+.ko-tableau { background: var(--carte); border-radius: 10px; border: 1px solid var(--trait); padding: .6rem .9rem; }
+.ko-tableau strong { font-family: var(--titre); display: block; margin-bottom: .2rem; }
+.ko-tableau div { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+
+/* Mots illustrés */
+.ko-onglets { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.ko-onglets button { border: 2px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 999px; padding: .3rem 1rem; font-weight: 700; }
+.ko-onglets button[aria-selected="true"] { background: var(--encre); border-color: var(--encre); color: #ffffff; }
+.ko-mots { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .6rem; }
+.ko-mot { background: var(--carte); border: 2px solid var(--trait); border-radius: 14px; padding: .5rem; display: grid; justify-items: center; gap: .2rem; color: var(--encre); font-size: 1.05rem; font-weight: 700; }
+.ko-mot > svg { width: 64px; height: 64px; }
+.ko-mot:hover { border-color: var(--accent); }
+
+/* Jeux à images */
+.ko-jeu { background: var(--fond); border: 2px solid var(--trait); border-radius: 16px; padding: 1rem; }
+.ko-jeu-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.ko-cible { display: flex; align-items: center; gap: .6rem; font-family: var(--titre); font-size: 1.8rem; font-weight: 700; }
+.ko-prog { color: var(--doux); font-variant-numeric: tabular-nums; }
+.ko-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
+.ko-options button { background: var(--carte); border: 3px solid var(--trait); border-radius: 14px; padding: .4rem; display: grid; place-items: center; }
+.ko-options button svg { width: 100%; max-width: 90px; height: auto; aspect-ratio: 1; }
+.ko-options button.ok { border-color: var(--ok); background: var(--ok-pale); }
+.ko-options button.faux { border-color: var(--faux); background: var(--faux-pale); animation: ko-non .35s; }
+@keyframes ko-non { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* Listes de questions à boutons */
+.ko-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.ko-liste li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .45rem .7rem; border-radius: 12px; background: var(--carte); border: 1px solid var(--trait); }
+.ko-liste li > svg { width: 44px; height: 44px; flex: none; }
+.ko-liste .phrase { flex: 1 1 14rem; min-width: 0; }
+.ko-liste .trou { display: inline-block; min-width: 3.2rem; border-bottom: 3px dashed var(--accent); text-align: center; font-weight: 700; color: var(--accent); }
+.ko-liste li.ok { background: var(--ok-pale); border-color: var(--ok); }
+.ko-liste li.ok .trou { color: var(--ok); border-bottom-style: solid; border-color: var(--ok); }
+.ko-choix { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ko-choix button { border: 2px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 999px; padding: .2rem .9rem; font-size: 1rem; font-weight: 700; }
+.ko-choix button:hover { border-color: var(--accent); }
+.ko-choix button.faux { border-color: var(--faux); color: var(--faux); background: var(--faux-pale); text-decoration: line-through; }
+.ko-choix button.ok { border-color: var(--ok); color: #ffffff; background: var(--ok); }
+
+/* Date */
+.ko-puces { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0 .6rem; }
+.ko-puces button { border: 1px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 999px; padding: .15rem .75rem; font-size: .98rem; }
+.ko-puces button:hover { border-color: var(--accent); }
+.ko-docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: .6rem 0 1rem; }
+.ko-doc { border-radius: 12px; padding: .9rem 1rem; font-size: 1rem; line-height: 1.5; }
+.ko-doc.rapport { background: #ffffff; border: 2px solid var(--encre); }
+.ko-doc.rapport .tampon { display: inline-block; border: 3px solid var(--faux); color: var(--faux); font-weight: 700; padding: 0 .5rem; transform: rotate(-4deg); letter-spacing: .1em; margin-bottom: .4rem; }
+.ko-doc.billet { background: #e9f6ff; border: 2px dashed #2b6fd6; font-family: "Courier New", monospace; }
+.ko-doc.billet strong { font-family: var(--texte); }
+.ko-aujourdhui { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .4rem; }
+.ko-aujourdhui output { font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+
+/* Jeu visuel dans la ville */
+.ko-ville-jeu { border-radius: 16px; overflow: hidden; border: 3px solid var(--encre); background: var(--encre); }
+.ko-ville-jeu svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.ko-zone { cursor: pointer; }
+.ko-zone circle { fill: transparent; }
+.ko-zone.trouve circle { stroke: var(--ok); stroke-width: 6; fill: rgba(31, 157, 99, .12); }
+.ko-zone:focus { outline: none; }
+.ko-zone:focus-visible circle { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 8 6; }
+.ko-a-trouver { list-style: none; padding: 0; margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.ko-a-trouver li { padding: .2rem .8rem; border-radius: 999px; border: 2px solid var(--trait); background: var(--carte); color: var(--doux); }
+.ko-a-trouver li.actuel { border-color: var(--accent); color: var(--encre); font-weight: 700; }
+.ko-a-trouver li.fait { border-color: var(--ok); background: var(--ok-pale); color: var(--ok); text-decoration: line-through; }
+
+/* Dessin les yeux bandés */
+.ko-positions { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .5rem; margin: .4rem 0 1rem; }
+.ko-position { background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: .4rem; display: grid; justify-items: center; gap: .1rem; font-size: .92rem; font-weight: 700; color: var(--encre); }
+.ko-position svg { width: 48px; height: 48px; }
+.ko-dessins { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.ko-lecteur { display: grid; grid-template-columns: 1fr 220px; gap: 1rem; align-items: start; }
+.ko-lecteur > * { min-width: 0; }
+.ko-etape-carte { background: var(--encre); color: #ffffff; border-radius: 16px; padding: 1.2rem 1.4rem; min-height: 11rem; display: flex; flex-direction: column; gap: .8rem; }
+.ko-etape-carte .n { color: #c9c2f2; font-size: .95rem; }
+.ko-etape-carte .t { font-size: 1.45rem; line-height: 1.45; font-weight: 700; flex: 1; }
+.ko-etape-carte .ko-hp { border-color: #6a6590; background: transparent; color: #ffffff; }
+.ko-etape-nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+.ko-etape-nav button { border: 2px solid #ffffff; background: transparent; color: #ffffff; border-radius: 10px; padding: .35rem 1rem; font-weight: 700; }
+.ko-etape-nav button:disabled { opacity: .35; cursor: default; }
+.ko-modele { background: var(--carte); border: 2px solid var(--trait); border-radius: 16px; padding: .6rem; text-align: center; }
+.ko-modele svg { width: 100%; height: auto; }
+.ko-modele p { margin: .3rem 0 0; color: var(--doux); font-size: .92rem; }
+
+/* Portrait-robot */
+.ko-portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem; align-items: start; }
+.ko-temoin { display: grid; gap: .45rem; }
+.ko-temoin p { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .35rem .7rem; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; font-size: 1.08rem; }
+.ko-toile { background: var(--carte); border: 2px solid var(--trait); border-radius: 16px; padding: .6rem; }
+.ko-toile canvas { display: block; width: 100%; height: 340px; border-radius: 10px; background: #ffffff; border: 1px solid var(--trait); touch-action: none; cursor: crosshair; }
+.ko-palette { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-bottom: .5rem; }
+.ko-palette button.c { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 0 0 2px var(--trait); padding: 0; }
+.ko-palette button.c[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--encre); }
+.ko-palette button.t { border: 2px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 8px; padding: .1rem .6rem; font-weight: 700; }
+.ko-palette button.t[aria-pressed="true"] { border-color: var(--encre); }
+
+/* Accusation */
+.ko-accuser { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .6rem; }
+.ko-accuser button { background: var(--carte); border: 3px solid var(--trait); border-radius: 14px; padding: .4rem; display: grid; justify-items: center; gap: .1rem; font-weight: 700; color: var(--encre); font-size: 1.05rem; }
+.ko-accuser button > svg { width: 80px; height: 100px; }
+.ko-accuser button:hover { border-color: var(--faux); }
+.ko-fin { margin-top: 1rem; padding: 1.1rem 1.3rem; border-radius: 16px; background: var(--ok-pale); border: 2px solid var(--ok); }
+.ko-fin h3 { margin-top: 0; color: var(--ok); }
+
+/* Corrigé */
+.ko-corrige { margin-top: 3rem; border-top: 3px solid var(--trait); padding-top: 1rem; }
+.ko-corrige summary { cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.2rem; color: var(--encre); }
+.ko-corrige ul { padding-left: 1.2rem; }
+
+@media (max-width: 720px) {
+  .ko-enquete, .ko-lecteur, .ko-portrait { grid-template-columns: 1fr; }
+  .ko-modele { max-width: 260px; }
+}
+@media (max-width: 520px) {
+  .ko-message { grid-template-columns: 1fr; }
+  .ko-message > svg { width: 110px; justify-self: center; }
+  .ko-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ko-suspects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ko-etape-carte .t { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ko *, .ko *::before, .ko *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="ko" id="ko">
+
+<div class="ko-hero">
+  <svg id="ko-hero-ville" viewBox="0 0 1000 560" role="img" aria-label="La ville de Kolora, toute grise"></svg>
+  <div class="ko-hero-titre">Kolora a perdu ses couleurs !</div>
+</div>
+
+<div class="ko-barre">
+  <div class="ko-chrono">
+    <output id="ko-temps">60:00</output>
+    <button type="button" id="ko-go">Démarrer</button>
+    <button type="button" id="ko-zero">Remettre à 60</button>
+  </div>
+  <div class="ko-pastilles" id="ko-pastilles" aria-hidden="true"></div>
+  <div class="ko-compteur" id="ko-compteur" aria-live="polite">Indices : 0 / 7</div>
+</div>
+
+<ol class="ko-plan" id="ko-plan">
+  <li data-m="0"><a href="#ko-m0">Le message de Kolora</a><span class="min">3 min</span></li>
+  <li data-m="1"><a href="#ko-m1">1. Les mots de Kolora</a><span class="min">10 min</span></li>
+  <li data-m="2"><a href="#ko-m2">2. Grammaire : un, une</a><span class="min">7 min</span></li>
+  <li data-m="3"><a href="#ko-m3">3. Conjugaison : être, avoir</a><span class="min">7 min</span></li>
+  <li data-m="4"><a href="#ko-m4">4. La date</a><span class="min">5 min</span></li>
+  <li data-m="5"><a href="#ko-m5">5. La photo de la ville</a><span class="min">8 min</span></li>
+  <li data-m="6"><a href="#ko-m6">6. Dessin les yeux bandés</a><span class="min">7 min</span></li>
+  <li data-m="7"><a href="#ko-m7">7. Les devinettes</a><span class="min">5 min</span></li>
+  <li data-m="8"><a href="#ko-m8">8. Le portrait-robot</a><span class="min">5 min</span></li>
+  <li data-m="9"><a href="#ko-m9">9. Qui est le voleur ?</a><span class="min">3 min</span></li>
+</ol>
+
+<!-- 0. MESSAGE -->
+<section class="ko-mission" id="ko-m0">
+  <div class="ko-tete"><span class="ko-num" data-m="0">0</span><h2>Le message de Kolora</h2><span class="ko-duree">⏱ 3 min</span></div>
+  <div class="ko-message">
+    <svg id="ko-nova" viewBox="0 0 160 200" role="img" aria-label="Nova, la maire de Kolora"></svg>
+    <div>
+      <div class="ko-bulle" id="ko-texte-message">
+        <p>Bonjour astronaute ! Je m'appelle Nova. Je suis la maire de Kolora.</p>
+        <p>Kolora est une planète. Elle est rouge, bleue, verte, jaune… Elle est très jolie !</p>
+        <p>Mais le lundi 12 mars, à 20 heures, un voleur a pris la Pierre des Couleurs. Maintenant, la ville est grise.</p>
+        <p>Il y a six suspects. Fais les missions. Trouve les indices. Barre les innocents. Tu as une heure !</p>
+      </div>
+      <div class="ko-actions"><button type="button" class="ko-btn sec" id="ko-lire-message">🔊 Écouter le message</button></div>
+    </div>
+  </div>
+
+  <h3>Les six suspects</h3>
+  <div class="ko-enquete">
+    <div class="ko-suspects" id="ko-suspects"></div>
+    <div class="ko-carnet">
+      <h3>Mon carnet d'indices</h3>
+      <ol id="ko-carnet"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 1. MOTS -->
+<section class="ko-mission" id="ko-m1">
+  <div class="ko-tete"><span class="ko-num" data-m="1">1</span><h2>Les mots de Kolora</h2><span class="ko-duree">⏱ 10 min</span></div>
+  <p class="ko-consigne">Lis les mots. Clique sur une image pour écouter le mot.</p>
+  <div class="ko-onglets" id="ko-onglets" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-cat="couleurs">Les couleurs</button>
+    <button type="button" role="tab" aria-selected="false" data-cat="formes">Les formes</button>
+    <button type="button" role="tab" aria-selected="false" data-cat="classe">La classe</button>
+    <button type="button" role="tab" aria-selected="false" data-cat="ville">La ville</button>
+  </div>
+  <div class="ko-mots" id="ko-mots"></div>
+
+  <h3>Jeu : lis le mot et clique sur la bonne image</h3>
+  <div class="ko-jeu">
+    <div class="ko-jeu-haut"><div class="ko-cible" id="ko-lect-mot"></div><span class="ko-prog" id="ko-lect-prog"></span></div>
+    <div class="ko-options" id="ko-lect-options"></div>
+  </div>
+  <div class="ko-indice" id="ko-indice-1" hidden></div>
+</section>
+
+<!-- 2. GRAMMAIRE -->
+<section class="ko-mission" id="ko-m2">
+  <div class="ko-tete"><span class="ko-num" data-m="2">2</span><h2>Grammaire : un, une</h2><span class="ko-duree">⏱ 7 min</span></div>
+  <div class="ko-memo">
+    <div class="ko-memo-titre">Je retiens</div>
+    <table>
+      <tr><th></th><th>masculin</th><th>féminin</th><th>pluriel</th></tr>
+      <tr><td>un, une, des</td><td class="m">un crayon</td><td class="f">une gomme</td><td class="x">des ciseaux</td></tr>
+      <tr><td>le, la, les</td><td class="m">le crayon</td><td class="f">la gomme</td><td class="x">les ciseaux</td></tr>
+    </table>
+    <p>Devant a, e, i, o, u : <strong>l'</strong> → l'école, l'étoile.</p>
+    <p>La couleur est après le nom. Au féminin, on ajoute souvent <strong>-e</strong> : un crayon <span class="m">vert</span> → une gomme <span class="f">verte</span>.<br>
+    <strong>Rouge, jaune, rose, orange</strong> ne changent pas : un crayon rouge, une gomme rouge.</p>
+  </div>
+
+  <h3>Exercice 1 : un ou une ?</h3>
+  <ul class="ko-liste" id="ko-art"></ul>
+
+  <h3>Exercice 2 : choisis la bonne couleur</h3>
+  <ul class="ko-liste" id="ko-acc"></ul>
+  <p class="ko-retour" id="ko-retour-2" aria-live="polite"></p>
+  <div class="ko-indice" id="ko-indice-2" hidden></div>
+</section>
+
+<!-- 3. CONJUGAISON -->
+<section class="ko-mission" id="ko-m3">
+  <div class="ko-tete"><span class="ko-num" data-m="3">3</span><h2>Conjugaison : être et avoir</h2><span class="ko-duree">⏱ 7 min</span></div>
+  <div class="ko-memo">
+    <div class="ko-memo-titre">Je retiens</div>
+    <div class="ko-tableaux" id="ko-conj-tableaux"></div>
+    <p style="margin-top:.6rem">Je <strong>suis</strong> astronaute. · Zeb <strong>est</strong> bleu. · J'<strong>ai</strong> une gomme. · Mora <strong>a</strong> des ciseaux.</p>
+  </div>
+  <h3>Exercice : choisis le bon verbe</h3>
+  <ul class="ko-liste" id="ko-conj"></ul>
+  <p class="ko-retour" id="ko-retour-3" aria-live="polite"></p>
+  <div class="ko-indice" id="ko-indice-3" hidden></div>
+</section>
+
+<!-- 4. DATE -->
+<section class="ko-mission" id="ko-m4">
+  <div class="ko-tete"><span class="ko-num" data-m="4">4</span><h2>La date</h2><span class="ko-duree">⏱ 5 min</span></div>
+  <div class="ko-memo">
+    <div class="ko-memo-titre">Je retiens</div>
+    <p><strong>Les jours</strong> (clique pour écouter) :</p>
+    <div class="ko-puces" id="ko-jours"></div>
+    <p><strong>Les mois</strong> :</p>
+    <div class="ko-puces" id="ko-mois"></div>
+    <p>Pour dire la date : <strong>Nous sommes le</strong> + jour + nombre + mois.<br>
+      → Nous sommes le <strong>lundi 12 mars</strong>. · Attention : le <strong>1<sup>er</sup></strong> mai.</p>
+    <div class="ko-aujourdhui"><button type="button" class="ko-btn sec" id="ko-date-btn">Et aujourd'hui ?</button><output id="ko-date-auj"></output></div>
+  </div>
+
+  <h3>Exercice : lis les documents</h3>
+  <div class="ko-docs">
+    <div class="ko-doc rapport">
+      <div class="tampon">POLICE DE KOLORA</div>
+      <div><strong>Vol de la Pierre des Couleurs</strong></div>
+      <div>Jour : lundi 12 mars</div>
+      <div>Heure : 20 h</div>
+      <div>Lieu : la place de Kolora</div>
+    </div>
+    <div class="ko-doc billet">
+      <strong>BILLET DE TRAIN 🚆</strong><br>
+      Passager : TUKI<br>
+      Kolora → Lunaria<br>
+      Départ : lundi 12 mars, 18 h<br>
+      Retour : vendredi 16 mars
+    </div>
+  </div>
+  <ul class="ko-liste" id="ko-date"></ul>
+  <p class="ko-retour" id="ko-retour-4" aria-live="polite"></p>
+  <div class="ko-indice" id="ko-indice-4" hidden></div>
+</section>
+
+<!-- 5. JEU VISUEL -->
+<section class="ko-mission" id="ko-m5">
+  <div class="ko-tete"><span class="ko-num" data-m="5">5</span><h2>La photo de la ville</h2><span class="ko-duree">⏱ 8 min</span></div>
+  <p>Voici une photo de Kolora le <strong>lundi 12 mars à 20 h</strong>, avec ses couleurs. Lis la consigne et clique au bon endroit sur la photo.</p>
+  <div class="ko-jeu-haut" style="margin-bottom:.6rem"><div class="ko-cible" id="ko-ville-cible"></div><span class="ko-prog" id="ko-ville-prog"></span></div>
+  <div class="ko-ville-jeu"><svg id="ko-ville-jeu" viewBox="0 0 1000 560" role="img" aria-label="La ville de Kolora en couleurs : une école, un musée, un parc, un café et une gare"></svg></div>
+  <p class="ko-retour" id="ko-retour-5" aria-live="polite"></p>
+  <ul class="ko-a-trouver" id="ko-a-trouver"></ul>
+  <div class="ko-indice" id="ko-indice-5" hidden></div>
+</section>
+
+<!-- 6. YEUX BANDÉS -->
+<section class="ko-mission" id="ko-m6">
+  <div class="ko-tete"><span class="ko-num" data-m="6">6</span><h2>Entraînement d'astronaute : dessin les yeux bandés</h2><span class="ko-duree">⏱ 7 min</span></div>
+  <p><strong>À deux.</strong> L'élève A a les yeux bandés, une feuille et un crayon. L'élève B lit les consignes, une par une. Ensuite, on change de rôle avec le dessin 2.</p>
+  <div class="ko-memo">
+    <div class="ko-memo-titre">Je retiens : où ?</div>
+    <div class="ko-positions" id="ko-positions"></div>
+  </div>
+  <div class="ko-dessins ko-onglets" id="ko-dessins" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-d="0">Dessin 1 : la fusée</button>
+    <button type="button" role="tab" aria-selected="false" data-d="1">Dessin 2 : le robot</button>
+  </div>
+  <div class="ko-lecteur">
+    <div class="ko-etape-carte">
+      <div class="n" id="ko-etape-n"></div>
+      <div class="t" id="ko-etape-t"></div>
+      <div class="ko-etape-nav">
+        <button type="button" id="ko-etape-prec">← Avant</button>
+        <button type="button" id="ko-etape-suiv">Après →</button>
+        <button type="button" class="ko-hp" id="ko-etape-hp" aria-label="Écouter la consigne"></button>
+      </div>
+    </div>
+    <div class="ko-modele">
+      <svg id="ko-modele" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <p id="ko-modele-txt">Le modèle est caché.</p>
+      <button type="button" class="ko-btn sec" id="ko-modele-btn">Voir le modèle</button>
+    </div>
+  </div>
+  <div class="ko-actions"><button type="button" class="ko-btn" id="ko-bandes-fini">Nous avons fini les 2 dessins</button></div>
+  <p class="ko-retour" id="ko-retour-6" aria-live="polite"></p>
+</section>
+
+<!-- 7. DEVINETTES -->
+<section class="ko-mission" id="ko-m7">
+  <div class="ko-tete"><span class="ko-num" data-m="7">7</span><h2>Les devinettes</h2><span class="ko-duree">⏱ 5 min</span></div>
+  <p class="ko-consigne">Lis ou écoute la devinette. Clique sur la bonne image.</p>
+  <div class="ko-jeu">
+    <div class="ko-jeu-haut"><div class="ko-cible" id="ko-dev-q" style="font-size:1.35rem"></div><span class="ko-prog" id="ko-dev-prog"></span></div>
+    <div class="ko-options" id="ko-dev-options" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+  </div>
+  <div class="ko-memo" style="margin-top:1rem">
+    <div class="ko-memo-titre">À toi !</div>
+    <p>Choisis un objet de la classe. Fais une devinette à ton voisin : « Je suis… J'ai… Je suis dans… Qui suis-je ? »</p>
+  </div>
+  <div class="ko-indice" id="ko-indice-6" hidden></div>
+</section>
+
+<!-- 8. PORTRAIT-ROBOT -->
+<section class="ko-mission" id="ko-m8">
+  <div class="ko-tete"><span class="ko-num" data-m="8">8</span><h2>Le portrait-robot</h2><span class="ko-duree">⏱ 5 min</span></div>
+  <p>Momo a vu le voleur ! Écoute Momo et <strong>dessine le voleur</strong>, ici ou sur une feuille.</p>
+  <div class="ko-portrait">
+    <div class="ko-temoin" id="ko-temoin"></div>
+    <div class="ko-toile">
+      <div class="ko-palette" id="ko-palette"></div>
+      <canvas id="ko-canvas" aria-label="Zone de dessin"></canvas>
+    </div>
+  </div>
+  <div class="ko-actions"><button type="button" class="ko-btn" id="ko-portrait-fini">J'ai fini mon dessin</button></div>
+  <div class="ko-indice" id="ko-indice-7" hidden></div>
+</section>
+
+<!-- 9. ACCUSATION -->
+<section class="ko-mission" id="ko-m9">
+  <div class="ko-tete"><span class="ko-num" data-m="9">9</span><h2>Qui est le voleur ?</h2><span class="ko-duree">⏱ 3 min</span></div>
+  <p>Relis ton carnet d'indices. Regarde les suspects barrés. Clique sur le voleur et dis : « Le voleur, c'est… ! »</p>
+  <div class="ko-accuser" id="ko-accuser"></div>
+  <p class="ko-retour" id="ko-retour-9" aria-live="polite"></p>
+  <div class="ko-fin" id="ko-fin" hidden>
+    <h3>Bravo, astronaute ! Le voleur, c'est Zeb.</h3>
+    <p>Zeb est triste : « Pardon ! Je suis artiste. J'ai un crayon rouge, mais je n'ai pas de couleurs. Je voulais toutes les couleurs pour mon dessin. »</p>
+    <p>Nova sourit : « Tu peux dessiner avec nous, Zeb ! » Zeb rend la Pierre des Couleurs. Regarde la ville en haut de la page : Kolora a retrouvé ses couleurs !</p>
+  </div>
+</section>
+
+<details class="ko-corrige">
+  <summary>Pour l'enseignant : déroulé et corrigé</summary>
+  <ul>
+    <li><strong>Matériel :</strong> un bandeau par binôme, des feuilles blanches, des crayons de couleur. Le chronomètre en haut de la page compte l'heure.</li>
+    <li><strong>Suspects et indices :</strong> 1. pas vert → Glom innocent · 2. pas de ciseaux → Mora · 3. Lila au musée → Lila · 4. billet de train du 12 mars → Tuki · 5. Pixa devant l'école à 20 h → Pixa · 6. le voleur a un crayon (confirme) · 7. portrait : bleu, tête carrée, trois yeux, crayon rouge → <strong>Zeb</strong>.</li>
+    <li><strong>Grammaire 1 :</strong> un crayon, une gomme, une règle, un livre, une trousse, un cahier, une école, un musée.</li>
+    <li><strong>Grammaire 2 :</strong> une gomme verte, un crayon bleu, une trousse noire, une règle violette, un livre vert, une étoile violette.</li>
+    <li><strong>Conjugaison :</strong> suis, es, est, avons, êtes, ont, ai, est.</li>
+    <li><strong>Date :</strong> mardi, samedi, avril, lundi 12 mars, dans le train pour Lunaria.</li>
+    <li><strong>Photo de la ville :</strong> le cercle jaune (le soleil), le triangle rouge (le toit du musée), l'étoile violette, la gare, le café, la règle (dans le parc), les ciseaux (sur la table du café), Pixa (devant l'école, l'horloge montre 8 h).</li>
+    <li><strong>Devinettes :</strong> le soleil, le triangle, les ciseaux, la règle, la gare, l'école.</li>
+    <li><strong>Dessin les yeux bandés :</strong> à l'oral, l'élève B peut répéter et montrer « à gauche / à droite » en touchant l'épaule de A. Comparer ensuite avec le modèle et nommer les formes et couleurs.</li>
+    <li><strong>Prolongement :</strong> chaque élève invente un suspect et le décrit (« Il est… Il a… »), le voisin le dessine.</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('ko');
+  if (!R) return;
+  var K = '#2a2350';
+  var ST = ' stroke="' + K + '" stroke-width="3"';
+  var C = { rouge: '#e63946', bleu: '#3a86ff', vert: '#2bb673', jaune: '#ffd23f', orange: '#ff8c2b', violet: '#8e5bd6', rose: '#ff8fc7', noir: '#2b2838' };
+  var COUL_MISSION = ['#8a84a8', C.rouge, C.orange, C.jaune, C.vert, C.bleu, C.violet, C.rose, '#1fc8c8', K];
+  var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+  /* ---------- Voix ---------- */
+  function dire(t) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = 'fr-FR'; u.rate = 0.85;
+      var v = speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0];
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function hp(t) { return '<button type="button" class="ko-hp" data-dire="' + t.replace(/"/g, '&quot;') + '" aria-label="Écouter">' + HP + '</button>'; }
+  R.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-dire]');
+    if (b) dire(b.getAttribute('data-dire'));
+  });
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function svg(vb, inner, extra) { return '<svg viewBox="' + vb + '"' + (extra || ' aria-hidden="true"') + '>' + inner + '</svg>'; }
+
+  /* ---------- Dessins ---------- */
+  function etoilePts(cx, cy, Ra, ra) {
+    var p = [];
+    for (var i = 0; i < 10; i++) {
+      var a = Math.PI / 5 * i - Math.PI / 2, r = i % 2 ? ra : Ra;
+      p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
+    }
+    return p.join(' ');
+  }
+  function objet(t, col) {
+    switch (t) {
+      case 'crayon': col = col || C.jaune;
+        return '<rect x="16" y="42" width="56" height="16" fill="' + col + '"' + ST + '/><polygon points="72,42 92,50 72,58" fill="#f2d2a9"' + ST + ' stroke-linejoin="round"/><polygon points="85,47.3 92,50 85,52.7" fill="' + K + '"/><rect x="6" y="42" width="12" height="16" fill="#ff8fa3"' + ST + '/>';
+      case 'gomme': col = col || C.rose;
+        return '<rect x="18" y="34" width="64" height="32" rx="6" fill="' + col + '"' + ST + '/><rect x="52" y="34" width="30" height="32" rx="6" fill="#ffffff" fill-opacity=".6"' + ST + '/>';
+      case 'regle': col = col || C.jaune;
+        var tk = '';
+        for (var x = 14; x <= 86; x += 8) tk += 'M' + x + ' 38 v' + ((x - 14) % 16 ? 7 : 12) + ' ';
+        return '<rect x="6" y="38" width="88" height="24" rx="3" fill="' + col + '"' + ST + '/><path d="' + tk + '" stroke="' + K + '" stroke-width="2"/>';
+      case 'ciseaux': col = col || C.rouge;
+        return '<path d="M38 44 L92 66 M38 56 L92 34" stroke="#8a8fa3" stroke-width="7" stroke-linecap="round"/><circle cx="26" cy="38" r="11" fill="none" stroke="' + col + '" stroke-width="7"/><circle cx="26" cy="62" r="11" fill="none" stroke="' + col + '" stroke-width="7"/><circle cx="54" cy="50" r="3.5" fill="' + K + '"/>';
+      case 'livre': col = col || C.bleu;
+        return '<rect x="16" y="22" width="68" height="56" rx="4" fill="' + col + '"' + ST + '/><path d="M28 22 V78" stroke="' + K + '" stroke-width="3"/><rect x="40" y="36" width="34" height="10" rx="2" fill="#ffffff"/>';
+      case 'cahier': col = col || C.vert;
+        var sp = '';
+        for (var y = 22; y <= 78; y += 11) sp += '<circle cx="22" cy="' + y + '" r="3.5" fill="#ffffff" stroke="' + K + '" stroke-width="2"/>';
+        return '<rect x="22" y="14" width="60" height="72" rx="4" fill="' + col + '"' + ST + '/><rect x="36" y="28" width="38" height="12" rx="2" fill="#ffffff"/>' + sp;
+      case 'trousse': col = col || C.violet;
+        return '<rect x="10" y="34" width="80" height="36" rx="18" fill="' + col + '"' + ST + '/><path d="M24 45 H76" stroke="' + K + '" stroke-width="3" stroke-dasharray="4 3"/><rect x="70" y="39" width="12" height="11" rx="2" fill="' + C.jaune + '" stroke="' + K + '" stroke-width="2"/>';
+    }
+    return '';
+  }
+  function forme(t, col) {
+    var f = col ? ' fill="' + col + '"' : ' fill="#ffffff"';
+    var s = ' stroke="' + K + '" stroke-width="' + (col ? 3 : 5) + '" stroke-linejoin="round"';
+    switch (t) {
+      case 'cercle': return '<circle cx="50" cy="50" r="34"' + f + s + '/>';
+      case 'carre': return '<rect x="17" y="17" width="66" height="66"' + f + s + '/>';
+      case 'triangle': return '<polygon points="50,13 88,84 12,84"' + f + s + '/>';
+      case 'rectangle': return '<rect x="8" y="30" width="84" height="40"' + f + s + '/>';
+      case 'etoile': return '<polygon points="' + etoilePts(50, 53, 42, 17) + '"' + f + s + '/>';
+    }
+    return '';
+  }
+  function lieu(t) {
+    switch (t) {
+      case 'ecole': return '<path d="M50 40 V10" stroke="' + K + '" stroke-width="3"/><polygon points="50,10 70,16 50,22" fill="' + C.bleu + '"/><rect x="16" y="40" width="68" height="50" fill="' + C.orange + '"' + ST + '/><circle cx="50" cy="56" r="10" fill="#ffffff"' + ST + '/><path d="M50 56 V49 M50 56 L44 59" stroke="' + K + '" stroke-width="2.5"/><rect x="42" y="72" width="16" height="18" fill="#7a3e14"/><rect x="22" y="48" width="12" height="12" fill="#cfe6ff" stroke="' + K + '" stroke-width="2"/><rect x="66" y="48" width="12" height="12" fill="#cfe6ff" stroke="' + K + '" stroke-width="2"/>';
+      case 'musee': return '<rect x="16" y="40" width="68" height="50" fill="#f6f1e7"' + ST + '/><rect x="24" y="46" width="9" height="38" fill="#ffffff" stroke="' + K + '" stroke-width="2"/><rect x="45.5" y="46" width="9" height="38" fill="#ffffff" stroke="' + K + '" stroke-width="2"/><rect x="67" y="46" width="9" height="38" fill="#ffffff" stroke="' + K + '" stroke-width="2"/><polygon points="10,40 50,12 90,40" fill="' + C.rouge + '"' + ST + ' stroke-linejoin="round"/>';
+      case 'parc': return '<rect x="28" y="56" width="9" height="34" fill="#8a5a2b"/><circle cx="32" cy="42" r="22" fill="' + C.vert + '"' + ST + '/><rect x="52" y="70" width="38" height="6" fill="#8a5a2b"/><path d="M56 76 v14 M86 76 v14" stroke="#8a5a2b" stroke-width="4"/><rect x="52" y="60" width="38" height="5" fill="#8a5a2b"/>';
+      case 'cafe':
+        var aw = '';
+        for (var i = 0; i < 8; i++) aw += '<rect x="' + (12 + i * 9.5) + '" y="26" width="9.5" height="14" fill="' + (i % 2 ? '#ffffff' : C.rouge) + '"/>';
+        return '<rect x="16" y="40" width="68" height="50" fill="' + C.bleu + '"' + ST + '/>' + aw + '<rect x="12" y="26" width="76" height="14" fill="none"' + ST + '/><rect x="36" y="58" width="20" height="18" rx="3" fill="#ffffff"' + ST + '/><path d="M56 62 q8 0 8 6 q0 6 -8 6" stroke="' + K + '" stroke-width="3" fill="none"/>';
+      case 'gare': return '<polygon points="8,36 50,16 92,36" fill="#6b4fb0"' + ST + ' stroke-linejoin="round"/><rect x="12" y="36" width="76" height="54" fill="' + C.violet + '"' + ST + '/><circle cx="50" cy="50" r="9" fill="#ffffff"' + ST + '/><path d="M36 90 V74 a14 14 0 0 1 28 0 V90" fill="#3a2b6b"' + ST + '/>';
+      case 'soleil':
+        var r = '';
+        for (var j = 0; j < 8; j++) { var a = j * Math.PI / 4; r += 'M' + (50 + 30 * Math.cos(a)).toFixed(1) + ' ' + (50 + 30 * Math.sin(a)).toFixed(1) + ' L' + (50 + 42 * Math.cos(a)).toFixed(1) + ' ' + (50 + 42 * Math.sin(a)).toFixed(1) + ' '; }
+        return '<path d="' + r + '" stroke="' + C.orange + '" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="22" fill="' + C.jaune + '"' + ST + '/>';
+    }
+    return '';
+  }
+  function tache(col) { return '<path d="M50 12 C72 10 90 28 88 50 C92 72 70 90 50 88 C28 92 10 72 12 50 C8 28 28 14 50 12 Z" fill="' + col + '"' + ST + '/>'; }
+
+  function alien(o) {
+    var s = '';
+    s += '<rect x="60" y="160" width="13" height="26" rx="4" fill="' + o.c + '"' + ST + '/><rect x="87" y="160" width="13" height="26" rx="4" fill="' + o.c + '"' + ST + '/>';
+    s += '<ellipse cx="64" cy="189" rx="12" ry="6" fill="' + K + '"/><ellipse cx="96" cy="189" rx="12" ry="6" fill="' + K + '"/>';
+    s += '<path d="M54 118 Q34 128 30 148" stroke="' + K + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M54 118 Q34 128 30 148" stroke="' + o.c + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M106 118 Q124 122 130 134" stroke="' + K + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M106 118 Q124 122 130 134" stroke="' + o.c + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    s += '<rect x="48" y="102" width="64" height="66" rx="20" fill="' + o.c + '"' + ST + '/>';
+    if (o.objet) s += '<g transform="translate(106 110) scale(.52)">' + objet(o.objet, o.objC) + '</g>';
+    var tri = o.tete === 'triangle';
+    if (o.tete === 'rond') s += '<circle cx="80" cy="60" r="38" fill="' + o.c + '"' + ST + '/>';
+    else if (o.tete === 'carre') s += '<rect x="42" y="22" width="76" height="76" rx="8" fill="' + o.c + '"' + ST + '/>';
+    else s += '<polygon points="80,12 124,98 36,98" fill="' + o.c + '"' + ST + ' stroke-linejoin="round"/>';
+    var ay = tri ? 26 : (o.tete === 'rond' ? 26 : 23);
+    var ax1 = tri ? 76 : 66, ax2 = tri ? 84 : 94;
+    s += '<path d="M' + ax1 + ' ' + ay + ' L' + (ax1 - 12) + ' 8 M' + ax2 + ' ' + ay + ' L' + (ax2 + 12) + ' 8" stroke="' + K + '" stroke-width="3"/>';
+    s += '<circle cx="' + (ax1 - 12) + '" cy="7" r="6" fill="' + o.ant + '"' + ST + '/><circle cx="' + (ax2 + 12) + '" cy="7" r="6" fill="' + o.ant + '"' + ST + '/>';
+    var ey = tri ? 68 : 56, pos, r;
+    if (o.yeux === 1) { pos = [[80, ey]]; r = tri ? 9 : 11; }
+    else if (o.yeux === 2) { pos = tri ? [[70, ey], [90, ey]] : [[65, ey], [95, ey]]; r = tri ? 7 : 9; }
+    else { pos = tri ? [[68, ey + 4], [80, ey - 8], [92, ey + 4]] : [[61, ey + 3], [80, ey - 7], [99, ey + 3]]; r = tri ? 6 : 8; }
+    pos.forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="#ffffff" stroke="' + K + '" stroke-width="2"/><circle cx="' + p[0] + '" cy="' + (p[1] + 1) + '" r="' + (r * 0.45).toFixed(1) + '" fill="' + K + '"/>'; });
+    var my = tri ? 86 : 78;
+    s += '<path d="M70 ' + my + ' Q80 ' + (my + 8) + ' 90 ' + my + '" stroke="' + K + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    if (o.echarpe) s += '<path d="M48 104 Q80 116 112 104 L112 116 Q80 128 48 116 Z" fill="' + o.echarpe + '"' + ST + '/><path d="M94 118 l6 26 l-13 -3 z" fill="' + o.echarpe + '"' + ST + '/>';
+    return s;
+  }
+
+  /* ---------- Suspects ---------- */
+  var SUSPECTS = [
+    { id: 'glom', nom: 'Glom', c: C.vert, tete: 'rond', yeux: 1, ant: C.orange, objet: 'regle', traits: ['Il est vert.', 'Il a une tête ronde.', 'Il a une règle.'] },
+    { id: 'pixa', nom: 'Pixa', c: C.rouge, tete: 'carre', yeux: 2, ant: C.vert, objet: 'crayon', objC: C.jaune, traits: ['Elle est rouge.', 'Elle a une tête carrée.', 'Elle a un crayon jaune.'] },
+    { id: 'tuki', nom: 'Tuki', c: C.bleu, tete: 'triangle', yeux: 2, ant: C.jaune, objet: 'gomme', echarpe: C.rose, traits: ['Il est bleu.', 'Il a une tête en triangle.', 'Il a une gomme.'] },
+    { id: 'mora', nom: 'Mora', c: C.jaune, tete: 'carre', yeux: 3, ant: C.violet, objet: 'ciseaux', traits: ['Elle est jaune.', 'Elle a une tête carrée.', 'Elle a des ciseaux.'] },
+    { id: 'zeb', nom: 'Zeb', c: C.bleu, tete: 'carre', yeux: 3, ant: C.jaune, objet: 'crayon', objC: C.rouge, echarpe: C.orange, traits: ['Il est bleu.', 'Il a une tête carrée.', 'Il a un crayon rouge.'] },
+    { id: 'lila', nom: 'Lila', c: C.violet, tete: 'rond', yeux: 2, ant: C.rose, objet: 'livre', objC: C.vert, traits: ['Elle est violette.', 'Elle a une tête ronde.', 'Elle a un livre.'] }
+  ];
+  var boite = document.getElementById('ko-suspects');
+  boite.innerHTML = SUSPECTS.map(function (s) {
+    return '<div class="ko-suspect" data-id="' + s.id + '">' + svg('0 0 160 200', alien(s)) +
+      '<h4>' + s.nom + hp(s.nom + '. ' + s.traits.join(' ')) + '</h4><ul>' + s.traits.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<button type="button" class="ko-barrer">Barrer</button></div>';
+  }).join('');
+  boite.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ko-barrer');
+    if (!b) return;
+    var on = b.parentElement.classList.toggle('innocent');
+    b.textContent = on ? 'Innocent ! (annuler)' : 'Barrer';
+  });
+  document.getElementById('ko-nova').innerHTML = alien({ c: C.rose, tete: 'rond', yeux: 2, ant: C.jaune, echarpe: C.violet });
+  document.getElementById('ko-lire-message').addEventListener('click', function () {
+    dire(document.getElementById('ko-texte-message').innerText);
+  });
+
+  /* ---------- Progression, indices, chrono ---------- */
+  var INDICES = [
+    'Le voleur n’est pas vert.',
+    'Le voleur n’a pas de ciseaux.',
+    'Le 12 mars à 20 h, Lila est au musée avec ses amis.',
+    'Le 12 mars, Tuki est dans le train pour Lunaria.',
+    'Le 12 mars à 20 h, Pixa est devant l’école.',
+    'Le voleur a un crayon.',
+    'Momo dit : le voleur est bleu. Il a une tête carrée, trois yeux et un crayon rouge.'
+  ];
+  var carnet = document.getElementById('ko-carnet');
+  carnet.innerHTML = INDICES.map(function () { return '<li class="vide">à trouver…</li>'; }).join('');
+  var pastilles = document.getElementById('ko-pastilles');
+  pastilles.innerHTML = COUL_MISSION.slice(1).map(function () { return '<span></span>'; }).join('');
+  var trouves = {}, finies = {};
+  var LOUPE = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><path d="M24 24 L36 36" stroke="' + K + '" stroke-width="6" stroke-linecap="round"/></svg>';
+  function finir(m) {
+    if (finies[m]) return;
+    finies[m] = true;
+    var num = R.querySelector('.ko-num[data-m="' + m + '"]');
+    if (num) num.style.background = COUL_MISSION[m];
+    var p = pastilles.children[m - 1];
+    if (p) p.style.background = COUL_MISSION[m];
+    var li = R.querySelector('#ko-plan li[data-m="' + m + '"]');
+    if (li) li.classList.add('fait');
+  }
+  function indice(n, m) {
+    finir(m);
+    if (trouves[n]) return;
+    trouves[n] = true;
+    var li = carnet.children[n - 1];
+    li.textContent = INDICES[n - 1]; li.classList.remove('vide');
+    var box = document.getElementById('ko-indice-' + n);
+    box.innerHTML = LOUPE + '<div><strong>Indice ' + n + ' :</strong> ' + INDICES[n - 1] + '<br><span class="ko-consigne">Il est dans ton carnet. Va barrer un suspect !</span></div>';
+    box.hidden = false;
+    document.getElementById('ko-compteur').textContent = 'Indices : ' + Object.keys(trouves).length + ' / 7';
+  }
+  finir(0);
+  R.querySelector('.ko-num[data-m="0"]').style.background = COUL_MISSION[0];
+
+  var reste = 3600, minuteur = null;
+  function afficherTemps() {
+    var m = Math.floor(reste / 60), s = reste % 60;
+    document.getElementById('ko-temps').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  document.getElementById('ko-go').addEventListener('click', function () {
+    var b = this;
+    if (minuteur) { clearInterval(minuteur); minuteur = null; b.textContent = 'Reprendre'; return; }
+    b.textContent = 'Pause';
+    minuteur = setInterval(function () {
+      if (reste > 0) { reste--; afficherTemps(); }
+      if (reste === 0) { clearInterval(minuteur); minuteur = null; b.textContent = 'Terminé'; }
+    }, 1000);
+  });
+  document.getElementById('ko-zero').addEventListener('click', function () {
+    if (minuteur) { clearInterval(minuteur); minuteur = null; }
+    reste = 3600; afficherTemps(); document.getElementById('ko-go').textContent = 'Démarrer';
+  });
+
+  /* ---------- 1. Mots ---------- */
+  var VOCAB = [];
+  ['rouge', 'bleu', 'vert', 'jaune', 'orange', 'violet', 'rose', 'noir'].forEach(function (c) { VOCAB.push({ cat: 'couleurs', mot: c, img: tache(C[c]) }); });
+  [['cercle', 'un cercle'], ['carre', 'un carré'], ['triangle', 'un triangle'], ['rectangle', 'un rectangle'], ['etoile', 'une étoile']].forEach(function (f) { VOCAB.push({ cat: 'formes', mot: f[1], img: forme(f[0]) }); });
+  [['crayon', 'un crayon'], ['gomme', 'une gomme'], ['regle', 'une règle'], ['ciseaux', 'des ciseaux'], ['livre', 'un livre'], ['cahier', 'un cahier'], ['trousse', 'une trousse']].forEach(function (o) { VOCAB.push({ cat: 'classe', mot: o[1], img: objet(o[0]) }); });
+  [['ecole', 'l’école'], ['musee', 'le musée'], ['parc', 'le parc'], ['cafe', 'le café'], ['gare', 'la gare']].forEach(function (l) { VOCAB.push({ cat: 'ville', mot: l[1], img: lieu(l[0]) }); });
+
+  var grille = document.getElementById('ko-mots');
+  function montrerCat(cat) {
+    grille.innerHTML = VOCAB.filter(function (v) { return v.cat === cat; }).map(function (v) {
+      return '<button type="button" class="ko-mot" data-dire="' + v.mot + '">' + svg('0 0 100 100', v.img) + '<span>' + v.mot + '</span></button>';
+    }).join('');
+  }
+  document.getElementById('ko-onglets').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    montrerCat(b.dataset.cat);
+  });
+  montrerCat('couleurs');
+
+  var tours = [];
+  ['couleurs', 'formes', 'classe', 'ville'].forEach(function (cat) {
+    melanger(VOCAB.filter(function (v) { return v.cat === cat; })).slice(0, 3).forEach(function (v) { tours.push(v); });
+  });
+  tours = melanger(tours).slice(0, 10);
+  var tour = 0;
+  function poserTour() {
+    var cible = tours[tour];
+    var autres = melanger(VOCAB.filter(function (v) { return v.cat === cible.cat && v !== cible; })).slice(0, 3);
+    var opts = melanger([cible].concat(autres));
+    document.getElementById('ko-lect-mot').innerHTML = '<span>' + cible.mot + '</span>' + hp(cible.mot);
+    document.getElementById('ko-lect-prog').textContent = 'Mot ' + (tour + 1) + ' / ' + tours.length;
+    document.getElementById('ko-lect-options').innerHTML = opts.map(function (v, i) {
+      return '<button type="button" data-bon="' + (v === cible ? 1 : 0) + '" aria-label="Image ' + (i + 1) + '">' + svg('0 0 100 100', v.img) + '</button>';
+    }).join('');
+  }
+  document.getElementById('ko-lect-options').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || this.dataset.attente) return;
+    if (b.dataset.bon === '1') {
+      b.classList.add('ok');
+      var zone = this;
+      zone.dataset.attente = '1';
+      setTimeout(function () {
+        delete zone.dataset.attente;
+        tour++;
+        if (tour < tours.length) poserTour();
+        else {
+          document.getElementById('ko-lect-mot').textContent = 'Bravo !';
+          document.getElementById('ko-lect-prog').textContent = tours.length + ' / ' + tours.length;
+          zone.innerHTML = '';
+          indice(1, 1);
+        }
+      }, 650);
+    } else {
+      b.classList.remove('faux'); void b.offsetWidth; b.classList.add('faux');
+    }
+  });
+  poserTour();
+
+  /* ---------- Listes de questions à boutons (grammaire, conjugaison, date) ---------- */
+  function liste(id, items, quandFini) {
+    var ul = document.getElementById(id);
+    ul.innerHTML = items.map(function (it, i) {
+      var phrase = it.q.replace('___', '<span class="trou">…</span>');
+      return '<li data-i="' + i + '">' + (it.img ? svg('0 0 100 100', it.img) : '') + '<span class="phrase">' + phrase + '</span><span class="ko-choix">' +
+        it.choix.map(function (c) { return '<button type="button">' + c + '</button>'; }).join('') + '</span></li>';
+    }).join('');
+    ul.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.ko-choix button');
+      if (!b) return;
+      var li = b.closest('li');
+      if (li.classList.contains('ok')) return;
+      var it = items[Number(li.dataset.i)];
+      if (b.textContent === it.bon) {
+        b.classList.add('ok'); li.classList.add('ok');
+        var trou = li.querySelector('.trou');
+        if (trou) trou.textContent = it.bon;
+        dire(li.querySelector('.phrase').textContent);
+        if (ul.querySelectorAll('li.ok').length === items.length) quandFini();
+      } else {
+        b.classList.add('faux');
+      }
+    });
+  }
+
+  /* ---------- 2. Grammaire ---------- */
+  var gramFini = { art: false, acc: false };
+  function gramVerif() {
+    if (gramFini.art && gramFini.acc) {
+      var r = document.getElementById('ko-retour-2'); r.textContent = 'Bravo ! Tout est juste.'; r.className = 'ko-retour ok';
+      indice(2, 2);
+    }
+  }
+  liste('ko-art', [
+    { img: objet('crayon'), q: '___ crayon', choix: ['un', 'une'], bon: 'un' },
+    { img: objet('gomme'), q: '___ gomme', choix: ['un', 'une'], bon: 'une' },
+    { img: objet('regle'), q: '___ règle', choix: ['un', 'une'], bon: 'une' },
+    { img: objet('livre'), q: '___ livre', choix: ['un', 'une'], bon: 'un' },
+    { img: objet('trousse'), q: '___ trousse', choix: ['un', 'une'], bon: 'une' },
+    { img: objet('cahier'), q: '___ cahier', choix: ['un', 'une'], bon: 'un' },
+    { img: lieu('ecole'), q: '___ école', choix: ['un', 'une'], bon: 'une' },
+    { img: lieu('musee'), q: '___ musée', choix: ['un', 'une'], bon: 'un' }
+  ], function () { gramFini.art = true; gramVerif(); });
+  liste('ko-acc', [
+    { img: objet('gomme', C.vert), q: 'une gomme ___', choix: ['vert', 'verte'], bon: 'verte' },
+    { img: objet('crayon', C.bleu), q: 'un crayon ___', choix: ['bleu', 'bleue'], bon: 'bleu' },
+    { img: objet('trousse', C.noir), q: 'une trousse ___', choix: ['noir', 'noire'], bon: 'noire' },
+    { img: objet('regle', C.violet), q: 'une règle ___', choix: ['violet', 'violette'], bon: 'violette' },
+    { img: objet('livre', C.vert), q: 'un livre ___', choix: ['vert', 'verte'], bon: 'vert' },
+    { img: forme('etoile', C.violet), q: 'une étoile ___', choix: ['violet', 'violette'], bon: 'violette' }
+  ], function () { gramFini.acc = true; gramVerif(); });
+
+  /* ---------- 3. Conjugaison ---------- */
+  var ETRE = [['je', 'suis'], ['tu', 'es'], ['il, elle', 'est'], ['nous', 'sommes'], ['vous', 'êtes'], ['ils, elles', 'sont']];
+  var AVOIR = [['j’', 'ai'], ['tu', 'as'], ['il, elle', 'a'], ['nous', 'avons'], ['vous', 'avez'], ['ils, elles', 'ont']];
+  function tableau(titre, lignes) {
+    return '<div class="ko-tableau"><strong>' + titre + '</strong>' + lignes.map(function (l) {
+      var t = l[0] + (l[0].slice(-1) === '’' ? '' : ' ') + l[1];
+      return '<div><span>' + l[0] + ' <b>' + l[1] + '</b></span>' + hp(t) + '</div>';
+    }).join('') + '</div>';
+  }
+  document.getElementById('ko-conj-tableaux').innerHTML = tableau('être', ETRE) + tableau('avoir', AVOIR);
+  liste('ko-conj', [
+    { q: 'Je ___ astronaute.', choix: ['suis', 'es', 'ai'], bon: 'suis' },
+    { q: 'Tu ___ sur Kolora.', choix: ['as', 'es', 'est'], bon: 'es' },
+    { q: 'Zeb ___ bleu.', choix: ['a', 'est', 'es'], bon: 'est' },
+    { q: 'Nous ___ une carte de la ville.', choix: ['sommes', 'avons', 'ont'], bon: 'avons' },
+    { q: 'Vous ___ détectives.', choix: ['êtes', 'avez', 'est'], bon: 'êtes' },
+    { q: 'Mora et Zeb ___ trois yeux.', choix: ['sont', 'ont', 'a'], bon: 'ont' },
+    { q: 'J’___ une gomme rose.', choix: ['ai', 'as', 'suis'], bon: 'ai' },
+    { q: 'Lila ___ au musée avec ses amis.', choix: ['a', 'est', 'sont'], bon: 'est' }
+  ], function () {
+    var r = document.getElementById('ko-retour-3'); r.textContent = 'Super ! Tu connais être et avoir.'; r.className = 'ko-retour ok';
+    indice(3, 3);
+  });
+
+  /* ---------- 4. Date ---------- */
+  var JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  document.getElementById('ko-jours').innerHTML = JOURS.map(function (j) { return '<button type="button" data-dire="' + j + '">' + j + '</button>'; }).join('');
+  document.getElementById('ko-mois').innerHTML = MOIS.map(function (m) { return '<button type="button" data-dire="' + m + '">' + m + '</button>'; }).join('');
+  document.getElementById('ko-date-btn').addEventListener('click', function () {
+    var d = new Date();
+    var jourFr = JOURS[(d.getDay() + 6) % 7];
+    var n = d.getDate() === 1 ? '1er' : String(d.getDate());
+    var t = 'Nous sommes le ' + jourFr + ' ' + n + ' ' + MOIS[d.getMonth()] + '.';
+    document.getElementById('ko-date-auj').textContent = t;
+    dire(t.replace('1er', 'premier'));
+  });
+  liste('ko-date', [
+    { q: 'Après lundi, c’est ___.', choix: ['dimanche', 'mardi', 'jeudi'], bon: 'mardi' },
+    { q: 'Avant dimanche, c’est ___.', choix: ['samedi', 'lundi', 'vendredi'], bon: 'samedi' },
+    { q: 'Après mars, c’est ___.', choix: ['février', 'mai', 'avril'], bon: 'avril' },
+    { q: 'Le vol, c’est le ___.', choix: ['lundi 12 mars', 'mardi 13 mars', 'vendredi 16 mars'], bon: 'lundi 12 mars' },
+    { q: 'Le lundi 12 mars à 20 h, Tuki est ___.', choix: ['au parc', 'dans le train pour Lunaria', 'au café'], bon: 'dans le train pour Lunaria' }
+  ], function () {
+    var r = document.getElementById('ko-retour-4'); r.textContent = 'Bravo ! Tuki n’est pas sur Kolora le 12 mars.'; r.className = 'ko-retour ok';
+    indice(4, 4);
+  });
+
+  /* ---------- 5. La ville ---------- */
+  function ville() {
+    var s = '';
+    s += '<rect width="1000" height="440" fill="#e7dcff"/>';
+    [[60, 200], [250, 60], [330, 150], [640, 40], [720, 130], [780, 60], [980, 170], [440, 120]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="#ffffff"/>'; });
+    s += '<circle cx="110" cy="90" r="46" fill="' + C.jaune + '"' + ST + '/>';
+    s += '<ellipse cx="530" cy="76" rx="52" ry="11" fill="none" stroke="' + C.violet + '" stroke-width="4"/><circle cx="530" cy="72" r="26" fill="' + C.rose + '"' + ST + '/><path d="M478 76 A52 11 0 0 0 582 76" fill="none" stroke="' + C.violet + '" stroke-width="4"/>';
+    s += '<polygon points="' + etoilePts(900, 84, 38, 16) + '" fill="' + C.violet + '"' + ST + ' stroke-linejoin="round"/>';
+    s += '<rect y="440" width="1000" height="120" fill="#bff0d4"/>';
+    s += '<rect y="492" width="1000" height="48" fill="#9c97b8"/><path d="M0 516 H1000" stroke="#ffffff" stroke-width="4" stroke-dasharray="26 18"/>';
+    /* école */
+    s += '<path d="M140 258 V200" stroke="' + K + '" stroke-width="4"/><polygon points="140,200 182,211 140,222" fill="' + C.bleu + '"' + ST + '/>';
+    s += '<rect x="30" y="270" width="220" height="170" fill="' + C.orange + '"' + ST + '/><rect x="20" y="256" width="240" height="18" fill="#c8541c"' + ST + '/>';
+    s += '<rect x="85" y="284" width="110" height="28" rx="4" fill="#ffffff"' + ST + '/><text x="140" y="305" font-family="Andika, sans-serif" font-size="19" font-weight="700" fill="' + K + '" text-anchor="middle">ÉCOLE</text>';
+    s += '<circle cx="140" cy="345" r="22" fill="#ffffff"' + ST + '/><path d="M140 345 V327 M140 345 L130.5 350.5" stroke="' + K + '" stroke-width="3.5" stroke-linecap="round"/>';
+    s += '<rect x="46" y="360" width="40" height="36" fill="#cfe6ff"' + ST + '/><rect x="194" y="360" width="40" height="36" fill="#cfe6ff"' + ST + '/><rect x="118" y="380" width="44" height="60" fill="#7a3e14"' + ST + '/>';
+    /* musée */
+    s += '<rect x="300" y="260" width="170" height="168" fill="#f6f1e7"' + ST + '/>';
+    [318, 358, 398, 438].forEach(function (x) { s += '<rect x="' + x + '" y="282" width="16" height="140" fill="#ffffff" stroke="' + K + '" stroke-width="2"/>'; });
+    s += '<rect x="290" y="424" width="190" height="16" fill="#ddd3c2"' + ST + '/>';
+    s += '<polygon points="288,262 385,192 482,262" fill="' + C.rouge + '"' + ST + ' stroke-linejoin="round"/><text x="385" y="250" font-family="Andika, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">MUSÉE</text>';
+    /* parc */
+    s += '<rect x="520" y="376" width="13" height="64" fill="#8a5a2b"/><circle cx="526" cy="358" r="38" fill="' + C.vert + '"' + ST + '/>';
+    s += '<rect x="610" y="392" width="11" height="48" fill="#8a5a2b"/><circle cx="615" cy="376" r="28" fill="#1f8f55"' + ST + '/>';
+    s += '<rect x="552" y="418" width="52" height="7" fill="#8a5a2b"/><path d="M557 425 v15 M599 425 v15" stroke="#8a5a2b" stroke-width="5"/>';
+    s += '<g transform="translate(508 432) scale(.78 .62)">' + objet('regle', C.jaune) + '</g>';
+    /* café */
+    s += '<rect x="660" y="300" width="140" height="140" fill="' + C.bleu + '"' + ST + '/>';
+    for (var i = 0; i < 8; i++) s += '<rect x="' + (652 + i * 19.5) + '" y="288" width="19.5" height="26" fill="' + (i % 2 ? '#ffffff' : C.rouge) + '"/>';
+    s += '<rect x="652" y="288" width="156" height="26" fill="none"' + ST + '/>';
+    s += '<text x="730" y="342" font-family="Andika, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">CAFÉ</text>';
+    s += '<rect x="672" y="356" width="52" height="40" fill="#cfe6ff"' + ST + '/><rect x="746" y="372" width="38" height="68" fill="#1f4f9a"' + ST + '/>';
+    s += '<rect x="688" y="458" width="66" height="7" fill="#7a3e14"/><rect x="718" y="465" width="6" height="22" fill="#7a3e14"/>';
+    s += '<g transform="translate(700 432) scale(.42)">' + objet('ciseaux', C.rouge) + '</g>';
+    /* gare */
+    s += '<polygon points="814,252 905,214 996,252" fill="#6b4fb0"' + ST + ' stroke-linejoin="round"/><rect x="820" y="252" width="170" height="188" fill="' + C.violet + '"' + ST + '/>';
+    s += '<text x="905" y="286" font-family="Andika, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">GARE</text>';
+    s += '<circle cx="905" cy="326" r="20" fill="#ffffff"' + ST + '/><path d="M905 326 V312 M905 326 L896.3 331" stroke="' + K + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M872 440 V392 a33 33 0 0 1 66 0 V440" fill="#3a2b6b"' + ST + '/>';
+    s += '<rect x="836" y="476" width="146" height="40" rx="10" fill="' + C.vert + '"' + ST + '/><rect x="850" y="484" width="26" height="16" rx="3" fill="#ffffff"/><rect x="886" y="484" width="26" height="16" rx="3" fill="#ffffff"/><rect x="922" y="484" width="26" height="16" rx="3" fill="#ffffff"/><circle cx="860" cy="520" r="8" fill="' + K + '"/><circle cx="958" cy="520" r="8" fill="' + K + '"/>';
+    /* Pixa devant l'école */
+    s += '<g transform="translate(196 356) scale(.44)">' + alien(SUSPECTS[1]) + '</g>';
+    return s;
+  }
+  document.getElementById('ko-hero-ville').innerHTML = ville();
+  var ZONES = [
+    { id: 'soleil', label: 'le cercle jaune', x: 110, y: 90, r: 58 },
+    { id: 'toit', label: 'le triangle rouge', x: 385, y: 232, r: 48 },
+    { id: 'etoile', label: 'l’étoile violette', x: 900, y: 84, r: 46 },
+    { id: 'gare', label: 'la gare', x: 905, y: 340, r: 80 },
+    { id: 'cafe', label: 'le café', x: 730, y: 352, r: 58 },
+    { id: 'regle', label: 'la règle', x: 546, y: 448, r: 40 },
+    { id: 'ciseaux', label: 'les ciseaux', x: 721, y: 453, r: 28 },
+    { id: 'pixa', label: 'Pixa', x: 231, y: 400, r: 40 }
+  ];
+  var ordre = melanger(ZONES.slice(0, 7)).concat([ZONES[7]]);
+  var vj = document.getElementById('ko-ville-jeu');
+  vj.innerHTML = ville() + ZONES.map(function (z) {
+    return '<g class="ko-zone" data-id="' + z.id + '" tabindex="0" role="button" aria-label="' + z.label + '"><circle cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/></g>';
+  }).join('');
+  var vIdx = 0;
+  var aTrouver = document.getElementById('ko-a-trouver');
+  aTrouver.innerHTML = ordre.map(function (z) { return '<li data-id="' + z.id + '">' + z.label + '</li>'; }).join('');
+  function villeCible() {
+    aTrouver.querySelectorAll('li').forEach(function (li, i) { li.classList.toggle('actuel', i === vIdx); });
+    if (vIdx >= ordre.length) return;
+    var t = 'Trouve ' + ordre[vIdx].label + '.';
+    document.getElementById('ko-ville-cible').innerHTML = '<span>' + t + '</span>' + hp(t);
+    document.getElementById('ko-ville-prog').textContent = (vIdx + 1) + ' / ' + ordre.length;
+  }
+  function villeClic(g) {
+    if (vIdx >= ordre.length) return;
+    var r = document.getElementById('ko-retour-5');
+    var z = ZONES.filter(function (x) { return x.id === g.dataset.id; })[0];
+    if (z.id === ordre[vIdx].id) {
+      g.classList.add('trouve');
+      aTrouver.children[vIdx].classList.add('fait');
+      vIdx++;
+      if (z.id === 'pixa') {
+        r.textContent = 'Regarde l’horloge de l’école : il est 8 heures, donc 20 h. Pixa est devant l’école !'; r.className = 'ko-retour ok';
+        document.getElementById('ko-ville-cible').textContent = 'Bravo, tu as tout trouvé !';
+        indice(5, 5);
+      } else {
+        r.textContent = 'Oui ! C’est ' + z.label + '.'; r.className = 'ko-retour ok';
+        dire('Oui ! C’est ' + z.label + '.');
+      }
+      villeCible();
+    } else if (!g.classList.contains('trouve')) {
+      r.textContent = 'Non, ça, c’est ' + z.label + '. Cherche encore !'; r.className = 'ko-retour faux';
+      dire('Non, ça, c’est ' + z.label);
+    }
+  }
+  vj.addEventListener('click', function (ev) { var g = ev.target.closest('.ko-zone'); if (g) villeClic(g); });
+  vj.addEventListener('keydown', function (ev) {
+    var g = ev.target.closest('.ko-zone');
+    if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); villeClic(g); }
+  });
+  villeCible();
+
+  /* ---------- 6. Yeux bandés ---------- */
+  var POS = [
+    ['en haut', [50, 22]], ['en bas', [50, 78]], ['à gauche', [22, 50]], ['à droite', [78, 50]],
+    ['au milieu', [50, 50]], ['dans', null], ['sur', null], ['à côté de', null]
+  ];
+  document.getElementById('ko-positions').innerHTML = POS.map(function (p) {
+    var g;
+    if (p[1]) g = '<rect x="8" y="8" width="84" height="84" rx="6" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><circle cx="' + p[1][0] + '" cy="' + p[1][1] + '" r="11" fill="' + C.rouge + '"/>';
+    else if (p[0] === 'dans') g = '<rect x="14" y="14" width="72" height="72" rx="6" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><circle cx="50" cy="50" r="13" fill="' + C.rouge + '"/>';
+    else if (p[0] === 'sur') g = '<rect x="14" y="52" width="72" height="38" rx="6" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><circle cx="50" cy="36" r="13" fill="' + C.rouge + '"/>';
+    else g = '<rect x="8" y="30" width="46" height="46" rx="6" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><circle cx="76" cy="53" r="13" fill="' + C.rouge + '"/>';
+    return '<button type="button" class="ko-position" data-dire="' + p[0] + '">' + svg('0 0 100 100', g) + p[0] + '</button>';
+  }).join('');
+  var DESSINS = [
+    {
+      etapes: [
+        'Dessine un grand rectangle au milieu de la feuille.',
+        'Dessine un triangle sur le rectangle, en haut.',
+        'Dessine un petit triangle en bas, à gauche du rectangle.',
+        'Dessine un petit triangle en bas, à droite du rectangle.',
+        'Dessine un cercle dans le rectangle.',
+        'Dessine trois étoiles à côté de la fusée.',
+        'Enlève le bandeau ! Colorie le triangle en rouge, le cercle en bleu et les étoiles en jaune.'
+      ],
+      modele: '<polygon points="70,150 50,182 80,182" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><polygon points="130,150 150,182 120,182" fill="#ffffff" stroke="' + K + '" stroke-width="4"/>' +
+        '<rect x="70" y="70" width="60" height="112" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><polygon points="70,70 100,22 130,70" fill="' + C.rouge + '" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/>' +
+        '<polygon points="70,150 50,182 70,182" fill="' + C.rouge + '" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/><polygon points="130,150 150,182 130,182" fill="' + C.rouge + '" stroke="' + K + '" stroke-width="4" stroke-linejoin="round"/>' +
+        '<circle cx="100" cy="108" r="16" fill="' + C.bleu + '" stroke="' + K + '" stroke-width="4"/>' +
+        '<polygon points="' + etoilePts(166, 50, 14, 6) + '" fill="' + C.jaune + '" stroke="' + K + '" stroke-width="3"/><polygon points="' + etoilePts(170, 104, 11, 5) + '" fill="' + C.jaune + '" stroke="' + K + '" stroke-width="3"/><polygon points="' + etoilePts(30, 80, 12, 5) + '" fill="' + C.jaune + '" stroke="' + K + '" stroke-width="3"/>'
+    },
+    {
+      etapes: [
+        'Dessine un grand carré au milieu de la feuille.',
+        'Dessine un petit carré sur le grand carré.',
+        'Dessine deux cercles dans le petit carré.',
+        'Dessine un rectangle à gauche du grand carré et un rectangle à droite.',
+        'Dessine une étoile dans le grand carré.',
+        'Dessine deux petits rectangles en bas du grand carré.',
+        'Enlève le bandeau ! Colorie le grand carré en vert, les cercles en jaune et l’étoile en orange.'
+      ],
+      modele: '<rect x="68" y="20" width="64" height="50" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><circle cx="86" cy="45" r="9" fill="' + C.jaune + '" stroke="' + K + '" stroke-width="3"/><circle cx="114" cy="45" r="9" fill="' + C.jaune + '" stroke="' + K + '" stroke-width="3"/>' +
+        '<rect x="22" y="80" width="26" height="60" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><rect x="152" y="80" width="26" height="60" fill="#ffffff" stroke="' + K + '" stroke-width="4"/>' +
+        '<rect x="50" y="70" width="100" height="100" fill="' + C.vert + '" stroke="' + K + '" stroke-width="4"/><polygon points="' + etoilePts(100, 122, 26, 11) + '" fill="' + C.orange + '" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>' +
+        '<rect x="66" y="170" width="20" height="24" fill="#ffffff" stroke="' + K + '" stroke-width="4"/><rect x="114" y="170" width="20" height="24" fill="#ffffff" stroke="' + K + '" stroke-width="4"/>'
+    }
+  ];
+  var dIdx = 0, eIdx = 0, modeleVu = false, dessinsVus = { 0: false, 1: false };
+  function majEtape() {
+    var d = DESSINS[dIdx];
+    document.getElementById('ko-etape-n').textContent = 'Dessin ' + (dIdx + 1) + ' · consigne ' + (eIdx + 1) + ' / ' + d.etapes.length;
+    document.getElementById('ko-etape-t').textContent = d.etapes[eIdx];
+    document.getElementById('ko-etape-hp').setAttribute('data-dire', d.etapes[eIdx]);
+    document.getElementById('ko-etape-prec').disabled = eIdx === 0;
+    document.getElementById('ko-etape-suiv').disabled = eIdx === d.etapes.length - 1;
+    if (eIdx === d.etapes.length - 1) dessinsVus[dIdx] = true;
+    document.getElementById('ko-modele').innerHTML = modeleVu ? d.modele : '<rect x="10" y="10" width="180" height="180" rx="14" fill="#efe9ff"/><text x="100" y="118" font-size="64" text-anchor="middle" fill="#6a6590">?</text>';
+    document.getElementById('ko-modele-txt').textContent = modeleVu ? 'Compare avec ton dessin.' : 'Le modèle est caché.';
+    document.getElementById('ko-modele-btn').textContent = modeleVu ? 'Cacher le modèle' : 'Voir le modèle';
+  }
+  document.getElementById('ko-etape-hp').innerHTML = HP;
+  document.getElementById('ko-etape-prec').addEventListener('click', function () { if (eIdx > 0) { eIdx--; majEtape(); } });
+  document.getElementById('ko-etape-suiv').addEventListener('click', function () { if (eIdx < DESSINS[dIdx].etapes.length - 1) { eIdx++; majEtape(); } });
+  document.getElementById('ko-modele-btn').addEventListener('click', function () { modeleVu = !modeleVu; majEtape(); });
+  document.getElementById('ko-dessins').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    dIdx = Number(b.dataset.d); eIdx = 0; modeleVu = false; majEtape();
+  });
+  document.getElementById('ko-bandes-fini').addEventListener('click', function () {
+    var r = document.getElementById('ko-retour-6');
+    if (!dessinsVus[0] || !dessinsVus[1]) { r.textContent = 'Lis toutes les consignes des deux dessins, puis clique ici.'; r.className = 'ko-retour faux'; return; }
+    r.textContent = 'Bravo, pilotes ! Vous êtes de vrais astronautes.'; r.className = 'ko-retour ok';
+    finir(6);
+  });
+  majEtape();
+
+  /* ---------- 7. Devinettes ---------- */
+  var DEV = [
+    { q: 'Je suis rond. Je suis jaune. Je suis dans le ciel. Qui suis-je ?', opts: [lieu('soleil'), forme('etoile', C.violet), forme('carre', C.jaune)] },
+    { q: 'J’ai trois côtés. Qui suis-je ?', opts: [forme('triangle'), forme('carre'), forme('cercle')] },
+    { q: 'Je suis dans la trousse. Je coupe le papier. Qui suis-je ?', opts: [objet('ciseaux'), objet('gomme'), objet('livre')] },
+    { q: 'Je suis long. J’ai des chiffres. Qui suis-je ?', opts: [objet('regle'), objet('crayon'), objet('cahier')] },
+    { q: 'Dans ce bâtiment, il y a des trains. Qui suis-je ?', opts: [lieu('gare'), lieu('ecole'), lieu('cafe')] },
+    { q: 'Dans ce bâtiment, il y a des élèves et une professeure. Qui suis-je ?', opts: [lieu('ecole'), lieu('musee'), lieu('parc')] }
+  ];
+  var dvIdx = 0;
+  function poserDev() {
+    var d = DEV[dvIdx];
+    document.getElementById('ko-dev-q').innerHTML = '<span>' + d.q + '</span>' + hp(d.q);
+    document.getElementById('ko-dev-prog').textContent = (dvIdx + 1) + ' / ' + DEV.length;
+    var opts = melanger(d.opts.map(function (o, i) { return { img: o, bon: i === 0 }; }));
+    document.getElementById('ko-dev-options').innerHTML = opts.map(function (o, i) {
+      return '<button type="button" data-bon="' + (o.bon ? 1 : 0) + '" aria-label="Image ' + (i + 1) + '">' + svg('0 0 100 100', o.img) + '</button>';
+    }).join('');
+  }
+  document.getElementById('ko-dev-options').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || this.dataset.attente) return;
+    if (b.dataset.bon === '1') {
+      b.classList.add('ok');
+      var zone = this; zone.dataset.attente = '1';
+      setTimeout(function () {
+        delete zone.dataset.attente;
+        dvIdx++;
+        if (dvIdx < DEV.length) poserDev();
+        else {
+          document.getElementById('ko-dev-q').textContent = 'Bravo ! Tu as trouvé les 6 devinettes.';
+          document.getElementById('ko-dev-prog').textContent = '';
+          zone.innerHTML = '';
+          indice(6, 7);
+        }
+      }, 650);
+    } else {
+      b.classList.remove('faux'); void b.offsetWidth; b.classList.add('faux');
+    }
+  });
+  poserDev();
+
+  /* ---------- 8. Portrait-robot ---------- */
+  var TEMOIN = ['Le voleur est bleu.', 'Il a une tête carrée.', 'Il a trois yeux.', 'Il a deux antennes jaunes.', 'Il a une écharpe orange.', 'Il a un crayon rouge.'];
+  document.getElementById('ko-temoin').innerHTML = '<p><strong>Momo :</strong>' + hp(TEMOIN.join(' ')) + '</p>' + TEMOIN.map(function (t) { return '<p>' + hp(t) + t + '</p>'; }).join('');
+  var cv = document.getElementById('ko-canvas');
+  var ctx = cv.getContext('2d');
+  var couleur = C.bleu, epais = 6, dessine = false, dernier = null;
+  function tailleCanvas() {
+    var img = null;
+    if (cv.width) { try { img = ctx.getImageData(0, 0, cv.width, cv.height); } catch (e) {} }
+    var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (!r.width) return;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+    if (img) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.putImageData(img, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  }
+  var pal = document.getElementById('ko-palette');
+  pal.innerHTML = Object.keys(C).map(function (k) {
+    return '<button type="button" class="c" data-c="' + C[k] + '" style="background:' + C[k] + '" aria-label="' + k + '" aria-pressed="' + (k === 'bleu') + '"></button>';
+  }).join('') + '<button type="button" class="t" data-e="3" aria-pressed="false">fin</button><button type="button" class="t" data-e="6" aria-pressed="true">moyen</button><button type="button" class="t" data-e="14" aria-pressed="false">gros</button><button type="button" class="t" data-efface="1">Tout effacer</button>';
+  pal.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.c) { couleur = b.dataset.c; pal.querySelectorAll('.c').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); dire(b.getAttribute('aria-label')); }
+    else if (b.dataset.e) { epais = Number(b.dataset.e); pal.querySelectorAll('[data-e]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
+    else if (b.dataset.efface) { var r = cv.getBoundingClientRect(); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height); }
+  });
+  function pt(ev) { var r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }
+  cv.addEventListener('pointerdown', function (ev) { dessine = true; dernier = pt(ev); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} trait(dernier, dernier); });
+  cv.addEventListener('pointermove', function (ev) { if (!dessine) return; var p = pt(ev); trait(dernier, p); dernier = p; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { cv.addEventListener(n, function () { dessine = false; }); });
+  function trait(a, b) {
+    ctx.strokeStyle = couleur; ctx.lineWidth = epais; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0] + 0.01, b[1]); ctx.stroke();
+  }
+  tailleCanvas();
+  window.addEventListener('resize', tailleCanvas);
+  document.getElementById('ko-portrait-fini').addEventListener('click', function () { indice(7, 8); });
+
+  /* ---------- 9. Accusation ---------- */
+  var POURQUOI = {
+    glom: 'Glom est vert. Regarde l’indice 1 !',
+    pixa: 'Pixa est devant l’école à 20 h. Regarde l’indice 5 !',
+    tuki: 'Tuki est dans le train pour Lunaria. Regarde l’indice 4 !',
+    mora: 'Mora a des ciseaux et elle est jaune. Regarde l’indice 2 !',
+    lila: 'Lila est au musée avec ses amis. Regarde l’indice 3 !'
+  };
+  document.getElementById('ko-accuser').innerHTML = SUSPECTS.map(function (s) {
+    return '<button type="button" data-id="' + s.id + '">' + svg('0 0 160 200', alien(s)) + s.nom + '</button>';
+  }).join('');
+  document.getElementById('ko-accuser').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    var r = document.getElementById('ko-retour-9');
+    var n = Object.keys(trouves).length;
+    if (n < 5) { r.textContent = 'Attends ! Trouve d’abord plus d’indices (tu en as ' + n + ' sur 7).'; r.className = 'ko-retour faux'; return; }
+    if (b.dataset.id === 'zeb') {
+      r.textContent = 'Oui ! Zeb est bleu, il a une tête carrée, trois yeux et un crayon rouge.'; r.className = 'ko-retour ok';
+      document.getElementById('ko-fin').hidden = false;
+      finir(9);
+      R.classList.add('ko-gagne');
+      dire('Bravo ! Le voleur, c’est Zeb !');
+    } else {
+      r.textContent = 'Non ! ' + POURQUOI[b.dataset.id]; r.className = 'ko-retour faux';
+    }
+  });
+})();
+</script>
+```

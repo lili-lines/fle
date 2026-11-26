@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" font-family="Andika, Segoe UI, sans-serif">
+<rect width="1200" height="420" fill="#cfe9f7"/>
+<circle cx="1080" cy="80" r="44" fill="#ffd34d"/>
+<path d="M0 300 Q300 260 600 290 T1200 280 V420 H0 Z" fill="#8fcf6b"/>
+<g fill="#2f6b3a"><circle cx="960" cy="230" r="60"/><circle cx="1040" cy="210" r="70"/><circle cx="1130" cy="235" r="62"/></g>
+<ellipse cx="330" cy="355" rx="170" ry="38" fill="#5ab0e0"/>
+<text x="330" y="365" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">?</text>
+<g transform="translate(640 150) scale(2.1)" stroke="#2b2b3a" stroke-width="3" stroke-linejoin="round">
+<path d="M22 70 q-18 -4 -14 -24 q8 12 18 14z" fill="#8a8f98"/>
+<rect x="30" y="80" width="10" height="22" fill="#8a8f98"/><rect x="66" y="80" width="10" height="22" fill="#8a8f98"/>
+<ellipse cx="54" cy="74" rx="34" ry="20" fill="#8a8f98"/>
+<ellipse cx="35" cy="103" rx="9" ry="5" fill="#6c717a"/><ellipse cx="71" cy="103" rx="9" ry="5" fill="#6c717a"/>
+<path d="M76 36 L80 18 L90 34 Z M88 36 L96 20 L98 40 Z" fill="#8a8f98"/>
+<circle cx="84" cy="50" r="17" fill="#8a8f98"/>
+<path d="M78 42 L110 54 L106 64 L78 64 Z" fill="#8a8f98"/>
+<path d="M88 63 l3 6 l3 -6 M96 63 l3 6 l3 -6" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="109" cy="56" r="4" fill="#2b2b3a"/>
+<circle cx="86" cy="46" r="4" fill="#ffd34d" stroke-width="1.5"/>
+</g>
+<g transform="translate(140 60) scale(1.2)">
+<path d="M10 20 q8 -14 20 -6 q10 -12 22 0" fill="none" stroke="#2b2b3a" stroke-width="4" stroke-linecap="round"/>
+<text x="70" y="30" font-size="34" font-weight="700" fill="#2b2b3a">Où est le canard ?</text>
+</g>
+</svg>

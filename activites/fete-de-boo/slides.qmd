@@ -2,7 +2,7 @@
 title: "La fête de Boo"
 subtitle: "Une énigme dans la maison hantée, < 6 ans"
 description: "Une énigme d'Halloween pour les petits : 6 missions dans les pièces de la maison hantée pour trouver à quelle heure commence la fête de Boo."
-categories: [< 6 ans, énigme, halloween]
+categories: [< 6 ans, énigme, maison, halloween]
 order: 9
 title-slide-attributes:
   data-background-image: img/boo.svg

@@ -30,3 +30,4 @@ Dans une présentation, ajouter le filtre `../../assets/numeros-diapos.lua` dans
 ```
 
 `@musee` est remplacé automatiquement par le numéro de la diapo.
+

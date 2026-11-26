@@ -1,0 +1,326 @@
+---
+title: "Le village des sorcières - Les lumières de Brumeval"
+subtitle: "Une enquête au village des sorcières, CM1"
+description: "Des lumières vertes et une musique mystérieuse dans la forêt des Murmures : une enquête à moitié résolue, avec lecture, conjugaison, géométrie, recette, carte, logique, dessin, texte à trous et écriture."
+categories: [cm1, enquête, sorcières]
+order: 14
+title-slide-attributes:
+  data-background-image: img/titre.svg
+  data-background-size: auto 34%
+  data-background-position: 50% 7%
+format:
+  revealjs:
+    theme: [simple, ../../assets/fle.scss]
+    chalkboard: true
+    include-after-body: ../../assets/outil-texte.html
+    slide-number: true
+    width: 1280
+    height: 720
+---
+
+## L'affaire {.titre-bandeau background-image="img/village_nuit.svg" background-size="contain" background-color="#15183a"}
+
+::: {.absolute top=92 left=14 width=420 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.39em;"}
+Brumeval est un petit village de sorcières, caché au bord de la **forêt des Murmures**.
+
+Depuis trois nuits, à 23 heures, d'étranges **lumières vertes** dansent entre les arbres. Et chaque fois, une **petite musique** s'élève de la forêt…
+
+Les habitants n'osent plus sortir. La Grande Sorcière te confie l'enquête : **qui se promène dans la forêt la nuit ? Et d'où vient cette musique ?**
+:::
+
+## Le village de Brumeval {.titre-bandeau background-image="img/village_jour.svg" background-size="contain" background-color="#7d878f"}
+
+::: {.absolute top=92 left=14 width=390 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.4em;"}
+**Observe** le village de jour.
+
+1. Trouve la bibliothèque, l'observatoire et le pont de pierre.
+2. Explique le chemin de la place du Chaudron jusqu'au pont de pierre : *à gauche, à droite, tout droit, après, devant…*
+3. Quel lieu est en haut de la colline ?
+:::
+
+## Les suspects
+
+![](img/suspects.svg){fig-align="center"}
+
+**Présente** chaque suspect : son métier, ce qu'il porte, ce qu'il fait peut-être la nuit. \
+Qui te paraît le plus **mystérieux** ? Pourquoi ?
+
+## Le carnet d'enquête {.smaller}
+
+::: {style="font-size: 0.85em;"}
+Recopie le carnet. À chaque indice, **complète** et **barre** les suspects innocents.
+
+| Suspect | Où était-il la nuit ? | Indice | Innocent ? |
+|---|---|---|---|
+| Hortense Sauge | | | |
+| Agathe Corbeau | | | |
+| Octave Lunette | | | |
+| Barnabé Brindille | | | |
+| Mila | | | |
+| Gaspard | | | |
+| Lou | | | |
+:::
+
+## Indice 1 : le journal de Mila {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+::: {style="font-size: 0.78em;"}
+**Conjugue** les verbes [en rouge]{style="color: #c0392b; font-weight: 700;"} au **passé composé** et les verbes [en bleu]{style="color: #1f618d; font-weight: 700;"} à l'**imparfait**.
+:::
+
+::: {style="font-family: Georgia, serif; background: #fbf3e4; border-left: 6px solid #FFAC00; padding: 0.25em 0.9em; font-size: 0.72em; line-height: 1.55;"}
+*Lundi soir*
+
+Cher journal,
+
+Ce soir, impossible de dormir. À 23 heures, j'[(regarder)]{style="color: #c0392b; font-weight: 700;"} ______ par la fenêtre de ma chambre, tout en haut de la bibliothèque.
+
+Soudain, une lumière verte [(sortir)]{style="color: #c0392b; font-weight: 700;"} ______ de la rue Tortillée. Elle [(traverser)]{style="color: #c0392b; font-weight: 700;"} ______ le pont de pierre, puis elle [(entrer)]{style="color: #c0392b; font-weight: 700;"} ______ dans la forêt. La personne qui la portait [(marcher)]{style="color: #1f618d; font-weight: 700;"} ______ lentement, en s'appuyant sur un bâton. Elle [(avoir)]{style="color: #1f618d; font-weight: 700;"} ______ un grand châle sur les épaules.
+
+Au même moment, j'[(entendre)]{style="color: #1f618d; font-weight: 700;"} ______ les coups de marteau de Barnabé dans son atelier : toc, toc, toc.
+
+Et puis, une musique douce, comme une flûte… Mais elle ne [(venir)]{style="color: #1f618d; font-weight: 700;"} ______ pas de la lumière verte : elle venait des rochers. Bizarre…
+
+*Mila*
+:::
+:::
+::: {.column width="40%"}
+::: {style="font-size: 0.8em;"}
+1. Où était Mila ? Peut-elle être la personne à la lumière ?
+2. Comment marchait cette personne ? Que portait-elle ?
+3. Pourquoi Barnabé est-il innocent ?
+
+**Barre** deux suspects dans ton carnet.
+:::
+
+::: {.callout-tip}
+## Rappel
+
+**Imparfait** : le décor, ce qui dure. \
+-ais, -ais, -ait, -ions, -iez, -aient
+
+**Passé composé** : une action terminée. \
+*avoir* ou *être* + participe passé. \
+Avec *être*, le participe s'accorde avec le sujet : *elle est sorti**e***.
+:::
+:::
+::::
+
+## Indice 2 : le tableau de l'école {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+![](img/formes.svg)
+:::
+::: {.column width="42%"}
+::: {style="font-size: 0.85em;"}
+Mardi matin, ces formes étaient dessinées à la craie sur le tableau de l'école…
+
+1. **Trouve** la forme qui manque dans chaque ligne.
+2. **Remplace**-la par sa lettre (code secret).
+3. Quel mot trouves-tu ? Qui en cherche ?
+:::
+
+::: {.callout-tip}
+## Rappel
+
+- **Polygone** : 3 côtés **triangle**, 4 côtés **quadrilatère**, 5 **pentagone**, 6 **hexagone**.
+- **Carré** : 4 côtés égaux et 4 angles droits.
+- **Rectangle** : 4 angles droits.
+- **Losange** : 4 côtés égaux.
+- **Cercle** : ni côté, ni sommet.
+:::
+:::
+::::
+
+## Indice 3 : le chaudron de la clairière {.titre-petit .titre-bandeau background-image="img/chaudron.svg" background-size="contain" background-color="#0d1030"}
+
+::: {.absolute top=84 left=14 width=500 style="background: rgba(255,255,255,.82); color: #1c1c2e; border-radius: 12px; padding: 0.1em 0.6em; font-size: 0.37em; font-style: italic;"}
+Mercredi matin, des enfants découvrent une clairière cachée près des grands chênes. Sous le chaudron, les braises sont encore chaudes… et une page de grimoire est posée à côté.
+:::
+
+::: {.absolute top=192 left=14 width=520 .recette style="background: #fbf3e4; color: #1c1c2e; border: 3px solid #8e44ad; border-radius: 16px; padding: 0.1em 0.7em 0.2em; font-size: 0.4em; font-family: Georgia, serif; line-height: 1.45;"}
+[Potion de l'Ombre retrouvée]{style="color: #6c3483; font-weight: 700; font-size: 1.25em;"} ![](img/symboles/ombre.svg){.sym} \
+*pour rattraper une ombre qui s'est enfuie*
+
+[Ingrédients]{style="color: #b9770e; font-weight: 700;"}
+
+- [5]{style="color: #1e8449; font-weight: 700;"} ![](img/symboles/champi.svg){.sym} cueillis à ![](img/symboles/pied.svg){.sym}, une nuit de ![](img/symboles/lune.svg){.sym}, à la lumière ![](img/symboles/vert.svg){.sym} seulement
+- [3]{style="color: #5f7d55; font-weight: 700;"} ![](img/symboles/sauge.svg){.sym} · [1]{style="color: #b9770e; font-weight: 700;"} ![](img/symboles/cuillere.svg){.sym} de ![](img/symboles/miel.svg){.sym} · [1]{style="color: #2471a3; font-weight: 700;"} ![](img/symboles/bol.svg){.sym} d'![](img/symboles/eau.svg){.sym} du ![](img/symboles/puits.svg){.sym}
+
+[Préparation]{style="color: #1e8449; font-weight: 700;"}
+
+1. Fais chauffer l'![](img/symboles/eau.svg){.sym} dans le ![](img/symboles/chaudron.svg){.sym}.
+2. Ajoute le ![](img/symboles/miel.svg){.sym} et remue [7]{style="color: #b9770e; font-weight: 700;"} fois.
+3. Mets les ![](img/symboles/sauge.svg){.sym}, puis les ![](img/symboles/champi.svg){.sym}, un par un.
+4. Laisse frémir jusqu'à ce que la potion devienne ![](img/symboles/vert.svg){.sym}.
+5. Verse [3]{style="color: #1e8449; font-weight: 700;"} ![](img/symboles/goutte.svg){.sym} sur les pieds de celui qui a perdu son ![](img/symboles/ombre.svg){.sym}.
+:::
+
+::: {.absolute top=84 right=14 width=380 style="background: rgba(255,255,255,.82); color: #1c1c2e; border-radius: 12px; padding: 0.15em 0.6em; font-size: 0.4em;"}
+1. À quoi sert cette potion ?
+2. Pourquoi Gaspard et Lou ne peuvent-ils pas avoir cueilli les champignons-lune ?
+3. **Récris** la préparation avec des mots à la place des symboles. À quel mode sont les verbes ?
+
+**Barre** deux suspects.
+:::
+
+## Indice 3 : la carte des champignons-lune {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/carte_foret.svg){height="560"}
+:::
+::: {.column width="44%"}
+::: {style="font-size: 0.86em;"}
+Cette carte de la forêt était glissée dans le grimoire, à côté de la recette. Où poussent les champignons-lune ?
+
+1. **Écris** les cases des 5 champignons-lune.
+2. Près de quel lieu poussent-ils ?
+3. On a trouvé des traces de pas dans les cases **E3**, **C4** et **D4**, avec un petit trou rond à côté de chaque pas. **Dessine**-les sur la carte, en partant du pont. Où mènent-elles ? Qu'est-ce qui fait les petits trous ?
+:::
+
+::: {.callout-tip}
+## Rappel
+
+Pour nommer une case, on donne d'abord la **lettre** de la colonne, puis le **chiffre** de la ligne. \
+Le pont est dans la case **B5**.
+:::
+:::
+::::
+
+## Indice 4 : qui était où mardi soir ? {.smaller}
+
+:::: {.columns}
+::: {.column width="44%"}
+**Lis** les indices et **complète** la grille avec ✔ et ✘.
+
+1. Octave regardait les étoiles avec sa longue-vue, en haut de la colline.
+2. Mila lisait des grimoires, entourée de livres.
+3. Barnabé a peur de la forêt la nuit. Et il ne vend pas de potions.
+4. Plume, le corbeau d'Agathe, ne quitte jamais sa maîtresse. Mardi soir, il dormait au milieu des fioles de potions.
+5. Une seule personne était dans la forêt.
+
+**Qui était dans la forêt mardi soir ?**
+:::
+::: {.column width="56%"}
+::: {.grille style="font-size: 0.66em;"}
+| | observatoire | bibliothèque | atelier | boutique | forêt |
+|---|:-:|:-:|:-:|:-:|:-:|
+| **Hortense** | | | | | |
+| **Agathe** | | | | | |
+| **Octave** | | | | | |
+| **Barnabé** | | | | | |
+| **Mila** | | | | | |
+:::
+:::
+::::
+
+## Indice 5 : l'objet trouvé près du pont {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+Mercredi matin, Barnabé a trouvé un objet au bord du pont de pierre. **Lis** la description et **dessine** l'objet.
+
+::: {style="background: #fbf3e4; border-left: 6px solid #FFAC00; padding: 0.3em 0.9em; font-size: 0.8em; line-height: 1.45;"}
+C'est une lanterne carrée, à peu près aussi haute qu'une bouteille. En haut, il y a un petit toit pointu. Au-dessus de la pointe du toit, on voit une petite lune en croissant, puis un anneau pour tenir la lanterne. Autour de l'anneau, un ruban violet est noué en forme de nœud.
+
+Les côtés sont en verre vert. On en voit deux, séparés par de fines barres noires. À l'intérieur, il y a une bougie à moitié fondue.
+
+Sur le verre de gauche, quelqu'un a gravé une feuille allongée, avec une nervure au milieu : une feuille de sauge.
+
+En bas, la lanterne repose sur un socle noir avec quatre petits pieds.
+:::
+:::
+::: {.column width="45%"}
+![](img/cadre.svg)
+:::
+::::
+
+## Indice 5 : compare ton dessin {.smaller}
+
+:::: {.columns}
+::: {.column width="38%"}
+![](img/lanterne.svg){height="500"}
+:::
+::: {.column width="62%"}
+1. **Compare** ton dessin avec le modèle. Qu'as-tu oublié ?
+2. Quelle plante est gravée sur le verre ? Quel suspect porte le **nom** de cette plante ?
+3. Le ruban est violet. Regarde les cartes : quel suspect porte du violet ?
+4. Pourquoi la lumière dans la forêt était-elle **verte** ?
+
+**Qui** se promenait dans la forêt avec cette lanterne ? **Justifie** avec tous les indices de ton carnet.
+:::
+::::
+
+## La lettre d'Hortense {.smaller}
+
+::: {style="background: #eee9f7; border-radius: 10px; padding: 0.2em 0.8em; font-size: 0.82em; text-align: center; margin-bottom: 0.4em;"}
+cueillir · champignons · pleine · potion · ombre · lanterne · verte · malade · lit · flûte
+:::
+
+::: {style="font-family: Georgia, serif; background: #fbf3e4; border-left: 6px solid #8e44ad; padding: 0.3em 1em; font-size: 0.8em; line-height: 1.65;"}
+Chère Grande Sorcière,
+
+C'est moi, Hortense, qui me promène dans la forêt la nuit. Je vais ________ des ________-lune. Ils ne brillent que les nuits de ________ lune, au pied des grands chênes. Avec eux, je prépare une ________ pour le petit frère de Mila : son ________ s'est enfuie dans la forêt il y a une semaine ! Ma ________ a un verre vert : voilà pourquoi la lumière est ________. Je l'ai perdue mardi soir, près du pont.
+
+Mais il y a une chose que je ne comprends pas. Mercredi soir, j'étais ________, au fond de mon ________. Agathe m'a apporté une tisane. Je ne suis pas sortie de chez moi… Et pourtant, des lumières dansaient dans la forêt. Et cette musique ? Je ne sais même pas jouer de la ________ !
+
+*Hortense Sauge*
+:::
+
+## Un mystère à moitié résolu {.smaller}
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.callout-tip}
+## Ce que l'on sait
+
+- Lundi et mardi, la lumière verte, c'était la **lanterne d'Hortense**.
+- Elle cueillait des **champignons-lune** pour la potion qui rendra son ombre au petit frère de Mila.
+:::
+:::
+::: {.column width="52%"}
+::: {.callout-important}
+## Ce qui reste mystérieux
+
+- Mercredi, Hortense était malade et sa lanterne était perdue. **Qui portait les lumières ?**
+- **Qui joue de la flûte** près des rochers ?
+- **Qui a dessiné** les formes à la craie sur le tableau de l'école ?
+- Où se cache l'**ombre** du petit frère de Mila ?
+:::
+:::
+::::
+
+**Choisis** une question. **Fais** une hypothèse et **donne** un indice pour la défendre.
+
+## Écriture créative {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+Mercredi soir, Mila prend la lanterne d'Hortense et part vers les rochers, là d'où vient la musique…
+
+**Raconte** ce qu'elle découvre (10 à 15 lignes).
+
+Tu peux commencer ainsi : \
+*La forêt était silencieuse. Mila avançait à petits pas quand, soudain…*
+:::
+::: {.column width="42%"}
+::: {.callout-tip}
+## Pour réussir
+
+☐ j'utilise l'imparfait pour décrire\
+☐ je décris la forêt avec au moins 3 adjectifs\
+☐ je varie les sujets (noms, pronoms)\
+☐ j'écris un petit dialogue avec des guillemets\
+☐ je garde un peu de mystère à la fin !
+:::
+:::
+::::
+
+# À suivre…
+
+![](img/foret_mystere.svg){fig-align="center"}
+
+Les lumières d'Hortense sont expliquées… Mais qui joue de la flûte dans la forêt des Murmures ? 🎶

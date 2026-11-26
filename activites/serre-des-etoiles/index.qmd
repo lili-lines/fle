@@ -1,0 +1,906 @@
+---
+title: "Le mystère de la serre qui brille, enquête CE2"
+description: "Une enquête d'1 heure sur les animaux et les plantes de l'espace : lecture, analyse d'images, cherche et trouve, adjectifs, présent des verbes en -ir, sens propre et sens figuré, jeu de logique, dessin et écriture créative guidée."
+categories: [ce2, enquête, espace, sciences]
+image: img/couverture.svg
+order: 23
+html-table-processing: none
+resources:
+  - img/*
+---
+
+```{=html}
+<style>
+/* Mise en page : une colonne ; chaque mission réussie allume une lanterne et ajoute un indice au carnet de botaniste */
+.ep {
+  --encre: #22243a;
+  --doux: #626683;
+  --nuit: #1b1f4b;
+  --nuit-2: #2c3270;
+  --violet: #7b4fd0;
+  --violet-pale: #efe8fb;
+  --bleu: #2f8fe0;
+  --bleu-pale: #e3f1fc;
+  --turquoise: #18a999;
+  --turq-pale: #dff5f2;
+  --jaune: #ffcf3f;
+  --rose: #f06aa8;
+  --orange: #f08a3c;
+  --carte: #ffffff;
+  --fond: #f6f5fc;
+  --trait: #dcdcef;
+  --ok: #2e8b57;
+  --ok-pale: #e3f4ea;
+  --faux: #d0433b;
+  --faux-pale: #fbe8e6;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.ep * { box-sizing: border-box; }
+.ep h2, .ep h3, .ep h4 { font-family: var(--titre); color: var(--encre); text-wrap: balance; }
+.ep h2 { font-size: 1.5rem; margin: 0; padding: 0; border: 0; }
+.ep h3 { font-size: 1.15rem; margin: 1.3rem 0 .5rem; }
+.ep p { margin: 0 0 .8rem; }
+.ep button { font-family: var(--texte); cursor: pointer; }
+
+.ep-hero { border-radius: 18px; overflow: hidden; margin: 0 0 1rem; box-shadow: 0 10px 26px rgba(27, 31, 75, .3); }
+.ep-hero svg { display: block; width: 100%; height: auto; }
+.ep-intro { background: var(--violet-pale); border-radius: 14px; padding: 1rem 1.2rem; margin: 0 0 1.2rem; }
+
+.ep-barre { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; background: var(--nuit); color: #ffffff; border-radius: 14px; padding: .55rem 1rem; margin: 0 0 1.2rem; }
+.ep-barre .lbl { font-size: .85rem; color: #c9c6ff; }
+.ep-lanternes { display: flex; gap: .3rem; }
+.ep-lanternes svg { width: 26px; height: 34px; }
+.ep-lanternes .corps { fill: #3c4185; transition: fill .4s; }
+.ep-lanternes .on .corps { fill: #6fd3ff; filter: drop-shadow(0 0 4px #6fd3ff); }
+
+.ep-plan { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .25rem 1.4rem; font-size: .95rem; }
+.ep-plan li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--trait); padding: .15rem 0; }
+.ep-plan li span:last-child { color: var(--doux); white-space: nowrap; padding-left: .5rem; }
+.ep-plan li.fait span:first-child::after { content: " ✓"; color: var(--ok); font-weight: 700; }
+
+.ep-carnet { background: #fffbea; border: 2px solid #f1df9c; border-radius: 16px; padding: .9rem 1rem 1rem; margin: 0 0 1rem; }
+.ep-carnet h3 { margin: 0 0 .6rem; }
+.ep-indices { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+.ep-ind { border: 2px dashed #e6d38e; border-radius: 12px; padding: .5rem; min-height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: .85rem; color: var(--doux); background: #ffffff; line-height: 1.35; }
+.ep-ind .q { font-size: 1.6rem; color: #e0cc84; font-weight: 700; }
+.ep-ind.trouve { border-style: solid; border-color: var(--turquoise); color: var(--encre); background: var(--turq-pale); }
+.ep-ind.trouve b { color: var(--turquoise); display: block; }
+
+.ep-mission { border-top: 4px solid var(--violet-pale); padding-top: 1.3rem; margin: 2.2rem 0 0; }
+.ep-tete { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.ep-num { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--violet); color: #ffffff; display: grid; place-items: center; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; }
+.ep-mission.fait .ep-num { background: var(--ok); }
+.ep-duree { margin-left: auto; color: var(--doux); font-size: .88rem; white-space: nowrap; }
+.ep-consigne { font-weight: 700; color: var(--nuit-2); }
+
+.ep-journal { background: var(--carte); border: 1px solid var(--trait); border-left: 6px solid var(--bleu); border-radius: 6px 14px 14px 6px; padding: 1rem 1.2rem; margin: 0 0 1rem; font-size: 1.12rem; line-height: 1.75; }
+.ep-journal .jt { display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-family: var(--titre); font-weight: 700; color: var(--bleu); margin: 0 0 .5rem; }
+.ep-hp { border: none; background: var(--bleu-pale); color: var(--bleu); width: 2.1rem; height: 2.1rem; border-radius: 50%; display: inline-grid; place-items: center; padding: 0; vertical-align: middle; flex: 0 0 auto; }
+.ep-hp svg { width: 1.2rem; height: 1.2rem; }
+
+.ep-qs { display: grid; gap: .7rem; }
+.ep-q { background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .7rem .9rem; }
+.ep-q.juste { border-color: var(--ok); background: var(--ok-pale); }
+.ep-q-t { font-weight: 700; margin: 0 0 .45rem; }
+.ep-opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ep-opts button { border: 2px solid var(--trait); background: var(--fond); color: var(--encre); border-radius: 10px; padding: .35rem .85rem; font-size: 1rem; line-height: 1.35; text-align: left; }
+.ep-opts button:hover:not(:disabled) { border-color: var(--violet); }
+.ep-opts button.ok { border-color: var(--ok); background: var(--ok); color: #ffffff; }
+.ep-opts button.non { border-color: var(--faux); background: var(--faux-pale); color: var(--faux); text-decoration: line-through; }
+.ep-opts button:disabled { cursor: default; }
+.ep-expl { margin: .45rem 0 0; font-size: .93rem; }
+.ep-expl.ok { color: var(--ok); }
+.ep-expl.non { color: var(--faux); }
+
+.ep-especes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; margin: 0 0 1rem; }
+.ep-espece { background: var(--carte); border: 2px solid var(--trait); border-radius: 14px; padding: .5rem .6rem .7rem; text-align: center; }
+.ep-espece svg { width: 100%; max-width: 130px; height: auto; display: block; margin: 0 auto .2rem; border-radius: 12px; background: radial-gradient(circle at 50% 40%, #33397f, #1b1f4b); }
+.ep-espece b { font-family: var(--titre); display: block; }
+.ep-espece span { font-size: .85rem; color: var(--doux); line-height: 1.35; display: block; }
+.ep-espece .tag { display: inline-block; margin-top: .3rem; font-size: .72rem; font-weight: 700; padding: .05rem .5rem; border-radius: 999px; }
+.ep-espece .tag.a { background: #fde8f1; color: #b8336f; }
+.ep-espece .tag.p { background: var(--turq-pale); color: #0f7a6e; }
+.ep-qimg { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .4rem; }
+.ep-qimg button { border: 3px solid var(--trait); background: var(--nuit); border-radius: 12px; padding: .2rem; }
+.ep-qimg button svg { width: 100%; height: auto; display: block; }
+.ep-qimg button.ok { border-color: var(--ok); box-shadow: 0 0 0 3px var(--ok-pale); }
+.ep-qimg button.non { border-color: var(--faux); opacity: .45; }
+.ep-question { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.12rem; background: var(--violet-pale); border-radius: 12px; padding: .55rem .9rem; margin: 0 0 .6rem; }
+.ep-prog { margin-left: auto; font-size: .85rem; color: var(--doux); font-weight: 400; white-space: nowrap; }
+
+.ep-scene svg { display: block; width: 100%; height: auto; border-radius: 16px; border: 3px solid var(--nuit); touch-action: manipulation; }
+.ep-zone { cursor: pointer; }
+.ep-zone circle { fill: transparent; }
+.ep-zone.trouve circle { stroke: #7dffb0; stroke-width: 6; fill: rgba(125, 255, 176, .14); }
+.ep-zone:focus { outline: none; }
+.ep-zone:focus-visible circle { stroke: #ffffff; stroke-width: 5; stroke-dasharray: 10 6; }
+.ep-chips { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.ep-chips li { border: 2px solid var(--trait); border-radius: 999px; padding: .1rem .7rem; font-size: .92rem; background: #ffffff; color: var(--doux); }
+.ep-chips li.actuel { border-color: var(--violet); color: var(--violet); font-weight: 700; }
+.ep-chips li.fait { border-color: var(--ok); background: var(--ok-pale); color: var(--ok); text-decoration: line-through; }
+
+.ep-rappel { background: var(--turq-pale); border: 2px dashed var(--turquoise); border-radius: 14px; padding: .9rem 1.1rem; margin: .3rem 0 1.1rem; }
+.ep-rappel h4 { margin: 0 0 .4rem; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: #0f7a6e; font-family: var(--texte); }
+.ep-rappel table { width: 100%; border-collapse: collapse; font-size: 1rem; margin: .3rem 0; background: #ffffff; border-radius: 8px; overflow: hidden; }
+.ep-rappel th, .ep-rappel td { padding: .35rem .6rem; border-bottom: 1px solid #c4e8e2; text-align: left; }
+.ep-rappel th { color: #0f7a6e; font-size: .9rem; background: #f2fbf9; }
+.ep-rappel .fin { color: var(--faux); font-weight: 700; }
+
+.ep-conj { display: grid; gap: .5rem; }
+.ep-conj-l { background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .5rem .8rem; line-height: 2.1; }
+.ep-conj-l input { font: inherit; width: 9rem; max-width: 100%; border: none; border-bottom: 3px solid var(--violet); background: var(--violet-pale); padding: 0 .4rem; color: var(--encre); border-radius: 4px 4px 0 0; }
+.ep-conj-l .inf { color: var(--doux); font-size: .92rem; }
+.ep-conj-l.ok { border-color: var(--ok); background: var(--ok-pale); }
+.ep-conj-l.ok input { border-color: var(--ok); background: transparent; color: var(--ok); font-weight: 700; }
+.ep-conj-l.non { border-color: var(--faux); background: var(--faux-pale); }
+.ep-conj-l .sol { display: block; font-size: .9rem; color: var(--faux); line-height: 1.4; }
+
+.ep-sens { display: grid; gap: .55rem; }
+.ep-sens-l { display: grid; grid-template-columns: 1fr auto; gap: .5rem .8rem; align-items: center; background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .55rem .8rem; }
+.ep-sens-l .b { display: flex; gap: .35rem; }
+.ep-sens-l .b button { border: 2px solid var(--trait); background: var(--fond); border-radius: 10px; padding: .3rem .7rem; font-size: .92rem; color: var(--encre); white-space: nowrap; }
+.ep-sens-l .b button.ok { background: var(--ok); border-color: var(--ok); color: #ffffff; }
+.ep-sens-l .b button.non { background: var(--faux-pale); border-color: var(--faux); color: var(--faux); }
+.ep-sens-l .sens { grid-column: 1 / -1; font-size: .92rem; color: var(--ok); margin: 0; }
+.ep-sens-l.juste { border-color: var(--ok); background: var(--ok-pale); }
+
+.ep-log { display: grid; gap: .55rem; margin: .6rem 0 0; }
+.ep-log-l { display: grid; grid-template-columns: 110px 1fr 1fr; gap: .5rem; align-items: center; background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .45rem .7rem; }
+.ep-log-l .who { display: flex; align-items: center; gap: .3rem; font-weight: 700; }
+.ep-log-l .who svg { width: 42px; height: 42px; background: var(--nuit); border-radius: 10px; }
+.ep-log-l select { width: 100%; font: inherit; font-size: .98rem; padding: .3rem .4rem; border: 2px solid var(--trait); border-radius: 10px; background: var(--fond); color: var(--encre); }
+.ep-log-l.ok { border-color: var(--ok); background: var(--ok-pale); }
+.ep-log-l.non { border-color: var(--faux); background: var(--faux-pale); }
+.ep-notes { background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .7rem 1rem; }
+.ep-notes ol { margin: 0; padding-left: 1.3rem; }
+
+.ep-hypos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .7rem; }
+.ep-hypo { background: var(--carte); border: 3px solid var(--trait); border-radius: 14px; padding: .6rem .7rem .8rem; text-align: center; }
+.ep-hypo svg { width: 100%; max-width: 160px; height: auto; display: block; margin: 0 auto .3rem; border-radius: 12px; background: var(--nuit); }
+.ep-hypo h4 { margin: 0 0 .5rem; font-size: 1rem; }
+.ep-hypo.barre { opacity: .5; }
+.ep-hypo.barre h4 { text-decoration: line-through; }
+.ep-hypo.bon { border-color: var(--ok); background: var(--ok-pale); }
+.ep-hypo .b { display: flex; gap: .35rem; justify-content: center; }
+.ep-hypo .b button { border: 2px solid var(--trait); background: var(--fond); border-radius: 10px; padding: .3rem .6rem; font-size: .9rem; color: var(--encre); }
+.ep-hypo .b button.oui { background: var(--violet); border-color: var(--violet); color: #ffffff; }
+
+.ep-btn { border: none; background: var(--violet); color: #ffffff; border-radius: 10px; padding: .55rem 1.2rem; font-weight: 700; font-size: 1rem; }
+.ep-btn:hover { background: #5f37b0; }
+.ep-btn.sec { background: transparent; color: var(--violet); border: 2px solid var(--violet); }
+.ep-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .9rem 0 0; }
+.ep-retour { font-weight: 700; margin: .6rem 0 0; min-height: 1.4em; }
+.ep-retour.ok { color: var(--ok); }
+.ep-retour.faux { color: var(--faux); }
+.ep-gagne { display: flex; align-items: center; gap: .8rem; background: var(--turq-pale); border: 2px solid var(--turquoise); border-radius: 12px; padding: .6rem .9rem; margin: .9rem 0 0; }
+.ep-gagne svg { flex: 0 0 auto; width: 30px; height: 40px; }
+
+.ep-verrou { background: var(--violet-pale); border: 2px dashed var(--violet); border-radius: 14px; padding: .9rem 1.1rem; font-weight: 700; color: var(--doux); }
+.ep-fin { background: var(--nuit); color: #ffffff; border-radius: 18px; padding: 1.2rem 1.3rem; margin: 1rem 0 0; }
+.ep-fin svg { display: block; width: 100%; height: auto; border-radius: 12px; margin: 0 0 .9rem; }
+.ep-fin p { font-size: 1.1rem; line-height: 1.75; }
+.ep-fin .ep-hp { background: #3c4185; color: #ffffff; }
+
+.ep-atelier { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.ep-toile canvas { display: block; width: 100%; height: 340px; border-radius: 14px; background: #ffffff; border: 2px solid var(--trait); touch-action: none; cursor: crosshair; }
+.ep-palette { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .5rem 0 0; }
+.ep-palette .c { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 0 0 2px var(--trait); padding: 0; }
+.ep-palette .c[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--encre); }
+.ep-palette .t { border: 2px solid var(--trait); background: #ffffff; border-radius: 10px; padding: .25rem .6rem; font-size: .9rem; color: var(--encre); }
+.ep-palette .t[aria-pressed="true"] { border-color: var(--violet); color: var(--violet); font-weight: 700; }
+.ep-fiche { display: grid; gap: .55rem; }
+.ep-fiche label { display: grid; gap: .2rem; font-weight: 700; font-size: .95rem; }
+.ep-fiche input, .ep-fiche select { font: inherit; font-weight: 400; padding: .4rem .6rem; border: 2px solid var(--trait); border-radius: 10px; background: #ffffff; color: var(--encre); }
+.ep-banque { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 0; }
+.ep-banque span { background: var(--violet-pale); color: var(--violet); border-radius: 999px; padding: .05rem .6rem; font-size: .88rem; }
+.ep-texte textarea { width: 100%; min-height: 170px; font: inherit; padding: .7rem .9rem; border: 2px solid var(--trait); border-radius: 12px; background: #ffffff; color: var(--encre); line-height: 1.6; }
+.ep-check { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .25rem; }
+.ep-check label { display: flex; gap: .5rem; align-items: flex-start; cursor: pointer; }
+.ep-check input { margin-top: .4rem; accent-color: var(--ok); }
+
+.ep details.ep-prof { margin: 2.4rem 0 0; border: 2px solid var(--trait); border-radius: 14px; background: #ffffff; padding: .8rem 1.1rem; }
+.ep details.ep-prof summary { cursor: pointer; font-family: var(--titre); font-weight: 700; }
+.ep details.ep-prof table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .5rem 0; }
+.ep details.ep-prof td, .ep details.ep-prof th { border-bottom: 1px solid var(--trait); padding: .3rem .4rem; text-align: left; vertical-align: top; }
+
+@media (min-width: 760px) { .ep-atelier { grid-template-columns: 1.1fr 1fr; } }
+@media (max-width: 560px) {
+  .ep-log-l { grid-template-columns: 1fr 1fr; }
+  .ep-log-l .who { grid-column: 1 / -1; }
+  .ep-sens-l { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="ep" id="ep">
+
+<div class="ep-hero" id="ep-hero"></div>
+
+<div class="ep-intro">
+<p style="margin:0">Bienvenue à bord de la station spatiale <strong>Orbis 7</strong> ! Ici, on cultive des plantes et on soigne des animaux venus de toute la galaxie. Mais depuis trois nuits, il se passe quelque chose de bizarre : <strong>la serre s’allume toute seule et elle bourdonne</strong>. Nora, la jeune jardinière de la station, a besoin d’apprentis botanistes pour comprendre ce mystère. Chaque mission réussie allume une lanterne et ajoute un indice à ton carnet.</p>
+</div>
+
+<div class="ep-barre" aria-live="polite">
+  <span class="lbl">Lanternes allumées</span>
+  <div class="ep-lanternes" id="ep-lanternes"></div>
+</div>
+
+<ol class="ep-plan" id="ep-plan">
+  <li data-m="1"><span>1. Le journal de Nora</span><span>7 min</span></li>
+  <li data-m="2"><span>2. Le carnet des espèces</span><span>6 min</span></li>
+  <li data-m="3"><span>3. La serre, la nuit</span><span>8 min</span></li>
+  <li data-m="4"><span>4. Les adjectifs</span><span>7 min</span></li>
+  <li data-m="5"><span>5. Les verbes en -ir</span><span>7 min</span></li>
+  <li data-m="6"><span>6. Sens propre, sens figuré</span><span>7 min</span></li>
+  <li data-m="7"><span>7. Le jeu des bourdons</span><span>6 min</span></li>
+  <li data-m="8"><span>8. L’explication du mystère</span><span>3 min</span></li>
+  <li data-m="9"><span>9. Invente une créature</span><span>10 min</span></li>
+</ol>
+
+<div class="ep-carnet">
+  <h3>Mon carnet de botaniste</h3>
+  <div class="ep-indices" id="ep-indices"></div>
+</div>
+
+<!-- 1 -->
+<section class="ep-mission" id="ep-m1">
+  <div class="ep-tete"><span class="ep-num">1</span><h2>Le journal de Nora</h2><span class="ep-duree">7 min</span></div>
+  <div class="ep-journal" id="ep-journal">
+    <div class="jt"><span>Journal de bord, jour 214</span><span id="ep-hp-journal"></span></div>
+    <p>Je m’appelle Nora et je suis la jardinière de la station Orbis 7. Ma serre est le plus bel endroit de l’espace : sous un grand dôme de verre poussent des arbres-tire-bouchons, des champignons-parapluies et des fleurs qui n’existent sur aucune autre planète.</p>
+    <p>Mais depuis trois nuits, quelque chose me réveille. À minuit pile, une douce lumière bleue s’allume au fond de la serre. En même temps, j’entends un petit bruit : bzzz… bzzz… Le matin, je trouve sur les feuilles une fine poussière bleue qui brille.</p>
+    <p>Le capitaine dit que c’est sûrement une panne. Le mécanicien accuse le vieux robot jardinier. Mon petit frère pense que c’est la comète Zéphyr. Moi, je ne sais plus quoi penser… Aidez-moi à trouver la vérité !</p>
+  </div>
+  <p class="ep-consigne">Lis le journal, puis réponds aux questions.</p>
+  <div class="ep-qs" id="ep-q1"></div>
+  <div id="ep-g1"></div>
+</section>
+
+<!-- 2 -->
+<section class="ep-mission" id="ep-m2">
+  <div class="ep-tete"><span class="ep-num">2</span><h2>Le carnet des espèces</h2><span class="ep-duree">6 min</span></div>
+  <p>Voici les habitants de la serre. Observe bien chaque image et lis les fiches.</p>
+  <div class="ep-especes" id="ep-especes"></div>
+  <p class="ep-consigne">Analyse les images : clique sur la bonne créature.</p>
+  <div class="ep-question" id="ep-qimg-t"></div>
+  <div class="ep-qimg" id="ep-qimg"></div>
+  <p class="ep-retour" id="ep-retour-2" aria-live="polite"></p>
+  <div id="ep-g2"></div>
+</section>
+
+<!-- 3 -->
+<section class="ep-mission" id="ep-m3">
+  <div class="ep-tete"><span class="ep-num">3</span><h2>La serre, la nuit</h2><span class="ep-duree">8 min</span></div>
+  <p>Nora a pris une photo de la serre à minuit. Cherche les éléments demandés et clique dessus.</p>
+  <div class="ep-question" id="ep-cible"></div>
+  <div class="ep-scene"><svg id="ep-scene" viewBox="0 0 1000 600" role="img" aria-label="La serre de la station à minuit : des plantes, des animaux de l’espace, un robot, des lampes et une fenêtre sur les étoiles"></svg></div>
+  <p class="ep-retour" id="ep-retour-3" aria-live="polite"></p>
+  <ul class="ep-chips" id="ep-chips"></ul>
+  <div id="ep-obs" hidden>
+    <h3>Observe encore la photo</h3>
+    <div class="ep-qs" id="ep-q3"></div>
+  </div>
+  <div id="ep-g3"></div>
+</section>
+
+<!-- 4 -->
+<section class="ep-mission" id="ep-m4">
+  <div class="ep-tete"><span class="ep-num">4</span><h2>Grammaire : les adjectifs</h2><span class="ep-duree">7 min</span></div>
+  <div class="ep-rappel">
+    <h4>Je retiens</h4>
+    <p style="margin:0 0 .4rem">L’<strong>adjectif</strong> dit comment est le nom. Il s’<strong>accorde</strong> avec lui : au féminin, on ajoute souvent <span class="fin">-e</span> ; au pluriel, on ajoute souvent <span class="fin">-s</span>.</p>
+    <table>
+      <tr><th></th><th>singulier</th><th>pluriel</th></tr>
+      <tr><th>masculin</th><td>un bourdon doré</td><td>des bourdons doré<span class="fin">s</span></td></tr>
+      <tr><th>féminin</th><td>une fleur doré<span class="fin">e</span></td><td>des fleurs doré<span class="fin">es</span></td></tr>
+    </table>
+    <p style="margin:.3rem 0 0">Attention : si l’adjectif finit déjà par <strong>-e</strong>, il ne change pas au féminin (un chat rose, une méduse rose). S’il finit par <strong>-s</strong>, il ne change pas au pluriel (un lapin gris, des lapins gris).</p>
+  </div>
+  <p class="ep-consigne">Choisis la bonne forme de l’adjectif. Lis bien : une phrase cache un indice !</p>
+  <div class="ep-qs" id="ep-q4"></div>
+  <div id="ep-g4"></div>
+</section>
+
+<!-- 5 -->
+<section class="ep-mission" id="ep-m5">
+  <div class="ep-tete"><span class="ep-num">5</span><h2>Conjugaison : les verbes en -ir au présent</h2><span class="ep-duree">7 min</span></div>
+  <div class="ep-rappel">
+    <h4>Je retiens</h4>
+    <p style="margin:0 0 .4rem">Les verbes comme <strong>fleurir</strong>, <strong>grandir</strong>, <strong>finir</strong> ou <strong>choisir</strong> (2<sup>e</sup> groupe) ont un <strong>-iss-</strong> au pluriel.</p>
+    <table>
+      <tr><th>fleurir</th><th></th></tr>
+      <tr><td>je fleur<span class="fin">is</span></td><td>nous fleur<span class="fin">issons</span></td></tr>
+      <tr><td>tu fleur<span class="fin">is</span></td><td>vous fleur<span class="fin">issez</span></td></tr>
+      <tr><td>il / elle fleur<span class="fin">it</span></td><td>ils / elles fleur<span class="fin">issent</span></td></tr>
+    </table>
+  </div>
+  <p class="ep-consigne">Écris le verbe au présent. Tu as deux essais par phrase.</p>
+  <div class="ep-conj" id="ep-conj"></div>
+  <div class="ep-actions"><button type="button" class="ep-btn" id="ep-conj-verif">Vérifier</button></div>
+  <p class="ep-retour" id="ep-retour-5" aria-live="polite"></p>
+  <div id="ep-g5"></div>
+</section>
+
+<!-- 6 -->
+<section class="ep-mission" id="ep-m6">
+  <div class="ep-tete"><span class="ep-num">6</span><h2>Sens propre ou sens figuré ?</h2><span class="ep-duree">7 min</span></div>
+  <div class="ep-rappel">
+    <h4>Je retiens</h4>
+    <p style="margin:0">Au <strong>sens propre</strong>, les mots veulent dire exactement ce qu’ils disent : <em>le lapin vit sur la Lune.</em><br>Au <strong>sens figuré</strong>, ils font une image : <em>Théo est dans la lune</em> = il rêve, il n’écoute pas. Il n’est pas vraiment sur la Lune !</p>
+  </div>
+  <p class="ep-consigne">Pour chaque phrase, choisis : sens propre ou sens figuré ?</p>
+  <div class="ep-sens" id="ep-sens"></div>
+  <div id="ep-g6"></div>
+</section>
+
+<!-- 7 -->
+<section class="ep-mission" id="ep-m7">
+  <div class="ep-tete"><span class="ep-num">7</span><h2>Le jeu des bourdons</h2><span class="ep-duree">6 min</span></div>
+  <p>Cette nuit, trois bourdons-étoiles sont venus dans la serre. Chacun a butiné <strong>une seule plante</strong>, à <strong>une heure différente</strong>. Lis les notes de Nora et retrouve qui a fait quoi.</p>
+  <div class="ep-notes">
+    <ol>
+      <li>Tom est passé à 22 heures.</li>
+      <li>Celui qui a butiné l’arbre-tire-bouchon est passé à 23 heures.</li>
+      <li>Pip dormait à 22 heures et à 23 heures.</li>
+      <li>Le champignon-parapluie se ferme à minuit : personne ne peut le butiner à cette heure-là.</li>
+    </ol>
+  </div>
+  <div class="ep-log" id="ep-log"></div>
+  <div class="ep-actions"><button type="button" class="ep-btn" id="ep-log-verif">Vérifier</button><button type="button" class="ep-btn sec" id="ep-log-aide">Un coup de pouce</button></div>
+  <p class="ep-retour" id="ep-retour-7" aria-live="polite"></p>
+  <div id="ep-g7"></div>
+</section>
+
+<!-- 8 -->
+<section class="ep-mission" id="ep-m8">
+  <div class="ep-tete"><span class="ep-num">8</span><h2>L’explication du mystère</h2><span class="ep-duree">3 min</span></div>
+  <p>Relis ton carnet. Pourquoi la serre brille-t-elle et bourdonne-t-elle la nuit ? Barre les mauvaises explications, puis choisis la bonne.</p>
+  <div class="ep-hypos" id="ep-hypos"></div>
+  <p class="ep-retour" id="ep-retour-8" aria-live="polite"></p>
+  <div id="ep-fin-zone" hidden>
+    <div class="ep-fin">
+      <div id="ep-fin-img"></div>
+      <p><span id="ep-hp-fin"></span> <span id="ep-fin-texte"></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ep-mission" id="ep-m9">
+  <div class="ep-tete"><span class="ep-num">9</span><h2>Invente une créature de l’espace</h2><span class="ep-duree">10 min</span></div>
+  <p>Nora a planté la graine de la fleur-lanterne. Ce matin, une <strong>créature toute nouvelle</strong> est sortie de la terre ! Personne ne l’a jamais vue. Dessine-la, puis présente-la dans le carnet des espèces.</p>
+  <div class="ep-atelier">
+    <div class="ep-toile">
+      <canvas id="ep-canvas" aria-label="Zone de dessin"></canvas>
+      <div class="ep-palette" id="ep-palette"></div>
+    </div>
+    <div class="ep-fiche">
+      <label>Son nom (un nom composé, comme bourdon-étoile)<input type="text" id="ep-f-nom" placeholder="un chat-nuage, une tortue-fusée…"></label>
+      <label>C’est…<select id="ep-f-genre"><option value="m">un animal (il)</option><option value="f">une plante ou un animal (elle)</option></select></label>
+      <label>Comment est-il / elle ? (2 adjectifs bien accordés)<input type="text" id="ep-f-adj" placeholder="petit et doré / petite et dorée"></label>
+      <label>Que mange-t-il / elle ?<input type="text" id="ep-f-mange" placeholder="de la poussière d’étoile"></label>
+      <label>Que fait-il / elle la nuit ? (un verbe en -ir au présent)<input type="text" id="ep-f-nuit" placeholder="il grandit, elle fleurit, il rougit…"></label>
+      <div class="ep-banque"><span>doré(e)</span><span>lumineux / lumineuse</span><span>minuscule</span><span>géant(e)</span><span>violet(te)</span><span>doux / douce</span><span>grandit</span><span>fleurit</span><span>rougit</span><span>bondit</span><span>brille</span></div>
+      <div class="ep-actions" style="margin-top:.3rem"><button type="button" class="ep-btn" id="ep-assembler">Écrire le début de ma fiche</button></div>
+    </div>
+  </div>
+  <div class="ep-texte" style="margin-top:1rem">
+    <p class="ep-consigne">Complète ta fiche : écris au moins 5 phrases. Tu peux ajouter une phrase au sens figuré !</p>
+    <ul class="ep-check">
+      <li><label><input type="checkbox"> J’ai dit où vit ma créature et ce qu’elle mange.</label></li>
+      <li><label><input type="checkbox"> J’ai utilisé au moins 3 adjectifs bien accordés.</label></li>
+      <li><label><input type="checkbox"> J’ai utilisé un verbe en -ir au présent.</label></li>
+      <li><label><input type="checkbox"> J’ai écrit une phrase au sens figuré (avoir la main verte, être dans la lune…).</label></li>
+      <li><label><input type="checkbox"> J’ai relu : majuscules et points.</label></li>
+    </ul>
+    <textarea id="ep-texte" placeholder="Le … est une créature de l’espace. Il vit…"></textarea>
+    <div class="ep-actions"><button type="button" class="ep-btn" id="ep-fini">J’ai fini ma créature !</button></div>
+    <p class="ep-retour" id="ep-retour-9" aria-live="polite"></p>
+  </div>
+</section>
+
+<details class="ep-prof">
+<summary>Pour l’enseignant : déroulé et corrigé</summary>
+<p><strong>Niveau :</strong> CE2. <strong>Durée :</strong> 1 heure environ. Le mystère n’est ni un vol ni une disparition : c’est un phénomène naturel (une floraison rare) à expliquer en éliminant des hypothèses.</p>
+<table>
+<tr><th>Mission</th><th>Objectif</th><th>Corrigé et indice gagné</th></tr>
+<tr><td>1. Lecture</td><td>Compréhension, prélever des informations</td><td>Indice : à minuit, lumière bleue au fond de la serre, bzzz, poussière bleue.</td></tr>
+<tr><td>2. Espèces</td><td>Analyse d’images, lire une fiche</td><td>Bourdon-étoile (6 ailes), méduse-nuage (pas de pattes), lapin-lune (3 oreilles), arbre-tire-bouchon (tronc en spirale), champignon-parapluie (chapeau à pois), fleur-lanterne (forme de lanterne). Indice : la fleur-lanterne fleurit tous les cent ans, la nuit, en bleu ; les bourdons bourdonnent en butinant.</td></tr>
+<tr><td>3. Cherche et trouve</td><td>Observation, lexique</td><td>3 bourdons ; poussière bleue ; le lapin dort sous le champignon. Indice : le robot est débranché ; la poussière bleue est du pollen.</td></tr>
+<tr><td>4. Adjectifs</td><td>Accord en genre et en nombre</td><td>bleue, dorés, rose, gris, petite, rondes, bleu, allumées. Indice : les lampes marchent, pas de panne.</td></tr>
+<tr><td>5. Verbes en -ir</td><td>Présent du 2<sup>e</sup> groupe</td><td>fleurit, remplis, choisissent, grandissons, finis, rougissez, franchit. Indice : la comète est très loin.</td></tr>
+<tr><td>6. Propre / figuré</td><td>Expressions imagées</td><td>Figuré : main verte, dans la lune, chat dans la gorge, mémoire d’éléphant, la serre s’habille de lumière. Propre : les autres. Indice : « Tous les cent ans, la serre s’habille de lumière bleue. »</td></tr>
+<tr><td>7. Logique</td><td>Raisonner avec des négations</td><td>Tom : champignon, 22 h · Zia : arbre, 23 h · Pip : fleur-lanterne, minuit. Indice : Pip butine la fleur à minuit.</td></tr>
+<tr><td>8. Explication</td><td>Argumenter avec les indices</td><td>Ni panne (lampes), ni robot (débranché), ni comète (loin) : la fleur-lanterne fleurit et les bourdons-étoiles la butinent.</td></tr>
+<tr><td>9. Création</td><td>Dessin, écriture guidée</td><td>Fiche d’une créature inventée : adjectifs accordés, verbe en -ir, sens figuré.</td></tr>
+</table>
+<p><strong>Prolongements :</strong> faire lire les fiches des créatures à voix haute et deviner le dessin ; afficher le « carnet des espèces » de la classe ; chercher d’autres expressions avec des animaux ou des plantes (« poser un lapin », « être une fleur bleue »…).</p>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('ep');
+  if (!R) return;
+  function $(id) { return document.getElementById(id); }
+  var K = '#22243a';
+  var ST = ' stroke="' + K + '" stroke-width="3" stroke-linejoin="round"';
+  var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+  /* ---------- Outils ---------- */
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function norm(s) { return String(s).toLowerCase().replace(/[’`']/g, '\'').replace(/\s+/g, ' ').trim(); }
+  function voix() { try { return speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; } catch (e) { return null; } }
+  function dire(t) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 0.9; var v = voix(); if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function hp(t) { return '<button type="button" class="ep-hp" data-dire="' + t.replace(/"/g, '&quot;') + '" aria-label="Écouter">' + HP + '</button>'; }
+  R.addEventListener('click', function (ev) { var b = ev.target.closest('[data-dire]'); if (b) dire(b.getAttribute('data-dire')); });
+  function svg(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>'; }
+  function retour(id, ok, t) { var r = $(id); r.textContent = t; r.className = 'ep-retour ' + (ok ? 'ok' : 'faux'); }
+  function place(f, x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + f + '</g>'; }
+  function etoiles(w, h, n, graine) {
+    var s = '', g = graine || 7;
+    for (var i = 0; i < n; i++) { g = (g * 9301 + 49297) % 233280; var x = g / 233280 * w; g = (g * 9301 + 49297) % 233280; var y = g / 233280 * h; s += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (i % 3 === 0 ? 2 : 1.2) + '" fill="#ffffff" opacity="' + (i % 2 ? .9 : .5) + '"/>'; }
+    return s;
+  }
+
+  /* ---------- Créatures (boîte 120 x 120) ---------- */
+  var E = {};
+  E.bourdon = function () {
+    return '<g fill="#bfe9ff" opacity=".85"' + ST.replace('3', '2') + '><ellipse cx="40" cy="38" rx="20" ry="10" transform="rotate(-30 40 38)"/><ellipse cx="34" cy="56" rx="20" ry="9"/><ellipse cx="40" cy="74" rx="18" ry="8" transform="rotate(25 40 74)"/>' +
+      '<ellipse cx="80" cy="38" rx="20" ry="10" transform="rotate(30 80 38)"/><ellipse cx="86" cy="56" rx="20" ry="9"/><ellipse cx="80" cy="74" rx="18" ry="8" transform="rotate(-25 80 74)"/></g>' +
+      '<polygon points="60,26 68,46 90,48 72,62 78,84 60,72 42,84 48,62 30,48 52,46" fill="#ffcf3f"' + ST + '/>' +
+      '<path d="M48 60 h24 M50 68 h20" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="54" cy="48" r="3" fill="' + K + '"/><circle cx="66" cy="48" r="3" fill="' + K + '"/>' +
+      '<path d="M54 30 q-6 -12 -14 -14 M66 30 q6 -12 14 -14" stroke="' + K + '" stroke-width="2.5" fill="none"/><polygon points="40,12 42,16 46,16 43,19 44,23 40,21 36,23 37,19 34,16 38,16" fill="#ffcf3f"/><polygon points="80,12 82,16 86,16 83,19 84,23 80,21 76,23 77,19 74,16 78,16" fill="#ffcf3f"/>';
+  };
+  E.meduse = function () {
+    return '<path d="M30 96 q6 -12 0 -24 q-6 -12 0 -22 M46 104 q6 -14 0 -28 q-6 -12 0 -26 M62 104 q-6 -14 0 -28 q6 -12 0 -26 M78 98 q-6 -12 0 -24 q6 -12 0 -22 M90 90 q-4 -10 0 -20" stroke="#f9a8d4" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M20 60 Q20 18 60 18 Q100 18 100 60 Q90 54 80 60 Q70 54 60 60 Q50 54 40 60 Q30 54 20 60 Z" fill="#f06aa8"' + ST + '/>' +
+      '<circle cx="34" cy="34" r="5" fill="#ffffff" opacity=".7"/><circle cx="48" cy="44" r="4" fill="' + K + '"/><circle cx="72" cy="44" r="4" fill="' + K + '"/><path d="M54 52 q6 5 12 0" stroke="' + K + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="22" cy="22" r="6" fill="#ffffff" opacity=".9"/><circle cx="30" cy="16" r="8" fill="#ffffff" opacity=".9"/><circle cx="96" cy="26" r="7" fill="#ffffff" opacity=".9"/>';
+  };
+  E.lapin = function () {
+    return '<path d="M44 46 Q34 6 46 4 Q56 8 52 44 Z M58 42 Q58 0 66 0 Q74 4 64 44 Z M70 46 Q84 10 94 14 Q98 22 76 50 Z" fill="#a9b8e6"' + ST + '/>' +
+      '<path d="M47 40 Q42 14 47 10 M62 38 Q63 10 66 6 M74 44 Q84 22 90 18" stroke="#f3b6d0" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="62" cy="86" rx="34" ry="26" fill="#a9b8e6"' + ST + '/><circle cx="94" cy="92" r="9" fill="#ffffff"' + ST + '/>' +
+      '<circle cx="60" cy="58" r="22" fill="#a9b8e6"' + ST + '/><circle cx="52" cy="56" r="6" fill="#ffffff"' + ST.replace('3', '2') + '/><circle cx="68" cy="56" r="6" fill="#ffffff"' + ST.replace('3', '2') + '/><circle cx="53" cy="57" r="3" fill="' + K + '"/><circle cx="69" cy="57" r="3" fill="' + K + '"/>' +
+      '<path d="M57 66 h6 l-3 4 z" fill="#f06aa8"/><circle cx="48" cy="92" r="5" fill="#8d9cd0"/><circle cx="70" cy="100" r="4" fill="#8d9cd0"/><circle cx="76" cy="80" r="3" fill="#8d9cd0"/>';
+  };
+  E.lanterne = function (ouverte) {
+    var s = '<path d="M60 116 V70" stroke="#3fae49" stroke-width="5"/><path d="M60 100 q-22 -2 -28 -16 q18 -2 28 12 z M60 92 q22 -4 30 -18 q-20 0 -30 14 z" fill="#3fae49"' + ST.replace('3', '2') + '/>';
+    if (ouverte) {
+      s += '<circle cx="60" cy="48" r="40" fill="#6fd3ff" opacity=".25"/><circle cx="60" cy="48" r="28" fill="#6fd3ff" opacity=".35"/>';
+      s += '<path d="M60 70 Q30 64 26 34 Q46 40 60 60 Z M60 70 Q90 64 94 34 Q74 40 60 60 Z M60 66 Q44 40 50 14 Q62 30 60 60 Z M60 66 Q76 40 70 14 Q58 30 60 60 Z" fill="#9b6cf0"' + ST + '/>';
+      s += '<circle cx="60" cy="52" r="10" fill="#bff0ff"' + ST.replace('3', '2') + '/>';
+      [[44, 30], [76, 26], [36, 50], [84, 48], [60, 22]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.5" fill="#6fd3ff"/>'; });
+    } else {
+      s += '<path d="M60 72 Q36 66 38 42 Q40 22 60 18 Q80 22 82 42 Q84 66 60 72 Z" fill="#7b4fd0"' + ST + '/><path d="M60 18 V72 M49 22 Q42 46 50 69 M71 22 Q78 46 70 69" stroke="#5a35a8" stroke-width="2.5" fill="none"/><path d="M54 18 h12 l-2 -6 h-8 z" fill="#3fae49"' + ST.replace('3', '2') + '/>';
+    }
+    return s;
+  };
+  E.arbre = function () {
+    return '<path d="M58 116 C40 104 76 96 58 84 C40 72 76 64 58 52" stroke="#8a5a2b" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M58 116 C40 104 76 96 58 84 C40 72 76 64 58 52" stroke="#b07a40" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<g fill="#38c2a6"' + ST.replace('3', '2.5') + '><circle cx="38" cy="40" r="15"/><circle cx="82" cy="40" r="15"/><circle cx="60" cy="26" r="17"/><circle cx="48" cy="54" r="12"/><circle cx="72" cy="54" r="12"/></g>' +
+      '<g fill="#ffcf3f"><circle cx="42" cy="36" r="3"/><circle cx="64" cy="22" r="3"/><circle cx="80" cy="44" r="3"/></g>';
+  };
+  E.champignon = function () {
+    return '<path d="M50 112 Q48 80 54 62 H66 Q72 80 70 112 Z" fill="#f4f1ea"' + ST + '/><path d="M60 64 V112" stroke="#d9d3c4" stroke-width="2"/>' +
+      '<path d="M14 66 Q16 18 60 16 Q104 18 106 66 Q60 54 14 66 Z" fill="#2f8fe0"' + ST + '/>' +
+      '<g fill="#ffffff"><circle cx="40" cy="40" r="7"/><circle cx="64" cy="30" r="6"/><circle cx="84" cy="46" r="6"/><circle cx="56" cy="52" r="4"/><circle cx="28" cy="56" r="4"/></g>' +
+      '<path d="M60 16 V8" stroke="' + K + '" stroke-width="3"/><circle cx="60" cy="6" r="3" fill="' + K + '"/>';
+  };
+  E.robot = function (eteint) {
+    return '<rect x="30" y="50" width="60" height="50" rx="8" fill="#b7bfd0"' + ST + '/><rect x="38" y="16" width="44" height="34" rx="10" fill="#cfd6e4"' + ST + '/>' +
+      '<circle cx="52" cy="32" r="6" fill="' + (eteint ? '#7a8196' : '#7dffb0') + '"' + ST.replace('3', '2') + '/><circle cx="68" cy="32" r="6" fill="' + (eteint ? '#7a8196' : '#7dffb0') + '"' + ST.replace('3', '2') + '/>' +
+      (eteint ? '<path d="M48 42 h24" stroke="' + K + '" stroke-width="2.5"/>' : '<path d="M50 41 q10 6 20 0" stroke="' + K + '" stroke-width="2.5" fill="none"/>') +
+      '<path d="M60 16 V6" stroke="' + K + '" stroke-width="3"/><circle cx="60" cy="5" r="4" fill="' + (eteint ? '#7a8196' : '#ff6b6b') + '"/>' +
+      '<circle cx="42" cy="104" r="8" fill="#5a6075"' + ST.replace('3', '2') + '/><circle cx="78" cy="104" r="8" fill="#5a6075"' + ST.replace('3', '2') + '/>' +
+      '<path d="M90 64 l14 -8 l6 6" stroke="' + K + '" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 54 h12 l-2 12 h-8 z" fill="#18a999"' + ST.replace('3', '2') + '/>' +
+      (eteint ? '<text x="60" y="80" font-family="Andika, sans-serif" font-size="14" font-weight="700" fill="#5a6075" text-anchor="middle">z z z</text>' : '');
+  };
+  E.comete = function () {
+    return '<path d="M20 100 Q50 70 84 40" stroke="#bfe9ff" stroke-width="16" stroke-linecap="round" opacity=".35"/><path d="M30 92 Q56 66 84 40" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".6"/><circle cx="88" cy="36" r="14" fill="#ffffff"' + ST.replace('3', '2') + '/>';
+  };
+  E.lampe = function (on) {
+    return (on ? '<circle cx="60" cy="60" r="38" fill="#ffcf3f" opacity=".25"/>' : '') + '<path d="M60 8 V34" stroke="' + K + '" stroke-width="3"/><path d="M36 50 Q36 32 60 32 Q84 32 84 50 Z" fill="#7a8196"' + ST + '/><circle cx="60" cy="60" r="12" fill="' + (on ? '#ffe680' : '#cfd6e4') + '"' + ST + '/>' +
+      (on ? '<path d="M60 80 v10 M40 74 l-7 7 M80 74 l7 7" stroke="#ffcf3f" stroke-width="4" stroke-linecap="round"/>' : '');
+  };
+
+  /* ---------- Hero ---------- */
+  $('ep-hero').innerHTML = '<svg viewBox="0 0 1200 420" role="img" aria-label="La station Orbis 7 dans l’espace, avec sa grande serre en forme de dôme qui brille en bleu">' +
+    '<defs><radialGradient id="ep-g-dome" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#6fd3ff" stop-opacity=".9"/><stop offset="1" stop-color="#2c3270" stop-opacity=".2"/></radialGradient></defs>' +
+    '<rect width="1200" height="420" fill="#1b1f4b"/>' + etoiles(1200, 420, 90, 3) +
+    '<circle cx="1050" cy="330" r="190" fill="#f08a3c"/><path d="M880 280 Q1050 250 1220 300 M870 340 Q1050 320 1220 370" stroke="#e06a2c" stroke-width="16" fill="none" opacity=".6"/>' +
+    '<circle cx="170" cy="90" r="34" fill="#c9c6ff"/><circle cx="160" cy="82" r="7" fill="#a9a5ef"/><circle cx="182" cy="102" r="5" fill="#a9a5ef"/>' +
+    '<rect x="280" y="250" width="640" height="46" rx="20" fill="#9aa3c7"' + ST + '/><rect x="200" y="236" width="80" height="74" fill="#5f8de0"' + ST + '/><rect x="920" y="236" width="80" height="74" fill="#5f8de0"' + ST + '/>' +
+    '<path d="M210 250 h60 M210 272 h60 M210 294 h60 M930 250 h60 M930 272 h60 M930 294 h60" stroke="#2c3270" stroke-width="3"/>' +
+    '<path d="M400 252 Q400 110 600 110 Q800 110 800 252 Z" fill="url(#ep-g-dome)"' + ST + '/>' +
+    '<path d="M500 252 Q500 130 600 112 M700 252 Q700 130 600 112 M410 200 Q600 170 790 200" stroke="#bfe9ff" stroke-width="2" fill="none" opacity=".7"/>' +
+    place(E.arbre(), 440, 150, .9) + place(E.champignon(), 680, 170, .7) + place(E.lanterne(true), 560, 120, 1) + place(E.bourdon(), 520, 130, .35) + place(E.bourdon(), 650, 120, .3) +
+    '<text x="600" y="370" font-family="Fraunces, Georgia, serif" font-size="44" font-weight="700" fill="#ffffff" text-anchor="middle">Le mystère de la serre qui brille</text>' +
+    '<text x="600" y="402" font-family="Andika, sans-serif" font-size="20" fill="#c9c6ff" text-anchor="middle">une enquête CE2 à bord de la station Orbis 7</text></svg>';
+
+  /* ---------- Lanternes et indices ---------- */
+  var LANT = '<svg viewBox="0 0 26 34"><path d="M10 2 h6 v3 h-6 z" fill="#c9c6ff"/><path class="corps" d="M13 5 Q3 8 4 19 Q5 30 13 31 Q21 30 22 19 Q23 8 13 5 Z" stroke="#c9c6ff" stroke-width="1.5"/></svg>';
+  var lant = $('ep-lanternes');
+  for (var n = 0; n < 9; n++) lant.insertAdjacentHTML('beforeend', '<span>' + LANT + '</span>');
+  var INDICES = [
+    'À minuit, une lumière bleue s’allume au fond de la serre. On entend bzzz et on trouve une poussière bleue.',
+    'La fleur-lanterne fleurit une fois tous les cent ans, la nuit, en bleu. Les bourdons-étoiles bourdonnent quand ils butinent.',
+    'Le robot jardinier est débranché : il dort. La poussière bleue est du pollen.',
+    'Les lampes de la serre marchent très bien : ce n’est pas une panne.',
+    'La comète Zéphyr est très loin, à l’autre bout de la galaxie.',
+    'Vieux carnet de la station : « Tous les cent ans, la serre s’habille de lumière bleue. »',
+    'Pip, le bourdon-étoile, butine la fleur-lanterne à minuit.'
+  ];
+  $('ep-indices').innerHTML = INDICES.map(function (d, i) { return '<div class="ep-ind" id="ep-ind-' + (i + 1) + '"><div class="q">?</div>Indice ' + (i + 1) + '</div>'; }).join('');
+  var trouves = {}, finies = {};
+  function finir(m) {
+    if (finies[m]) return;
+    finies[m] = true;
+    var s = $('ep-m' + m); if (s) s.classList.add('fait');
+    var li = R.querySelector('#ep-plan li[data-m="' + m + '"]'); if (li) li.classList.add('fait');
+    var l = lant.children[m - 1]; if (l) l.classList.add('on');
+  }
+  function indice(n, m) {
+    finir(m);
+    if (trouves[n]) return;
+    trouves[n] = true;
+    var el = $('ep-ind-' + n);
+    el.classList.add('trouve');
+    el.innerHTML = '<b>Indice ' + n + '</b>' + INDICES[n - 1];
+    var g = $('ep-g' + m);
+    if (g) g.innerHTML = '<div class="ep-gagne">' + LANT.replace('class="corps"', 'class="corps" style="fill:#6fd3ff"') + '<div><strong>Bravo ! Indice ' + n + ' :</strong> ' + INDICES[n - 1] + '</div>' + hp('Indice ' + n + '. ' + INDICES[n - 1]) + '</div>';
+  }
+
+  /* ---------- QCM ---------- */
+  function qcm(boxId, items, fini) {
+    var box = $(boxId), ok = {};
+    box.innerHTML = items.map(function (it, i) {
+      var opts = it.o.map(function (t, j) { return { t: t, j: j }; });
+      if (!it.fixe) opts = melanger(opts);
+      return '<div class="ep-q" data-i="' + i + '"><p class="ep-q-t">' + (i + 1) + '. ' + it.q + '</p><div class="ep-opts">' +
+        opts.map(function (o) { return '<button type="button" data-j="' + o.j + '">' + o.t + '</button>'; }).join('') + '</div><p class="ep-expl" hidden></p></div>';
+    }).join('');
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.ep-opts button'); if (!b || b.disabled) return;
+      var q = b.closest('.ep-q'), i = Number(q.dataset.i), it = items[i];
+      if (ok[i]) return;
+      var e = q.querySelector('.ep-expl');
+      if (Number(b.dataset.j) === (it.b || 0)) {
+        ok[i] = true; b.classList.add('ok'); q.classList.add('juste');
+        q.querySelectorAll('.ep-opts button').forEach(function (x) { x.disabled = true; });
+        if (it.e) { e.textContent = it.e; e.className = 'ep-expl ok'; e.hidden = false; } else e.hidden = true;
+        if (Object.keys(ok).length === items.length && fini) fini();
+      } else {
+        b.classList.add('non'); b.disabled = true;
+        e.textContent = it.h || 'Pas tout à fait. Relis et essaie encore !'; e.className = 'ep-expl non'; e.hidden = false;
+      }
+    });
+  }
+
+  /* ---------- 1. Journal ---------- */
+  $('ep-hp-journal').innerHTML = hp(Array.prototype.map.call($('ep-journal').querySelectorAll('p'), function (p) { return p.textContent; }).join(' '));
+  qcm('ep-q1', [
+    { q: 'Qui écrit ce journal ?', o: ['Nora, la jardinière de la station', 'Le capitaine de la station', 'Le robot jardinier'] },
+    { q: 'À quelle heure la lumière s’allume-t-elle ?', o: ['À minuit pile', 'Au lever du soleil', 'À l’heure du goûter'] },
+    { q: 'De quelle couleur est la lumière ?', o: ['Bleue', 'Rouge', 'Verte'] },
+    { q: 'Que trouve Nora sur les feuilles, le matin ?', o: ['Une fine poussière bleue', 'Des traces de pas', 'De l’eau'] },
+    { q: 'Qui pense que c’est une panne ?', o: ['Le capitaine', 'Le mécanicien', 'Le petit frère de Nora'], e: 'Le mécanicien accuse le robot, et le petit frère pense à la comète. Garde ces trois idées en tête !' }
+  ], function () { indice(1, 1); });
+
+  /* ---------- 2. Carnet des espèces ---------- */
+  var ESP = [
+    { k: 'bourdon', nom: 'Le bourdon-étoile', t: 'a', d: 'Il a six ailes et un corps en étoile. Il bourdonne quand il butine les fleurs.', f: function () { return E.bourdon(); } },
+    { k: 'meduse', nom: 'La méduse-nuage', t: 'a', d: 'Elle n’a pas de pattes : elle flotte dans l’air comme un nuage.', f: function () { return E.meduse(); } },
+    { k: 'lapin', nom: 'Le lapin-lune', t: 'a', d: 'Il a trois oreilles et il dort la nuit, caché sous les plantes.', f: function () { return E.lapin(); } },
+    { k: 'lanterne', nom: 'La fleur-lanterne', t: 'p', d: 'Elle a la forme d’une lanterne. Elle fleurit une fois tous les cent ans, la nuit, et brille en bleu.', f: function () { return E.lanterne(false); } },
+    { k: 'arbre', nom: 'L’arbre-tire-bouchon', t: 'p', d: 'Son tronc tourne en spirale. Ses feuilles rondes portent de petits fruits jaunes.', f: function () { return E.arbre(); } },
+    { k: 'champignon', nom: 'Le champignon-parapluie', t: 'p', d: 'Son chapeau bleu à pois blancs protège de la pluie d’étoiles. Il se ferme à minuit.', f: function () { return E.champignon(); } }
+  ];
+  $('ep-especes').innerHTML = ESP.map(function (e) {
+    return '<div class="ep-espece">' + svg('0 0 120 120', e.f()) + '<b>' + e.nom + '</b><span>' + e.d + '</span><span class="tag ' + e.t + '">' + (e.t === 'a' ? 'animal' : 'plante') + '</span></div>';
+  }).join('');
+  var QIMG = [
+    { q: 'Qui a six ailes ?', bon: 'bourdon' },
+    { q: 'Quelle plante a un tronc en spirale ?', bon: 'arbre' },
+    { q: 'Qui n’a pas de pattes et flotte ?', bon: 'meduse' },
+    { q: 'Qui a trois oreilles ?', bon: 'lapin' },
+    { q: 'Quelle plante a un chapeau à pois ?', bon: 'champignon' },
+    { q: 'Quelle plante peut briller en bleu la nuit ?', bon: 'lanterne' }
+  ];
+  var qi = 0;
+  function poserImg() {
+    var q = QIMG[qi];
+    $('ep-qimg-t').innerHTML = hp(q.q) + '<span>' + q.q + '</span><span class="ep-prog">' + (qi + 1) + ' / ' + QIMG.length + '</span>';
+    $('ep-qimg').innerHTML = melanger(ESP).map(function (e) { return '<button type="button" data-k="' + e.k + '" aria-label="' + e.nom + '">' + svg('0 0 120 120', e.f()) + '</button>'; }).join('');
+  }
+  $('ep-qimg').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || this.dataset.attente || b.classList.contains('non')) return;
+    var q = QIMG[qi], z = this;
+    if (b.dataset.k === q.bon) {
+      b.classList.add('ok'); retour('ep-retour-2', true, 'Oui ! Bien observé.');
+      z.dataset.attente = '1';
+      setTimeout(function () {
+        delete z.dataset.attente; qi++;
+        if (qi < QIMG.length) poserImg();
+        else { $('ep-qimg-t').textContent = 'Bravo, tu connais tous les habitants de la serre !'; z.innerHTML = ''; indice(2, 2); }
+      }, 800);
+    } else { b.classList.add('non'); retour('ep-retour-2', false, 'Non, regarde encore l’image et relis les fiches.'); }
+  });
+  poserImg();
+
+  /* ---------- 3. La serre, la nuit ---------- */
+  function serre() {
+    var s = '<rect width="1000" height="600" fill="#1b1f4b"/>' + etoiles(1000, 420, 70, 11);
+    s += '<path d="M40 470 Q40 60 500 40 Q960 60 960 470" fill="#2c3270" opacity=".55" stroke="#bfe9ff" stroke-width="5"/>';
+    s += '<path d="M260 470 Q270 120 500 42 M740 470 Q730 120 500 42 M60 300 Q500 220 940 300" stroke="#bfe9ff" stroke-width="2.5" fill="none" opacity=".6"/>';
+    /* fenêtre + comète au loin */
+    s += '<circle cx="860" cy="150" r="58" fill="#0f1236" stroke="#9aa3c7" stroke-width="8"/>' + place(E.comete(), 842, 134, .28);
+    /* lampes allumées */
+    s += place(E.lampe(true), 300, 70, .9) + place(E.lampe(true), 470, 46, .9) + place(E.lampe(true), 640, 70, .9);
+    /* sol */
+    s += '<rect y="470" width="1000" height="130" fill="#3d2c4f"/><rect x="0" y="470" width="1000" height="16" fill="#5a4470"/>';
+    s += '<rect x="90" y="420" width="300" height="60" rx="10" fill="#6b4a32"' + ST + '/><rect x="560" y="420" width="360" height="60" rx="10" fill="#6b4a32"' + ST + '/>';
+    /* plantes */
+    s += place(E.arbre(), 100, 220, 1.7);
+    s += place(E.champignon(), 260, 300, 1.15);
+    s += place(E.lapin(), 290, 372, .45);
+    s += '<circle cx="770" cy="300" r="130" fill="#6fd3ff" opacity=".12"/>';
+    s += place(E.lanterne(true), 690, 250, 1.4);
+    [[700, 400], [728, 410], [812, 404], [840, 396], [760, 418], [880, 412], [650, 410]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#6fd3ff"/>'; });
+    /* bourdons (3) */
+    s += place(E.bourdon(), 700, 200, .38) + place(E.bourdon(), 830, 230, .34) + place(E.bourdon(), 150, 200, .3);
+    /* méduse */
+    s += place(E.meduse(), 520, 160, .55);
+    /* robot + prise */
+    s += place(E.robot(true), 440, 400, .75);
+    s += '<path d="M480 480 Q500 520 540 540 Q560 548 576 540" stroke="' + K + '" stroke-width="4" fill="none"/><rect x="574" y="530" width="22" height="16" rx="3" fill="#cfd6e4"' + ST.replace('3', '2') + '/><path d="M596 534 h8 M596 542 h8" stroke="' + K + '" stroke-width="3"/>';
+    s += '<rect x="660" y="520" width="34" height="40" rx="6" fill="#9aa3c7"' + ST.replace('3', '2') + '/><circle cx="672" cy="540" r="3" fill="' + K + '"/><circle cx="684" cy="540" r="3" fill="' + K + '"/>';
+    return s;
+  }
+  var ZONES = [
+    { id: 'fleur', label: 'la fleur-lanterne', x: 774, y: 305, r: 62 },
+    { id: 'pollen', label: 'la poussière bleue', x: 760, y: 414, r: 34 },
+    { id: 'robot', label: 'le robot jardinier', x: 485, y: 440, r: 52 },
+    { id: 'prise', label: 'la prise débranchée', x: 630, y: 540, r: 50 },
+    { id: 'lampe', label: 'une lampe allumée', x: 524, y: 100, r: 38, plus: [[354, 124, 38], [694, 124, 38]] },
+    { id: 'lapin', label: 'le lapin-lune', x: 317, y: 400, r: 32 },
+    { id: 'meduse', label: 'la méduse-nuage', x: 553, y: 193, r: 40 },
+    { id: 'comete', label: 'la comète, au loin', x: 860, y: 150, r: 52 },
+    { id: 'arbre', label: 'l’arbre-tire-bouchon', x: 202, y: 300, r: 72 }
+  ];
+  var A_TROUVER = melanger(['arbre', 'meduse', 'lapin', 'lampe', 'comete', 'fleur']).concat(['robot', 'prise', 'pollen']);
+  var sc = $('ep-scene');
+  sc.innerHTML = serre() + ZONES.map(function (z) { return '<g class="ep-zone" data-id="' + z.id + '" tabindex="0" role="button" aria-label="' + z.label + '"><circle cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/>' + (z.plus || []).map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '"/>'; }).join('') + '</g>'; }).join('');
+  function zone(id) { return ZONES.filter(function (z) { return z.id === id; })[0]; }
+  var ti = 0, chips = $('ep-chips');
+  chips.innerHTML = A_TROUVER.map(function (id) { return '<li>' + zone(id).label + '</li>'; }).join('');
+  function cible() {
+    chips.querySelectorAll('li').forEach(function (li, i) { li.classList.toggle('actuel', i === ti); li.classList.toggle('fait', i < ti); });
+    if (ti >= A_TROUVER.length) { $('ep-cible').textContent = 'Tu as tout trouvé ! Observe encore la photo ci-dessous.'; return; }
+    var t = 'Trouve ' + zone(A_TROUVER[ti]).label + '.';
+    $('ep-cible').innerHTML = hp(t) + '<span>' + t + '</span><span class="ep-prog">' + (ti + 1) + ' / ' + A_TROUVER.length + '</span>';
+  }
+  var REM = {
+    robot: 'Oui ! Le robot a les yeux éteints… il dort.',
+    prise: 'Bien vu ! Le robot est débranché : il ne peut pas allumer la serre.',
+    pollen: 'Oui ! Cette poussière bleue tombe de la fleur-lanterne : c’est du pollen.',
+    lampe: 'Oui ! Les lampes marchent.',
+    comete: 'Oui ! La comète est minuscule, tout au loin.'
+  };
+  function clic(g) {
+    if (ti >= A_TROUVER.length) return;
+    var z = zone(g.dataset.id);
+    if (z.id === A_TROUVER[ti]) {
+      g.classList.add('trouve'); ti++;
+      retour('ep-retour-3', true, REM[z.id] || 'Oui ! C’est ' + z.label + '.');
+      cible();
+      if (ti >= A_TROUVER.length) $('ep-obs').hidden = false;
+    } else retour('ep-retour-3', false, 'Non, ça, c’est ' + z.label + '. Cherche encore !');
+  }
+  sc.addEventListener('click', function (ev) { var g = ev.target.closest('.ep-zone'); if (g) clic(g); });
+  sc.addEventListener('keydown', function (ev) { var g = ev.target.closest('.ep-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); clic(g); } });
+  cible();
+  qcm('ep-q3', [
+    { q: 'Combien de bourdons-étoiles vois-tu sur la photo ?', o: ['3', '2', '5'], e: 'Deux près de la fleur-lanterne, et un près de l’arbre.' },
+    { q: 'Où dort le lapin-lune ?', o: ['Sous le champignon-parapluie', 'Dans l’arbre', 'Sur le robot'] },
+    { q: 'Quelle plante brille le plus ?', o: ['La fleur-lanterne', 'Le champignon-parapluie', 'L’arbre-tire-bouchon'] }
+  ], function () { indice(3, 3); });
+
+  /* ---------- 4. Adjectifs ---------- */
+  qcm('ep-q4', [
+    { q: 'Une fleur … (bleu)', o: ['bleue', 'bleu', 'bleus', 'bleues'] },
+    { q: 'Des bourdons … (doré)', o: ['dorés', 'doré', 'dorée', 'dorées'] },
+    { q: 'Une méduse … (rose)', o: ['rose', 'roses', 'rosés'], e: 'L’adjectif finit déjà par -e : il ne change pas au féminin.' },
+    { q: 'Des lapins … (gris)', o: ['gris', 'grise', 'grises'], e: 'L’adjectif finit déjà par -s : il ne change pas au pluriel.' },
+    { q: 'Une … comète (petit)', o: ['petite', 'petit', 'petits', 'petites'] },
+    { q: 'Des feuilles … (rond)', o: ['rondes', 'ronds', 'ronde', 'rond'] },
+    { q: 'Un champignon … (bleu)', o: ['bleu', 'bleue', 'bleus', 'bleues'] },
+    { q: 'Cette nuit, toutes les lampes de la serre étaient bien … (allumé) : elles marchent parfaitement !', o: ['allumées', 'allumé', 'allumés', 'allumée'], e: 'Les lampes (féminin pluriel) → allumées. Et tu as remarqué ? Les lampes marchent : ce n’est donc pas une panne…' }
+  ], function () { indice(4, 4); });
+
+  /* ---------- 5. Verbes en -ir ---------- */
+  var CONJ = [
+    { a: 'La fleur-lanterne', v: 'fleurir', p: 'une fois tous les cent ans.', r: 'fleurit' },
+    { a: 'Je', v: 'remplir', p: 'l’arrosoir de Nora.', r: 'remplis' },
+    { a: 'Les bourdons-étoiles', v: 'choisir', p: 'les plus belles fleurs.', r: 'choisissent' },
+    { a: 'Nous', v: 'grandir', p: 'à bord de la station.', r: 'grandissons' },
+    { a: 'Tu', v: 'finir', p: 'ton carnet de botaniste.', r: 'finis' },
+    { a: 'Vous', v: 'rougir', p: 'de fierté devant la serre.', r: 'rougissez' },
+    { a: 'Cette semaine, la comète Zéphyr est très loin : elle', v: 'franchir', p: 'l’autre bout de la galaxie.', r: 'franchit' }
+  ];
+  var essais = CONJ.map(function () { return 0; });
+  $('ep-conj').innerHTML = CONJ.map(function (c, i) {
+    return '<div class="ep-conj-l" data-i="' + i + '">' + c.a + ' <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + c.v + ' au présent"> <span class="inf">(' + c.v + ')</span> ' + c.p + '<span class="sol" hidden></span></div>';
+  }).join('');
+  $('ep-conj-verif').addEventListener('click', function () {
+    var bons = 0;
+    R.querySelectorAll('.ep-conj-l').forEach(function (l) {
+      var i = Number(l.dataset.i), c = CONJ[i], inp = l.querySelector('input'), sol = l.querySelector('.sol');
+      if (l.classList.contains('ok')) { bons++; return; }
+      if (!inp.value.trim()) { l.classList.remove('non'); return; }
+      if (norm(inp.value) === c.r) { l.classList.add('ok'); l.classList.remove('non'); inp.readOnly = true; sol.hidden = true; bons++; }
+      else {
+        essais[i]++; l.classList.add('non');
+        sol.textContent = essais[i] >= 2 ? 'Réponse : ' + c.r + '. Recopie-la pour valider.' : 'Pas encore. Regarde le tableau : quelle terminaison avec ce sujet ?';
+        sol.hidden = false;
+      }
+    });
+    if (bons === CONJ.length) { retour('ep-retour-5', true, 'Bravo ! Tous les verbes sont justes.'); indice(5, 5); }
+    else retour('ep-retour-5', false, bons + ' sur ' + CONJ.length + '. Continue !');
+  });
+
+  /* ---------- 6. Sens propre / figuré ---------- */
+  var SENS = [
+    { p: 'Nora a la main verte : toutes ses plantes poussent très bien.', f: true, s: 'Avoir la main verte = être doué pour faire pousser les plantes.' },
+    { p: 'Le lapin-lune mange une feuille verte.', f: false },
+    { p: 'Le petit frère de Nora est toujours dans la lune : il oublie tout !', f: true, s: 'Être dans la lune = rêver, ne pas faire attention.' },
+    { p: 'Le lapin-lune vit sur la Lune avant de venir à la station.', f: false },
+    { p: 'Ce matin, le capitaine a un chat dans la gorge.', f: true, s: 'Avoir un chat dans la gorge = avoir la voix toute rauque.' },
+    { p: 'Le chat de la station dort dans un panier.', f: false },
+    { p: 'La vieille botaniste a une mémoire d’éléphant.', f: true, s: 'Avoir une mémoire d’éléphant = se souvenir de tout.' },
+    { p: 'Dans le vieux carnet, on lit : « Tous les cent ans, la serre s’habille de lumière bleue. »', f: true, s: 'La serre ne met pas de vêtements ! Cela veut dire qu’elle se remplit de lumière bleue.' }
+  ];
+  var sensOk = 0;
+  $('ep-sens').innerHTML = SENS.map(function (x, i) {
+    return '<div class="ep-sens-l" data-i="' + i + '"><span>' + x.p + '</span><span class="b"><button type="button" data-f="0">sens propre</button><button type="button" data-f="1">sens figuré</button></span><p class="sens" hidden></p></div>';
+  }).join('');
+  $('ep-sens').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.b button'); if (!b) return;
+    var l = b.closest('.ep-sens-l'); if (l.classList.contains('juste')) return;
+    var x = SENS[Number(l.dataset.i)];
+    if ((b.dataset.f === '1') === x.f) {
+      b.classList.add('ok'); l.classList.add('juste'); sensOk++;
+      var p = l.querySelector('.sens'); p.textContent = x.f ? x.s : 'Oui : les mots veulent dire exactement ce qu’ils disent.'; p.hidden = false;
+      if (sensOk === SENS.length) indice(6, 6);
+    } else { b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 700); }
+  });
+
+  /* ---------- 7. Logique ---------- */
+  var BZ = ['Tom', 'Zia', 'Pip'];
+  var PLANTES = ['le champignon-parapluie', 'l’arbre-tire-bouchon', 'la fleur-lanterne'];
+  var HEURES = ['22 heures', '23 heures', 'minuit'];
+  var SOL = { Tom: [0, 0], Zia: [1, 1], Pip: [2, 2] };
+  $('ep-log').innerHTML = BZ.map(function (b) {
+    return '<div class="ep-log-l" data-b="' + b + '"><span class="who">' + svg('0 0 120 120', E.bourdon()) + b + '</span>' +
+      '<select data-t="p" aria-label="Plante de ' + b + '"><option value="">la plante…</option>' + PLANTES.map(function (p, i) { return '<option value="' + i + '">' + p + '</option>'; }).join('') + '</select>' +
+      '<select data-t="h" aria-label="Heure de ' + b + '"><option value="">l’heure…</option>' + HEURES.map(function (h, i) { return '<option value="' + i + '">' + h + '</option>'; }).join('') + '</select></div>';
+  }).join('');
+  $('ep-log-verif').addEventListener('click', function () {
+    var bons = 0;
+    R.querySelectorAll('.ep-log-l').forEach(function (l) {
+      var s = SOL[l.dataset.b], p = l.querySelector('[data-t="p"]').value, h = l.querySelector('[data-t="h"]').value;
+      var ok = p === String(s[0]) && h === String(s[1]);
+      l.classList.toggle('ok', ok); l.classList.toggle('non', !ok); if (ok) bons++;
+    });
+    if (bons === 3) { retour('ep-retour-7', true, 'Exact ! Tom : le champignon à 22 h. Zia : l’arbre à 23 h. Pip : la fleur-lanterne à minuit !'); indice(7, 7); }
+    else retour('ep-retour-7', false, bons + ' bourdon' + (bons > 1 ? 's' : '') + ' sur 3. Relis les notes une par une.');
+  });
+  var AIDES = ['Commence par Pip : s’il dort à 22 h et à 23 h, à quelle heure passe-t-il ?', 'Tom passe à 22 h. Il reste donc 23 h pour Zia. Que dit la note 2 ?', 'Le champignon se ferme à minuit : Pip ne peut pas le butiner. Il reste une seule plante pour Pip !'], ai = 0;
+  $('ep-log-aide').addEventListener('click', function () { retour('ep-retour-7', true, 'Coup de pouce : ' + AIDES[ai]); ai = Math.min(ai + 1, AIDES.length - 1); });
+
+  /* ---------- 8. Hypothèses ---------- */
+  var HYP = [
+    { id: 'panne', t: 'Une panne des lampes', d: E.lampe(false), non: 'Non : les lampes marchent parfaitement (indice 4).' },
+    { id: 'robot', t: 'Le robot jardinier détraqué', d: E.robot(true), non: 'Non : le robot est débranché, il dort (indice 3).' },
+    { id: 'comete', t: 'La comète Zéphyr', d: E.comete(), non: 'Non : la comète est à l’autre bout de la galaxie (indice 5).' },
+    { id: 'fleur', t: 'La fleur-lanterne fleurit, et les bourdons-étoiles la butinent', d: E.lanterne(true) + place(E.bourdon(), 78, 4, .32) }
+  ];
+  $('ep-hypos').innerHTML = HYP.map(function (h) {
+    return '<div class="ep-hypo" data-id="' + h.id + '">' + svg('0 0 120 120', h.d) + '<h4>' + h.t + '</h4><div class="b"><button type="button" data-a="barrer">Barrer</button><button type="button" class="oui" data-a="oui">C’est ça !</button></div></div>';
+  }).join('');
+  $('ep-hypos').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || finies[8]) return;
+    var c = b.closest('.ep-hypo'), h = HYP.filter(function (x) { return x.id === c.dataset.id; })[0];
+    if (b.dataset.a === 'barrer') { var on = c.classList.toggle('barre'); b.textContent = on ? 'Annuler' : 'Barrer'; return; }
+    var n = Object.keys(trouves).length;
+    if (n < 7) { retour('ep-retour-8', false, 'Attends ! Il te faut les 7 indices pour être sûr (tu en as ' + n + ').'); return; }
+    if (h.id !== 'fleur') { retour('ep-retour-8', false, h.non); return; }
+    c.classList.add('bon');
+    retour('ep-retour-8', true, 'Bravo, botaniste ! Tu as résolu le mystère de la serre.');
+    finir(8);
+    $('ep-fin-zone').hidden = false;
+    lireFin();
+    setTimeout(function () { $('ep-fin-zone').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+  });
+  var FIN = 'Minuit. Nora éteint sa lampe de poche et retient son souffle. Au fond de la serre, le gros bouton violet s’ouvre lentement… La fleur-lanterne fleurit ! Sa lumière bleue est si douce que toute la serre s’illumine. Puis, bzzz, Pip le bourdon-étoile arrive : il butine la fleur et repart couvert de poussière bleue. Ce n’était ni une panne, ni le robot, ni la comète : c’était la fleur la plus rare de la galaxie, qui ne fleurit qu’une fois tous les cent ans. Le lendemain matin, au cœur de la fleur, Nora trouve une graine. Une seule. Elle la plante… et la suite, c’est toi qui vas l’inventer !';
+  $('ep-fin-texte').textContent = FIN;
+  $('ep-hp-fin').innerHTML = hp(FIN);
+  function lireFin() { dire(FIN); }
+  $('ep-fin-img').innerHTML = svg('0 0 600 280', '<rect width="600" height="280" fill="#1b1f4b"/>' + etoiles(600, 280, 40, 5) + '<circle cx="300" cy="150" r="140" fill="#6fd3ff" opacity=".12"/><rect y="240" width="600" height="40" fill="#3d2c4f"/>' +
+    place(E.lanterne(true), 220, 50, 1.4) + place(E.bourdon(), 380, 60, .5) + place(E.arbre(), 30, 110, 1.1) + place(E.champignon(), 470, 150, .8) + place(E.meduse(), 120, 20, .45));
+
+  /* ---------- 9. Création : dessin ---------- */
+  var COUL = { violet: '#7b4fd0', bleu: '#2f8fe0', turquoise: '#18a999', vert: '#3fae49', jaune: '#ffcf3f', orange: '#f08a3c', rose: '#f06aa8', rouge: '#d0433b', marron: '#8a5a2b', noir: '#22243a' };
+  var cv = $('ep-canvas'), ctx = cv.getContext('2d');
+  var couleur = COUL.violet, epais = 6, dessine = false, dernier = null;
+  function tailleCanvas() {
+    var img = null;
+    if (cv.width) { try { img = ctx.getImageData(0, 0, cv.width, cv.height); } catch (e) {} }
+    var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (!r.width) return;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+    if (img) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.putImageData(img, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  }
+  var pal = $('ep-palette');
+  pal.innerHTML = Object.keys(COUL).map(function (k) { return '<button type="button" class="c" data-c="' + COUL[k] + '" style="background:' + COUL[k] + '" aria-label="' + k + '" aria-pressed="' + (k === 'violet') + '"></button>'; }).join('') +
+    '<button type="button" class="t" data-e="3" aria-pressed="false">fin</button><button type="button" class="t" data-e="6" aria-pressed="true">moyen</button><button type="button" class="t" data-e="16" aria-pressed="false">gros</button><button type="button" class="t" data-gomme="1" aria-pressed="false">gomme</button><button type="button" class="t" data-efface="1">Tout effacer</button>';
+  pal.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.c) { couleur = b.dataset.c; pal.querySelectorAll('.c, [data-gomme]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
+    else if (b.dataset.gomme) { couleur = '#ffffff'; pal.querySelectorAll('.c, [data-gomme]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
+    else if (b.dataset.e) { epais = Number(b.dataset.e); pal.querySelectorAll('[data-e]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
+    else if (b.dataset.efface) { var r = cv.getBoundingClientRect(); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height); }
+  });
+  function pt(ev) { var r = cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }
+  function trait(a, b) { ctx.strokeStyle = couleur; ctx.lineWidth = couleur === '#ffffff' ? 22 : epais; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0] + 0.01, b[1]); ctx.stroke(); }
+  cv.addEventListener('pointerdown', function (ev) { dessine = true; dernier = pt(ev); try { cv.setPointerCapture(ev.pointerId); } catch (e) {} trait(dernier, dernier); });
+  cv.addEventListener('pointermove', function (ev) { if (!dessine) return; var p = pt(ev); trait(dernier, p); dernier = p; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (nm) { cv.addEventListener(nm, function () { dessine = false; }); });
+  tailleCanvas();
+  window.addEventListener('resize', tailleCanvas);
+
+  /* ---------- 9. Création : écriture guidée ---------- */
+  var ta = $('ep-texte');
+  try { var br = localStorage.getItem('ep-creature'); if (br) ta.value = br; } catch (e) {}
+  ta.addEventListener('input', function () { try { localStorage.setItem('ep-creature', ta.value); } catch (e) {} });
+  $('ep-assembler').addEventListener('click', function () {
+    var f = $('ep-f-genre').value === 'f';
+    var nom = $('ep-f-nom').value.trim() || (f ? 'la créature mystère' : 'le monstre mystère');
+    var adj = $('ep-f-adj').value.trim(), mange = $('ep-f-mange').value.trim(), nuit = $('ep-f-nuit').value.trim();
+    var il = f ? 'Elle' : 'Il';
+    var nomAff = /^(le |la |l’|l'|un |une )/i.test(nom) ? nom : (f ? 'La ' : 'Le ') + nom;
+    nomAff = nomAff.charAt(0).toUpperCase() + nomAff.slice(1);
+    var t = nomAff + ' est une créature de l’espace. ' + il + ' est né' + (f ? 'e' : '') + ' de la graine de la fleur-lanterne.';
+    if (adj) t += ' ' + il + ' est ' + adj + '.';
+    if (mange) t += ' ' + il + ' mange ' + mange + '.';
+    if (nuit) t += ' La nuit, ' + nuit.replace(/^(il|elle)\s+/i, il.toLowerCase() + ' ') + '.';
+    t += ' ';
+    ta.value = t + (ta.value && ta.value.indexOf(nomAff) === -1 ? '\n' + ta.value : '');
+    try { localStorage.setItem('ep-creature', ta.value); } catch (e) {}
+    ta.focus();
+  });
+  $('ep-fini').addEventListener('click', function () {
+    var n = ta.value.split(/[.!?]+/).filter(function (x) { return x.trim().length > 3; }).length;
+    if (n < 5) { retour('ep-retour-9', false, 'Ta fiche a ' + n + ' phrase' + (n > 1 ? 's' : '') + '. Essaie d’en écrire au moins 5 !'); return; }
+    retour('ep-retour-9', true, 'Magnifique ! Ta créature rejoint le carnet des espèces de la station Orbis 7. Montre ton dessin à la classe !');
+    finir(9);
+  });
+})();
+</script>
+```

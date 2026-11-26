@@ -1,0 +1,830 @@
+---
+title: "Le tour de France à vélo de Jade et Zoé, enquête gourmande A2-B1"
+description: "Une enquête d'1 heure sur la carte des vins, des fromages et de la cuisine française : lecture, cartes à compléter, colis mystères à analyser, plateau de fromages, comparatifs et superlatifs, accords mets et vins, jeu de logique et carte postale créative."
+categories: [a2, b1, adulte, enquête, cuisine, géographie]
+image: img/couverture.svg
+order: 24
+html-table-processing: none
+resources:
+  - img/*
+  - img/fromages/*
+---
+
+```{=html}
+<style>
+/* Mise en page : une colonne façon carnet de voyage ; chaque mission réussie ajoute un tampon dans le passeport gourmand */
+.tf {
+  --encre: #2a2320;
+  --doux: #6e625b;
+  --papier: #fbf7ef;
+  --carte: #ffffff;
+  --trait: #e7dccb;
+  --bordeaux: #8c2337;
+  --bordeaux-pale: #f7e5e8;
+  --vert: #3d6b45;
+  --vert-pale: #e5efe3;
+  --bleu: #2c6aa0;
+  --bleu-pale: #e2eef8;
+  --moutarde: #d39b2a;
+  --moutarde-pale: #fbf0d8;
+  --mer: #cfe6f3;
+  --terre: #f4ead2;
+  --ok: #2e7d4f;
+  --ok-pale: #e2f3e8;
+  --faux: #c0392b;
+  --faux-pale: #fbe6e3;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.tf * { box-sizing: border-box; }
+.tf h2, .tf h3, .tf h4 { font-family: var(--titre); color: var(--encre); text-wrap: balance; }
+.tf h2 { font-size: 1.5rem; margin: 0; padding: 0; border: 0; }
+.tf h3 { font-size: 1.15rem; margin: 1.3rem 0 .5rem; }
+.tf p { margin: 0 0 .8rem; }
+.tf button { font-family: var(--texte); cursor: pointer; }
+
+.tf-hero { border-radius: 16px; overflow: hidden; margin: 0 0 1rem; box-shadow: 0 10px 26px rgba(42, 35, 32, .18); }
+.tf-hero svg { display: block; width: 100%; height: auto; }
+
+.tf-passeport { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; background: var(--bordeaux); color: #ffffff; border-radius: 14px; padding: .5rem 1rem; margin: 0 0 1.2rem; }
+.tf-passeport .lbl { font-size: .85rem; color: #f6d9df; }
+.tf-tampons { display: flex; gap: .3rem; flex-wrap: wrap; }
+.tf-tampons span { width: 30px; height: 30px; border-radius: 50%; border: 2px dashed #f0b9c4; display: grid; place-items: center; font-size: .8rem; font-weight: 700; color: #f0b9c4; }
+.tf-tampons span.on { border: 2px solid #ffffff; background: #ffffff; color: var(--bordeaux); transform: rotate(-8deg); }
+
+.tf-plan { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .25rem 1.4rem; font-size: .95rem; }
+.tf-plan li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--trait); padding: .15rem 0; }
+.tf-plan li span:last-child { color: var(--doux); white-space: nowrap; padding-left: .5rem; }
+.tf-plan li.fait span:first-child::after { content: " ✓"; color: var(--ok); font-weight: 700; }
+
+.tf-mission { border-top: 3px solid var(--trait); padding-top: 1.3rem; margin: 2.2rem 0 0; }
+.tf-tete { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.tf-num { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--bordeaux); color: #ffffff; display: grid; place-items: center; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; }
+.tf-mission.fait .tf-num { background: var(--ok); }
+.tf-duree { margin-left: auto; color: var(--doux); font-size: .88rem; white-space: nowrap; }
+.tf-consigne { font-weight: 700; color: var(--bordeaux); }
+
+.tf-lettre { background: var(--carte); border: 1px solid var(--trait); border-radius: 4px; padding: 1.1rem 1.3rem; margin: 0 0 1rem; box-shadow: 0 2px 0 var(--trait), 0 8px 18px rgba(0,0,0,.05); font-size: 1.1rem; line-height: 1.75; background-image: repeating-linear-gradient(transparent 0 1.72rem, #eef3f8 1.72rem 1.78rem); }
+.tf-lettre .lt { display: flex; justify-content: space-between; align-items: center; font-family: var(--titre); font-weight: 700; color: var(--bleu); margin: 0 0 .4rem; }
+.tf-hp { border: none; background: var(--bleu-pale); color: var(--bleu); width: 2.1rem; height: 2.1rem; border-radius: 50%; display: inline-grid; place-items: center; padding: 0; vertical-align: middle; flex: 0 0 auto; }
+.tf-hp svg { width: 1.2rem; height: 1.2rem; }
+
+.tf-qs { display: grid; gap: .7rem; }
+.tf-q { background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .7rem .9rem; }
+.tf-q.juste { border-color: var(--ok); background: var(--ok-pale); }
+.tf-q-t { font-weight: 700; margin: 0 0 .45rem; }
+.tf-opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tf-opts button { border: 2px solid var(--trait); background: var(--papier); color: var(--encre); border-radius: 10px; padding: .35rem .85rem; font-size: 1rem; line-height: 1.35; text-align: left; }
+.tf-opts button:hover:not(:disabled) { border-color: var(--bordeaux); }
+.tf-opts button.ok { border-color: var(--ok); background: var(--ok); color: #ffffff; }
+.tf-opts button.non { border-color: var(--faux); background: var(--faux-pale); color: var(--faux); text-decoration: line-through; }
+.tf-opts button:disabled { cursor: default; }
+.tf-expl { margin: .45rem 0 0; font-size: .93rem; }
+.tf-expl.ok { color: var(--ok); }
+.tf-expl.non { color: var(--faux); }
+
+.tf-carte { position: relative; max-width: 640px; margin: 0 auto; }
+.tf-carte svg { display: block; width: 100%; height: auto; border-radius: 14px; border: 2px solid var(--trait); background: var(--mer); touch-action: manipulation; }
+.tf-zone { cursor: pointer; }
+.tf-zone circle { fill: transparent; }
+.tf-zone:hover circle { stroke: var(--bordeaux); stroke-width: 2.5; stroke-dasharray: 6 4; fill: rgba(140, 35, 55, .06); }
+.tf-zone.trouve circle { stroke: var(--ok); stroke-width: 3; fill: rgba(46, 125, 79, .15); stroke-dasharray: none; }
+.tf-zone.non circle { stroke: var(--faux); stroke-width: 3; fill: rgba(192, 57, 43, .12); }
+.tf-zone:focus { outline: none; }
+.tf-zone:focus-visible circle { stroke: var(--bleu); stroke-width: 3; }
+.tf-zone text { pointer-events: none; }
+.tf-question { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.1rem; background: var(--moutarde-pale); border-radius: 12px; padding: .55rem .9rem; margin: 0 0 .6rem; }
+.tf-prog { margin-left: auto; font-size: .85rem; color: var(--doux); font-weight: 400; white-space: nowrap; }
+
+.tf-postale { display: grid; grid-template-columns: 1fr; gap: 0; background: #ffffff; border: 1px solid var(--trait); border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.07); margin: 0 0 1rem; overflow: hidden; }
+.tf-postale .txt { padding: 1rem 1.2rem; font-size: 1.08rem; line-height: 1.7; }
+.tf-postale .txt .num { font-family: var(--titre); font-weight: 700; color: var(--bordeaux); display: flex; justify-content: space-between; align-items: center; margin: 0 0 .3rem; }
+.tf-postale .cote { background: var(--papier); border-top: 1px dashed var(--trait); padding: .8rem 1rem; display: flex; align-items: center; gap: .8rem; }
+.tf-postale .timbre { width: 58px; height: 70px; border: 3px dotted var(--bordeaux); display: grid; place-items: center; font-family: var(--titre); font-size: 1.5rem; color: var(--bordeaux); background: #ffffff; flex: 0 0 auto; }
+.tf-postale .cote p { margin: 0; font-size: .92rem; color: var(--doux); }
+.tf-etal { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .45rem; margin: .5rem 0 0; }
+.tf-etal button { border: 3px solid var(--trait); background: #ffffff; border-radius: 12px; padding: .3rem .3rem .4rem; font-size: .82rem; line-height: 1.25; color: var(--encre); }
+.tf-etal button svg { width: 100%; height: auto; display: block; margin-bottom: .15rem; }
+.tf-etal button.ok { border-color: var(--ok); background: var(--ok-pale); }
+.tf-etal button.non { border-color: var(--faux); background: var(--faux-pale); }
+.tf-etal button.utilise { opacity: .25; cursor: default; }
+.tf-etape { font-weight: 700; margin: .9rem 0 .3rem; }
+
+.tf-plateau { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; padding: .7rem; border-radius: 16px; background: #b07a40; border: 2px solid var(--trait); }
+@media (max-width: 560px) { .tf-plateau { grid-template-columns: repeat(2, 1fr); } }
+.tf-plateau .tf-fro { position: relative; display: block; padding: 0; border: 4px solid #f4ead2; border-radius: 12px; overflow: hidden; background: #ffffff; cursor: pointer; transition: transform .15s; }
+.tf-plateau .tf-fro img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.tf-plateau .tf-fro .n { position: absolute; top: .35rem; left: .35rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #ffffff; border: 2px solid var(--encre); font-weight: 700; display: grid; place-items: center; color: var(--encre); }
+.tf-plateau .tf-fro .nm { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(46,125,79,.92); color: #ffffff; font-weight: 700; padding: .2rem .4rem; font-size: .9rem; }
+.tf-plateau .tf-fro:hover, .tf-plateau .tf-fro:focus-visible { transform: translateY(-2px); border-color: var(--bordeaux); outline: none; }
+.tf-plateau .tf-fro.trouve { border-color: var(--ok); cursor: default; }
+.tf-plateau .tf-fro.non { border-color: var(--faux); }
+.tf-pro { color: var(--doux, #6b6b7e); font-style: italic; font-size: .92em; }
+.tf-credits { font-size: .75rem; color: #7a6f66; margin: .35rem 0 0; }
+.tf-credits a { color: inherit; }
+.tf-lexique { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .4rem; margin: .6rem 0 1rem; font-size: .93rem; }
+.tf-lexique div { background: var(--moutarde-pale); border-radius: 10px; padding: .4rem .7rem; }
+.tf-lexique b { color: var(--bordeaux); }
+
+.tf-rappel { background: var(--vert-pale); border: 2px dashed var(--vert); border-radius: 14px; padding: .9rem 1.1rem; margin: .3rem 0 1.1rem; }
+.tf-rappel h4 { margin: 0 0 .4rem; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--vert); font-family: var(--texte); }
+.tf-rappel table { width: 100%; border-collapse: collapse; font-size: .98rem; background: #ffffff; border-radius: 8px; overflow: hidden; margin: .3rem 0; }
+.tf-rappel th, .tf-rappel td { padding: .35rem .6rem; border-bottom: 1px solid #cfe0cc; text-align: left; vertical-align: top; }
+.tf-rappel th { color: var(--vert); font-size: .88rem; background: #f3f8f2; }
+.tf-rappel .ex { font-style: italic; color: var(--doux); }
+
+.tf-accords { display: grid; gap: .5rem; }
+.tf-acc { display: grid; grid-template-columns: 74px 1fr 1.2fr; gap: .6rem; align-items: center; background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .4rem .7rem; }
+.tf-acc svg { width: 74px; height: 74px; }
+.tf-acc b { font-family: var(--titre); }
+.tf-acc span.r { display: block; font-size: .85rem; color: var(--doux); }
+.tf-acc select { width: 100%; font: inherit; font-size: .95rem; padding: .35rem .4rem; border: 2px solid var(--trait); border-radius: 10px; background: var(--papier); color: var(--encre); }
+.tf-acc.ok { border-color: var(--ok); background: var(--ok-pale); }
+.tf-acc.non { border-color: var(--faux); background: var(--faux-pale); }
+.tf-astuce { background: var(--bordeaux-pale); border-left: 5px solid var(--bordeaux); border-radius: 8px; padding: .6rem .9rem; margin: 0 0 .9rem; }
+
+.tf-paysages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: .6rem 0 1rem; }
+.tf-pays { background: #ffffff; border: 3px solid var(--trait); border-radius: 14px; padding: .4rem .4rem .6rem; text-align: center; }
+.tf-pays svg { width: 100%; height: auto; display: block; border-radius: 10px; margin-bottom: .3rem; }
+.tf-pays b { font-family: var(--titre); display: block; font-size: .98rem; }
+.tf-pays button { margin-top: .3rem; border: 2px solid var(--trait); background: var(--papier); border-radius: 10px; padding: .2rem .7rem; font-size: .88rem; color: var(--encre); }
+.tf-pays.barre { opacity: .45; }
+.tf-pays.barre b { text-decoration: line-through; }
+.tf-indices-leo { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: .7rem 1rem; }
+.tf-indices-leo ol { margin: 0; padding-left: 1.3rem; }
+
+.tf-btn { border: none; background: var(--bordeaux); color: #ffffff; border-radius: 10px; padding: .55rem 1.2rem; font-weight: 700; font-size: 1rem; }
+.tf-btn:hover { background: #6d1828; }
+.tf-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .9rem 0 0; }
+.tf-retour { font-weight: 700; margin: .6rem 0 0; min-height: 1.4em; }
+.tf-retour.ok { color: var(--ok); }
+.tf-retour.faux { color: var(--faux); }
+.tf-gagne { display: flex; align-items: center; gap: .8rem; background: var(--ok-pale); border: 2px solid var(--ok); border-radius: 12px; padding: .55rem .9rem; margin: .9rem 0 0; }
+.tf-gagne .t { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--bordeaux); color: var(--bordeaux); display: grid; place-items: center; font-weight: 700; transform: rotate(-10deg); flex: 0 0 auto; background: #ffffff; }
+
+.tf-verrou { background: var(--moutarde-pale); border: 2px dashed var(--moutarde); border-radius: 14px; padding: .9rem 1.1rem; font-weight: 700; color: var(--doux); }
+.tf-fin { background: var(--bordeaux); color: #ffffff; border-radius: 16px; padding: 1.1rem 1.3rem; margin: 1rem 0 0; }
+.tf-fin p { font-size: 1.08rem; line-height: 1.7; }
+.tf-fin .tf-hp { background: #ffffff; }
+
+.tf-ecrire { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.tf-champs { display: grid; gap: .55rem; }
+.tf-champs label { display: grid; gap: .2rem; font-weight: 700; font-size: .95rem; }
+.tf-champs input { font: inherit; font-weight: 400; padding: .4rem .6rem; border: 2px solid var(--trait); border-radius: 10px; background: #ffffff; color: var(--encre); }
+.tf-banque { display: flex; flex-wrap: wrap; gap: .3rem; }
+.tf-banque span { background: var(--moutarde-pale); color: #8a5d0a; border-radius: 999px; padding: .05rem .6rem; font-size: .88rem; }
+.tf-postale-ecrite { background: #ffffff; border: 1px solid var(--trait); border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.07); padding: .9rem 1rem; }
+.tf-postale-ecrite textarea { width: 100%; min-height: 220px; font: inherit; border: none; resize: vertical; background: repeating-linear-gradient(transparent 0 1.72rem, #eef3f8 1.72rem 1.78rem); line-height: 1.78rem; color: var(--encre); padding: 0 .2rem; }
+.tf-postale-ecrite textarea:focus { outline: 2px solid var(--bleu-pale); }
+.tf-check { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .25rem; }
+.tf-check label { display: flex; gap: .5rem; align-items: flex-start; cursor: pointer; }
+.tf-check input { margin-top: .4rem; accent-color: var(--ok); }
+.tf-mots { color: var(--doux); font-size: .9rem; margin: .3rem 0 0; }
+
+.tf details.tf-prof { margin: 2.4rem 0 0; border: 2px solid var(--trait); border-radius: 14px; background: #ffffff; padding: .8rem 1.1rem; }
+.tf details.tf-prof summary { cursor: pointer; font-family: var(--titre); font-weight: 700; }
+.tf details.tf-prof table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .5rem 0; }
+.tf details.tf-prof td, .tf details.tf-prof th { border-bottom: 1px solid var(--trait); padding: .3rem .4rem; text-align: left; vertical-align: top; }
+
+@media (min-width: 760px) {
+  .tf-postale { grid-template-columns: 1fr 190px; }
+  .tf-postale .cote { border-top: none; border-left: 1px dashed var(--trait); flex-direction: column; justify-content: center; text-align: center; }
+  .tf-ecrire { grid-template-columns: 1fr 1.2fr; }
+}
+@media (max-width: 560px) {
+  .tf-acc { grid-template-columns: 60px 1fr; }
+  .tf-acc svg { width: 60px; height: 60px; }
+  .tf-acc select { grid-column: 1 / -1; }
+}
+</style>
+
+<div class="tf" id="tf">
+
+<div class="tf-hero" id="tf-hero"></div>
+
+<p>Marcelle tient un petit bistrot à Paris depuis quarante ans. Il y a un an, elle a formé deux jeunes cuisinières, Jade et Zoé. Aujourd’hui, les deux amies partent faire le tour des régions de France… à vélo ! Et elles ont décidé de jouer avec Marcelle. Marcelle a besoin de vous pour suivre leur voyage, carte en main. Chaque mission réussie ajoute un tampon dans votre passeport gourmand.</p>
+
+<div class="tf-passeport" aria-live="polite">
+  <span class="lbl">Passeport gourmand</span>
+  <div class="tf-tampons" id="tf-tampons"></div>
+</div>
+
+<ol class="tf-plan" id="tf-plan">
+  <li data-m="1"><span>1. La lettre de Jade et Zoé</span><span>5 min</span></li>
+  <li data-m="2"><span>2. La carte de France</span><span>7 min</span></li>
+  <li data-m="3"><span>3. Les colis mystères</span><span>16 min</span></li>
+  <li data-m="4"><span>4. Le plateau de fromages</span><span>8 min</span></li>
+  <li data-m="5"><span>5. Comparer et goûter</span><span>7 min</span></li>
+  <li data-m="6"><span>6. Les accords mets et vins</span><span>5 min</span></li>
+  <li data-m="7"><span>7. Le restaurant de Jade et Zoé</span><span>5 min</span></li>
+  <li data-m="8"><span>8. Votre carte postale</span><span>10 min</span></li>
+</ol>
+
+<!-- 1 -->
+<section class="tf-mission" id="tf-m1">
+  <div class="tf-tete"><span class="tf-num">1</span><h2>La lettre de Jade et Zoé</h2><span class="tf-duree">5 min</span></div>
+  <div class="tf-lettre" id="tf-lettre">
+    <div class="lt"><span>Paris, le 1<sup>er</sup> mars</span><span id="tf-hp-lettre"></span></div>
+    <p>Chère Marcelle,</p>
+    <p>Ça y est, nous partons ! Pendant un an, nous avons appris la cuisine dans ton bistrot. Maintenant, nous voulons découvrir les terroirs de France avant d’ouvrir notre propre restaurant. Et nous avons choisi le moyen de transport le plus lent… et le plus joli : le vélo !</p>
+    <p>Nous allons pédaler de région en région, avec nos sacoches et notre tente. Chaque mois, nous t’enverrons un colis avec des spécialités, une bouteille de vin et une carte postale. Mais nous ne t’écrirons jamais le nom de la région : ce sera à toi de deviner ! À la fin du voyage, nous te donnerons des indices pour trouver où nous ouvrirons notre restaurant.</p>
+    <p>Sors ta carte de France !<br>Nous t’embrassons,<br>Jade et Zoé</p>
+  </div>
+  <p class="tf-consigne">Lisez la lettre, puis répondez.</p>
+  <div class="tf-qs" id="tf-q1"></div>
+  <div id="tf-g1"></div>
+</section>
+
+<!-- 2 -->
+<section class="tf-mission" id="tf-m2">
+  <div class="tf-tete"><span class="tf-num">2</span><h2>La carte de France</h2><span class="tf-duree">7 min</span></div>
+  <p>Avant de recevoir les colis, Marcelle veut revoir sa géographie. Les grandes villes sont déjà sur la carte. Retrouvez les régions : cliquez au bon endroit.</p>
+  <div class="tf-question" id="tf-cible-2"></div>
+  <div class="tf-carte"><svg id="tf-carte-2" viewBox="0 0 640 620" role="img" aria-label="Carte de France avec les grandes villes, les fleuves, les mers et les pays voisins"></svg></div>
+  <p class="tf-retour" id="tf-retour-2" aria-live="polite"></p>
+  <div id="tf-g2"></div>
+</section>
+
+<!-- 3 -->
+<section class="tf-mission" id="tf-m3">
+  <div class="tf-tete"><span class="tf-num">3</span><h2>Les colis mystères</h2><span class="tf-duree">16 min</span></div>
+  <p>Quatre colis sont arrivés au bistrot. Pour chaque carte postale : <strong>1.</strong> retrouvez les trois produits du colis sur l’étal, <strong>2.</strong> cliquez sur la carte pour dire d’où vient le colis. Le trajet des deux cyclistes se dessine au fur et à mesure. <strong>Attention : deux produits de l’étal ne sont dans aucun colis !</strong></p>
+  <div id="tf-postale"></div>
+  <p class="tf-etape" id="tf-etape-a">Étape 1 : qu’y a-t-il dans le colis ? Cliquez sur les trois produits.</p>
+  <div class="tf-etal" id="tf-etal"></div>
+  <p class="tf-etape" id="tf-etape-b">Étape 2 : d’où vient le colis ? Cliquez sur la carte.</p>
+  <div class="tf-carte"><svg id="tf-carte-3" viewBox="0 0 640 620" role="img" aria-label="Carte de France pour suivre le trajet de Jade et Zoé"></svg></div>
+  <p class="tf-retour" id="tf-retour-3" aria-live="polite"></p>
+  <div id="tf-g3"></div>
+</section>
+
+<!-- 4 -->
+<section class="tf-mission" id="tf-m4">
+  <div class="tf-tete"><span class="tf-num">4</span><h2>Le plateau de fromages</h2><span class="tf-duree">8 min</span></div>
+  <p>Pour fêter ces colis, Marcelle prépare un plateau. On dit qu’il existe plus de mille fromages en France ! Voici des mots pour les décrire. À gauche, les mots de tous les jours ; entre guillemets, les mots du fromager (on les lit sur les étiquettes et chez le fromager).</p>
+  <div class="tf-lexique">
+    <div><b>la croûte</b> : l’extérieur du fromage</div>
+    <div><b>la pâte</b> : l’intérieur du fromage</div>
+    <div><b>un bleu</b> : un fromage avec des veines bleues ou vertes <span class="tf-pro">(« pâte persillée »)</span></div>
+    <div><b>une croûte blanche</b>, toute douce <span class="tf-pro">(« croûte fleurie »)</span></div>
+    <div><b>une croûte orange</b>, qui sent fort <span class="tf-pro">(« croûte lavée »)</span></div>
+    <div><b>un fromage dur</b>, qu’on coupe en tranches <span class="tf-pro">(« pâte pressée »)</span></div>
+    <div><b>une meule</b> : un très grand fromage rond</div>
+    <div><b>le lait</b> : de vache, de chèvre ou de brebis</div>
+  </div>
+  <p class="tf-consigne">Observez les photos et cliquez sur le bon fromage.</p>
+  <div class="tf-question" id="tf-cible-4"></div>
+  <div class="tf-plateau" id="tf-plateau" role="group" aria-label="Six photos de fromages"></div>
+  <p class="tf-credits" id="tf-credits-4"></p>
+  <p class="tf-retour" id="tf-retour-4" aria-live="polite"></p>
+  <div id="tf-fro-carte" hidden>
+    <h3>Ils viennent d’où ?</h3>
+    <div class="tf-carte"><svg id="tf-carte-4" viewBox="0 0 640 620" role="img" aria-label="Carte de France avec l’origine des six fromages"></svg></div>
+    <div class="tf-qs" id="tf-q4" style="margin-top:.8rem"></div>
+  </div>
+  <div id="tf-g4"></div>
+</section>
+
+<!-- 5 -->
+<section class="tf-mission" id="tf-m5">
+  <div class="tf-tete"><span class="tf-num">5</span><h2>Comparer et goûter : comparatifs et superlatifs</h2><span class="tf-duree">7 min</span></div>
+  <div class="tf-rappel">
+    <h4>Je retiens</h4>
+    <table>
+      <tr><th></th><th>Forme</th><th>Exemple</th></tr>
+      <tr><td>Comparatif</td><td><strong>plus / moins / aussi</strong> + adjectif + <strong>que</strong></td><td class="ex">Le munster est plus fort que le camembert.</td></tr>
+      <tr><td>Superlatif</td><td><strong>le / la / les plus</strong> (ou <strong>moins</strong>) + adjectif</td><td class="ex">C’est le fromage le plus célèbre de France.</td></tr>
+      <tr><td>Attention</td><td><strong>bon</strong> → meilleur(e) · <strong>bien</strong> → mieux</td><td class="ex">Ce vin est meilleur. Zoé cuisine mieux.</td></tr>
+    </table>
+  </div>
+  <p class="tf-consigne">Choisissez la bonne forme.</p>
+  <div class="tf-qs" id="tf-q5"></div>
+  <div id="tf-g5"></div>
+</section>
+
+<!-- 6 -->
+<section class="tf-mission" id="tf-m6">
+  <div class="tf-tete"><span class="tf-num">6</span><h2>Les accords mets et vins</h2><span class="tf-duree">5 min</span></div>
+  <div class="tf-astuce"><strong>Le conseil de Marcelle :</strong> « Ce qui pousse ensemble va ensemble. » En France, on sert souvent un plat avec un vin de la même région.</div>
+  <p class="tf-consigne">Associez chaque plat au vin qui l’accompagne.</p>
+  <div class="tf-accords" id="tf-accords"></div>
+  <div class="tf-actions"><button type="button" class="tf-btn" id="tf-acc-verif">Vérifier</button></div>
+  <p class="tf-retour" id="tf-retour-6" aria-live="polite"></p>
+  <div id="tf-g6"></div>
+</section>
+
+<!-- 7 -->
+<section class="tf-mission" id="tf-m7">
+  <div class="tf-tete"><span class="tf-num">7</span><h2>Le restaurant de Jade et Zoé</h2><span class="tf-duree">5 min</span></div>
+  <p class="tf-verrou" id="tf-attente-7">Cette mission s’ouvrira quand vous aurez trouvé les quatre colis (mission 3).</p>
+  <div id="tf-bloc-7" hidden>
+    <p>Une dernière carte postale arrive, sans photo : « Chère Marcelle, notre voyage est fini et nos vélos sont fatigués ! Nous savons où nous ouvrirons notre restaurant. Voici nos indices… »</p>
+    <div class="tf-indices-leo">
+      <ol>
+        <li>Ce n’est pas au bord de la mer.</li>
+        <li>On y voit les plus hautes montagnes de France, avec de la neige presque toute l’année. À vélo, ça grimpe !</li>
+        <li>C’est tout près de la Suisse et au bord d’un grand lac.</li>
+        <li>L’hiver, on y mange des fromages fondus : fondue, raclette, tartiflette…</li>
+      </ol>
+    </div>
+    <p class="tf-consigne" style="margin-top:.8rem">Barrez les régions impossibles, puis cliquez sur la bonne région sur la carte.</p>
+    <div class="tf-paysages" id="tf-paysages"></div>
+    <div class="tf-carte"><svg id="tf-carte-7" viewBox="0 0 640 620" role="img" aria-label="Carte de France avec le trajet de Jade et Zoé"></svg></div>
+    <p class="tf-retour" id="tf-retour-7" aria-live="polite"></p>
+    <div id="tf-fin" hidden>
+      <div class="tf-fin"><p><span id="tf-hp-fin"></span> <span id="tf-fin-texte"></span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="tf-mission" id="tf-m8">
+  <div class="tf-tete"><span class="tf-num">8</span><h2>À vous : envoyez une carte postale à Jade et Zoé</h2><span class="tf-duree">10 min</span></div>
+  <p>Jade et Zoé veulent ajouter à leur menu une spécialité de <strong>votre</strong> région ou de <strong>votre</strong> pays. Écrivez-leur une carte postale comme les leurs : décrivez l’endroit et vos spécialités, <strong>sans jamais écrire le nom du lieu</strong>. Ensuite, la classe devine d’où vient votre carte !</p>
+  <div class="tf-ecrire">
+    <div class="tf-champs">
+      <label>Le paysage (mer, montagne, ville, campagne…)<input type="text" id="tf-c-paysage" placeholder="Ici, il y a des montagnes et des rizières…"></label>
+      <label>Où est-ce ? (voisins, mer, fleuve…, sans le nom)<input type="text" id="tf-c-ou" placeholder="Au nord, c’est un grand pays…"></label>
+      <label>Une spécialité (fromage, pain, fruit…)<input type="text" id="tf-c-spe" placeholder="un fromage, un pain, un fruit…"></label>
+      <label>Une boisson typique (avec ou sans alcool)<input type="text" id="tf-c-boisson" placeholder="un thé à la menthe, une bière, un jus…"></label>
+      <label>Un plat et sa recette en une phrase<input type="text" id="tf-c-plat" placeholder="un plat avec… cuit dans…"></label>
+      <div class="tf-banque"><span>plus … que</span><span>moins … que</span><span>aussi … que</span><span>le plus …</span><span>meilleur(e)</span><span>mieux</span><span>Ici, …</span><span>Je vous envoie…</span><span>Dans votre colis…</span><span>Je vous embrasse</span></div>
+      <div class="tf-actions" style="margin-top:.2rem"><button type="button" class="tf-btn" id="tf-assembler">Écrire le début de ma carte</button></div>
+    </div>
+    <div>
+      <div class="tf-postale-ecrite"><textarea id="tf-texte" placeholder="Chères Jade et Zoé, …"></textarea></div>
+      <p class="tf-mots" id="tf-mots">0 mot (objectif : 80 à 120)</p>
+      <ul class="tf-check">
+        <li><label><input type="checkbox"> J’ai décrit le paysage et donné des indices de lieu, sans le nom.</label></li>
+        <li><label><input type="checkbox"> J’ai présenté une spécialité, une boisson et un plat.</label></li>
+        <li><label><input type="checkbox"> J’ai écrit au moins un comparatif et un superlatif.</label></li>
+        <li><label><input type="checkbox"> J’ai commencé (Chères Jade et Zoé,) et fini (Je vous embrasse…) ma carte.</label></li>
+      </ul>
+      <div class="tf-actions"><button type="button" class="tf-btn" id="tf-fini">J’envoie ma carte !</button></div>
+      <p class="tf-retour" id="tf-retour-8" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<details class="tf-prof">
+<summary>Pour l’enseignant : déroulé et corrigé</summary>
+<p><strong>Public :</strong> adultes, A2-B1. <strong>Durée :</strong> environ 1 h. Le thème du vin s’adresse à des adultes ; avec un public plus jeune, on peut parler des boissons de chaque région (cidre de Normandie remplacé par du jus de pomme, etc.).</p>
+<table>
+<tr><th>Mission</th><th>Objectif</th><th>Corrigé</th></tr>
+<tr><td>1. Lettre</td><td>Compréhension écrite</td><td>Jade et Zoé, jeunes cuisinières formées par Marcelle, voyagent à vélo · découvrir les terroirs · spécialités, vin, carte · deviner la région · terroir = une région et ses produits</td></tr>
+<tr><td>2. Carte</td><td>Se repérer en France</td><td>Bretagne (ouest), Normandie (nord-ouest, Manche), Champagne (nord-est, Reims), Alsace (est, Strasbourg), Bourgogne (Dijon), Savoie (Alpes), Auvergne (centre, Clermont-Ferrand), Bordelais (Bordeaux), Provence (Marseille)</td></tr>
+<tr><td>3. Colis</td><td>Lire des indices, lexique des produits</td><td>1 Alsace : munster, riesling, choucroute · 2 Bourgogne : escargots, pinot noir, bœuf bourguignon · 3 Bordelais : huîtres, vin rouge de Bordeaux, cannelés · 4 Provence : banon, rosé, bouillabaisse · intrus (dans aucun colis) : le crottin de Chavignol (fromage de chèvre de la Loire) et le cassoulet (Toulouse), utiles au dernier colis car le banon est aussi un chèvre</td></tr>
+<tr><td>4. Fromages</td><td>Analyse de photos, lexique courant et lexique du fromager</td><td>Photos et questions dans un ordre différent à chaque fois. roquefort (persillé, brebis, Aveyron), crottin de Chavignol (chèvre, Centre), camembert (croûte fleurie, Normandie), munster (croûte lavée, Alsace), comté (meule, Jura), reblochon (tartiflette, Savoie). Le plus au sud : roquefort.</td></tr>
+<tr><td>5. Comparatifs</td><td>Comparatif, superlatif, meilleur / mieux</td><td>plus … que · moins … que · aussi … que · meilleure · mieux · le plus · le plus · la plus</td></tr>
+<tr><td>6. Accords</td><td>Culture</td><td>choucroute + riesling · bœuf bourguignon + pinot noir · bouillabaisse + rosé · huîtres + blanc de Bordeaux · fondue + blanc de Savoie · cassoulet + rouge du Sud-Ouest</td></tr>
+<tr><td>7. Logique</td><td>Déduire, se repérer</td><td>Bretagne et Provence (mer), Auvergne et Alsace (pas les plus hautes montagnes, pas de grand lac) : c’est la Savoie, à Annecy.</td></tr>
+<tr><td>8. Écriture</td><td>Production écrite</td><td>Carte postale de 80 à 120 mots ; jeu de devinettes en classe.</td></tr>
+</table>
+<p><strong>Prolongements :</strong> dégustation (de fromages !) avec les comparatifs ; chaque apprenant présente le menu de sa région ; carte murale de la classe avec les cartes postales.</p>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('tf');
+  if (!R) return;
+  function $(id) { return document.getElementById(id); }
+  var K = '#2a2320';
+  var ST = ' stroke="' + K + '" stroke-width="2.5" stroke-linejoin="round"';
+  var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+  /* ---------- Outils ---------- */
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function voix() { try { return speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; } catch (e) { return null; } }
+  function dire(t) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 0.92; var v = voix(); if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function hp(t) { return '<button type="button" class="tf-hp" data-dire="' + t.replace(/"/g, '&quot;') + '" aria-label="Écouter">' + HP + '</button>'; }
+  R.addEventListener('click', function (ev) { var b = ev.target.closest('[data-dire]'); if (b) dire(b.getAttribute('data-dire')); });
+  function svg(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>'; }
+  function retour(id, ok, t) { var r = $(id); r.textContent = t; r.className = 'tf-retour ' + (ok ? 'ok' : 'faux'); }
+  function place(f, x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + f + '</g>'; }
+
+  /* ---------- Tampons ---------- */
+  var tamp = $('tf-tampons');
+  for (var n = 1; n <= 8; n++) tamp.insertAdjacentHTML('beforeend', '<span>' + n + '</span>');
+  var finies = {};
+  function finir(m, texte) {
+    if (finies[m]) return;
+    finies[m] = true;
+    var s = $('tf-m' + m); if (s) s.classList.add('fait');
+    var li = R.querySelector('#tf-plan li[data-m="' + m + '"]'); if (li) li.classList.add('fait');
+    tamp.children[m - 1].classList.add('on');
+    var g = $('tf-g' + m);
+    if (g && texte) g.innerHTML = '<div class="tf-gagne"><span class="t">' + m + '</span><div><strong>Tampon gagné !</strong> ' + texte + '</div></div>';
+  }
+
+  /* ---------- QCM ---------- */
+  function qcm(boxId, items, fini) {
+    var box = $(boxId), ok = {};
+    box.innerHTML = items.map(function (it, i) {
+      var opts = it.o.map(function (t, j) { return { t: t, j: j }; });
+      if (!it.fixe) opts = melanger(opts);
+      return '<div class="tf-q" data-i="' + i + '"><p class="tf-q-t">' + (i + 1) + '. ' + it.q + '</p><div class="tf-opts">' +
+        opts.map(function (o) { return '<button type="button" data-j="' + o.j + '">' + o.t + '</button>'; }).join('') + '</div><p class="tf-expl" hidden></p></div>';
+    }).join('');
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.tf-opts button'); if (!b || b.disabled) return;
+      var q = b.closest('.tf-q'), i = Number(q.dataset.i), it = items[i];
+      if (ok[i]) return;
+      var e = q.querySelector('.tf-expl');
+      if (Number(b.dataset.j) === (it.b || 0)) {
+        ok[i] = true; b.classList.add('ok'); q.classList.add('juste');
+        q.querySelectorAll('.tf-opts button').forEach(function (x) { x.disabled = true; });
+        if (it.e) { e.textContent = it.e; e.className = 'tf-expl ok'; e.hidden = false; } else e.hidden = true;
+        if (Object.keys(ok).length === items.length && fini) fini();
+      } else {
+        b.classList.add('non'); b.disabled = true;
+        e.textContent = it.h || 'Pas tout à fait. Relisez et réessayez.'; e.className = 'tf-expl non'; e.hidden = false;
+      }
+    });
+  }
+
+  /* ---------- Carte de France ---------- */
+  function P(lat, lon) { return [10 + (lon + 5.2) * 41.8, 8 + (51.2 - lat) * 61]; }
+  function chemin(pts, ferme) { return pts.map(function (p, i) { var q = P(p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ') + (ferme ? ' Z' : ''); }
+  var FRANCE = [[51.05, 2.37], [50.95, 1.85], [50.73, 1.6], [50.2, 1.55], [49.95, 1.2], [49.7, 0.2], [49.45, 0.1], [49.3, -0.2], [49.35, -1.1], [49.7, -1.3], [49.68, -1.9], [49.35, -1.8], [48.85, -1.6], [48.65, -1.5], [48.65, -2.0], [48.85, -3.0], [48.7, -3.6], [48.65, -4.4], [48.4, -4.8], [48.05, -4.7], [47.85, -4.2], [47.75, -3.4], [47.5, -2.9], [47.3, -2.5], [47.1, -2.1], [46.8, -2.1], [46.4, -1.6], [46.15, -1.2], [45.7, -1.25], [45.1, -1.2], [44.6, -1.25], [44.0, -1.35], [43.5, -1.55], [43.37, -1.78], [43.05, -1.4], [42.85, -0.6], [42.8, 0.3], [42.7, 0.9], [42.55, 1.5], [42.45, 2.1], [42.4, 2.7], [42.44, 3.15], [42.85, 3.05], [43.2, 3.25], [43.42, 3.7], [43.55, 4.1], [43.4, 4.6], [43.35, 5.0], [43.28, 5.35], [43.1, 5.9], [43.18, 6.4], [43.4, 6.85], [43.65, 7.2], [43.78, 7.5], [44.15, 7.65], [44.4, 6.9], [44.85, 7.0], [45.25, 6.95], [45.6, 7.0], [45.92, 6.95], [46.2, 6.8], [46.4, 6.6], [46.25, 6.15], [46.6, 6.1], [47.0, 6.7], [47.3, 7.0], [47.5, 7.0], [47.58, 7.55], [48.1, 7.6], [48.6, 7.8], [48.97, 8.2], [49.05, 7.5], [49.2, 6.8], [49.45, 6.4], [49.52, 5.8], [49.8, 4.9], [50.15, 4.85], [49.95, 4.2], [50.3, 4.0], [50.55, 3.3], [50.78, 2.9], [50.85, 2.6]];
+  var CORSE = [[43.0, 9.4], [42.7, 9.48], [42.3, 9.55], [41.85, 9.4], [41.4, 9.2], [41.6, 8.8], [41.9, 8.6], [42.2, 8.55], [42.5, 8.7], [42.7, 9.1]];
+  var FLEUVES = [
+    { n: 'la Loire', p: [[47.28, -2.2], [47.4, 0.7], [47.9, 1.9], [47.0, 3.0], [45.9, 4.0]], l: [47.55, 0.2] },
+    { n: 'la Seine', p: [[49.45, 0.15], [49.4, 1.1], [48.86, 2.35], [48.4, 3.5], [47.8, 4.6]], l: [49.2, 1.3] },
+    { n: 'la Garonne', p: [[45.3, -0.8], [44.84, -0.58], [44.2, 0.6], [43.6, 1.44], [43.0, 0.6]], l: [44.35, 0.75] },
+    { n: 'le Rhône', p: [[46.2, 6.1], [45.76, 4.84], [44.9, 4.85], [43.68, 4.63], [43.45, 4.65]], l: [44.6, 4.95] }
+  ];
+  var VILLES = [['Paris', 48.86, 2.35], ['Lille', 50.63, 3.06], ['Strasbourg', 48.58, 7.75], ['Lyon', 45.76, 4.84], ['Marseille', 43.3, 5.37], ['Bordeaux', 44.84, -0.58], ['Toulouse', 43.6, 1.44], ['Nantes', 47.22, -1.55], ['Dijon', 47.32, 5.04], ['Rennes', 48.11, -1.68], ['Clermont-Ferrand', 45.78, 3.08, 'g'], ['Reims', 49.26, 4.03], ['Nice', 43.7, 7.27]];
+  var REGIONS = {
+    bretagne: { n: 'la Bretagne', c: [48.1, -3.0] },
+    normandie: { n: 'la Normandie', c: [49.0, 0.0] },
+    champagne: { n: 'la Champagne', c: [49.0, 4.2] },
+    alsace: { n: 'l’Alsace', c: [48.3, 7.35] },
+    bourgogne: { n: 'la Bourgogne', c: [47.1, 4.6] },
+    savoie: { n: 'la Savoie', c: [45.6, 6.4] },
+    auvergne: { n: 'l’Auvergne', c: [45.35, 2.9] },
+    bordeaux: { n: 'le Bordelais (Bordeaux)', c: [44.9, -0.35] },
+    provence: { n: 'la Provence', c: [43.75, 5.8] }
+  };
+  function fond(opts) {
+    opts = opts || {};
+    var s = '<rect width="640" height="620" fill="#cfe6f3"/>';
+    s += '<g font-family="Andika, sans-serif" font-size="13" fill="#7b8a99" font-weight="700" letter-spacing="2">' +
+      '<text x="600" y="60" text-anchor="end">BELGIQUE</text><text x="632" y="100" text-anchor="end">ALLEMAGNE</text><text x="622" y="300" text-anchor="end">SUISSE</text><text x="626" y="410" text-anchor="end">ITALIE</text><text x="140" y="606">ESPAGNE</text><text x="30" y="40">ROYAUME-UNI</text></g>';
+    s += '<g font-family="Andika, sans-serif" font-size="14" fill="#3f78a8" font-style="italic"><text x="120" y="96">la Manche</text><text x="40" y="380">l’océan</text><text x="40" y="397">Atlantique</text><text x="400" y="600">la mer Méditerranée</text></g>';
+    s += '<path d="' + chemin(FRANCE, true) + '" fill="#f4ead2" stroke="#8a7a5c" stroke-width="2"/>';
+    s += '<path d="' + chemin(CORSE, true) + '" fill="#f4ead2" stroke="#8a7a5c" stroke-width="2"/>';
+    var lac = P(46.42, 6.5); s += '<ellipse cx="' + lac[0] + '" cy="' + lac[1] + '" rx="16" ry="6" fill="#9fd0ec" transform="rotate(-12 ' + lac[0] + ' ' + lac[1] + ')"/>';
+    var alpes = [P(45.9, 6.75), P(45.3, 6.6), P(44.7, 6.6)];
+    alpes.forEach(function (a) { s += '<path d="M' + (a[0] - 10) + ' ' + (a[1] + 6) + ' l10 -14 l10 14 z" fill="#c9bfa8"/><path d="M' + (a[0] - 4) + ' ' + (a[1] - 2) + ' l4 -6 l4 6 z" fill="#ffffff"/>'; });
+    FLEUVES.forEach(function (f) {
+      s += '<path d="' + chemin(f.p) + '" stroke="#5aa0d6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      var l = P(f.l[0], f.l[1]); s += '<text x="' + l[0] + '" y="' + l[1] + '" font-family="Andika, sans-serif" font-size="11" fill="#3f78a8" font-style="italic">' + f.n + '</text>';
+    });
+    if (opts.villes !== false) VILLES.forEach(function (v) {
+      var p = P(v[1], v[2]);
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (v[0] === 'Paris' ? 5 : 3.5) + '" fill="' + K + '"/><text x="' + (v[3] ? p[0] - 6 : p[0] + 6) + '" y="' + (p[1] + 4) + '"' + (v[3] ? ' text-anchor="end"' : '') + ' font-family="Andika, sans-serif" font-size="' + (v[0] === 'Paris' ? 14 : 12) + '" font-weight="' + (v[0] === 'Paris' ? 700 : 400) + '" fill="' + K + '">' + v[0] + '</text>';
+    });
+    return s;
+  }
+  function zones(ids) {
+    return ids.map(function (id) {
+      var p = P(REGIONS[id].c[0], REGIONS[id].c[1]);
+      return '<g class="tf-zone" data-r="' + id + '" tabindex="0" role="button" aria-label="' + REGIONS[id].n + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="30"/><text class="nom" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 46).toFixed(1) + '" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15" font-weight="700" fill="#2e7d4f" opacity="0">' + REGIONS[id].n.replace(/ \(Bordeaux\)/, '') + '</text></g>';
+    }).join('');
+  }
+  function brancher(el, fn) {
+    el.addEventListener('click', function (ev) { var g = ev.target.closest('.tf-zone'); if (g) fn(g); });
+    el.addEventListener('keydown', function (ev) { var g = ev.target.closest('.tf-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); fn(g); } });
+  }
+  function montrerNom(g) { var t = g.querySelector('.nom'); if (t) t.setAttribute('opacity', '1'); }
+  var TOUTES = Object.keys(REGIONS);
+
+  /* ---------- Illustrations des produits (boîte 120 x 120) ---------- */
+  function bouteille(forme, vin, verre) {
+    verre = verre || '#2f5d3a';
+    var corps;
+    if (forme === 'flute') corps = 'M52 20 h16 v14 Q74 48 74 62 V112 H46 V62 Q46 48 52 34 Z';
+    else if (forme === 'bourgogne') corps = 'M53 12 h14 v20 Q86 50 86 70 V112 H34 V70 Q34 50 53 32 Z';
+    else corps = 'M53 12 h14 v24 Q66 44 80 48 V112 H40 V48 Q54 44 53 36 Z';
+    return '<path d="' + corps + '" fill="' + verre + '"' + ST + '/>' +
+      '<path d="M53 12 h14 v8 h-14 z" fill="' + (forme === 'flute' ? '#d39b2a' : '#8c2337') + '"/>' +
+      '<rect x="' + (forme === 'flute' ? 49 : 43) + '" y="70" width="' + (forme === 'flute' ? 22 : 34) + '" height="26" rx="2" fill="#fbf7ef" stroke="' + K + '" stroke-width="1.5"/>' +
+      '<rect x="' + (forme === 'flute' ? 52 : 47) + '" y="76" width="' + (forme === 'flute' ? 16 : 26) + '" height="4" fill="' + vin + '"/><rect x="' + (forme === 'flute' ? 52 : 47) + '" y="84" width="' + (forme === 'flute' ? 12 : 18) + '" height="3" fill="#c9bfa8"/>';
+  }
+  var I = {};
+  I.riesling = function () { return bouteille('flute', '#e9c44a', '#4f8a3c'); };
+  I.pinot = function () { return bouteille('bourgogne', '#8c2337'); };
+  I.bordeaux = function () { return bouteille('bordelaise', '#8c2337', '#2a3a2c'); };
+  I.rose = function () { return '<path d="M53 12 h14 v24 Q66 44 80 48 V112 H40 V48 Q54 44 53 36 Z" fill="#f6c3c0"' + ST + '/><path d="M41 60 H79 V111 H41 Z" fill="#f29e9a" opacity=".8"/><path d="M53 12 h14 v8 h-14 z" fill="#d39b2a"/><rect x="45" y="70" width="30" height="22" rx="2" fill="#ffffff" stroke="' + K + '" stroke-width="1.5"/><path d="M50 78 h20 M50 84 h14" stroke="#d98a87" stroke-width="3"/>'; };
+  I.munster = function () { return '<ellipse cx="60" cy="80" rx="42" ry="16" fill="#d9772a"' + ST + '/><path d="M18 64 V80 A42 16 0 0 0 102 80 V64" fill="#e8892f"' + ST + '/><ellipse cx="60" cy="64" rx="42" ry="16" fill="#f0a24a"' + ST + '/><path d="M60 64 L96 56 A42 16 0 0 1 100 70 Z" fill="#fbe7b0"' + ST + '/><g stroke="#c96a20" stroke-width="2" fill="none"><path d="M34 60 q6 4 12 0"/><path d="M58 70 q6 4 12 0"/></g>'; };
+  I.camembert = function () { return '<ellipse cx="60" cy="80" rx="42" ry="16" fill="#efe9dc"' + ST + '/><path d="M18 64 V80 A42 16 0 0 0 102 80 V64" fill="#f7f3ea"' + ST + '/><ellipse cx="60" cy="64" rx="42" ry="16" fill="#ffffff"' + ST + '/><path d="M60 64 L100 66 L100 82 L60 80 Z" fill="#f8e7a8"' + ST + '/><path d="M60 64 L100 66" stroke="' + K + '" stroke-width="2.5"/><g fill="#e8e2d2"><circle cx="40" cy="60" r="3"/><circle cx="52" cy="70" r="2.5"/><circle cx="72" cy="58" r="2"/></g>'; };
+  I.roquefort = function () { return '<path d="M16 92 L96 92 L104 64 L40 44 Z" fill="#f2ecd8"' + ST + '/><path d="M16 92 L40 44 L40 30 L16 78 Z" fill="#e3dcc3"' + ST + '/><path d="M40 30 L104 50 L104 64 L40 44 Z" fill="#ece5cd"' + ST + '/><g fill="#5e8a8a"><path d="M40 70 q8 -6 14 2 q6 6 14 -2"/><circle cx="62" cy="80" r="4"/><circle cx="82" cy="72" r="3.5"/><circle cx="48" cy="84" r="3"/><circle cx="78" cy="84" r="2.5"/><circle cx="56" cy="62" r="3"/><circle cx="88" cy="62" r="2.5"/></g>'; };
+  I.comte = function () { return '<path d="M12 90 L104 90 L104 56 L12 76 Z" fill="#f4d47a"' + ST + '/><path d="M12 76 L104 56 L96 48 L12 66 Z" fill="#b5853b"' + ST + '/><path d="M12 90 V76 L12 66" stroke="' + K + '" stroke-width="2.5"/><path d="M104 90 V56" stroke="#8a5f22" stroke-width="6"/><circle cx="54" cy="80" r="3" fill="#e6bf5c"/><circle cx="80" cy="74" r="2.5" fill="#e6bf5c"/>'; };
+  I.crottin = function () { return '<ellipse cx="60" cy="86" rx="26" ry="9" fill="#ece3cc"' + ST + '/><path d="M34 60 V86 A26 9 0 0 0 86 86 V60" fill="#f5efdf"' + ST + '/><ellipse cx="60" cy="60" rx="26" ry="9" fill="#fbf7ec"' + ST + '/><g fill="#d9cfb4"><circle cx="46" cy="74" r="2"/><circle cx="70" cy="80" r="2"/><circle cx="58" cy="70" r="1.5"/></g>'; };
+  I.reblochon = function () { return '<ellipse cx="60" cy="82" rx="40" ry="15" fill="#d8b46a"' + ST + '/><path d="M20 66 V82 A40 15 0 0 0 100 82 V66" fill="#e7c47e"' + ST + '/><ellipse cx="60" cy="66" rx="40" ry="15" fill="#f0d394"' + ST + '/><circle cx="60" cy="66" r="7" fill="#3d8a4a"' + ST.replace('2.5', '1.5') + '/><path d="M20 66 V70 M100 66 V70" stroke="' + K + '" stroke-width="1.5"/>'; };
+  I.banon = function () { return '<ellipse cx="60" cy="82" rx="34" ry="13" fill="#8a5a2b"' + ST + '/><path d="M26 68 V82 A34 13 0 0 0 94 82 V68" fill="#a46a32"' + ST + '/><path d="M26 68 Q60 40 94 68 Q60 58 26 68 Z" fill="#b97a3a"' + ST + '/><path d="M60 46 Q50 60 30 66 M60 46 Q70 60 90 66 M60 46 V64" stroke="#6b4420" stroke-width="2" fill="none"/><path d="M40 72 Q60 66 80 72" stroke="#e7d39b" stroke-width="4" fill="none"/><path d="M58 40 q-6 -10 2 -14 q8 4 2 14" fill="none" stroke="#e7d39b" stroke-width="3"/>'; };
+  function assiette(inner) { return '<ellipse cx="60" cy="74" rx="52" ry="26" fill="#ffffff"' + ST + '/><ellipse cx="60" cy="72" rx="38" ry="17" fill="#f5f2ea"/>' + inner; }
+  I.choucroute = function () { return assiette('<path d="M30 72 q10 -14 20 -2 q10 -14 22 -2 q8 -12 18 2 q-8 10 -30 10 q-22 0 -30 -8 z" fill="#efe08a"' + ST.replace('2.5', '1.5') + '/><g stroke="#d6c25a" stroke-width="1.5"><path d="M36 70 q8 -4 16 0 M56 68 q8 -4 16 0 M50 76 q8 -4 16 0"/></g><rect x="40" y="56" width="40" height="10" rx="5" fill="#d98c6a"' + ST.replace('2.5', '1.5') + '/><rect x="58" y="62" width="34" height="9" rx="4.5" fill="#c46a4a"' + ST.replace('2.5', '1.5') + '/><circle cx="34" cy="80" r="7" fill="#f3d9a0"' + ST.replace('2.5', '1.5') + '/><circle cx="86" cy="80" r="6" fill="#f3d9a0"' + ST.replace('2.5', '1.5') + '/>'); };
+  I.bourguignon = function () { return '<path d="M16 60 h88 v20 q0 22 -44 22 q-44 0 -44 -22 z" fill="#c0392b"' + ST + '/><ellipse cx="60" cy="60" rx="44" ry="12" fill="#6b2d1a"' + ST + '/><g fill="#8a3e22"><circle cx="44" cy="58" r="6"/><circle cx="66" cy="62" r="6"/><circle cx="80" cy="56" r="5"/></g><g fill="#f08a3c"><circle cx="54" cy="56" r="3"/><circle cx="74" cy="62" r="3"/></g><g fill="#e8d8b8"><circle cx="36" cy="62" r="3"/><circle cx="60" cy="54" r="2.5"/></g><path d="M8 66 h10 M102 66 h10" stroke="' + K + '" stroke-width="5" stroke-linecap="round"/>'; };
+  I.escargots = function () { var s = ''; [[36, 70], [60, 64], [84, 70], [48, 82], [72, 82]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="10" fill="#c8a06a"' + ST.replace('2.5', '1.5') + '/><path d="M' + p[0] + ' ' + p[1] + ' m-5 0 a5 5 0 1 1 5 5" stroke="#7a5530" stroke-width="2" fill="none"/><circle cx="' + (p[0] + 6) + '" cy="' + (p[1] - 6) + '" r="3.5" fill="#6dbb4f"/>'; }); return assiette(s); };
+  I.huitres = function () { var s = ''; [[38, 70, -10], [62, 64, 0], [84, 72, 12], [56, 84, 4]].forEach(function (p) { s += '<g transform="rotate(' + p[2] + ' ' + p[0] + ' ' + p[1] + ')"><path d="M' + (p[0] - 14) + ' ' + p[1] + ' q14 -14 28 0 q-14 12 -28 0 z" fill="#9aa5a0"' + ST.replace('2.5', '1.5') + '/><ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="8" ry="4" fill="#efe8d6"/></g>'; }); return assiette(s + '<path d="M86 56 a10 10 0 0 1 16 8 z" fill="#ffe14f"' + ST.replace('2.5', '1.5') + '/>'); };
+  I.canneles = function () { var s = ''; [[38, 74], [60, 66], [82, 74], [60, 86]].forEach(function (p) { s += '<path d="M' + (p[0] - 11) + ' ' + (p[1] + 10) + ' L' + (p[0] - 9) + ' ' + (p[1] - 8) + ' Q' + p[0] + ' ' + (p[1] - 14) + ' ' + (p[0] + 9) + ' ' + (p[1] - 8) + ' L' + (p[0] + 11) + ' ' + (p[1] + 10) + ' Z" fill="#7a3a12"' + ST.replace('2.5', '1.5') + '/><path d="M' + (p[0] - 4) + ' ' + (p[1] - 8) + ' v18 M' + (p[0] + 4) + ' ' + (p[1] - 8) + ' v18" stroke="#a5561e" stroke-width="2"/><ellipse cx="' + p[0] + '" cy="' + (p[1] - 9) + '" rx="5" ry="2" fill="#c47a3a"/>'; }); return assiette(s); };
+  I.bouillabaisse = function () { return '<path d="M14 58 h92 q-6 40 -46 40 q-40 0 -46 -40 z" fill="#3e7fb8"' + ST + '/><ellipse cx="60" cy="58" rx="46" ry="12" fill="#e2762e"' + ST + '/><path d="M70 52 l14 -6 l2 8 l-2 8 l-14 -6 z" fill="#c9d3d8"' + ST.replace('2.5', '1.5') + '/><circle cx="44" cy="58" r="6" fill="#f3d9a0"' + ST.replace('2.5', '1.5') + '/><circle cx="56" cy="62" r="4" fill="#d14b3c"/><path d="M34 54 q4 -4 8 0" stroke="#3fae49" stroke-width="2" fill="none"/>'; };
+  I.fondue = function () { return '<path d="M26 54 h68 l-6 40 q-28 10 -56 0 z" fill="#c0392b"' + ST + '/><ellipse cx="60" cy="54" rx="34" ry="9" fill="#f6d77a"' + ST + '/><path d="M60 50 L96 10" stroke="#8a929e" stroke-width="3"/><rect x="92" y="4" width="6" height="12" rx="2" fill="#2a2320" transform="rotate(42 95 10)"/><rect x="52" y="42" width="14" height="12" rx="3" fill="#e8c27a"' + ST.replace('2.5', '1.5') + '/><path d="M22 100 h76" stroke="' + K + '" stroke-width="3"/><path d="M40 94 l-4 8 M80 94 l4 8" stroke="' + K + '" stroke-width="3"/>'; };
+  I.cassoulet = function () { var s = '<ellipse cx="60" cy="74" rx="50" ry="24" fill="#a85a2a"' + ST + '/><ellipse cx="60" cy="70" rx="42" ry="17" fill="#c98a4a"/>'; [[40, 66], [48, 74], [58, 64], [66, 76], [76, 68], [84, 74], [52, 80], [70, 60]].forEach(function (p) { s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="4" ry="3" fill="#f3e3c0"' + ST.replace('2.5', '1') + '/>'; }); return s + '<rect x="44" y="60" width="34" height="9" rx="4.5" fill="#7a2f1a"' + ST.replace('2.5', '1.5') + '/>'; };
+
+  var NOMS = {
+    riesling: 'un riesling (vin blanc)', pinot: 'un pinot noir (vin rouge)', bordeaux: 'un vin rouge de Bordeaux', rose: 'un vin rosé',
+    munster: 'le munster', camembert: 'le camembert', roquefort: 'le roquefort', comte: 'le comté', crottin: 'le crottin de Chavignol', reblochon: 'le reblochon', banon: 'le banon',
+    choucroute: 'la choucroute', bourguignon: 'le bœuf bourguignon', escargots: 'les escargots', huitres: 'les huîtres', canneles: 'les cannelés', bouillabaisse: 'la bouillabaisse', fondue: 'la fondue', cassoulet: 'le cassoulet'
+  };
+
+  function velo(cadre, maillot, x, y, k) {
+    var b = '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' +
+      '<circle cx="20" cy="70" r="20" fill="none" stroke="' + K + '" stroke-width="4"/><circle cx="90" cy="70" r="20" fill="none" stroke="' + K + '" stroke-width="4"/>' +
+      '<path d="M20 70 L44 40 L80 40 L90 70 M44 40 L56 70 L80 40 M56 70 L20 70 M80 40 L76 28 h10" stroke="' + cadre + '" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M40 34 h10" stroke="' + K + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M46 32 L58 8 L80 28" stroke="' + maillot + '" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M46 32 L56 50 L56 70" stroke="#2a2320" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="62" cy="-2" r="9" fill="#f2c9a0" stroke="' + K + '" stroke-width="2"/><path d="M53 -4 Q62 -16 71 -4 Z" fill="' + cadre + '" stroke="' + K + '" stroke-width="2"/><path d="M54 -2 q-8 4 -10 12" stroke="#6b3e1f" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<rect x="8" y="34" width="22" height="16" rx="4" fill="#8c2337" stroke="' + K + '" stroke-width="2"/></g>';
+    return b;
+  }
+
+  /* ---------- Hero ---------- */
+  $('tf-hero').innerHTML = '<svg viewBox="0 0 1200 400" role="img" aria-label="Une table de bistrot avec une carte de France, des fromages, une bouteille de vin et des cartes postales">' +
+    '<rect width="1200" height="400" fill="#8c2337"/>' +
+    '<g opacity=".18" fill="#ffffff">' + (function () { var s = ''; for (var x = 0; x < 1200; x += 60) for (var y = 0; y < 400; y += 60) if (((x + y) / 60) % 2 === 0) s += '<rect x="' + x + '" y="' + y + '" width="60" height="60"/>'; return s; })() + '</g>' +
+    '<g transform="translate(70 40) scale(.52)"><rect x="-10" y="-10" width="660" height="640" rx="20" fill="#cfe6f3"/>' + '<path d="' + chemin(FRANCE, true) + '" fill="#f4ead2" stroke="#8a7a5c" stroke-width="3"/><path d="' + chemin(CORSE, true) + '" fill="#f4ead2" stroke="#8a7a5c" stroke-width="3"/>' +
+    (function () { var s = '', stops = ['alsace', 'bourgogne', 'bordeaux', 'provence', 'savoie'], prev = P(48.86, 2.35); stops.forEach(function (id) { var p = P(REGIONS[id].c[0], REGIONS[id].c[1]); s += '<path d="M' + prev[0] + ' ' + prev[1] + ' L' + p[0] + ' ' + p[1] + '" stroke="#8c2337" stroke-width="5" stroke-dasharray="12 9" fill="none"/>'; prev = p; }); stops.forEach(function (id) { var p = P(REGIONS[id].c[0], REGIONS[id].c[1]); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="12" fill="#8c2337" stroke="#ffffff" stroke-width="4"/>'; }); var q = P(48.86, 2.35); return s + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="12" fill="#2a2320" stroke="#ffffff" stroke-width="4"/>'; })() + '</g>' +
+    place(I.camembert(), 420, 120, 1.1) + place(I.comte(), 530, 130, 1.0) + place(I.pinot(), 630, 10, 1.5) +
+    '<g transform="translate(900 40) rotate(6)"><rect width="250" height="160" fill="#ffffff" stroke="#2a2320" stroke-width="3"/><rect x="190" y="12" width="46" height="56" fill="none" stroke="#8c2337" stroke-width="3" stroke-dasharray="4 3"/><path d="M14 40 h150 M14 70 h150 M14 100 h120 M14 130 h90" stroke="#c9bfa8" stroke-width="4"/></g>' +
+    velo('#f0a24a', '#2c6aa0', 780, 200, .9) + velo('#ffcf3f', '#3d6b45', 700, 214, .9) +
+    '<text x="800" y="340" font-family="Fraunces, Georgia, serif" font-size="36" font-weight="700" fill="#ffffff" text-anchor="middle">Le tour de France à vélo de Jade et Zoé</text>' +
+    '<text x="800" y="374" font-family="Andika, sans-serif" font-size="20" fill="#f6d9df" text-anchor="middle">vins, fromages et cuisine des régions · enquête A2-B1</text></svg>';
+
+  /* ---------- 1. Lettre ---------- */
+  $('tf-hp-lettre').innerHTML = hp(Array.prototype.map.call($('tf-lettre').querySelectorAll('p'), function (p) { return p.textContent; }).join(' '));
+  qcm('tf-q1', [
+    { q: 'Qui sont Jade et Zoé ?', o: ['Deux jeunes cuisinières formées par Marcelle', 'Les filles de Marcelle, vigneronnes', 'Deux clientes du bistrot'] },
+    { q: 'Comment vont-elles voyager ?', o: ['À vélo', 'En train', 'En camping-car'] },
+    { q: 'Pourquoi partent-elles en voyage ?', o: ['Pour découvrir les terroirs avant d’ouvrir son restaurant', 'Pour vendre du vin', 'Pour prendre des vacances à la mer'] },
+    { q: 'Que contiendra chaque colis ?', o: ['Des spécialités, une bouteille de vin et une carte postale', 'Seulement des recettes', 'Des photos du voyage'] },
+    { q: 'Que devra faire Marcelle ?', o: ['Deviner de quelle région vient chaque colis', 'Répondre à chaque lettre', 'Cuisiner tous les plats'] },
+    { q: 'Que veut dire « un terroir » ?', o: ['Une région avec ses produits typiques', 'Une grande ferme', 'Un restaurant de campagne'], e: 'On parle par exemple des fromages et des vins « du terroir ».' }
+  ], function () { finir(1, 'En selle pour suivre Jade et Zoé !'); });
+
+  /* ---------- 2. Carte ---------- */
+  var c2 = $('tf-carte-2');
+  c2.innerHTML = fond() + zones(TOUTES);
+  var ORDRE2 = melanger(TOUTES), i2 = 0;
+  var AIDE2 = {
+    bretagne: 'La Bretagne est la pointe à l’ouest, dans l’océan Atlantique.', normandie: 'La Normandie est au nord-ouest, au bord de la Manche.', champagne: 'La Champagne est à l’est de Paris, autour de Reims.',
+    alsace: 'L’Alsace est tout à l’est, contre l’Allemagne (Strasbourg).', bourgogne: 'La Bourgogne est au centre-est, autour de Dijon.', savoie: 'La Savoie est dans les Alpes, près de la Suisse et de l’Italie.',
+    auvergne: 'L’Auvergne est au centre, autour de Clermont-Ferrand.', bordeaux: 'Le Bordelais est au sud-ouest, autour de Bordeaux.', provence: 'La Provence est au sud-est, au bord de la Méditerranée.'
+  };
+  function cible2() {
+    if (i2 >= ORDRE2.length) { $('tf-cible-2').textContent = 'Bravo ! Toutes les régions sont placées.'; return; }
+    var t = 'Où est ' + REGIONS[ORDRE2[i2]].n + ' ?';
+    $('tf-cible-2').innerHTML = hp(t) + '<span>' + t + '</span><span class="tf-prog">' + (i2 + 1) + ' / ' + ORDRE2.length + '</span>';
+  }
+  var erreurs2 = 0;
+  brancher(c2, function (g) {
+    if (i2 >= ORDRE2.length || g.classList.contains('trouve')) return;
+    var id = ORDRE2[i2];
+    if (g.dataset.r === id) {
+      g.classList.add('trouve'); montrerNom(g); i2++; erreurs2 = 0;
+      retour('tf-retour-2', true, 'Oui ! C’est ' + REGIONS[id].n + '.');
+      cible2();
+      if (i2 >= ORDRE2.length) finir(2, 'Vous connaissez la carte des régions.');
+    } else {
+      erreurs2++;
+      g.classList.add('non'); setTimeout(function () { g.classList.remove('non'); }, 700);
+      retour('tf-retour-2', false, erreurs2 >= 2 ? 'Aide : ' + AIDE2[id] : 'Non, ce n’est pas ici. Regardez les villes et les mers.');
+    }
+  });
+  cible2();
+
+  /* ---------- 3. Colis mystères ---------- */
+  var COLIS = [
+    { r: 'alsace', items: ['munster', 'riesling', 'choucroute'],
+      t: 'Bonjour de l’Est ! Nous pédalons sur une petite route au milieu des vignes. Ici, les maisons ont des colombages et des fleurs à toutes les fenêtres. De l’autre côté du Rhin, c’est l’Allemagne. Dans ton colis : un fromage rond à la croûte orange qui sent très fort (mais il est très doux en bouche !), une bouteille de vin blanc longue et fine, et la recette d’un plat d’hiver avec du chou, des saucisses et des pommes de terre.' },
+    { r: 'bourgogne', items: ['escargots', 'pinot', 'bourguignon'],
+      t: 'Nous voici au milieu des collines couvertes de vignes, entre Dijon et Lyon. Après 70 kilomètres de vélo, nous avons très faim ! Les toits des maisons sont en tuiles de toutes les couleurs. Nous t’envoyons une bouteille de vin rouge aux épaules arrondies, des petits animaux à coquille qu’on mange avec du beurre, de l’ail et du persil, et la recette d’une viande de bœuf qui cuit très longtemps dans le vin rouge.' },
+    { r: 'bordeaux', items: ['huitres', 'bordeaux', 'canneles'],
+      t: 'Nous sommes dans une grande ville au bord de la Garonne. Encore une heure de vélo et nous serons sur les plages de l’océan Atlantique ! Partout autour, il y a des châteaux et des vignes. Dans le colis : une bouteille de vin rouge aux épaules bien carrées, des petits gâteaux bruns et caramélisés à la vanille et au rhum, et des coquillages qu’on mange crus, avec un peu de citron.' },
+    { r: 'provence', items: ['banon', 'rose', 'bouillabaisse'],
+      t: 'Ici, il fait chaud, ça sent la lavande et les cigales chantent toute la journée. Nous pédalons tôt le matin, avant la grosse chaleur. La mer Méditerranée est bleue comme sur les cartes postales. Nous t’envoyons un vin couleur saumon, à boire très frais, un petit fromage de chèvre enveloppé dans des feuilles, et la recette d’une soupe de poissons, la spécialité du grand port de la région.' }
+  ];
+  var ETAL = melanger(['munster', 'riesling', 'choucroute', 'escargots', 'pinot', 'bourguignon', 'huitres', 'bordeaux', 'canneles', 'banon', 'rose', 'bouillabaisse', 'crottin', 'cassoulet']);
+  var ci = 0, choisis = {}, etape = 'a', trajet = [];
+  var c3 = $('tf-carte-3');
+  function dessinerTrajet(el, liste, finale) {
+    var s = '', prev = P(48.86, 2.35);
+    liste.forEach(function (id) { var p = P(REGIONS[id].c[0], REGIONS[id].c[1]); s += '<path d="M' + prev[0].toFixed(1) + ' ' + prev[1].toFixed(1) + ' L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + '" stroke="#8c2337" stroke-width="3.5" stroke-dasharray="9 7" fill="none"/>'; prev = p; });
+    liste.forEach(function (id, k) { var p = P(REGIONS[id].c[0], REGIONS[id].c[1]); s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="11" fill="#8c2337" stroke="#ffffff" stroke-width="3"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4.5).toFixed(1) + '" text-anchor="middle" font-family="Andika, sans-serif" font-size="13" font-weight="700" fill="#ffffff">' + (k + 1) + '</text>'; });
+    var old = el.querySelector('.trajet'); if (old) old.remove();
+    el.insertAdjacentHTML('beforeend', '<g class="trajet" pointer-events="none">' + s + '</g>');
+  }
+  c3.innerHTML = fond() + zones(TOUTES);
+  function afficherColis() {
+    var c = COLIS[ci];
+    $('tf-postale').innerHTML = '<div class="tf-postale"><div class="txt"><div class="num"><span>Carte postale n° ' + (ci + 1) + ' sur 4</span>' + hp(c.t) + '</div>' + c.t + '<br><em>Jade et Zoé</em></div><div class="cote"><span class="timbre">' + (ci + 1) + '</span><p>Marcelle, Bistrot du Coin, Paris</p></div></div>';
+    choisis = {}; etape = 'a';
+    $('tf-etal').innerHTML = ETAL.map(function (k) {
+      var deja = trajet.some(function (r) { return COLIS.filter(function (x) { return x.r === r; })[0].items.indexOf(k) !== -1; });
+      return '<button type="button" data-k="' + k + '" class="' + (deja ? 'utilise' : '') + '"' + (deja ? ' disabled' : '') + '>' + svg('0 0 120 120', I[k]()) + NOMS[k] + '</button>';
+    }).join('');
+    $('tf-etape-a').style.opacity = 1; $('tf-etape-b').style.opacity = .45;
+  }
+  $('tf-etal').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || b.disabled || etape !== 'a' || ci >= COLIS.length) return;
+    var c = COLIS[ci], k = b.dataset.k;
+    if (c.items.indexOf(k) !== -1) {
+      if (choisis[k]) return;
+      choisis[k] = true; b.classList.add('ok');
+      if (Object.keys(choisis).length === 3) { etape = 'b'; retour('tf-retour-3', true, 'Bravo, le colis est complet ! Maintenant, cliquez sur la carte : d’où vient-il ?'); $('tf-etape-a').style.opacity = .45; $('tf-etape-b').style.opacity = 1; }
+      else retour('tf-retour-3', true, 'Oui ! C’est ' + NOMS[k] + '. Encore ' + (3 - Object.keys(choisis).length) + '.');
+    } else { b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 700); retour('tf-retour-3', false, 'Non, ' + NOMS[k] + ' ne correspond pas à la description. Relisez la carte postale.'); }
+  });
+  brancher(c3, function (g) {
+    if (ci >= COLIS.length) return;
+    if (etape !== 'b') { retour('tf-retour-3', false, 'D’abord, retrouvez les trois produits du colis sur l’étal.'); return; }
+    var c = COLIS[ci];
+    if (g.dataset.r === c.r) {
+      g.classList.add('trouve'); montrerNom(g); trajet.push(c.r); dessinerTrajet(c3, trajet);
+      ci++;
+      if (ci < COLIS.length) { retour('tf-retour-3', true, 'Exact ! Ce colis vient de ' + REGIONS[c.r].n + '. Voici la carte postale suivante.'); afficherColis(); }
+      else {
+        retour('tf-retour-3', true, 'Exact ! Le dernier colis vient de ' + REGIONS[c.r].n + '. Vous avez suivi tout le voyage de Jade et Zoé !');
+        $('tf-postale').innerHTML = ''; $('tf-etal').innerHTML = ''; $('tf-etape-a').hidden = true; $('tf-etape-b').hidden = true;
+        finir(3, 'Le trajet à vélo : Paris → Alsace → Bourgogne → Bordelais → Provence.');
+        $('tf-attente-7').hidden = true; $('tf-bloc-7').hidden = false; dessinerTrajet(c7, trajet);
+      }
+    } else { g.classList.add('non'); setTimeout(function () { g.classList.remove('non'); }, 700); retour('tf-retour-3', false, 'Non, pas ' + REGIONS[g.dataset.r].n + '. Relisez les indices de lieu dans la carte postale.'); }
+  });
+  afficherColis();
+
+  /* ---------- 4. Plateau de fromages ---------- */
+  var FRO = [
+    { k: 'roquefort', lieu: [43.97, 2.99], reg: 'Aveyron (Occitanie)', f: 'Wikicheese - Roquefort - 20150417 - 003.jpg', a: 'Thesupermat', l: 'CC BY-SA 4.0' },
+    { k: 'crottin', lieu: [47.38, 2.84], reg: 'Centre-Val de Loire', f: 'Crottin 02.jpg', a: 'Coyau', l: 'CC BY-SA 3.0' },
+    { k: 'camembert', lieu: [48.89, 0.18], reg: 'Normandie', f: 'Camembert de Normandie (AOP) 14.jpg', a: 'Coyau', l: 'CC BY-SA 3.0' },
+    { k: 'munster', lieu: [48.04, 7.13], reg: 'Alsace', f: 'Munster 03.jpg', a: 'Pierre-Yves Beaudouin', l: 'CC BY-SA 4.0' },
+    { k: 'comte', lieu: [46.9, 6.0], reg: 'Jura (Franche-Comté)', f: 'Wikicheese - Comté fruité - 20151024 - 003.jpg', a: 'Thesupermat', l: 'CC BY-SA 4.0' },
+    { k: 'reblochon', lieu: [45.88, 6.45], reg: 'Savoie', f: 'Reblochon 02.jpg', a: 'Coyau', l: 'CC BY-SA 3.0' }
+  ];
+  var pl = $('tf-plateau');
+  pl.innerHTML = melanger(FRO.slice()).map(function (f, i) {
+    return '<button type="button" class="tf-fro" data-k="' + f.k + '" aria-label="Fromage ' + (i + 1) + '"><img src="img/fromages/' + f.k + '.jpg" alt="Fromage numéro ' + (i + 1) + '" width="400" height="300"><span class="n">' + (i + 1) + '</span></button>';
+  }).join('');
+  $('tf-credits-4').innerHTML = 'Photos : Wikimedia Commons · ' + FRO.map(function (f) {
+    return '<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.f.replace(/ /g, '_')) + '" target="_blank" rel="noopener">' + NOMS[f.k].replace(/^le /, '') + '</a> (' + f.a + ', ' + f.l + ')';
+  }).join(' · ') + '.';
+  var QFRO = melanger([
+    { q: 'Quel fromage est un bleu, avec des veines bleues et vertes ? (lait de brebis)', k: 'roquefort' },
+    { q: 'Quels sont les petits fromages de chèvre, tout ronds et tout blancs ?', k: 'crottin' },
+    { q: 'Quel fromage a une croûte blanche et une pâte crémeuse ?', k: 'camembert' },
+    { q: 'Quel fromage a une croûte bien orange ? Attention, il sent très fort !', k: 'munster' },
+    { q: 'Quel fromage dur vient d’une grande meule ? On le coupe en morceaux.', k: 'comte' },
+    { q: 'Quel fromage met-on dans la tartiflette ? Il est coupé en deux : croûte orangée et poudrée de blanc, pâte souple avec des petits trous.', k: 'reblochon' }
+  ]);
+  var i4 = 0;
+  function cible4() {
+    if (i4 >= QFRO.length) { $('tf-cible-4').textContent = 'Bravo, vous êtes un vrai fromager !'; return; }
+    var q = QFRO[i4].q;
+    $('tf-cible-4').innerHTML = hp(q) + '<span>' + q + '</span><span class="tf-prog">' + (i4 + 1) + ' / ' + QFRO.length + '</span>';
+  }
+  function clicFro(g) {
+    if (i4 >= QFRO.length || g.classList.contains('trouve')) return;
+    var k = QFRO[i4].k;
+    if (g.dataset.k === k) {
+      g.classList.add('trouve'); g.insertAdjacentHTML('beforeend', '<span class="nm">' + NOMS[k].replace(/^le /, '') + '</span>'); i4++;
+      retour('tf-retour-4', true, 'Oui ! C’est ' + NOMS[k] + '.');
+      cible4();
+      if (i4 >= QFRO.length) { $('tf-fro-carte').hidden = false; }
+    } else { g.classList.add('non'); setTimeout(function () { g.classList.remove('non'); }, 700); retour('tf-retour-4', false, 'Non. Observez bien la croûte (dehors), la pâte (dedans) et la forme.'); }
+  }
+  pl.addEventListener('click', function (ev) { var g = ev.target.closest('.tf-fro'); if (g) clicFro(g); });
+  cible4();
+  $('tf-carte-4').innerHTML = fond({ villes: true }) + FRO.map(function (f) {
+    var p = P(f.lieu[0], f.lieu[1]);
+    return place(I[f.k](), p[0] - 24, p[1] - 30, .4) + '<text x="' + p[0] + '" y="' + (p[1] + 24) + '" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="700" fill="#8c2337" stroke="#f4ead2" stroke-width="3" paint-order="stroke">' + NOMS[f.k].replace(/^le /, '') + '</text>';
+  }).join('');
+  qcm('tf-q4', [
+    { q: 'Regardez la carte : quel fromage vient le plus au sud ?', o: ['Le roquefort', 'Le camembert', 'Le munster'] },
+    { q: 'Quels deux fromages viennent de régions de montagne, près de la Suisse ?', o: ['Le comté et le reblochon', 'Le camembert et le crottin', 'Le roquefort et le munster'] },
+    { q: 'Le camembert vient de la région qui est au bord de…', o: ['la Manche', 'la mer Méditerranée', 'l’Allemagne'] }
+  ], function () { finir(4, 'Vous savez lire un plateau… et une carte des fromages !'); });
+
+  /* ---------- 5. Comparatifs ---------- */
+  qcm('tf-q5', [
+    { q: 'Le roquefort est … fort … le camembert. (+)', o: ['plus … que', 'moins … que', 'aussi … que'] },
+    { q: 'Un crottin est … grand … une meule de comté. (−)', o: ['moins … que', 'plus … que', 'aussi … que'] },
+    { q: 'Le rosé de Provence se boit … frais … le riesling d’Alsace. (=)', o: ['aussi … que', 'plus … que', 'moins … que'] },
+    { q: 'Pour Marcelle, la choucroute de Jade est … que celle du restaurant d’en face. (bon, +)', o: ['meilleure', 'plus bonne', 'mieux'] },
+    { q: 'Maintenant, Zoé cuisine … que Marcelle ! (bien, +)', o: ['mieux', 'meilleur', 'plus bien'] },
+    { q: 'Le champagne est le vin français … célèbre du monde.', o: ['le plus', 'plus', 'la plus'] },
+    { q: 'Le munster est le fromage … odorant du plateau.', o: ['le plus', 'la plus', 'plus que'] },
+    { q: 'Le mont Blanc est … montagne … haute de France.', o: ['la plus … ', 'le plus …', 'plus … que'], e: 'On dit : la montagne la plus haute (ou la plus haute montagne). Et elle se trouve… en Savoie !' }
+  ], function () { finir(5, 'Vous savez comparer comme un gastronome.'); });
+
+  /* ---------- 6. Accords mets et vins ---------- */
+  var ACC = [
+    { k: 'choucroute', r: 'Alsace', v: 0 },
+    { k: 'bourguignon', r: 'Bourgogne', v: 1 },
+    { k: 'bouillabaisse', r: 'Provence', v: 2 },
+    { k: 'huitres', r: 'Bordelais, bassin d’Arcachon', v: 3 },
+    { k: 'fondue', r: 'Savoie', v: 4 },
+    { k: 'cassoulet', r: 'Sud-Ouest (Castelnaudary, Toulouse)', v: 5 }
+  ];
+  var VINS = ['un riesling d’Alsace (blanc)', 'un pinot noir de Bourgogne (rouge)', 'un rosé de Provence', 'un vin blanc de Bordeaux', 'un vin blanc de Savoie', 'un vin rouge du Sud-Ouest'];
+  var ordreVins = melanger(VINS.map(function (v, i) { return i; }));
+  $('tf-accords').innerHTML = melanger(ACC).map(function (a) {
+    return '<div class="tf-acc" data-v="' + a.v + '">' + svg('0 0 120 120', I[a.k]()) + '<div><b>' + NOMS[a.k].charAt(0).toUpperCase() + NOMS[a.k].slice(1) + '</b><span class="r">' + a.r + '</span></div><select aria-label="Vin pour ' + NOMS[a.k] + '"><option value="">Choisir un vin…</option>' + ordreVins.map(function (i) { return '<option value="' + i + '">' + VINS[i] + '</option>'; }).join('') + '</select></div>';
+  }).join('');
+  $('tf-acc-verif').addEventListener('click', function () {
+    var bons = 0;
+    R.querySelectorAll('.tf-acc').forEach(function (l) { var ok = l.querySelector('select').value === l.dataset.v; l.classList.toggle('ok', ok); l.classList.toggle('non', !ok); if (ok) bons++; });
+    if (bons === ACC.length) { retour('tf-retour-6', true, 'Parfait ! Chaque plat a trouvé son vin.'); finir(6, '« Ce qui pousse ensemble va ensemble. »'); }
+    else retour('tf-retour-6', false, bons + ' sur ' + ACC.length + '. Indice : regardez la région écrite sous chaque plat.');
+  });
+
+  /* ---------- 7. Le restaurant de Jade et Zoé ---------- */
+  function paysage(type) {
+    var ciel = '<rect width="160" height="110" fill="#bfe1f5"/>';
+    if (type === 'savoie') return ciel + '<path d="M0 80 L40 30 L62 56 L92 14 L130 62 L160 40 V110 H0 Z" fill="#8a96a8"/><path d="M32 40 L40 30 L48 40 Z M84 26 L92 14 L100 26 Z M124 52 L130 46 L136 52 Z" fill="#ffffff"/><ellipse cx="80" cy="96" rx="70" ry="10" fill="#5aa0d6"/><rect y="104" width="160" height="6" fill="#6bab5a"/>';
+    if (type === 'auvergne') return ciel + '<path d="M0 90 Q30 40 60 70 Q90 30 120 70 Q140 50 160 66 V110 H0 Z" fill="#6bab5a"/><path d="M50 62 q10 -10 20 0" stroke="#4d8a42" stroke-width="3" fill="none"/><g fill="#ffffff"><ellipse cx="110" cy="96" rx="8" ry="5"/><circle cx="104" cy="92" r="3" fill="' + K + '"/></g>';
+    if (type === 'provence') return ciel + '<circle cx="130" cy="24" r="14" fill="#ffcf3f"/><rect y="66" width="160" height="16" fill="#3e8fd0"/><rect y="82" width="160" height="28" fill="#c8a8e6"/><g stroke="#8a5fc0" stroke-width="3"><path d="M10 88 v20 M30 88 v20 M50 88 v20 M70 88 v20 M90 88 v20 M110 88 v20 M130 88 v20 M150 88 v20"/></g>';
+    if (type === 'bretagne') return ciel + '<rect y="70" width="160" height="40" fill="#3e8fd0"/><path d="M0 76 Q40 60 70 72 L70 110 H0 Z" fill="#7b8a6a"/><rect x="34" y="30" width="14" height="42" fill="#ffffff" stroke="' + K + '" stroke-width="2"/><rect x="34" y="40" width="14" height="8" fill="#c0392b"/><path d="M30 30 h22 l-11 -10 z" fill="#c0392b"/>';
+    return ciel + '<rect y="80" width="160" height="30" fill="#6bab5a"/><g stroke="#3d6b45" stroke-width="3"><path d="M90 86 v20 M104 86 v20 M118 86 v20 M132 86 v20 M146 86 v20"/></g><rect x="14" y="44" width="56" height="44" fill="#fbf2dc" stroke="' + K + '" stroke-width="2"/><path d="M10 46 L42 18 L74 46 Z" fill="#c0392b" stroke="' + K + '" stroke-width="2"/><path d="M14 58 h56 M14 72 h56 M28 44 v44 M56 44 v44 M14 44 L70 88" stroke="#7a4a2a" stroke-width="2.5"/>';
+  }
+  var PAYS = [
+    { id: 'bretagne', n: 'la Bretagne', non: 'Non : la Bretagne est au bord de la mer (indice 1).' },
+    { id: 'provence', n: 'la Provence', non: 'Non : la Provence est au bord de la mer (indice 1).' },
+    { id: 'auvergne', n: 'l’Auvergne', non: 'Non : les volcans d’Auvergne ne sont pas les plus hautes montagnes, et la Suisse est loin (indices 2 et 3).' },
+    { id: 'alsace', n: 'l’Alsace', non: 'Non : l’Alsace est près de la Suisse, mais il n’y a pas les plus hautes montagnes ni de grand lac (indices 2 et 3).' },
+    { id: 'savoie', n: 'la Savoie' }
+  ];
+  $('tf-paysages').innerHTML = melanger(PAYS).map(function (p) { return '<div class="tf-pays" data-id="' + p.id + '">' + svg('0 0 160 110', paysage(p.id)) + '<b>' + p.n + '</b><button type="button">Barrer</button></div>'; }).join('');
+  $('tf-paysages').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var c = b.closest('.tf-pays'), on = c.classList.toggle('barre'); b.textContent = on ? 'Annuler' : 'Barrer';
+  });
+  var c7 = $('tf-carte-7');
+  c7.innerHTML = fond() + zones(['bretagne', 'provence', 'auvergne', 'alsace', 'savoie']);
+  var FIN = 'Bravo, Marcelle ! Tu nous as retrouvées. Nous ouvrons notre restaurant à Annecy, au bord du lac, avec les montagnes en face. Au menu : une entrée de ta Normandie, une choucroute pour l’Alsace, un bœuf bourguignon, des cannelés de Bordeaux… et le soir, une fondue savoyarde. Et le nom du restaurant ? « Chez Marcelle », bien sûr. Tu viens à l’inauguration ? Tu peux venir en train… nous, nous gardons les vélos ! Nous t’embrassons, Jade et Zoé.';
+  $('tf-fin-texte').textContent = FIN; $('tf-hp-fin').innerHTML = hp(FIN);
+  brancher(c7, function (g) {
+    if (finies[7]) return;
+    var p = PAYS.filter(function (x) { return x.id === g.dataset.r; })[0];
+    if (p.id === 'savoie') {
+      g.classList.add('trouve'); montrerNom(g);
+      dessinerTrajet(c7, trajet.concat(['savoie']));
+      retour('tf-retour-7', true, 'Oui ! Jade et Zoé ouvrent leur restaurant en Savoie.');
+      $('tf-fin').hidden = false; dire(FIN);
+      finir(7);
+    } else { g.classList.add('non'); setTimeout(function () { g.classList.remove('non'); }, 700); retour('tf-retour-7', false, p.non); }
+  });
+
+  /* ---------- 8. Carte postale ---------- */
+  var ta = $('tf-texte');
+  try { var br = localStorage.getItem('tf-carte-postale'); if (br) ta.value = br; } catch (e) {}
+  function compter() { var nb = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; $('tf-mots').textContent = nb + (nb > 1 ? ' mots' : ' mot') + (nb >= 80 && nb <= 120 ? ' ✓' : ' (objectif : 80 à 120)'); return nb; }
+  ta.addEventListener('input', function () { compter(); try { localStorage.setItem('tf-carte-postale', ta.value); } catch (e) {} });
+  compter();
+  function phrase(s) { s = s.trim(); if (!s) return ''; s = s.charAt(0).toUpperCase() + s.slice(1); return /[.!?]$/.test(s) ? s : s + '.'; }
+  $('tf-assembler').addEventListener('click', function () {
+    var pa = $('tf-c-paysage').value, ou = $('tf-c-ou').value, spe = $('tf-c-spe').value.trim(), bo = $('tf-c-boisson').value.trim(), pl2 = $('tf-c-plat').value.trim();
+    var t = 'Chères Jade et Zoé,\n' + [phrase(pa), phrase(ou)].filter(Boolean).join(' ');
+    var colis = [];
+    if (spe) colis.push(spe); if (bo) colis.push(bo);
+    if (colis.length) t += ' Dans votre colis, je vous envoie ' + colis.join(' et ') + '.';
+    if (pl2) t += ' Je vous donne aussi la recette de ' + pl2.replace(/[.!?]$/, '') + '.';
+    t += '\n\nJe vous embrasse,\n';
+    ta.value = t; compter();
+    try { localStorage.setItem('tf-carte-postale', ta.value); } catch (e) {}
+    ta.focus();
+  });
+  $('tf-fini').addEventListener('click', function () {
+    var nb = compter();
+    if (nb < 60) { retour('tf-retour-8', false, 'Votre carte fait ' + nb + ' mots. Ajoutez des détails : un comparatif, un superlatif, une description du paysage…'); return; }
+    retour('tf-retour-8', true, 'Carte envoyée ! Lisez-la à la classe : les autres doivent deviner d’où elle vient.');
+    finir(8);
+  });
+})();
+</script>
+```

@@ -1,0 +1,966 @@
+---
+title: "Cap sur Glacia, fiche CE2"
+description: "Une fiche complète sur la science-fiction et le voyage : lecture, énigme, grammaire, conjugaison, texte à trous, enquête illustrée et écriture créative."
+categories: [ce2, enquête, énigme, espace, science-fiction]
+image: img/vaisseau.svg
+order: 18
+---
+
+```{=html}
+<style>
+/* Mise en page : une colonne de lecture, chaque étape séparée par un bandeau numéroté (la fiche se fait dans l'ordre) */
+.sf {
+  --nuit: #1c1a4a;
+  --nuit-2: #2d2a6e;
+  --comete: #f08a24;
+  --comete-pale: #fff1e2;
+  --glace: #3d93cf;
+  --glace-pale: #e8f4fc;
+  --papier: #fbfaff;
+  --encre: #1f1d3a;
+  --doux: #66648a;
+  --trait: #d9d7ea;
+  --ok: #2e8b57;
+  --ok-pale: #e3f4ea;
+  --faux: #c8473f;
+  --faux-pale: #fbe8e6;
+  --det: #3b7dd8;
+  --nom: #2e9b5a;
+  --adj: #d9701a;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.sf * { box-sizing: border-box; }
+.sf h2, .sf h3 { font-family: var(--titre); text-wrap: balance; color: var(--nuit); }
+.sf h2 { font-size: 1.6rem; margin: 0; }
+.sf h3 { font-size: 1.2rem; margin: 1.4rem 0 .5rem; }
+.sf p { margin: 0 0 .8rem; }
+.sf button { font-family: var(--texte); cursor: pointer; }
+.sf button:focus-visible, .sf input:focus-visible, .sf select:focus-visible, .sf textarea:focus-visible, .sf [tabindex]:focus-visible {
+  outline: 3px solid var(--comete); outline-offset: 2px;
+}
+
+/* Bandeau d'accueil */
+.sf-hero { border-radius: 18px; overflow: hidden; background: var(--nuit); }
+.sf-hero img { display: block; width: 100%; height: auto; }
+.sf-mission {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.2rem;
+  padding: .9rem 1.2rem; color: #ffffff; background: var(--nuit-2);
+}
+.sf-mission p { margin: 0; }
+.sf-etoiles { display: flex; gap: .3rem; }
+.sf-etoiles svg { width: 28px; height: 28px; }
+.sf-etoile { fill: none; stroke: #8c89c4; stroke-width: 2; stroke-linejoin: round; transition: fill .3s; }
+.sf-etoile.on { fill: #ffd34d; stroke: #e0a800; }
+.sf-etoile.on { animation: sf-pop .5s ease; }
+@keyframes sf-pop { 50% { transform: scale(1.35); } }
+
+/* Étapes */
+.sf-etape { margin-top: 2.6rem; }
+.sf-tete { display: flex; align-items: center; gap: .8rem; padding-bottom: .6rem; margin-bottom: 1rem; border-bottom: 3px solid var(--trait); }
+.sf-num {
+  flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--nuit); color: #ffffff; font-family: var(--titre); font-weight: 700; font-size: 1.15rem;
+}
+.sf-tete .sf-gagne { margin-left: auto; width: 30px; height: 30px; flex: none; }
+.sf-consigne { color: var(--doux); font-style: italic; }
+
+/* Texte à lire */
+.sf-texte {
+  background: var(--papier); border: 1px solid var(--trait); border-radius: 14px;
+  padding: 1.4rem 1.6rem; max-width: 68ch; font-size: 1.15rem; line-height: 1.85;
+}
+.sf-texte h3 { margin-top: 0; text-align: center; font-size: 1.5rem; }
+.sf-texte p { margin-bottom: 1rem; }
+.sf-texte .sf-lettrine::first-letter { font-family: var(--titre); font-size: 2.6em; float: left; line-height: .9; padding-right: .3rem; color: var(--comete); }
+
+/* Questions à choix */
+.sf-qcm { display: grid; gap: 1rem; margin-top: 1rem; }
+.sf-q p { font-weight: 700; margin-bottom: .4rem; }
+.sf-choix { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sf-choix button {
+  border: 2px solid var(--trait); background: #ffffff; color: var(--encre);
+  border-radius: 999px; padding: .35rem 1rem; font-size: 1rem;
+}
+.sf-choix button:hover { border-color: var(--glace); }
+.sf-choix button.ok { background: var(--ok-pale); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.sf-choix button.faux { background: var(--faux-pale); border-color: var(--faux); color: var(--faux); text-decoration: line-through; }
+
+/* Boutons et retours */
+.sf-btn {
+  border: none; border-radius: 10px; padding: .55rem 1.2rem; font-size: 1rem; font-weight: 700;
+  background: var(--comete); color: #ffffff;
+}
+.sf-btn:hover { filter: brightness(1.07); }
+.sf-btn.sec { background: transparent; color: var(--nuit-2); border: 2px solid var(--trait); }
+.sf-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.sf-retour { font-weight: 700; min-height: 1.6em; }
+.sf-retour.ok { color: var(--ok); }
+.sf-retour.faux { color: var(--faux); }
+
+/* Encadrés « Je retiens » */
+.sf-memo {
+  border: 2px dashed var(--glace); background: var(--glace-pale); border-radius: 14px;
+  padding: 1rem 1.2rem; margin: .4rem 0 1.2rem;
+}
+.sf-memo-titre { font-family: var(--titre); font-weight: 700; color: var(--glace); text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; margin-bottom: .4rem; }
+.sf-memo ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+.sf-d { color: var(--det); font-weight: 700; }
+.sf-n { color: var(--nom); font-weight: 700; }
+.sf-a { color: var(--adj); font-weight: 700; }
+
+/* Énigme du sas */
+.sf-enigme { display: grid; grid-template-columns: 150px 1fr; gap: 1.2rem; align-items: start; }
+.sf-enigme > svg { width: 100%; height: auto; }
+.sf-enigme > div { min-width: 0; }
+.sf-bulle { background: var(--comete-pale); border-radius: 14px; padding: .9rem 1.1rem; }
+.sf-indices { margin: .4rem 0 0; padding-left: 1.2rem; }
+.sf-sas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+.sf-molettes { display: flex; gap: .5rem; padding: .7rem; background: var(--nuit); border-radius: 14px; }
+.sf-molette { display: grid; justify-items: center; gap: .2rem; }
+.sf-molette button { width: 46px; border: none; border-radius: 8px; background: var(--nuit-2); color: #ffffff; font-size: 1rem; padding: .15rem 0; }
+.sf-molette output {
+  display: grid; place-items: center; width: 46px; height: 56px; border-radius: 8px;
+  background: #0f0e2b; color: #6ff0ff; font-family: "Courier New", monospace; font-size: 2rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.sf-aide { margin-top: .8rem; }
+.sf-aide summary { cursor: pointer; color: var(--nuit-2); font-weight: 700; }
+
+/* Grammaire : mots à colorier */
+.sf-legende { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: .4rem 0 .8rem; font-size: .95rem; }
+.sf-legende span::before { content: ""; display: inline-block; width: .9rem; height: .9rem; border-radius: 4px; margin-right: .35rem; vertical-align: -2px; background: currentColor; }
+.sf-gn-liste { display: grid; gap: .6rem; }
+.sf-gn { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.sf-gn .sf-lettre { width: 1.6rem; color: var(--doux); font-weight: 700; }
+.sf-mot {
+  border: 2px solid var(--trait); background: #ffffff; color: var(--encre); border-radius: 8px;
+  padding: .25rem .7rem; font-size: 1.05rem;
+}
+.sf-mot[data-choix="d"] { background: var(--det); border-color: var(--det); color: #ffffff; }
+.sf-mot[data-choix="n"] { background: var(--nom); border-color: var(--nom); color: #ffffff; }
+.sf-mot[data-choix="a"] { background: var(--adj); border-color: var(--adj); color: #ffffff; }
+.sf-mot.erreur { box-shadow: 0 0 0 3px var(--faux); }
+
+/* Listes de phrases avec menus / champs */
+.sf-phrases { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.sf-phrases li { padding: .5rem .8rem; border-radius: 10px; background: var(--papier); border: 1px solid var(--trait); }
+.sf-phrases li.ok { border-color: var(--ok); background: var(--ok-pale); }
+.sf-phrases li.faux { border-color: var(--faux); background: var(--faux-pale); }
+.sf select, .sf input[type="text"] {
+  font-family: var(--texte); font-size: 1rem; padding: .2rem .5rem; border: 2px solid var(--trait); border-radius: 8px; background: #ffffff; color: var(--encre);
+}
+.sf input[type="text"] { width: 9.5rem; }
+.sf .sf-inf { color: var(--doux); font-style: italic; }
+
+/* Tableau de conjugaison */
+.sf-conj-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin-top: .6rem; }
+.sf-conj { background: #ffffff; border-radius: 10px; padding: .6rem .8rem; border: 1px solid var(--trait); }
+.sf-conj strong { display: block; font-family: var(--titre); color: var(--nuit); }
+.sf-conj div { font-size: .98rem; }
+.sf-conj b { color: var(--comete); }
+
+/* Texte à trous */
+.sf-banque { display: flex; flex-wrap: wrap; gap: .5rem; padding: .8rem; background: var(--glace-pale); border-radius: 12px; margin-bottom: 1rem; }
+.sf-banque button { border: 2px solid var(--glace); background: #ffffff; color: var(--nuit); border-radius: 999px; padding: .25rem .9rem; font-size: 1rem; }
+.sf-banque button.choisi { background: var(--glace); color: #ffffff; }
+.sf-banque button.utilise { opacity: .35; text-decoration: line-through; }
+.sf-trous { max-width: 68ch; line-height: 2.4; font-size: 1.12rem; }
+.sf-trou {
+  display: inline-block; min-width: 7.5rem; border: none; border-bottom: 3px dashed var(--glace); background: var(--papier);
+  color: var(--nuit); font-size: 1.05rem; padding: 0 .5rem; border-radius: 6px 6px 0 0; line-height: 1.7;
+}
+.sf-trou.rempli { border-bottom-style: solid; font-weight: 700; }
+.sf-trou.ok { border-bottom-color: var(--ok); color: var(--ok); background: var(--ok-pale); }
+.sf-trou.faux { border-bottom-color: var(--faux); color: var(--faux); background: var(--faux-pale); }
+
+/* Enquête */
+.sf-scene { border-radius: 16px; overflow: hidden; border: 3px solid var(--nuit); background: var(--nuit); }
+.sf-scene svg { display: block; width: 100%; height: auto; }
+.sf-cache { cursor: pointer; }
+.sf-cache .sf-anneau { fill: none; stroke: var(--comete); stroke-width: 4; animation: sf-pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sf-cache.trouve .sf-anneau { animation: none; stroke: var(--ok); stroke-dasharray: none; opacity: .9; }
+.sf-cache:hover .sf-anneau, .sf-cache:focus .sf-anneau { stroke-width: 6; }
+.sf-cache:focus { outline: none; }
+@keyframes sf-pulse { 0%, 100% { opacity: .35; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.05); } }
+.sf-indice-vu {
+  margin-top: .8rem; padding: .8rem 1rem; border-radius: 12px; background: var(--comete-pale); min-height: 3.2rem;
+}
+.sf-carnet { margin-top: 1rem; padding: 1rem 1.2rem; border-radius: 12px; background: #fffdf3; border: 1px solid #ecdcae; }
+.sf-carnet h3 { margin-top: 0; }
+.sf-carnet ol { margin: 0; padding-left: 1.3rem; line-height: 1.9rem; }
+.sf-carnet li.vide { color: var(--doux); font-style: italic; }
+.sf-suspects { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .9rem; margin-top: 1.2rem; }
+.sf-suspect { border: 2px solid var(--trait); border-radius: 14px; padding: .6rem .7rem .8rem; background: #ffffff; display: flex; flex-direction: column; gap: .3rem; position: relative; }
+.sf-suspect svg { width: 100%; height: 130px; }
+.sf-suspect h4 { font-family: var(--titre); margin: 0; font-size: 1.15rem; color: var(--nuit); }
+.sf-suspect ul { margin: 0; padding-left: 1.05rem; font-size: .92rem; line-height: 1.4; flex: 1; }
+.sf-suspect .sf-boutons { display: flex; gap: .4rem; margin-top: .4rem; }
+.sf-suspect .sf-boutons button { flex: 1; border-radius: 8px; padding: .3rem .2rem; font-size: .88rem; font-weight: 700; }
+.sf-barrer { border: 2px solid var(--trait); background: #ffffff; color: var(--doux); }
+.sf-accuser { border: 2px solid var(--faux); background: var(--faux); color: #ffffff; }
+.sf-suspect.innocent { opacity: .45; }
+.sf-suspect.innocent::after {
+  content: ""; position: absolute; inset: 14% 10% 45%; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 3px), var(--faux) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)),
+              linear-gradient(to top left, transparent calc(50% - 3px), var(--faux) calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px));
+}
+.sf-fin { margin-top: 1rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: var(--ok-pale); border: 2px solid var(--ok); }
+.sf-fin h3 { margin-top: 0; color: var(--ok); }
+
+/* Écriture */
+.sf-pas { margin-top: 1.2rem; }
+.sf-pas h3 { margin-top: 0; }
+.sf-cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+.sf-carte {
+  border: 2px solid var(--trait); background: #ffffff; border-radius: 14px; padding: .6rem; text-align: center;
+  display: grid; justify-items: center; gap: .3rem; color: var(--encre); font-size: .98rem;
+}
+.sf-carte svg { width: 90px; height: 90px; }
+.sf-carte[aria-pressed="true"] { border-color: var(--comete); background: var(--comete-pale); font-weight: 700; }
+.sf-debuts { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.sf-debuts li { padding: .35rem .8rem; border-left: 4px solid var(--comete); background: var(--papier); }
+.sf-mots { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+.sf-mots button { border: 1px solid var(--trait); background: #ffffff; color: var(--encre); border-radius: 999px; padding: .15rem .7rem; font-size: .95rem; }
+.sf-mots button:hover { border-color: var(--comete); }
+.sf-mots .cat { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--doux); align-self: center; margin-right: .2rem; }
+.sf textarea {
+  width: 100%; min-height: 14rem; font-family: var(--texte); font-size: 1.1rem; line-height: 1.8; padding: .8rem 1rem;
+  border: 2px solid var(--trait); border-radius: 12px; background: var(--papier); color: var(--encre);
+  background-image: repeating-linear-gradient(transparent 0 calc(1.8rem - 1px), #e4e2f2 calc(1.8rem - 1px) 1.8rem);
+  background-attachment: local; background-position: 0 .8rem;
+}
+.sf-compte { color: var(--doux); font-size: .95rem; }
+.sf-verif { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .3rem; }
+.sf-verif label { display: flex; gap: .5rem; align-items: center; cursor: pointer; }
+.sf-verif input { width: 1.2rem; height: 1.2rem; accent-color: var(--comete); }
+
+/* Corrigé */
+.sf-corrige { margin-top: 3rem; border-top: 3px solid var(--trait); padding-top: 1rem; }
+.sf-corrige summary { cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.2rem; color: var(--nuit); }
+.sf-corrige ul { padding-left: 1.2rem; }
+
+@media (max-width: 560px) {
+  .sf-enigme { grid-template-columns: 1fr; }
+  .sf-enigme > svg { width: 120px; justify-self: center; }
+  .sf-texte { padding: 1rem 1.1rem; }
+  .sf-suspects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf *, .sf *::before, .sf *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<!-- Personnages réutilisés dans l'énigme, l'enquête et l'écriture -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sf-bip" viewBox="0 0 160 200">
+      <line x1="80" y1="22" x2="80" y2="44" stroke="#5a6070" stroke-width="4"/>
+      <circle cx="80" cy="18" r="8" fill="#e8553b"/>
+      <path d="M40 116 Q20 128 26 150 M120 116 Q140 128 134 150" stroke="#5a6070" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <rect x="44" y="42" width="72" height="56" rx="16" fill="#b9c2d0" stroke="#5a6070" stroke-width="3"/>
+      <rect x="54" y="54" width="52" height="32" rx="8" fill="#1d2440"/>
+      <circle cx="70" cy="70" r="6" fill="#6ff0ff"/><circle cx="90" cy="70" r="6" fill="#6ff0ff"/>
+      <rect x="40" y="102" width="80" height="60" rx="12" fill="#cfd6e2" stroke="#5a6070" stroke-width="3"/>
+      <circle cx="66" cy="124" r="6" fill="#e8553b"/><circle cx="84" cy="124" r="6" fill="#f4c542"/><circle cx="100" cy="124" r="4" fill="#3d93cf"/>
+      <rect x="56" y="140" width="48" height="8" rx="4" fill="#8a93a5"/>
+      <circle cx="58" cy="176" r="15" fill="#3a3f4f"/><circle cx="58" cy="176" r="5" fill="#cfd6e2"/>
+      <circle cx="102" cy="176" r="15" fill="#3a3f4f"/><circle cx="102" cy="176" r="5" fill="#cfd6e2"/>
+    </symbol>
+    <symbol id="sf-zaza" viewBox="0 0 160 200">
+      <path d="M66 40 Q58 18 46 12 M94 40 Q102 18 114 12" stroke="#3c8a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="46" cy="12" r="7" fill="#f4c542"/><circle cx="114" cy="12" r="7" fill="#f4c542"/>
+      <path d="M36 110 Q14 120 18 140 M124 110 Q146 120 142 140" stroke="#3c8a3a" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <rect x="57" y="156" width="12" height="20" fill="#5cb84d"/><rect x="91" y="156" width="12" height="20" fill="#5cb84d"/>
+      <path d="M80 34 C122 34 132 80 128 120 C124 160 104 166 80 166 C56 166 36 160 32 120 C28 80 38 34 80 34 Z" fill="#7ad36b" stroke="#3c8a3a" stroke-width="3"/>
+      <circle cx="56" cy="140" r="5" fill="#5cb84d"/><circle cx="104" cy="132" r="7" fill="#5cb84d"/><circle cx="96" cy="150" r="4" fill="#5cb84d"/>
+      <circle cx="56" cy="76" r="12" fill="#ffffff" stroke="#3c8a3a" stroke-width="2"/><circle cx="80" cy="62" r="12" fill="#ffffff" stroke="#3c8a3a" stroke-width="2"/><circle cx="104" cy="76" r="12" fill="#ffffff" stroke="#3c8a3a" stroke-width="2"/>
+      <circle cx="58" cy="78" r="5" fill="#1d2440"/><circle cx="82" cy="64" r="5" fill="#1d2440"/><circle cx="106" cy="78" r="5" fill="#1d2440"/>
+      <path d="M62 106 Q80 122 98 106" stroke="#2b5e29" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g fill="#7ad36b" stroke="#3c8a3a" stroke-width="2"><circle cx="52" cy="182" r="6"/><circle cx="63" cy="185" r="6"/><circle cx="74" cy="182" r="6"/><circle cx="86" cy="182" r="6"/><circle cx="97" cy="185" r="6"/><circle cx="108" cy="182" r="6"/></g>
+    </symbol>
+    <symbol id="sf-tim" viewBox="0 0 160 200">
+      <rect x="60" y="148" width="15" height="24" fill="#2d3a6b"/><rect x="85" y="148" width="15" height="24" fill="#2d3a6b"/>
+      <path d="M54 168 h24 v14 q0 6 -6 6 h-22 q-4 0 -4 -6 z M82 168 h24 v12 q8 0 8 8 h-32 z" fill="#2a2a2a"/>
+      <path d="M50 84 Q36 110 40 140 M110 84 Q124 110 120 140" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M50 84 Q36 110 40 140 M110 84 Q124 110 120 140" stroke="#a5adbf" stroke-width="2" fill="none"/>
+      <circle cx="40" cy="146" r="7" fill="#f2c9a0"/><circle cx="120" cy="146" r="7" fill="#f2c9a0"/>
+      <path d="M50 82 Q80 72 110 82 L118 154 L42 154 Z" fill="#ffffff" stroke="#a5adbf" stroke-width="3"/>
+      <path d="M80 78 L80 154 M68 80 L80 104 L92 80" stroke="#a5adbf" stroke-width="2" fill="none"/>
+      <rect x="88" y="112" width="16" height="10" rx="2" fill="#3d93cf"/>
+      <rect x="72" y="70" width="16" height="12" fill="#f2c9a0"/>
+      <circle cx="80" cy="50" r="25" fill="#f2c9a0"/>
+      <path d="M55 50 Q52 22 80 22 Q108 22 105 50 Q100 36 92 34 Q86 40 80 34 Q72 40 66 34 Q58 38 55 50 Z" fill="#c4c4cf"/>
+      <circle cx="70" cy="52" r="9" fill="#ffffff" fill-opacity=".5" stroke="#1d2440" stroke-width="3"/><circle cx="90" cy="52" r="9" fill="#ffffff" fill-opacity=".5" stroke="#1d2440" stroke-width="3"/>
+      <line x1="79" y1="52" x2="81" y2="52" stroke="#1d2440" stroke-width="3"/>
+      <circle cx="70" cy="53" r="2.5" fill="#1d2440"/><circle cx="90" cy="53" r="2.5" fill="#1d2440"/>
+      <path d="M72 64 Q80 70 88 64" stroke="#8a4b2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sf-ulla" viewBox="0 0 160 200">
+      <circle cx="50" cy="46" r="12" fill="#4f8fe3"/><circle cx="110" cy="46" r="12" fill="#4f8fe3"/>
+      <ellipse cx="34" cy="116" rx="11" ry="22" fill="#4f8fe3" transform="rotate(20 34 116)"/><ellipse cx="126" cy="116" rx="11" ry="22" fill="#4f8fe3" transform="rotate(-20 126 116)"/>
+      <ellipse cx="80" cy="104" rx="46" ry="62" fill="#4f8fe3"/>
+      <ellipse cx="80" cy="104" rx="46" ry="62" fill="none" stroke="#4f8fe3" stroke-width="12" stroke-dasharray="1 8" stroke-linecap="round"/>
+      <ellipse cx="80" cy="128" rx="27" ry="30" fill="#a3cbf6"/>
+      <circle cx="65" cy="80" r="14" fill="#ffffff" fill-opacity=".55" stroke="#1d2440" stroke-width="3"/><circle cx="95" cy="80" r="14" fill="#ffffff" fill-opacity=".55" stroke="#1d2440" stroke-width="3"/>
+      <line x1="79" y1="80" x2="81" y2="80" stroke="#1d2440" stroke-width="3"/>
+      <circle cx="66" cy="82" r="4.5" fill="#1d2440"/><circle cx="94" cy="82" r="4.5" fill="#1d2440"/>
+      <ellipse cx="80" cy="98" rx="5" ry="3.5" fill="#1d2440"/>
+      <path d="M72 106 Q80 112 88 106" stroke="#1d2440" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M40 116 Q80 132 120 116 L118 128 Q80 144 42 128 Z" fill="#f08a24"/><path d="M98 128 l8 26 l-12 -2 z" fill="#f08a24"/>
+      <g fill="#4f8fe3" stroke="#2a5ea8" stroke-width="2"><circle cx="52" cy="176" r="7"/><circle cx="64" cy="180" r="7"/><circle cx="76" cy="176" r="7"/><circle cx="84" cy="176" r="7"/><circle cx="96" cy="180" r="7"/><circle cx="108" cy="176" r="7"/></g>
+    </symbol>
+    <symbol id="sf-kiko" viewBox="0 0 160 200">
+      <g transform="translate(24 52) scale(.7)">
+        <path d="M80 30 l-8 -18 l8 8 l8 -12 l2 18 z" fill="#4f8fe3"/>
+        <circle cx="50" cy="46" r="12" fill="#4f8fe3"/><circle cx="110" cy="46" r="12" fill="#4f8fe3"/>
+        <ellipse cx="34" cy="110" rx="11" ry="22" fill="#4f8fe3" transform="rotate(-30 34 110)"/><ellipse cx="126" cy="110" rx="11" ry="22" fill="#4f8fe3" transform="rotate(30 126 110)"/>
+        <ellipse cx="80" cy="104" rx="46" ry="62" fill="#4f8fe3"/>
+        <ellipse cx="80" cy="104" rx="46" ry="62" fill="none" stroke="#4f8fe3" stroke-width="12" stroke-dasharray="1 8" stroke-linecap="round"/>
+        <ellipse cx="80" cy="128" rx="27" ry="30" fill="#a3cbf6"/>
+        <circle cx="64" cy="80" r="10" fill="#ffffff"/><circle cx="96" cy="80" r="10" fill="#ffffff"/>
+        <circle cx="66" cy="82" r="5" fill="#1d2440"/><circle cx="94" cy="82" r="5" fill="#1d2440"/>
+        <ellipse cx="80" cy="96" rx="5" ry="3.5" fill="#1d2440"/>
+        <path d="M66 104 Q80 120 94 104 Z" fill="#c8473f"/>
+        <g fill="#4f8fe3" stroke="#2a5ea8" stroke-width="2"><circle cx="52" cy="176" r="7"/><circle cx="64" cy="180" r="7"/><circle cx="76" cy="176" r="7"/><circle cx="84" cy="176" r="7"/><circle cx="96" cy="180" r="7"/><circle cx="108" cy="176" r="7"/></g>
+      </g>
+    </symbol>
+    <symbol id="sf-star" viewBox="0 0 24 24">
+      <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sf" id="sf">
+
+<div class="sf-hero">
+  <img src="img/vaisseau.svg" alt="Le vaisseau Comète vole de la Terre vers Glacia, une planète blanche et gelée. Léo et Maya regardent par le hublot.">
+  <div class="sf-mission">
+    <p><strong>Ta mission :</strong> fais les 7 étapes et allume les 7 étoiles du vaisseau.</p>
+    <div class="sf-etoiles" id="sf-etoiles" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- 1. LECTURE -->
+<section class="sf-etape" id="lecture">
+  <div class="sf-tete"><span class="sf-num">1</span><h2>Je lis</h2><svg class="sf-gagne sf-etoile" data-etape="1" aria-hidden="true"><use href="#sf-star"/></svg></div>
+  <article class="sf-texte">
+    <h3>Cap sur Glacia</h3>
+    <p class="sf-lettrine">Nous sommes en l'an 2150. Ce matin, Léo et sa grande sœur Maya montent à bord du vaisseau Comète. Leur mission : apporter un cristal d'énergie aux habitants de Glacia, une petite planète toute gelée. Sans ce cristal, les habitants n'ont plus de lumière ni de chaleur.</p>
+    <p>Quatre passagers voyagent avec eux : Zaza, une extraterrestre verte à trois yeux, le professeur Tim, et Ulla et Kiko, deux habitants de Glacia couverts de fourrure bleue.</p>
+    <p>Dans le cockpit, le robot Bip vérifie les moteurs. « Attachez vos ceintures ! Le voyage durera trois jours. » Trois… deux… un… Le Comète décolle dans un bruit de tonnerre. Par le hublot, Léo voit la Terre devenir une petite bille bleue.</p>
+    <p>Dans l'espace, tout flotte ! Maya lâche son crayon : il reste en l'air comme une plume. Léo rit et fait une galipette au plafond.</p>
+    <p>Le deuxième jour, le vaisseau traverse une pluie d'astéroïdes. Bip tourne à droite, puis à gauche. Tout le monde est secoué. Ouf ! Le Comète passe entre les énormes cailloux sans une égratignure.</p>
+    <p>Le troisième jour, une planète blanche et brillante apparaît. « Voici Glacia ! » annonce Bip. Maya descend dans la soute et ouvre le coffre pour prendre le cristal… Il est vide ! Le cristal a disparu.</p>
+    <p>« Nous trouverons le coupable, dit Léo. Je serai le détective et tu seras mon assistante ! »</p>
+  </article>
+
+  <h3>Je comprends le texte</h3>
+  <p class="sf-consigne">Clique sur la bonne réponse.</p>
+  <div class="sf-qcm" data-qcm="1">
+    <div class="sf-q"><p>1. Où va le vaisseau Comète ?</p>
+      <div class="sf-choix"><button type="button">sur Mars</button><button type="button" data-bon>sur Glacia</button><button type="button">sur la Lune</button></div></div>
+    <div class="sf-q"><p>2. Combien de temps dure le voyage ?</p>
+      <div class="sf-choix"><button type="button">deux jours</button><button type="button">une semaine</button><button type="button" data-bon>trois jours</button></div></div>
+    <div class="sf-q"><p>3. Pourquoi le crayon de Maya reste-t-il en l'air ?</p>
+      <div class="sf-choix"><button type="button">Il est magique.</button><button type="button" data-bon>Dans l'espace, tout flotte.</button><button type="button">Bip le tient.</button></div></div>
+    <div class="sf-q"><p>4. Que traverse le vaisseau le deuxième jour ?</p>
+      <div class="sf-choix"><button type="button" data-bon>une pluie d'astéroïdes</button><button type="button">une tempête de neige</button><button type="button">un nuage de fumée</button></div></div>
+    <div class="sf-q"><p>5. Quel problème découvre Maya à la fin ?</p>
+      <div class="sf-choix"><button type="button">Le moteur est cassé.</button><button type="button">Bip est perdu.</button><button type="button" data-bon>Le cristal a disparu.</button></div></div>
+  </div>
+  <p class="sf-retour" id="sf-retour-1" aria-live="polite"></p>
+</section>
+
+<!-- 2. ÉNIGME -->
+<section class="sf-etape" id="enigme">
+  <div class="sf-tete"><span class="sf-num">2</span><h2>L'énigme du sas</h2><svg class="sf-gagne sf-etoile" data-etape="2" aria-hidden="true"><use href="#sf-star"/></svg></div>
+  <div class="sf-enigme">
+    <svg viewBox="0 0 160 200" role="img" aria-label="Le robot Bip"><use href="#sf-bip"/></svg>
+    <div>
+      <div class="sf-bulle">
+        <p><strong>Bip :</strong> « Bip bip ! Pour sortir du vaisseau, il faut ouvrir le sas. Mais j'ai oublié le code secret à 3 chiffres ! Relis le texte pour le retrouver. »</p>
+        <ul class="sf-indices">
+          <li>Le <strong>1<sup>er</sup> chiffre</strong> est le nombre de jours du voyage.</li>
+          <li>Le <strong>2<sup>e</sup> chiffre</strong> est le nombre de passagers qui voyagent avec Léo et Maya.</li>
+          <li>Le <strong>3<sup>e</sup> chiffre</strong> est le dernier chiffre de l'année du voyage.</li>
+        </ul>
+      </div>
+      <div class="sf-sas">
+        <div class="sf-molettes" id="sf-molettes">
+          <div class="sf-molette"><button type="button" data-pas="1" aria-label="Chiffre 1 plus">▲</button><output id="sf-m0">0</output><button type="button" data-pas="-1" aria-label="Chiffre 1 moins">▼</button></div>
+          <div class="sf-molette"><button type="button" data-pas="1" aria-label="Chiffre 2 plus">▲</button><output id="sf-m1">0</output><button type="button" data-pas="-1" aria-label="Chiffre 2 moins">▼</button></div>
+          <div class="sf-molette"><button type="button" data-pas="1" aria-label="Chiffre 3 plus">▲</button><output id="sf-m2">0</output><button type="button" data-pas="-1" aria-label="Chiffre 3 moins">▼</button></div>
+        </div>
+        <button type="button" class="sf-btn" id="sf-ouvrir">Ouvrir le sas</button>
+      </div>
+      <p class="sf-retour" id="sf-retour-2" aria-live="polite"></p>
+      <details class="sf-aide">
+        <summary>Un petit coup de pouce ?</summary>
+        <p>Pour le 2<sup>e</sup> chiffre, relis le 2<sup>e</sup> paragraphe et compte les prénoms : Léo et Maya ne comptent pas !</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 3. GRAMMAIRE -->
+<section class="sf-etape" id="grammaire">
+  <div class="sf-tete"><span class="sf-num">3</span><h2>Grammaire : le groupe nominal</h2><svg class="sf-gagne sf-etoile" data-etape="3" aria-hidden="true"><use href="#sf-star"/></svg></div>
+  <div class="sf-memo">
+    <div class="sf-memo-titre">Je retiens</div>
+    <p>Un <strong>groupe nominal</strong> est un groupe de mots construit autour d'un <span class="sf-n">nom</span>.</p>
+    <ul>
+      <li>Le <span class="sf-d">déterminant</span> est devant le nom : <span class="sf-d">le</span>, <span class="sf-d">la</span>, <span class="sf-d">les</span>, <span class="sf-d">un</span>, <span class="sf-d">une</span>, <span class="sf-d">des</span>, <span class="sf-d">mon</span>, <span class="sf-d">ma</span>, <span class="sf-d">mes</span>…</li>
+      <li>L'<span class="sf-a">adjectif</span> dit comment est le nom. Il peut être avant ou après le nom.</li>
+      <li>L'adjectif s'accorde avec le nom : <span class="sf-d">un</span> <span class="sf-n">vaisseau</span> <span class="sf-a">rapide</span> · <span class="sf-d">une</span> <span class="sf-n">planète</span> <span class="sf-a">gelée</span> (+ e au féminin) · <span class="sf-d">des</span> <span class="sf-n">étoiles</span> <span class="sf-a">brillantes</span> (+ s au pluriel).</li>
+    </ul>
+  </div>
+
+  <h3>Exercice 1 : colorie les mots</h3>
+  <p class="sf-consigne">Clique sur un mot pour changer sa couleur. Clique encore pour passer à la couleur suivante.</p>
+  <div class="sf-legende"><span style="color:var(--det)">déterminant</span><span style="color:var(--nom)">nom</span><span style="color:var(--adj)">adjectif</span></div>
+  <div class="sf-gn-liste" id="sf-gn">
+    <div class="sf-gn"><span class="sf-lettre">a.</span><button type="button" class="sf-mot" data-type="d">une</button><button type="button" class="sf-mot" data-type="n">planète</button><button type="button" class="sf-mot" data-type="a">blanche</button></div>
+    <div class="sf-gn"><span class="sf-lettre">b.</span><button type="button" class="sf-mot" data-type="d">le</button><button type="button" class="sf-mot" data-type="a">petit</button><button type="button" class="sf-mot" data-type="n">robot</button></div>
+    <div class="sf-gn"><span class="sf-lettre">c.</span><button type="button" class="sf-mot" data-type="d">des</button><button type="button" class="sf-mot" data-type="n">étoiles</button><button type="button" class="sf-mot" data-type="a">brillantes</button></div>
+    <div class="sf-gn"><span class="sf-lettre">d.</span><button type="button" class="sf-mot" data-type="d">ma</button><button type="button" class="sf-mot" data-type="a">grande</button><button type="button" class="sf-mot" data-type="n">sœur</button></div>
+    <div class="sf-gn"><span class="sf-lettre">e.</span><button type="button" class="sf-mot" data-type="d">un</button><button type="button" class="sf-mot" data-type="n">voyage</button><button type="button" class="sf-mot" data-type="a">mystérieux</button></div>
+  </div>
+  <div class="sf-actions"><button type="button" class="sf-btn" id="sf-verif-gn">Vérifier</button><span class="sf-retour" id="sf-retour-gn" aria-live="polite"></span></div>
+
+  <h3>Exercice 2 : choisis le bon adjectif</h3>
+  <p class="sf-consigne">Regarde le nom : est-il masculin ou féminin ? singulier ou pluriel ?</p>
+  <ol class="sf-phrases" id="sf-accords">
+    <li>Ulla a une fourrure <select data-bon="bleue" aria-label="adjectif phrase 1"><option value="">…</option><option>bleu</option><option>bleue</option><option>bleus</option></select>.</li>
+    <li>Le Comète passe entre des cailloux <select data-bon="énormes" aria-label="adjectif phrase 2"><option value="">…</option><option>énorme</option><option>énormes</option></select>.</li>
+    <li>Glacia est une planète <select data-bon="gelée" aria-label="adjectif phrase 3"><option value="">…</option><option>gelé</option><option>gelée</option><option>gelés</option></select>.</li>
+    <li>Léo voit de <select data-bon="petites" aria-label="adjectif phrase 4"><option value="">…</option><option>petit</option><option>petits</option><option>petites</option></select> étoiles.</li>
+    <li>Bip est un robot <select data-bon="courageux" aria-label="adjectif phrase 5"><option value="">…</option><option>courageux</option><option>courageuse</option></select>.</li>
+  </ol>
+  <div class="sf-actions"><button type="button" class="sf-btn" id="sf-verif-acc">Vérifier</button><span class="sf-retour" id="sf-retour-acc" aria-live="polite"></span></div>
+</section>
+
+<!-- 4. CONJUGAISON -->
+<section class="sf-etape" id="conjugaison">
+  <div class="sf-tete"><span class="sf-num">4</span><h2>Conjugaison : le futur</h2><svg class="sf-gagne sf-etoile" data-etape="4" aria-hidden="true"><use href="#sf-star"/></svg></div>
+  <div class="sf-memo">
+    <div class="sf-memo-titre">Je retiens</div>
+    <p>Le <strong>futur</strong> sert à raconter ce qui va se passer plus tard : « Le voyage <strong>durera</strong> trois jours. »</p>
+    <p>Pour les verbes en <strong>-er</strong>, on garde l'infinitif et on ajoute les terminaisons :
+      <b style="color:var(--comete)">-ai, -as, -a, -ons, -ez, -ont</b>.</p>
+    <div class="sf-conj-tables">
+      <div class="sf-conj"><strong>voyager</strong><div>je voyager<b>ai</b></div><div>tu voyager<b>as</b></div><div>il, elle voyager<b>a</b></div><div>nous voyager<b>ons</b></div><div>vous voyager<b>ez</b></div><div>ils, elles voyager<b>ont</b></div></div>
+      <div class="sf-conj"><strong>être</strong><div>je <b>serai</b></div><div>tu <b>seras</b></div><div>il, elle <b>sera</b></div><div>nous <b>serons</b></div><div>vous <b>serez</b></div><div>ils, elles <b>seront</b></div></div>
+      <div class="sf-conj"><strong>avoir</strong><div>j'<b>aurai</b></div><div>tu <b>auras</b></div><div>il, elle <b>aura</b></div><div>nous <b>aurons</b></div><div>vous <b>aurez</b></div><div>ils, elles <b>auront</b></div></div>
+      <div class="sf-conj"><strong>aller</strong><div>j'<b>irai</b></div><div>tu <b>iras</b></div><div>il, elle <b>ira</b></div><div>nous <b>irons</b></div><div>vous <b>irez</b></div><div>ils, elles <b>iront</b></div></div>
+      <div class="sf-conj"><strong>faire</strong><div>je <b>ferai</b></div><div>tu <b>feras</b></div><div>il, elle <b>fera</b></div><div>nous <b>ferons</b></div><div>vous <b>ferez</b></div><div>ils, elles <b>feront</b></div></div>
+    </div>
+  </div>
+
+  <h3>Exercice : écris le verbe au futur</h3>
+  <p class="sf-consigne">Écris seulement le verbe conjugué dans la case.</p>
+  <ol class="sf-phrases" id="sf-futur">
+    <li>Demain, nous <input type="text" id="sf-f1" data-bon="décollerons" autocomplete="off" spellcheck="false"> <span class="sf-inf">(décoller)</span> pour Glacia.</li>
+    <li>Le voyage <input type="text" id="sf-f2" data-bon="durera" autocomplete="off" spellcheck="false"> <span class="sf-inf">(durer)</span> trois jours.</li>
+    <li>Tu <input type="text" id="sf-f3" data-bon="seras" autocomplete="off" spellcheck="false"> <span class="sf-inf">(être)</span> mon assistante.</li>
+    <li>J'<input type="text" id="sf-f4" data-bon="aurai" autocomplete="off" spellcheck="false"> <span class="sf-inf">(avoir)</span> une combinaison argentée.</li>
+    <li>Les astronautes <input type="text" id="sf-f5" data-bon="iront" autocomplete="off" spellcheck="false"> <span class="sf-inf">(aller)</span> sur la planète blanche.</li>
+    <li>Vous <input type="text" id="sf-f6" data-bon="ferez" autocomplete="off" spellcheck="false"> <span class="sf-inf">(faire)</span> des galipettes au plafond.</li>
+    <li>Bip <input type="text" id="sf-f7" data-bon="pilotera" autocomplete="off" spellcheck="false"> <span class="sf-inf">(piloter)</span> le vaisseau.</li>
+  </ol>
+  <div class="sf-actions"><button type="button" class="sf-btn" id="sf-verif-futur">Vérifier</button><span class="sf-retour" id="sf-retour-futur" aria-live="polite"></span></div>
+</section>
+
+<!-- 5. TEXTE À TROUS -->
+<section class="sf-etape" id="trous">
+  <div class="sf-tete"><span class="sf-num">5</span><h2>Le texte à trous</h2><svg class="sf-gagne sf-etoile" data-etape="5" aria-hidden="true"><use href="#sf-star"/></svg></div>
+  <p class="sf-consigne">Clique sur un mot, puis clique sur le trou où il va. Pour enlever un mot, clique sur le trou.</p>
+  <div class="sf-banque" id="sf-banque">
+    <button type="button">hublot</button><button type="button">planète</button><button type="button">casque</button><button type="button">étoiles</button>
+    <button type="button">fusée</button><button type="button">astronaute</button><button type="button">apesanteur</button><button type="button">combinaison</button>
+  </div>
+  <div class="sf-trous" id="sf-trous">
+    <p>L'<button type="button" class="sf-trou" data-bon="astronaute">&nbsp;</button> se prépare pour le départ. Elle enfile sa <button type="button" class="sf-trou" data-bon="combinaison">&nbsp;</button> et met son <button type="button" class="sf-trou" data-bon="casque">&nbsp;</button> sur la tête. Elle monte dans la <button type="button" class="sf-trou" data-bon="fusée">&nbsp;</button>. Trois, deux, un, décollage !</p>
+    <p>Par le <button type="button" class="sf-trou" data-bon="hublot">&nbsp;</button>, elle regarde les <button type="button" class="sf-trou" data-bon="étoiles">&nbsp;</button> briller dans le ciel noir. Dans le vaisseau, rien ne tombe : c'est l'<button type="button" class="sf-trou" data-bon="apesanteur">&nbsp;</button>, tout flotte ! Bientôt, elle posera le pied sur une nouvelle <button type="button" class="sf-trou" data-bon="planète">&nbsp;</button>.</p>
+  </div>
+  <div class="sf-actions"><button type="button" class="sf-btn" id="sf-verif-trous">Vérifier</button><button type="button" class="sf-btn sec" id="sf-vider-trous">Tout effacer</button><span class="sf-retour" id="sf-retour-trous" aria-live="polite"></span></div>
+</section>
+
+<!-- 6. ENQUÊTE -->
+<section class="sf-etape" id="enquete">
+  <div class="sf-tete"><span class="sf-num">6</span><h2>L'enquête : qui a pris le cristal ?</h2><svg class="sf-gagne sf-etoile" data-etape="6" aria-hidden="true"><use href="#sf-star"/></svg></div>
+  <p>Léo et Maya fouillent la soute du vaisseau. <strong>Cherche les 4 indices cachés</strong> dans l'image : clique sur les cercles orange. Lis bien chaque indice, puis barre les suspects innocents.</p>
+
+  <div class="sf-scene">
+    <svg viewBox="0 0 900 470" role="img" aria-label="La soute du vaisseau, avec un hublot, un écran, un coffre ouvert et une porte vers le couloir">
+      <rect width="900" height="470" fill="#e4e7f4"/>
+      <path d="M0 360 H900 V470 H0 Z" fill="#c3c9df"/>
+      <path d="M0 400 H900 M0 440 H900 M120 360 L80 470 M300 360 L280 470 M480 360 L480 470 M660 360 L690 470 M840 360 L890 470" stroke="#aeb5d0" stroke-width="2"/>
+      <path d="M0 60 H900 M0 340 H900" stroke="#cfd3e6" stroke-width="6"/>
+      <g fill="#b3b9d3"><circle cx="30" cy="80" r="4"/><circle cx="30" cy="320" r="4"/><circle cx="740" cy="80" r="4"/><circle cx="260" cy="320" r="4"/></g>
+      <text x="520" y="45" font-family="Andika, sans-serif" font-size="22" font-weight="700" fill="#66648a" letter-spacing="4">SOUTE</text>
+      <!-- hublot -->
+      <circle cx="140" cy="180" r="92" fill="#9aa2c2"/><circle cx="140" cy="180" r="76" fill="#14123a"/>
+      <circle cx="175" cy="235" r="48" fill="#dcefff"/><path d="M140 222 l22 12 l18 -8" stroke="#9cc8ea" stroke-width="3" fill="none"/>
+      <g fill="#ffffff"><circle cx="100" cy="140" r="2"/><circle cx="130" cy="120" r="1.5"/><circle cx="170" cy="150" r="2"/><circle cx="95" cy="200" r="1.5"/><circle cx="190" cy="125" r="1.5"/></g>
+      <g fill="#7a81a6"><circle cx="140" cy="94" r="5"/><circle cx="140" cy="266" r="5"/><circle cx="54" cy="180" r="5"/><circle cx="226" cy="180" r="5"/></g>
+      <!-- étagère -->
+      <rect x="260" y="250" width="180" height="10" fill="#9aa2c2"/>
+      <rect x="275" y="214" width="36" height="36" rx="4" fill="#f08a24"/><rect x="318" y="226" width="46" height="24" rx="4" fill="#3d93cf"/><circle cx="395" cy="232" r="18" fill="#7ad36b"/>
+      <!-- coffre ouvert -->
+      <g>
+        <path d="M560 285 L720 285 L720 380 L560 380 Z" fill="#6b5a9a" stroke="#2d2a6e" stroke-width="4"/>
+        <path d="M560 285 L582 210 L742 210 L720 285 Z" fill="#8574b8" stroke="#2d2a6e" stroke-width="4"/>
+        <path d="M572 290 L708 290 L708 300 L572 300 Z" fill="#2d2a6e"/>
+        <rect x="625" y="320" width="30" height="24" rx="4" fill="#f4c542" stroke="#2d2a6e" stroke-width="3"/>
+        <path d="M566 290 q14 -10 22 2 q6 10 18 -2" stroke="#4f8fe3" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="640" y="250" font-family="Andika, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">CRISTAL</text>
+      </g>
+      <!-- écran journal de bord -->
+      <rect x="270" y="80" width="190" height="130" rx="10" fill="#2d2a6e"/>
+      <rect x="282" y="92" width="166" height="106" rx="6" fill="#0f0e2b"/>
+      <text x="365" y="115" font-family="Courier New, monospace" font-size="14" font-weight="700" fill="#6ff0ff" text-anchor="middle">JOURNAL DE BORD</text>
+      <path d="M296 135 H430 M296 155 H410 M296 175 H425" stroke="#3d93cf" stroke-width="5" stroke-linecap="round"/>
+      <!-- porte vers le couloir -->
+      <path d="M760 360 V140 Q760 100 800 100 H850 Q890 100 890 140 V360 Z" fill="#9aa2c2"/>
+      <path d="M776 360 V146 Q776 116 806 116 H844 Q874 116 874 146 V360 Z" fill="#3a3870"/>
+      <path d="M776 360 L800 300 L850 300 L874 360 Z" fill="#55539a"/>
+      <text x="825" y="90" font-family="Andika, sans-serif" font-size="14" font-weight="700" fill="#66648a" text-anchor="middle">CABINES →</text>
+      <!-- traces de pas à 3 orteils -->
+      <g fill="#7d86ad">
+        <g transform="translate(720 410) rotate(70)"><ellipse rx="10" ry="14"/><circle cx="-8" cy="-18" r="4"/><circle cx="0" cy="-21" r="4"/><circle cx="8" cy="-18" r="4"/></g>
+        <g transform="translate(755 388) rotate(70)"><ellipse rx="10" ry="14"/><circle cx="-8" cy="-18" r="4"/><circle cx="0" cy="-21" r="4"/><circle cx="8" cy="-18" r="4"/></g>
+        <g transform="translate(792 405) rotate(60)"><ellipse rx="9" ry="13"/><circle cx="-7" cy="-17" r="4"/><circle cx="0" cy="-20" r="4"/><circle cx="7" cy="-17" r="4"/></g>
+        <g transform="translate(818 375) rotate(45)"><ellipse rx="8" ry="11"/><circle cx="-6" cy="-15" r="3.5"/><circle cx="0" cy="-17" r="3.5"/><circle cx="6" cy="-15" r="3.5"/></g>
+      </g>
+      <!-- morceau de lunettes -->
+      <g><path d="M450 420 a16 16 0 0 1 28 -8 l-10 12 z" fill="#cfe9ff" stroke="#5a6aa0" stroke-width="2"/><path d="M482 404 l4 -8 M490 412 l8 -2 M486 420 l6 6" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/></g>
+
+      <!-- zones cliquables -->
+      <g class="sf-cache" data-indice="0" tabindex="0" role="button" aria-label="Indice : le coffre"><circle class="sf-anneau" cx="640" cy="300" r="62"/><circle cx="640" cy="300" r="62" fill="transparent"/></g>
+      <g class="sf-cache" data-indice="1" tabindex="0" role="button" aria-label="Indice : par terre"><circle class="sf-anneau" cx="470" cy="414" r="36"/><circle cx="470" cy="414" r="36" fill="transparent"/></g>
+      <g class="sf-cache" data-indice="2" tabindex="0" role="button" aria-label="Indice : vers les cabines"><circle class="sf-anneau" cx="775" cy="395" r="52"/><circle cx="775" cy="395" r="52" fill="transparent"/></g>
+      <g class="sf-cache" data-indice="3" tabindex="0" role="button" aria-label="Indice : l'écran"><circle class="sf-anneau" cx="365" cy="145" r="84"/><circle cx="365" cy="145" r="84" fill="transparent"/></g>
+    </svg>
+  </div>
+  <div class="sf-indice-vu" id="sf-indice-vu" aria-live="polite">Clique sur un cercle orange pour découvrir un indice.</div>
+
+  <div class="sf-carnet">
+    <h3>Le carnet du détective</h3>
+    <ol id="sf-carnet">
+      <li class="vide">Indice à trouver…</li><li class="vide">Indice à trouver…</li><li class="vide">Indice à trouver…</li><li class="vide">Indice à trouver…</li>
+    </ol>
+  </div>
+
+  <h3>Les suspects</h3>
+  <p class="sf-consigne">Barre les innocents, puis accuse le coupable.</p>
+  <div class="sf-suspects" id="sf-suspects">
+    <div class="sf-suspect" data-nom="bip">
+      <svg viewBox="0 0 160 200" aria-hidden="true"><use href="#sf-bip"/></svg>
+      <h4>Bip</h4><ul><li>robot pilote</li><li>roule sur des roues</li><li>pas de poils</li></ul>
+      <div class="sf-boutons"><button type="button" class="sf-barrer">Barrer</button><button type="button" class="sf-accuser">Accuser</button></div>
+    </div>
+    <div class="sf-suspect" data-nom="zaza">
+      <svg viewBox="0 0 160 200" aria-hidden="true"><use href="#sf-zaza"/></svg>
+      <h4>Zaza</h4><ul><li>peau verte, 3 yeux</li><li>pieds à 3 orteils</li><li>pas de lunettes</li></ul>
+      <div class="sf-boutons"><button type="button" class="sf-barrer">Barrer</button><button type="button" class="sf-accuser">Accuser</button></div>
+    </div>
+    <div class="sf-suspect" data-nom="tim">
+      <svg viewBox="0 0 160 200" aria-hidden="true"><use href="#sf-tim"/></svg>
+      <h4>Professeur Tim</h4><ul><li>humain</li><li>porte des lunettes</li><li>porte des bottes</li></ul>
+      <div class="sf-boutons"><button type="button" class="sf-barrer">Barrer</button><button type="button" class="sf-accuser">Accuser</button></div>
+    </div>
+    <div class="sf-suspect" data-nom="ulla">
+      <svg viewBox="0 0 160 200" aria-hidden="true"><use href="#sf-ulla"/></svg>
+      <h4>Ulla</h4><ul><li>fourrure bleue</li><li>porte des lunettes</li><li>pieds à 3 orteils</li></ul>
+      <div class="sf-boutons"><button type="button" class="sf-barrer">Barrer</button><button type="button" class="sf-accuser">Accuser</button></div>
+    </div>
+    <div class="sf-suspect" data-nom="kiko">
+      <svg viewBox="0 0 160 200" aria-hidden="true"><use href="#sf-kiko"/></svg>
+      <h4>Kiko</h4><ul><li>fourrure bleue</li><li>pas de lunettes</li><li>pieds à 3 orteils</li></ul>
+      <div class="sf-boutons"><button type="button" class="sf-barrer">Barrer</button><button type="button" class="sf-accuser">Accuser</button></div>
+    </div>
+  </div>
+  <p class="sf-retour" id="sf-retour-enquete" aria-live="polite"></p>
+  <div class="sf-fin" id="sf-fin" hidden>
+    <h3>Bravo, détective ! C'est Ulla.</h3>
+    <p>Ulla baisse la tête. « C'est moi… Pendant la pluie d'astéroïdes, j'ai eu peur que le cristal se casse. Je l'ai caché sous mon oreiller. En courant, je suis tombée et mes lunettes se sont cassées. »</p>
+    <p>Léo sourit : « Tu voulais le protéger ! » Tous ensemble, ils apportent le cristal sur Glacia. Et la petite planète gelée s'illumine de mille couleurs.</p>
+  </div>
+</section>
+
+<!-- 7. ÉCRITURE -->
+<section class="sf-etape" id="ecriture">
+  <div class="sf-tete"><span class="sf-num">7</span><h2>J'écris mon voyage dans l'espace</h2><svg class="sf-gagne sf-etoile" data-etape="7" aria-hidden="true"><use href="#sf-star"/></svg></div>
+  <p>À ton tour d'être astronaute ! Fais tes choix, puis écris ton histoire en <strong>5 phrases ou plus</strong>.</p>
+
+  <div class="sf-pas">
+    <h3>a. Choisis ta planète</h3>
+    <div class="sf-cartes" data-groupe="planete">
+      <button type="button" class="sf-carte" aria-pressed="true" data-val="Volcania, la planète de feu">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#d9472b"/><path d="M18 40 q14 8 26 -2 q12 -8 22 4 q8 8 18 2 M20 64 q16 -6 30 4 q14 8 30 -4" stroke="#ffb02e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M44 18 l6 -10 l6 10 z" fill="#5a2a1a"/></svg>
+        Volcania, la planète de feu</button>
+      <button type="button" class="sf-carte" aria-pressed="false" data-val="Aqualia, la planète océan">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#2f7fd1"/><path d="M14 46 q9 -8 18 0 t18 0 t18 0 t18 0 M16 62 q9 -8 18 0 t18 0 t18 0 t14 0" stroke="#bfe3ff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="66" cy="30" r="5" fill="#bfe3ff"/></svg>
+        Aqualia, la planète océan</button>
+      <button type="button" class="sf-carte" aria-pressed="false" data-val="Verdura, la planète jungle">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#3f9d4a"/><g fill="#1f6b2c"><circle cx="34" cy="38" r="9"/><circle cx="58" cy="30" r="7"/><circle cx="66" cy="58" r="10"/><circle cx="38" cy="66" r="7"/></g><circle cx="50" cy="48" r="4" fill="#f4c542"/></svg>
+        Verdura, la planète jungle</button>
+    </div>
+  </div>
+
+  <div class="sf-pas">
+    <h3>b. Choisis ton compagnon de voyage</h3>
+    <div class="sf-cartes" data-groupe="ami">
+      <button type="button" class="sf-carte" aria-pressed="true" data-val="mon robot Bip"><svg viewBox="0 0 160 200" aria-hidden="true"><use href="#sf-bip"/></svg>le robot Bip</button>
+      <button type="button" class="sf-carte" aria-pressed="false" data-val="mon amie Zaza"><svg viewBox="0 0 160 200" aria-hidden="true"><use href="#sf-zaza"/></svg>l'extraterrestre Zaza</button>
+      <button type="button" class="sf-carte" aria-pressed="false" data-val="mon ami Kiko"><svg viewBox="0 0 160 200" aria-hidden="true"><use href="#sf-kiko"/></svg>le petit Kiko</button>
+    </div>
+  </div>
+
+  <div class="sf-pas">
+    <h3>c. Choisis le problème</h3>
+    <div class="sf-cartes" data-groupe="probleme">
+      <button type="button" class="sf-carte" aria-pressed="true" data-val="le moteur tombe en panne">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M56 8 L24 56 H48 L40 92 L76 40 H52 Z" fill="#f4c542" stroke="#c48a10" stroke-width="3" stroke-linejoin="round"/></svg>
+        une panne de moteur</button>
+      <button type="button" class="sf-carte" aria-pressed="false" data-val="une tempête d'étoiles filantes secoue le vaisseau">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 30 L70 70 M30 18 L84 58 M14 50 L52 84" stroke="#9cc8ea" stroke-width="4" stroke-linecap="round"/><g fill="#ffd34d"><circle cx="72" cy="72" r="7"/><circle cx="86" cy="60" r="6"/><circle cx="54" cy="86" r="5"/></g></svg>
+        une tempête d'étoiles filantes</button>
+      <button type="button" class="sf-carte" aria-pressed="false" data-val="un drôle de monstre bloque la porte du vaisseau">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 90 V44 Q20 14 50 14 Q80 14 80 44 V90 L70 80 L60 90 L50 80 L40 90 L30 80 Z" fill="#9b6bd6"/><circle cx="40" cy="44" r="8" fill="#ffffff"/><circle cx="62" cy="44" r="8" fill="#ffffff"/><circle cx="42" cy="46" r="3.5" fill="#1d2440"/><circle cx="60" cy="46" r="3.5" fill="#1d2440"/><path d="M40 62 Q51 70 62 62" stroke="#1d2440" stroke-width="3" fill="none"/></svg>
+        un drôle de monstre</button>
+    </div>
+  </div>
+
+  <div class="sf-pas">
+    <h3>d. Les débuts de phrases pour t'aider</h3>
+    <ul class="sf-debuts" id="sf-debuts"></ul>
+  </div>
+
+  <div class="sf-pas">
+    <h3>e. La boîte à mots</h3>
+    <p class="sf-consigne">Clique sur un mot pour l'ajouter dans ton texte.</p>
+    <div class="sf-mots" id="sf-mots">
+      <span class="cat">noms</span><button type="button">le hublot</button><button type="button">la galaxie</button><button type="button">un astéroïde</button><button type="button">la combinaison</button><button type="button">le cockpit</button>
+    </div>
+    <div class="sf-mots">
+      <span class="cat">verbes</span><button type="button">décoller</button><button type="button">flotter</button><button type="button">atterrir</button><button type="button">explorer</button><button type="button">découvrir</button>
+    </div>
+    <div class="sf-mots">
+      <span class="cat">adjectifs</span><button type="button">brillant</button><button type="button">immense</button><button type="button">mystérieux</button><button type="button">gelé</button><button type="button">lumineux</button>
+    </div>
+  </div>
+
+  <div class="sf-pas">
+    <h3>f. Mon histoire</h3>
+    <label for="sf-histoire" class="sf-consigne">Écris ici. Ton texte reste enregistré sur cet ordinateur.</label>
+    <textarea id="sf-histoire" placeholder="Un matin, je monte dans mon vaisseau…"></textarea>
+    <p class="sf-compte" id="sf-compte">0 mot · 0 phrase</p>
+    <h3>g. Je relis mon texte</h3>
+    <ul class="sf-verif" id="sf-verif">
+      <li><label><input type="checkbox" id="sf-c1"> J'ai écrit au moins 5 phrases.</label></li>
+      <li><label><input type="checkbox" id="sf-c2"> Chaque phrase commence par une majuscule et finit par un point.</label></li>
+      <li><label><input type="checkbox" id="sf-c3"> J'ai utilisé au moins 2 adjectifs.</label></li>
+      <li><label><input type="checkbox" id="sf-c4"> J'ai utilisé au moins 1 verbe au futur.</label></li>
+    </ul>
+    <p class="sf-retour" id="sf-retour-7" aria-live="polite"></p>
+  </div>
+</section>
+
+<details class="sf-corrige">
+  <summary>Corrigé pour l'enseignant</summary>
+  <ul>
+    <li><strong>Je comprends :</strong> 1. sur Glacia · 2. trois jours · 3. Dans l'espace, tout flotte · 4. une pluie d'astéroïdes · 5. Le cristal a disparu.</li>
+    <li><strong>Énigme du sas :</strong> 3 (jours) · 4 (Zaza, Tim, Ulla, Kiko) · 0 (2150) → code <strong>340</strong>.</li>
+    <li><strong>Grammaire 1 :</strong> a. une (D) planète (N) blanche (A) · b. le (D) petit (A) robot (N) · c. des (D) étoiles (N) brillantes (A) · d. ma (D) grande (A) sœur (N) · e. un (D) voyage (N) mystérieux (A).</li>
+    <li><strong>Grammaire 2 :</strong> bleue · énormes · gelée · petites · courageux.</li>
+    <li><strong>Futur :</strong> décollerons · durera · seras · aurai · iront · ferez · pilotera.</li>
+    <li><strong>Texte à trous :</strong> astronaute · combinaison · casque · fusée · hublot · étoiles · apesanteur · planète.</li>
+    <li><strong>Enquête :</strong> le poil bleu garde Ulla et Kiko ; le verre de lunettes garde Ulla et Tim ; le journal de bord innocente Bip et Kiko. Seule Ulla a une fourrure bleue, des lunettes et des pieds à 3 orteils. Coupable : <strong>Ulla</strong> (sans méchanceté : elle voulait protéger le cristal).</li>
+    <li><strong>Écriture :</strong> 5 phrases minimum, réinvestir l'adjectif accordé et le futur. Prolongement possible : lecture à voix haute et illustration de la planète inventée.</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var racine = document.getElementById('sf');
+  if (!racine) return;
+
+  /* ---------- Étoiles de la mission ---------- */
+  var barre = document.getElementById('sf-etoiles');
+  for (var i = 1; i <= 7; i++) {
+    barre.insertAdjacentHTML('beforeend', '<svg class="sf-etoile" data-etape="' + i + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#sf-star"/></svg>');
+  }
+  barre.insertAdjacentHTML('beforeend', '<span class="visually-hidden" id="sf-score">0 étoile sur 7</span>');
+  var gagnees = {};
+  function gagner(n) {
+    if (gagnees[n]) return;
+    gagnees[n] = true;
+    racine.querySelectorAll('.sf-etoile[data-etape="' + n + '"]').forEach(function (e) { e.classList.add('on'); });
+    var total = Object.keys(gagnees).length;
+    document.getElementById('sf-score').textContent = total + ' étoile' + (total > 1 ? 's' : '') + ' sur 7';
+    if (total === 7) {
+      var r = document.getElementById('sf-retour-7');
+      r.textContent = 'Les 7 étoiles brillent : mission accomplie, astronaute !';
+      r.className = 'sf-retour ok';
+    }
+  }
+  function retour(id, ok, texte) {
+    var el = document.getElementById(id);
+    el.textContent = texte;
+    el.className = 'sf-retour ' + (ok ? 'ok' : 'faux');
+  }
+  function norme(s) {
+    return (s || '').trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ');
+  }
+
+  /* ---------- 1. Questions de lecture ---------- */
+  var qcm = racine.querySelector('[data-qcm="1"]');
+  qcm.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    var groupe = b.parentElement;
+    if (groupe.querySelector('.ok')) return;
+    if (b.hasAttribute('data-bon')) {
+      b.classList.add('ok');
+      groupe.querySelectorAll('.faux').forEach(function (x) { x.classList.remove('faux'); });
+    } else {
+      b.classList.add('faux');
+    }
+    var bons = qcm.querySelectorAll('button.ok').length;
+    var total = qcm.querySelectorAll('.sf-q').length;
+    if (bons === total) { retour('sf-retour-1', true, 'Bravo ! Tu as bien compris le texte.'); gagner(1); }
+    else { retour('sf-retour-1', true, bons + ' bonne' + (bons > 1 ? 's' : '') + ' réponse' + (bons > 1 ? 's' : '') + ' sur ' + total + '.'); }
+  });
+
+  /* ---------- 2. Énigme du sas ---------- */
+  var chiffres = [0, 0, 0];
+  document.querySelectorAll('#sf-molettes .sf-molette').forEach(function (m, idx) {
+    m.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button');
+      if (!b) return;
+      chiffres[idx] = (chiffres[idx] + Number(b.dataset.pas) + 10) % 10;
+      document.getElementById('sf-m' + idx).textContent = chiffres[idx];
+    });
+  });
+  document.getElementById('sf-ouvrir').addEventListener('click', function () {
+    var code = chiffres.join('');
+    if (code === '340') { retour('sf-retour-2', true, 'Pschhhh… Le sas s\'ouvre ! Le code était bien 340.'); gagner(2); }
+    else {
+      var aide = [];
+      if (chiffres[0] !== 3) aide.push('le 1er chiffre');
+      if (chiffres[1] !== 4) aide.push('le 2e chiffre');
+      if (chiffres[2] !== 0) aide.push('le 3e chiffre');
+      retour('sf-retour-2', false, 'Bip bip, code faux ! Vérifie ' + aide.join(' et ') + '.');
+    }
+  });
+
+  /* ---------- 3. Grammaire ---------- */
+  var cycle = { '': 'd', d: 'n', n: 'a', a: '' };
+  var gn = document.getElementById('sf-gn');
+  gn.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.sf-mot');
+    if (!b) return;
+    b.classList.remove('erreur');
+    var suivant = cycle[b.dataset.choix || ''];
+    if (suivant) b.dataset.choix = suivant; else delete b.dataset.choix;
+  });
+  var gramOk = { gn: false, acc: false };
+  document.getElementById('sf-verif-gn').addEventListener('click', function () {
+    var mots = gn.querySelectorAll('.sf-mot'), bons = 0;
+    mots.forEach(function (m) {
+      var ok = m.dataset.choix === m.dataset.type;
+      m.classList.toggle('erreur', !ok && !!m.dataset.choix);
+      if (ok) bons++;
+    });
+    if (bons === mots.length) { retour('sf-retour-gn', true, 'Parfait ! Tous les mots sont bien coloriés.'); gramOk.gn = true; if (gramOk.acc) gagner(3); }
+    else retour('sf-retour-gn', false, bons + ' mots justes sur ' + mots.length + '. Les mots entourés de rouge sont faux.');
+  });
+  document.getElementById('sf-verif-acc').addEventListener('click', function () {
+    var lignes = document.querySelectorAll('#sf-accords li'), bons = 0;
+    lignes.forEach(function (li) {
+      var s = li.querySelector('select');
+      var ok = s.value === s.dataset.bon;
+      li.className = s.value ? (ok ? 'ok' : 'faux') : '';
+      if (ok) bons++;
+    });
+    if (bons === lignes.length) { retour('sf-retour-acc', true, 'Bravo ! Tous les adjectifs sont bien accordés.'); gramOk.acc = true; if (gramOk.gn) gagner(3); }
+    else retour('sf-retour-acc', false, bons + ' sur ' + lignes.length + '. Cherche le nom : féminin ? pluriel ?');
+  });
+
+  /* ---------- 4. Futur ---------- */
+  document.getElementById('sf-verif-futur').addEventListener('click', function () {
+    var lignes = document.querySelectorAll('#sf-futur li'), bons = 0;
+    lignes.forEach(function (li) {
+      var inp = li.querySelector('input');
+      var ok = norme(inp.value) === inp.dataset.bon;
+      li.className = inp.value.trim() ? (ok ? 'ok' : 'faux') : '';
+      if (ok) bons++;
+    });
+    if (bons === lignes.length) { retour('sf-retour-futur', true, 'Super ! Tu conjugues le futur comme un pro.'); gagner(4); }
+    else retour('sf-retour-futur', false, bons + ' sur ' + lignes.length + '. Relis l\'encadré « Je retiens » et vérifie les accents.');
+  });
+
+  /* ---------- 5. Texte à trous ---------- */
+  var banque = document.getElementById('sf-banque');
+  var trous = document.getElementById('sf-trous');
+  var motChoisi = null;
+  banque.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || b.classList.contains('utilise')) return;
+    banque.querySelectorAll('.choisi').forEach(function (x) { x.classList.remove('choisi'); });
+    if (motChoisi === b) { motChoisi = null; return; }
+    motChoisi = b; b.classList.add('choisi');
+  });
+  function libererMot(t) {
+    if (!t.dataset.mot) return;
+    banque.querySelectorAll('button').forEach(function (x) { if (x.textContent === t.dataset.mot) x.classList.remove('utilise'); });
+    delete t.dataset.mot; t.innerHTML = '&nbsp;'; t.classList.remove('rempli', 'ok', 'faux');
+  }
+  trous.addEventListener('click', function (ev) {
+    var t = ev.target.closest('.sf-trou');
+    if (!t) return;
+    if (motChoisi) {
+      libererMot(t);
+      t.dataset.mot = motChoisi.textContent; t.textContent = motChoisi.textContent; t.classList.add('rempli');
+      motChoisi.classList.remove('choisi'); motChoisi.classList.add('utilise'); motChoisi = null;
+    } else {
+      libererMot(t);
+    }
+  });
+  document.getElementById('sf-verif-trous').addEventListener('click', function () {
+    var ts = trous.querySelectorAll('.sf-trou'), bons = 0;
+    ts.forEach(function (t) {
+      var ok = t.dataset.mot === t.dataset.bon;
+      t.classList.toggle('ok', ok);
+      t.classList.toggle('faux', !!t.dataset.mot && !ok);
+      if (ok) bons++;
+    });
+    if (bons === ts.length) { retour('sf-retour-trous', true, 'Bravo ! Le texte est complet.'); gagner(5); }
+    else retour('sf-retour-trous', false, bons + ' mots bien placés sur ' + ts.length + '.');
+  });
+  document.getElementById('sf-vider-trous').addEventListener('click', function () {
+    trous.querySelectorAll('.sf-trou').forEach(libererMot);
+    document.getElementById('sf-retour-trous').textContent = '';
+  });
+
+  /* ---------- 6. Enquête ---------- */
+  var indices = [
+    { court: 'Un long poil bleu sur le coffre.', texte: 'Sur le bord du coffre, Maya trouve un long poil bleu. Le coupable a une fourrure bleue !' },
+    { court: 'Un morceau de verre de lunettes par terre.', texte: 'Par terre, Léo ramasse un petit morceau de verre rond. C\'est un verre de lunettes cassé ! Le coupable porte des lunettes.' },
+    { court: 'Des traces de pieds à 3 orteils vers les cabines.', texte: 'Sur le sol, il y a des traces de pieds à 3 orteils. Elles vont du coffre jusqu\'aux cabines.' },
+    { court: 'Journal : Bip pilotait et Kiko dormait.', texte: 'Le journal de bord dit : « Pendant la pluie d\'astéroïdes, Bip pilotait le vaisseau. Kiko dormait dans la salle de repos, avec Maya. » Ils n\'ont pas pu aller au coffre.' }
+  ];
+  var vus = [];
+  var carnet = document.getElementById('sf-carnet');
+  var indiceVu = document.getElementById('sf-indice-vu');
+  function ouvrirIndice(g) {
+    var n = Number(g.dataset.indice);
+    indiceVu.innerHTML = '<strong>Indice ' + (vus.indexOf(n) === -1 ? vus.length + 1 : vus.indexOf(n) + 1) + ' :</strong> ' + indices[n].texte;
+    if (vus.indexOf(n) !== -1) return;
+    vus.push(n);
+    g.classList.add('trouve');
+    var li = carnet.querySelectorAll('li')[vus.length - 1];
+    li.textContent = indices[n].court; li.classList.remove('vide');
+    if (vus.length === 4) indiceVu.innerHTML += '<br><strong>Tu as trouvé les 4 indices ! Barre les innocents et accuse le coupable.</strong>';
+  }
+  racine.querySelectorAll('.sf-cache').forEach(function (g) {
+    g.addEventListener('click', function () { ouvrirIndice(g); });
+    g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ouvrirIndice(g); } });
+  });
+  var pourquoi = {
+    bip: 'Bip n\'a pas de poils et il roule sur des roues. En plus, il pilotait le vaisseau !',
+    zaza: 'Zaza a bien des pieds à 3 orteils, mais elle n\'a pas de fourrure bleue ni de lunettes.',
+    tim: 'Tim porte des lunettes, mais il n\'a pas de fourrure bleue et il porte des bottes.',
+    kiko: 'Kiko a une fourrure bleue, mais il n\'a pas de lunettes. Et il dormait avec Maya !'
+  };
+  document.getElementById('sf-suspects').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    var carte = b.closest('.sf-suspect');
+    if (b.classList.contains('sf-barrer')) {
+      var barre = carte.classList.toggle('innocent');
+      b.textContent = barre ? 'Débarrer' : 'Barrer';
+      return;
+    }
+    if (vus.length < 4) { retour('sf-retour-enquete', false, 'Attends ! Trouve d\'abord les 4 indices dans l\'image (' + vus.length + ' sur 4).'); return; }
+    var nom = carte.dataset.nom;
+    if (nom === 'ulla') {
+      retour('sf-retour-enquete', true, 'Ulla a une fourrure bleue, des lunettes et des pieds à 3 orteils. C\'est elle !');
+      document.getElementById('sf-fin').hidden = false;
+      gagner(6);
+    } else {
+      retour('sf-retour-enquete', false, 'Non ! ' + pourquoi[nom]);
+    }
+  });
+
+  /* ---------- 7. Écriture guidée ---------- */
+  var choix = { planete: 'Volcania, la planète de feu', ami: 'mon robot Bip', probleme: 'le moteur tombe en panne' };
+  function majDebuts() {
+    var p = choix.planete.split(',')[0];
+    var lignes = [
+      'Un matin, je monte dans mon vaisseau avec ' + choix.ami + '.',
+      'Nous partons pour ' + choix.planete + '.',
+      'Par le hublot, je vois…',
+      'Soudain, ' + choix.probleme + ' !',
+      'Heureusement, …',
+      'Sur ' + p + ', je découvre…',
+      'Demain, je reviendrai sur Terre et je raconterai…'
+    ];
+    document.getElementById('sf-debuts').innerHTML = lignes.map(function (l) { return '<li>' + l + '</li>'; }).join('');
+  }
+  racine.querySelectorAll('.sf-cartes').forEach(function (grp) {
+    grp.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.sf-carte');
+      if (!b) return;
+      grp.querySelectorAll('.sf-carte').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      choix[grp.dataset.groupe] = b.dataset.val;
+      majDebuts();
+    });
+  });
+  majDebuts();
+
+  var zone = document.getElementById('sf-histoire');
+  var CLE = 'fle-cap-sur-glacia-histoire';
+  try { var brouillon = localStorage.getItem(CLE); if (brouillon) zone.value = brouillon; } catch (e) {}
+  function compter() {
+    var t = zone.value.trim();
+    var mots = t ? t.split(/\s+/).length : 0;
+    var phrases = (t.match(/[^.!?…]+[.!?…]+/g) || []).length;
+    document.getElementById('sf-compte').textContent = mots + ' mot' + (mots > 1 ? 's' : '') + ' · ' + phrases + ' phrase' + (phrases > 1 ? 's' : '');
+    try { localStorage.setItem(CLE, zone.value); } catch (e) {}
+    verifEcriture(phrases);
+  }
+  function verifEcriture(phrases) {
+    if (phrases === undefined) phrases = (zone.value.trim().match(/[^.!?…]+[.!?…]+/g) || []).length;
+    var coches = document.querySelectorAll('#sf-verif input:checked').length;
+    if (phrases >= 5 && coches === 4) {
+      gagner(7);
+      if (Object.keys(gagnees).length < 7) retour('sf-retour-7', true, 'Bravo pour ton histoire ! Lis-la à voix haute à ta classe.');
+    }
+  }
+  zone.addEventListener('input', compter);
+  document.getElementById('sf-verif').addEventListener('change', function () { verifEcriture(); });
+  compter();
+  racine.querySelectorAll('.sf-mots button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mot = b.textContent;
+      var debut = zone.selectionStart, fin = zone.selectionEnd, v = zone.value;
+      var avant = v.slice(0, debut);
+      var esp = avant && !/\s$/.test(avant) ? ' ' : '';
+      zone.value = avant + esp + mot + ' ' + v.slice(fin);
+      var pos = (avant + esp + mot + ' ').length;
+      zone.focus(); zone.setSelectionRange(pos, pos);
+      compter();
+    });
+  });
+})();
+</script>
+```

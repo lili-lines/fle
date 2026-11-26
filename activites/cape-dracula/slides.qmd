@@ -2,7 +2,7 @@
 title: "La cape de Dracula a disparu !"
 subtitle: "Une enquête d'Halloween, FLE A2"
 description: "Une enquête au collège le soir d'Halloween : qui a pris la cape de Dracula dans la salle des costumes ? Vêtements, couleurs et adjectifs."
-categories: [a2, enquête, halloween]
+categories: [a2, enquête, vétement, halloween]
 order: 10
 title-slide-attributes:
   data-background-image: img/cape.svg

@@ -195,10 +195,9 @@ Avec **être**, le participe s'accorde avec le sujet :\
 :::
 ::::
 
-## Indice 3 : le témoin (écoute et dessin)
+## Indice 3 : le témoin (écoute et dessin) {.titre-petit .titre-bandeau background-image="img/temoin.svg" background-size="contain" background-color="#1a0d14"}
 
-:::: {.columns}
-::: {.column width="55%"}
+::: {.absolute top=84 left=14 width=400 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.5em;"}
 Lucie Ferrand fait le ménage au théâtre. Pendant l'entracte, elle travaillait dans le couloir B.
 
 Écoutez son témoignage.
@@ -207,10 +206,6 @@ Lucie Ferrand fait le ménage au théâtre. Pendant l'entracte, elle travaillait
 
 Puis comparez votre dessin avec les suspects.
 :::
-::: {.column width="45%"}
-![](img/temoin.svg){height="460"}
-:::
-::::
 
 ::: {.notes}
 À lire deux fois, lentement, sans montrer le texte :

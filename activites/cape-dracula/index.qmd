@@ -1,7 +1,7 @@
 ---
 title: "La cape de Dracula a disparu !"
 description: "Une enquête au collège le soir d'Halloween : qui a pris la cape de Dracula dans la salle des costumes ? Vêtements, couleurs et adjectifs."
-categories: [a2, enquête, halloween]
+categories: [a2, enquête, vétement, halloween]
 image: img/cape.svg
 order: 10
 ---

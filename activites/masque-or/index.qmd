@@ -1,0 +1,65 @@
+---
+title: "Qui a volé le masque d'or ?"
+description: "Une enquête façon Cluedo dans les rues de Montfrisson : 6 suspects déguisés, 6 activités sur la ville, les magasins et les transports (lecture, plan, tickets de caisse, pictionary, dessin dicté sur ardoise, grammaire, dessin dans le dos) et le coupable trouvé par déduction, à la fin."
+categories: [a1, ado, enquête, ville, halloween]
+image: img/titre.svg
+order: 17
+---
+
+#a1 #ado #enquête #ville #halloween · ⏱ 1 h 30 à 2 h
+
+## L'histoire
+
+Samedi 31 octobre, à Montfrisson. Ce soir, à 20 heures, c'est le concours de costumes d'Halloween sur la place de la Mairie, et le premier prix est un masque d'or. Mais entre 17 h et 17 h 30, le masque disparaît de la vitrine de la Boutique des Frissons, rue des Lanternes. Six jeunes déguisés sont venus à la boutique cet après-midi : Inès (sorcière), Malik (vampire), Chloé (zombie), Théo (squelette), Yasmine (chat noir) et Lucas (citrouille).
+
+L'activité 1 (lecture du journal et du plan) installe l'enquête. **Chacune des activités 2 à 6 innocente un suspect, et un seul.** Aucun indice ne montre le voleur : on le trouve par déduction, à la fin, parce que c'est le seul qui n'est pas barré. C'est **Lucas** : à 17 h 20, pendant que Mme Lune était au téléphone, il a pris le masque pour faire une farce d'Halloween et l'a caché dans son costume de citrouille.
+
+## Le matériel
+
+- Une **ardoise** et un feutre par élève (pictionary, dessin dicté, dessin dans le dos).
+- Le **carnet d'enquête**, recopié par les élèves (diapo 6).
+- Pour le dessin dans le dos : des groupes de 4 à 6 élèves, en file.
+
+## Le déroulé et les indices
+
+| Activité | Thème | Indice | Suspect innocent |
+|---|---|---|---|
+| 1. Lecture : le journal, puis le plan de Montfrisson | compréhension écrite, se repérer sur un plan | le masque disparaît entre 17 h et 17 h 30 ; la pharmacie est loin de la boutique ; le bus 4 ne passe pas rue des Lanternes | (aucun : on installe l'enquête) |
+| 2. Les magasins, puis les tickets de caisse | les magasins et les achats, les prix, l'heure | à 17 h 12, Chloé est à la pharmacie, à 30 minutes à pied | Chloé |
+| 3. Pictionary des transports sur ardoise, puis le voyage de Yasmine | les transports, les horaires | Yasmine est dans le bus 4 de 16 h 58 à 17 h 34, puis elle entre au stade à 17 h 36 | Yasmine |
+| 4. Dessin dicté sur ardoise, puis la vidéo de la caméra | la ville, les prépositions de lieu | la caméra filme Théo sur la place de 17 h 02 à 17 h 28 | Théo |
+| 5. Grammaire avec rappel : *au, à la, à l', aux* ; *en / à* + transport | grammaire | Malik est au cinéma de 16 h 50 à 18 h 30 (billet et messages de 17 h 20) | Malik |
+| 6. Dessin dans le dos : les symboles de la ville, puis la carte secrète | les lieux de la ville | la carte secrète est une note de musique : Inès a cours de piano de 17 h à 18 h | Inès |
+| Qui a volé le masque d'or ? | déduction | le seul suspect qui n'est pas barré | **Lucas, le voleur** |
+
+Après la déduction : les aveux de Lucas (lecture), puis le vote pour le meilleur costume (*Je préfère le costume de… parce que…*).
+
+## Le dessin dicté (activité 4)
+
+Les élèves peuvent lire le texte sur la diapo, ou l'enseignant le dicte (diapo cachée, touche B) :
+
+> Au milieu, dessine une grande fontaine ronde. Derrière la fontaine, dessine la mairie, avec une horloge : il est 17 h 15. À gauche de la fontaine, dessine un arrêt de bus et un banc. À droite de la fontaine, dessine trois citrouilles. Devant la fontaine, dessine un garçon déguisé en squelette, sur un skate. En haut, à droite, dessine la lune.
+
+## Le dessin dans le dos (activité 6)
+
+Les élèves sont en file. L'enseignant montre un symbole au dernier de la file (diapo des symboles : pharmacie, boulangerie, métro, arrêt de bus, librairie, supermarché, parking, café). Chaque élève le dessine avec le doigt dans le dos de l'élève devant lui. Le premier dessine sur l'ardoise et dit le lieu. Après deux ou trois tours d'entraînement, on passe à la carte secrète : une **note de musique**.
+
+## Corrigé
+
+**Activité 1, le journal** : 1. ce soir à 20 heures, place de la Mairie · 2. un masque d'or · 3. rue des Lanternes · 4. entre 17 h et 17 h 30 · 5. six jeunes, pour acheter des accessoires pour le concours.
+
+**Activité 1, le plan** : 1. la boutique est entre la boulangerie et la librairie, en face de l'arrêt « Lanternes » du bus 2 · 2. la pharmacie est à côté du parc, loin de la boutique · 3. le bus 4 va de la gare au stade (par l'hôpital, la piscine et le parc) : il ne passe pas rue des Lanternes · 4. le cinéma est à côté du métro ; l'école de musique est en haut, à droite.
+
+**Activité 2, les magasins** : la boulangerie (du pain), la pharmacie (des médicaments), la librairie (des livres), le supermarché (des fruits et du lait), la boucherie (de la viande), le fleuriste (des fleurs), la poissonnerie (du poisson), la boutique de costumes (des costumes).
+
+**Activité 2, les tickets** : Inès, 15 h 40, la boulangerie · Théo, 16 h 25, la librairie · Chloé, 17 h 12, la pharmacie · Lucas, 16 h 05, le supermarché. Seule Chloé est dans un magasin entre 17 h et 17 h 30 : à la pharmacie, à 30 minutes à pied de la boutique. → Chloé est innocente.
+
+**Activité 3** : le bus part de la gare à 16 h 58 et arrive au stade à 17 h 34 ; il ne passe pas rue des Lanternes ; Yasmine entre au stade à 17 h 36 pour le match de basket. → Yasmine est innocente.
+
+**Activité 4** : la caméra filme Théo, déguisé en squelette, sur son skate devant la fontaine, à 17 h 02, 17 h 15 et 17 h 28. → Théo est innocent.
+
+**Activité 5, la grammaire** : 1. au · 2. en · 3. à la · 4. aux · 5. à la · 6. en · 7. à l' · 8. au · 9. à. Malik est au cinéma avec Adam de 16 h 50 à 18 h 30 ; à 17 h 20, il écrit : « Le film fait trop peur !!! » → Malik est innocent.
+
+**Activité 6** : la carte secrète est une note de musique. Au tableau de l'école de musique : samedi, 17 h – 18 h, piano, Inès présente. → Inès est innocente.
+
+**Qui a volé le masque d'or ?** Lucas. **Les aveux** : 1. à 17 h 20 · 2. elle était au téléphone, au fond du magasin · 3. pour faire une farce : porter le masque au concours et faire peur à ses amis ; il l'a caché dans son costume de citrouille.

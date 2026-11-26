@@ -1,0 +1,416 @@
+---
+title: "Qui a mangé la soupe de Mamie Sorcière ?"
+subtitle: "Une enquête dans la cuisine, pour les 4-6 ans (FLE A1)"
+description: "Une enquête d'Halloween dans la cuisine de Mamie Sorcière : 8 petits monstres suspects, 7 missions (j'aime / je n'aime pas, les repas de la journée, dessin dicté, jeu des ombres, lecture de mots, chemin sur un quadrillage, dessin dans le dos), puis une recette d'Halloween à préparer et une recette à inventer."
+categories: [< 6 ans, a1, enquête, cuisine, halloween]
+order: 16
+title-slide-attributes:
+  data-background-image: img/titre.svg
+  data-background-size: auto 34%
+  data-background-position: 50% 7%
+format:
+  revealjs:
+    theme: [simple, ../../assets/fle.scss]
+    chalkboard: true
+    include-after-body: ../../assets/outil-texte.html
+    slide-number: true
+    width: 1280
+    height: 720
+---
+
+## Ce matin : la soupe de citrouille
+
+![](img/recette_soupe.svg){height="440" fig-align="center"}
+
+C'est Halloween ! Mamie Sorcière fait une **soupe de citrouille**. **Relie** ! 🎃
+
+::: {.notes}
+Lire chaque étape en mimant : « D'abord, on coupe la citrouille. Avec quoi ? Avec le couteau ! » Les enfants relient au tableau (touche C) ou avec le doigt. Réponses : couper → le couteau ; verser l'eau → la carafe ; mélanger → la cuillère ; faire cuire → le feu.
+:::
+
+## Au goûter… {.titre-bandeau background-image="img/cuisine.svg" background-size="contain" background-color="#f1dcb5"}
+
+::: {.absolute top=92 left=14 width=420 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.75em;"}
+Au goûter, la marmite est **vide** ! 😮
+
+**Qui a mangé la soupe ?**
+:::
+
+::: {.notes}
+Raconter : « Ce soir, au dîner, c'est la fête d'Halloween. Mamie Sorcière a fait une grande soupe. Mais à 4 heures, à l'heure du goûter… la marmite est vide ! » Faire répéter : « Qui a mangé la soupe ? »
+:::
+
+## Observe la cuisine {.titre-bandeau background-image="img/cuisine.svg" background-size="contain" background-color="#f1dcb5"}
+
+::: {.absolute top=92 left=14 width=420 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.58em;"}
+**Montre** : la marmite, la cuillère, l'horloge, la fenêtre, les citrouilles.
+
+**Compte** les bols : 1, 2, 3…
+
+Il est quelle heure ? C'est l'heure du…
+:::
+
+::: {.notes}
+Réponses : il y a 8 bols (un pour chaque petit monstre) ; il est 4 heures : c'est l'heure du goûter. On peut aussi chercher les aliments sur l'étagère : la citrouille, la pomme, la carotte, le fromage ; et les chauves-souris en papier.
+:::
+
+## Les suspects
+
+![](img/suspects.svg){height="560" fig-align="center"}
+
+::: {.notes}
+Présenter chaque monstre : « Il s'appelle Boubou. C'est un fantôme. Il aime la glace ❤️. Il n'aime pas les carottes ✘. » Les enfants répètent le nom et imitent le monstre.
+:::
+
+## Mon carnet de détective
+
+![](img/carnet.svg){height="480" fig-align="center"}
+
+À chaque mission, un monstre est **innocent** : **barre**-le ! ✘
+
+::: {.notes}
+Imprimer cette page pour chaque enfant (ou une seule, affichée en grand). À chaque mission, on barre un monstre. À la fin, il n'en reste qu'un…
+:::
+
+## Mission 1 : j'aime, je n'aime pas
+
+![](img/aliments.svg){height="420" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {style="font-size: 1.1em; text-align: center;"}
+😋 **J'aime** la pomme.
+:::
+:::
+::: {.column width="50%"}
+::: {style="font-size: 1.1em; text-align: center;"}
+🤢 **Je n'aime pas** la carotte.
+:::
+:::
+::::
+
+::: {.notes}
+Montrer chaque aliment, le nommer, le faire répéter. Puis chaque enfant dit une phrase : pouce en haut « J'aime… », pouce en bas « Je n'aime pas… ». Jeu : l'enseignant nomme un aliment, les enfants montrent le pouce.
+:::
+
+## Mission 1 : l'indice
+
+![](img/suspects.svg){height="470" fig-align="center"}
+
+Le voleur **aime** la soupe. **Qui n'aime pas la soupe ?** ✘
+
+::: {.notes}
+Chercher la soupe sur les cartes : elle est sur la carte de Zigzag, avec une croix. Zigzag n'aime pas la soupe : elle aime les mouches ! Elle est innocente : on la barre.
+:::
+
+## Mission 2 : les repas de la journée
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/repas.svg){height="540"}
+:::
+::: {.column width="38%"}
+::: {style="font-size: 0.85em;"}
+**Observe** et **dis** :
+
+*Le matin, c'est le petit-déjeuner.*
+
+La soupe disparaît **au goûter**.
+
+**Qui est au parc, au goûter ?** ✘
+
+::: {.callout-tip}
+## Rappel
+
+le matin → le **petit-déjeuner**\
+le midi → le **déjeuner**\
+l'après-midi → le **goûter**\
+le soir → le **dîner**
+:::
+:::
+:::
+::::
+
+::: {.notes}
+Pour chaque image : « Regarde le soleil. C'est le matin, le midi, l'après-midi ou le soir ? » Nommer ce qu'on mange : le lait, le pain, le jus d'orange ; le poisson, la carotte, la salade ; le pain, le chocolat, la pomme. Au goûter, Momo la momie est au parc : elle mange du pain, du chocolat et une pomme. Elle n'est pas dans la cuisine : elle est innocente.
+:::
+
+## Mission 3 : écoute et dessine
+
+![](img/cadre.svg){height="540" fig-align="center"}
+
+::: {.notes}
+**Le dessin dicté** (à lire lentement, deux fois, en montrant « en haut », « en bas », « à droite », « à gauche ») :
+
+1. En haut, dessine un grand soleil jaune.
+2. En bas, au milieu, dessine un grand panier.
+3. Dans le panier, dessine un chat noir. Il dort : ses yeux sont fermés.
+4. À droite du panier, dessine un bol de lait.
+5. Sous le bol, dessine un poisson bleu.
+6. À gauche, dessine 3 fleurs rouges.
+
+Puis : « Qui est-ce ? » (diapo suivante).
+:::
+
+## Mission 3 : regarde le modèle
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/minuit_jardin.svg)
+:::
+::: {.column width="38%"}
+**Compare** avec ton dessin.
+
+C'est qui ? Où est-il ?
+
+Au goûter, il **dort** dans le jardin. ✘
+:::
+::::
+
+::: {.notes}
+C'est Minuit, le chat noir. Au goûter, il dort dans son panier, dans le jardin, avec son bol de lait et son poisson. Il est innocent.
+:::
+
+## Mission 4 : le jeu des ombres
+
+![](img/ombres.svg){height="450" fig-align="center"}
+
+**Relie** chaque monstre à son ombre.
+
+::: {.notes}
+Les enfants relient au tableau, ou montrent avec le doigt : « L'ombre de Boubou, c'est… celle-ci ! » Ordre des ombres, de gauche à droite : Frankie, Zigzag, Boubou, Chauvette, Momo, Croc, Minuit, Vampi.
+:::
+
+## Mission 4 : une ombre dans le jardin
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/jardin_ombre.svg)
+:::
+::: {.column width="38%"}
+Au goûter, il y a une **ombre** dans le jardin.
+
+**C'est l'ombre de qui ?** ✘
+:::
+::::
+
+::: {.notes}
+On voit une tête carrée, avec des boulons : c'est l'ombre de Frankie. Il joue au ballon dans le jardin, derrière la haie. Il est innocent.
+:::
+
+## Mission 5 : la liste de Chauvette
+
+![](img/liste.svg){height="490" fig-align="center"}
+
+**Lis** les mots et **relie**.
+
+::: {.notes}
+Lire chaque mot avec les enfants (montrer la première lettre, frapper les syllabes : POM-MES, LAIT, PAIN, FRAI-SES). Relier le mot et l'image. Réponses : POMMES → la pomme ; LAIT → le lait ; PAIN → le pain ; FRAISES → la fraise.
+:::
+
+## Mission 5 : au marché
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/marche.svg)
+:::
+::: {.column width="38%"}
+Regarde l'horloge.
+
+**Où est Chauvette, au goûter ?** ✘
+:::
+::::
+
+::: {.notes}
+À 4 heures, à l'heure du goûter, Chauvette est au marché : elle achète des pommes, du lait, du pain et des fraises. Elle n'est pas dans la cuisine : elle est innocente.
+:::
+
+## Mission 6 : le jeu du chemin
+
+:::: {.columns}
+::: {.column width="52%"}
+![](img/chemin.svg){height="550"}
+:::
+::: {.column width="48%"}
+::: {style="font-size: 0.82em;"}
+**1 enfant** dessine le chemin au tableau.\
+Il ne regarde pas la carte !
+
+**Les 3 autres** guident avec la carte du chemin :
+
+::: {style="font-size: 1.1em; line-height: 1.7;"}
+→ **à droite**\
+← **à gauche**\
+↑ **en haut**\
+↓ **en bas**
+:::
+
+On part de la **marmite**. On change de dessinateur à chaque carte : A, B, C, puis D.
+:::
+:::
+::::
+
+::: {.notes}
+Le dessinateur dessine au tableau (touche C) ou sur une copie imprimée de la grille, sans voir la carte. Les guides disent une case à la fois : « à droite ! », « en bas ! ». Les cartes A, B et C servent à s'entraîner : A mène à la pomme, B au gâteau, C au fromage. La carte D est l'indice : elle mène au buisson, en bas à droite.
+:::
+
+## Mission 6 : les cartes du chemin
+
+![](img/cartes_chemins.svg){height="440" fig-align="center"}
+
+::: {style="text-align: center;"}
+👀 Le dessinateur **ne regarde pas** !
+:::
+
+::: {.notes}
+Montrer cette diapo seulement aux guides (le dessinateur tourne le dos), ou imprimer les cartes depuis la page de l'enseignant.
+:::
+
+## Mission 6 : le chemin D
+
+:::: {.columns}
+::: {.column width="52%"}
+![](img/chemin_croc.svg){height="550"}
+:::
+::: {.column width="48%"}
+Derrière le buisson, il y a…
+
+**Qui est dans le jardin, au goûter ?** ✘
+:::
+::::
+
+::: {.notes}
+Le chemin D (en bas, à droite, en bas, à droite…) mène au jardin : Croc, le loup-garou, mange son goûter, des saucisses ! Il est innocent.
+:::
+
+## Mission 7 : dessine dans le dos
+
+:::: {.columns}
+::: {.column width="60%"}
+Les 4 enfants sont en **file**, l'un derrière l'autre.
+
+1. Le **dernier** regarde la carte secrète.
+2. Il dessine la carte **avec son doigt**, dans le dos de l'enfant devant lui.
+3. Et ainsi de suite, jusqu'au **premier**.
+4. Le premier dessine sur l'**ardoise**.
+:::
+::: {.column width="40%"}
+::: {.indice style="font-size: 1.1em; text-align: center;"}
+Chut ! 🤫\
+On ne parle pas !
+:::
+:::
+::::
+
+::: {.notes}
+Pour s'entraîner, faire d'abord passer des formes simples : un rond (une pomme), un carré, un cœur. Puis la carte secrète (diapo suivante) : seuls le dernier de la file et l'enseignant la regardent.
+:::
+
+## La carte secrète
+
+![](img/carte_lune.svg){height="480" fig-align="center"}
+
+::: {style="text-align: center;"}
+Seulement le **dernier** de la file regarde !
+:::
+
+## Mission 7 : la porte de Vampi
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/vampi_dort.svg)
+:::
+::: {.column width="38%"}
+Sur la porte de Vampi, il y a… une **lune** !
+
+Le jour, Vampi **dort**. Il se lève **la nuit**.
+
+Au goûter, où est Vampi ? ✘
+:::
+::::
+
+::: {.notes}
+On compare le dessin de l'ardoise avec la carte secrète : c'est une lune ! C'est le panneau de la porte de Vampi : « Je dors jusqu'à la nuit. » Au goûter, il fait jour : Vampi dort dans son lit. Il est innocent.
+:::
+
+## Qui a mangé la soupe ?
+
+![](img/carnet.svg){height="480" fig-align="center"}
+
+Regarde ton carnet. **Qui n'est pas barré ?**
+
+::: {.notes}
+Récapituler avec les enfants : Zigzag n'aime pas la soupe ; Momo est au parc ; Minuit dort dans le jardin ; Frankie joue au ballon ; Chauvette est au marché ; Croc mange des saucisses ; Vampi dort. Il reste… Boubou, le fantôme !
+:::
+
+## C'est Boubou !
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/boubou_orange.svg)
+:::
+::: {.column width="38%"}
+Boubou **adore** la soupe de citrouille…
+
+Regarde : il est tout **orange** ! 🎃
+
+Boubou : « Pardon, Mamie ! **Miam !** »
+:::
+::::
+
+::: {.notes}
+Le fantôme blanc a bu toute la soupe de citrouille : maintenant, il est orange ! Mamie Sorcière rit : « Pas de soupe pour la fête… Alors, on fait une autre recette ! »
+:::
+
+## La recette d'Halloween
+
+![](img/recette_halloween.svg){height="560" fig-align="center"}
+
+::: {.notes}
+À préparer en classe, pour le goûter d'Halloween. Pour 4 enfants : 2 bananes, 1 petit sachet de pépites de chocolat, 4 clémentines, 1 branche de céleri. Un adulte coupe les bananes en deux et le céleri en petits bâtons. Les enfants épluchent les clémentines et mettent les yeux et la bouche. Faire répéter : « une banane, deux yeux, une bouche : bouh ! » Vérifier les allergies avant l'atelier.
+:::
+
+## Invente ta recette d'Halloween
+
+![](img/ingredients.svg){height="330" fig-align="center"}
+
+**Choisis** 3 ingrédients. **Dis** : *Dans ma soupe, il y a…*
+
+::: {.callout-tip}
+## Rappel
+
+Dans ma soupe, **il y a** la citrouille, les bonbons et les araignées. Beurk ! Miam !
+:::
+
+## Dessine ta soupe
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/marmite_vide.svg){height="540"}
+:::
+::: {.column width="45%"}
+**Dessine** tes 3 ingrédients dans la marmite.
+
+**Donne un nom** à ta soupe : *la soupe de…*
+
+**Présente** ta soupe : *Dans ma soupe, il y a… J'aime ! / Je n'aime pas !*
+:::
+::::
+
+## Écriture : je repasse les lettres
+
+![](img/ecriture.svg){height="440" fig-align="center"}
+
+**Repasse** les lettres. Puis **écris** le nom de ta soupe.
+
+::: {.notes}
+Imprimer la feuille, ou repasser au tableau avec le stylet (touche C). Montrer le sens des lettres. Pour le nom de la soupe, l'enseignant écrit le modèle et l'enfant le recopie.
+:::
+
+## Joyeux Halloween ! {.titre-bandeau background-image="img/fin.svg" background-size="contain" background-color="#1f2350"}
+
+::: {.absolute bottom=14 left=14 width=380 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.6em;"}
+Boubou, Mamie Sorcière et les petits monstres font la fête. 🎃
+
+**Bravo, détectives !**
+:::

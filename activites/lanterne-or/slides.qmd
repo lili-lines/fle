@@ -152,9 +152,11 @@ Et le message dit : « Passe **devant la poste** ». La poste est au **sud** de 
 
 ## Mission 2 : le témoin de la boulangerie {#boulangerie .titre-petit .titre-bandeau background-image="img/boulangerie.svg" background-size="contain" background-color="#fdf5e6"}
 
-::: {.absolute bottom=14 left=14 width=660 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 12px; border-left: 6px solid #FFAC00; padding: 0.3em 0.7em; font-size: 0.5em;"}
+::: {.absolute bottom=10 left=14 width=700 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 12px; border-left: 6px solid #FFAC00; padding: 0.15em 0.6em; font-size: 0.44em; line-height: 1.3;"}
 « Bonsoir, détective ! Ce soir, je **prépare** les gâteaux d'Halloween. À 21 heures, je **regarde** par la fenêtre. Quelqu'un **court** dans la rue ! Il fait nuit, je ne **vois** pas son visage. Mais j'**observe** bien sa **cape** qui vole au vent ! Il **porte** une grande lumière dorée dans les mains. » *Firmin, le boulanger*
+:::
 
+::: {.absolute bottom=-12 left=760 style="font-size: 0.44em;"}
 [J'ai lu le témoignage → diapo @question-boulangerie](#question-boulangerie){.choix}
 :::
 
@@ -200,8 +202,6 @@ Un détective n'invente rien : il note seulement ce que le témoin a **vraiment*
 :::
 
 Regarde les suspects (diapo @suspects). Qui **ne porte pas** de cape ? **Barre**-les sur ton carnet.
-
-Attention : Nina est habillée tout en noir… mais a-t-elle une cape ?
 
 [Continuer → diapo @conjugaison](#conjugaison){.choix}
 
@@ -284,7 +284,7 @@ Alors, l'empreinte est-elle grande ou petite ?
 **Et le fil accroché à la fenêtre est noir.**
 :::
 
-**Barre** les adultes. Puis regarde la **couleur des capes** : barre les capes qui ne sont pas noires.
+**Barre** les innocents.
 
 [Continuer → diapo @grammaire](#grammaire){.choix}
 
@@ -329,7 +329,7 @@ bijou, caillou, chou, genou, **hibou**, joujou, pou
 
 :::: {.columns}
 ::: {.column width="55%"}
-Relis tes indices : le voleur porte **une cape**, c'est **un enfant**, et un fil **noir** est resté à la fenêtre.
+Relis tes indices : le voleur porte **une cape**, c'est **un enfant**, et un fil est resté à la fenêtre.
 
 **Qui vas-tu interroger ?**
 
@@ -364,9 +364,9 @@ Agathe porte une cape, mais elle est **verte**, et elle est **adulte**. Est-ce q
 
 ## Hugo, le super-héros {#faux-hugo}
 
-Hugo est bien un **enfant**, et il porte une **cape**… mais regarde sa couleur : elle est **rouge** !
+Hugo est bien un **enfant**, et il porte une **cape**… mais regarde sa couleur !
 
-Le fil trouvé au musée est **noir**.
+Le fil trouvé au musée est de quelle couleur ?
 
 [← Je choisis un autre suspect → diapo @soupcons](#soupcons){.retour}
 

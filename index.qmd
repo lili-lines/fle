@@ -17,9 +17,21 @@ Pendant le cours : <br>
 ::: {#liste-activites}
 :::
 
+## Fiches d'activité {#fiches}
+
+- [Cap sur Glacia (CE2)](activites/cap-sur-glacia/index.qmd) — science-fiction et voyage : lecture, énigme, grammaire, futur, texte à trous, enquête illustrée et écriture créative, sur une seule page
+- [Les couleurs de Kolora (A1)](activites/couleurs-de-kolora/index.qmd) — enquête d'1 h sur une exoplanète : couleurs, formes, date, objets de la classe, ville ; jeux, dessin les yeux bandés et portrait-robot
+- [Panique au Petit Bistrot](activites/enquete-en-cuisine/index.qmd) — enquête autour de la cuisine française : spécialités en photos, ingrédients, analyse d'image, recette mystère, partitifs, impératif, recette en désordre, fouille de la cuisine, dessin et écriture
+- [Où est le canard ? Pierre et le loup (4-6 ans, A2)](activites/ou-est-le-canard/index.qmd) — enquête de 45 min : l'histoire en images, qui fait quoi, l'histoire dans l'ordre, cherche et trouve, les instruments, coloriage et enquête ; tout s'écoute
+- [Le Mystère du Manoir des Hêtres (B1+)](activites/manoir-des-hetres/index.qmd) — enquête d'environ 2 h à la manière d'Agatha Christie, sans spoiler : chapitres à lire, culture, vocabulaire du policier, discours rapporté, plus-que-parfait et conditionnel passé, fouille, jeu de logique et twist final
+- [Le mystère de la serre qui brille (CE2)](activites/serre-des-etoiles/index.qmd) — enquête d'1 h sur les animaux et les plantes de l'espace : lecture, analyse d'images, cherche et trouve, adjectifs, verbes en -ir, sens propre et figuré, jeu de logique, dessin et écriture créative
+- [Le tour de France à vélo de Jade et Zoé (A2-B1, adultes)](activites/tour-de-france-gourmand/index.qmd) — enquête d'1 h sur la carte des vins, des fromages et de la cuisine française : cartes à compléter, colis mystères, plateau de fromages, comparatifs, accords mets et vins, jeu de logique et carte postale créative
+
 ## Ateliers {#ateliers}
 
 - [Atelier « Code & Robots » : projet pour le LIFT](ateliers/robotique-lift/index.qmd) — programmation, algorithmique et robotique sur un semestre : niveaux, séances, jeux et projets avec budget
+- [Nouvel atelier](ateliers/atelier-2/index.qmd)
+- [Exemple de rapport : le Potager autonome LIFT](ateliers/potager-exemple/index.qmd) — un modèle de rapport en 3 pages pour proposer l'atelier au LIFT
 
 ## Liens utiles
 

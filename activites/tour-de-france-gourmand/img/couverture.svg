@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+<rect width="1200" height="400" fill="#8c2337"/>
+<g transform="translate(90 60)">
+<path d="M196 0 L170 40 L130 60 L120 110 L60 120 L0 150 L20 175 L80 200 L95 250 L90 300 L80 340 L150 360 L200 345 L260 330 L320 340 L360 320 L390 330 L380 290 L400 250 L380 210 L400 170 L420 120 L395 80 L340 60 L300 40 L250 30 Z" fill="#f4ead2" stroke="#2a2320" stroke-width="4"/>
+<path d="M250 70 L330 110 L260 160 L130 250 L280 300 L340 240" stroke="#ffffff" stroke-width="6" stroke-dasharray="14 10" fill="none"/>
+<g fill="#ffffff" stroke="#2a2320" stroke-width="3"><circle cx="250" cy="70" r="12"/><circle cx="330" cy="110" r="12"/><circle cx="260" cy="160" r="12"/><circle cx="130" cy="250" r="12"/><circle cx="280" cy="300" r="12"/><circle cx="340" cy="240" r="12"/></g>
+</g>
+<g transform="translate(560 140)"><ellipse cx="60" cy="80" rx="42" ry="16" fill="#efe9dc" stroke="#2a2320" stroke-width="3"/><path d="M18 64 V80 A42 16 0 0 0 102 80 V64" fill="#f7f3ea" stroke="#2a2320" stroke-width="3"/><ellipse cx="60" cy="64" rx="42" ry="16" fill="#ffffff" stroke="#2a2320" stroke-width="3"/></g>
+<g transform="translate(760 30) scale(1.5)"><path d="M53 12 h14 v20 Q86 50 86 70 V112 H34 V70 Q34 50 53 32 Z" fill="#2f5d3a" stroke="#2a2320" stroke-width="2.5"/><rect x="43" y="70" width="34" height="26" fill="#fbf7ef"/></g>
+<text x="830" y="300" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#ffffff" text-anchor="middle">Le tour de France à vélo de Jade et Zoé</text>
+<text x="830" y="340" font-family="sans-serif" font-size="20" fill="#f6d9df" text-anchor="middle">vins, fromages et cuisine des régions · A2-B1</text>
+</svg>

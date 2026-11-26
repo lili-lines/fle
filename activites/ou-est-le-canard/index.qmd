@@ -1,0 +1,856 @@
+---
+title: "Où est le canard ? Pierre et le loup, 4-6 ans"
+description: "Une enquête de 45 minutes pour les 4-6 ans autour du conte musical Pierre et le loup : l'histoire en images, les personnages et leurs instruments, compréhension, cherche et trouve, coloriage et enquête finale. Tout peut être écouté."
+categories: [< 6 ans, a2, enquête, musique]
+image: img/couverture.svg
+order: 21
+resources:
+  - img/*
+---
+
+```{=html}
+<style>
+/* Mise en page : une colonne, grandes images, peu de texte, tout s'écoute ; une note de musique s'allume par mission */
+.pl {
+  --encre: #2b2b3a;
+  --doux: #66667a;
+  --ciel: #e3f3fb;
+  --ciel-fort: #3b8fc4;
+  --pre: #e6f4dc;
+  --pre-fort: #3f8a3a;
+  --soleil: #ffd34d;
+  --orange: #f08a3c;
+  --carte: #ffffff;
+  --trait: #d9e3ea;
+  --ok: #2e8b57;
+  --ok-pale: #e3f4ea;
+  --faux: #d0433b;
+  --faux-pale: #fbe8e6;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.pl * { box-sizing: border-box; }
+.pl h2, .pl h3 { font-family: var(--titre); color: var(--encre); text-wrap: balance; }
+.pl h2 { font-size: 1.6rem; margin: 0; padding: 0; border: 0; }
+.pl h3 { font-size: 1.2rem; margin: 1.4rem 0 .5rem; }
+.pl p { margin: 0 0 .8rem; }
+.pl button { font-family: var(--texte); cursor: pointer; }
+.pl button:focus-visible, .pl [tabindex]:focus-visible { outline: 4px solid var(--orange); outline-offset: 2px; }
+.pl .pl-consigne { color: var(--doux); font-style: italic; }
+
+/* Haut-parleur : grand et rond pour les petits doigts */
+.pl-hp { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; vertical-align: middle; border: 3px solid var(--ciel-fort); background: var(--carte); color: var(--ciel-fort); padding: 0; flex: none; }
+.pl .pl-hp svg { width: 1.3rem; height: 1.3rem; }
+.pl-hp:hover { background: var(--ciel); }
+.pl-dire { display: flex; align-items: center; gap: .6rem; }
+
+/* Bandeau */
+.pl-hero { border-radius: 20px; overflow: hidden; border: 3px solid var(--encre); background: var(--ciel); }
+.pl-hero img { width: 100%; height: auto; display: block; }
+.pl-barre { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: .8rem; padding: .7rem 1rem; border-radius: 16px; background: var(--ciel); }
+.pl-chrono { display: flex; align-items: center; gap: .5rem; }
+.pl-chrono output { font-family: "Courier New", monospace; font-weight: 700; font-size: 1.6rem; font-variant-numeric: tabular-nums; min-width: 5.2ch; }
+.pl-chrono button { border: 2px solid var(--encre); background: var(--carte); color: var(--encre); border-radius: 10px; padding: .15rem .7rem; font-weight: 700; font-size: 1rem; }
+.pl-notes { display: flex; gap: .2rem; }
+.pl-notes svg { width: 30px; height: 30px; }
+.pl-note { fill: #c4ccd4; transition: fill .5s, transform .3s; }
+.pl-note.on { fill: var(--orange); transform: translateY(-3px); }
+.pl-plan { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .25rem 1.4rem; font-size: 1rem; }
+.pl-plan li { display: flex; justify-content: space-between; gap: .6rem; border-bottom: 1px dotted var(--trait); }
+.pl-plan a { color: var(--encre); text-decoration: none; }
+.pl-plan .min { color: var(--doux); white-space: nowrap; }
+.pl-plan li.fait a::after { content: " ✓"; color: var(--ok); font-weight: 700; }
+
+/* Missions */
+.pl-mission { margin-top: 2.8rem; scroll-margin-top: 70px; }
+.pl-tete { display: flex; align-items: center; gap: .8rem; padding-bottom: .6rem; margin-bottom: 1rem; border-bottom: 3px solid var(--trait); flex-wrap: wrap; }
+.pl-num { flex: none; width: 2.7rem; height: 2.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--ciel-fort); color: #ffffff; font-family: var(--titre); font-weight: 700; font-size: 1.2rem; }
+.pl-mission.fait .pl-num { background: var(--ok); }
+.pl-duree { margin-left: auto; color: var(--doux); font-size: 1rem; white-space: nowrap; }
+
+/* Histoire en images */
+.pl-scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.pl-scene { background: var(--carte); border: 3px solid var(--trait); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; color: var(--encre); font-size: 1.1rem; }
+.pl-scene svg { width: 100%; height: auto; display: block; }
+.pl-scene .txt { padding: .6rem .8rem .8rem; display: flex; gap: .6rem; align-items: flex-start; }
+.pl-scene .n { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--soleil); display: grid; place-items: center; font-weight: 700; }
+.pl-scene.lit { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(240, 138, 60, .25); }
+
+/* Carnet de détective (images) */
+.pl-carnet { margin-top: 1.2rem; background: #fffdf2; border: 2px solid #eadcae; border-radius: 18px; padding: 1rem; }
+.pl-carnet h3 { margin-top: 0; }
+.pl-indices { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .7rem; }
+.pl-ind { background: var(--carte); border: 3px dashed var(--trait); border-radius: 16px; padding: .5rem; text-align: center; font-size: .98rem; line-height: 1.35; display: grid; gap: .3rem; justify-items: center; }
+.pl-ind svg { width: 80px; height: 80px; }
+.pl-ind.trouve { border-style: solid; border-color: var(--orange); }
+.pl-ind .q { width: 80px; height: 80px; display: grid; place-items: center; font-size: 3rem; font-weight: 700; color: #c4ccd4; }
+
+/* Indice gagné */
+.pl-gagne { margin-top: 1rem; padding: .8rem 1rem; border-radius: 16px; background: #fff4d6; border: 3px solid var(--soleil); display: flex; gap: .9rem; align-items: center; font-size: 1.15rem; }
+.pl-gagne svg { width: 70px; height: 70px; flex: none; }
+
+/* Grandes cartes images */
+.pl-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; }
+.pl-carte { background: var(--carte); border: 3px solid var(--trait); border-radius: 18px; padding: .5rem; display: grid; justify-items: center; gap: .2rem; color: var(--encre); font-weight: 700; font-size: 1.1rem; }
+.pl-carte svg { width: 100%; max-width: 120px; height: auto; aspect-ratio: 1; }
+.pl-carte:hover { border-color: var(--ciel-fort); }
+.pl-duo { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; }
+.pl-duo button { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .3rem; background: var(--carte); border: 3px solid var(--trait); border-radius: 18px; padding: .5rem; color: var(--encre); font-weight: 700; font-size: 1rem; text-align: center; }
+.pl-duo button svg { width: 100%; height: auto; aspect-ratio: 1; }
+.pl-duo button .eg { font-size: 1.6rem; color: var(--doux); }
+.pl-duo button .noms { grid-column: 1 / -1; }
+
+/* Jeu « Qui joue ? » */
+.pl-relier { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pl-relier > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: .6rem; align-content: start; }
+.pl-relier button { background: var(--carte); border: 4px solid var(--trait); border-radius: 18px; padding: .3rem; display: grid; justify-items: center; color: var(--encre); font-weight: 700; font-size: .95rem; }
+.pl-relier button svg { width: 100%; height: auto; aspect-ratio: 1; }
+.pl-relier button.choisi { border-color: var(--orange); background: #fff1e4; }
+.pl-relier button.fait { border-color: var(--ok); background: var(--ok-pale); opacity: .55; }
+.pl-relier button.non { border-color: var(--faux); animation: pl-non .35s; }
+@keyframes pl-non { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.pl-relier h4 { grid-column: 1 / -1; margin: 0; font-family: var(--titre); }
+
+/* Questions à images */
+.pl-jeu { background: var(--pre); border: 3px solid #cfe5c0; border-radius: 20px; padding: 1rem; }
+.pl-question { display: flex; align-items: center; gap: .7rem; font-family: var(--titre); font-size: 1.5rem; font-weight: 700; margin-bottom: .8rem; flex-wrap: wrap; }
+.pl-prog { margin-left: auto; color: var(--doux); font-family: var(--texte); font-size: 1rem; font-weight: 400; }
+.pl-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.pl-options button { background: var(--carte); border: 4px solid var(--trait); border-radius: 20px; padding: .4rem; display: grid; justify-items: center; }
+.pl-options button svg { width: 100%; max-width: 150px; height: auto; aspect-ratio: 1; }
+.pl-options button.ok { border-color: var(--ok); background: var(--ok-pale); }
+.pl-options button.non { border-color: var(--faux); background: var(--faux-pale); animation: pl-non .35s; }
+
+/* Histoire dans l'ordre */
+.pl-ordre-pool, .pl-ordre-rep { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
+.pl-ordre-rep { margin-top: 1rem; }
+.pl-ordre-pool button, .pl-case { background: var(--carte); border: 4px solid var(--trait); border-radius: 18px; padding: 0; overflow: hidden; position: relative; }
+.pl-ordre-pool button svg, .pl-case svg { width: 100%; height: auto; display: block; }
+.pl-ordre-pool button.pris { opacity: .25; }
+.pl-case { min-height: 90px; display: grid; place-items: center; border-style: dashed; font-family: var(--titre); font-size: 2rem; color: #c4ccd4; }
+.pl-case.pleine { border-style: solid; }
+.pl-case .rang { position: absolute; top: 6px; left: 6px; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--soleil); color: var(--encre); font-size: 1rem; display: grid; place-items: center; font-family: var(--texte); font-weight: 700; }
+.pl-case.ok { border-color: var(--ok); }
+.pl-case.non { border-color: var(--faux); }
+
+/* Cherche et trouve */
+.pl-jardin { border-radius: 18px; overflow: hidden; border: 3px solid var(--encre); background: var(--ciel); }
+.pl-jardin svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.pl-zone { cursor: pointer; }
+.pl-zone circle { fill: transparent; }
+.pl-zone.trouve circle { stroke: var(--ok); stroke-width: 7; fill: rgba(46, 139, 87, .12); }
+.pl-zone:focus { outline: none; }
+.pl-zone:focus-visible circle { stroke: var(--orange); stroke-width: 5; stroke-dasharray: 10 6; }
+.pl-a-trouver { list-style: none; padding: 0; margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.pl-a-trouver li { padding: .25rem .9rem; border-radius: 999px; border: 3px solid var(--trait); background: var(--carte); color: var(--doux); font-weight: 700; }
+.pl-a-trouver li.actuel { border-color: var(--orange); color: var(--encre); }
+.pl-a-trouver li.fait { border-color: var(--ok); background: var(--ok-pale); color: var(--ok); }
+
+/* Coloriage */
+.pl-coloriage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.pl-coloriage > svg { width: 100%; height: auto; background: #ffffff; border: 3px solid var(--encre); border-radius: 18px; touch-action: manipulation; }
+.pl-region { cursor: pointer; }
+.pl-region.non > * { animation: pl-clign .5s 3; }
+@keyframes pl-clign { 50% { opacity: .2; } }
+.pl-palette { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.pl-palette button { width: 52px; height: 52px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 0 0 3px var(--trait); padding: 0; }
+.pl-palette button[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--encre); transform: scale(1.08); }
+.pl-consignes { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.pl-consignes li { display: flex; align-items: center; gap: .5rem; padding: .3rem .6rem; border-radius: 12px; background: var(--carte); border: 2px solid var(--trait); }
+.pl-consignes li.ok { border-color: var(--ok); background: var(--ok-pale); }
+
+/* Suspects */
+.pl-temoin { display: flex; gap: 1rem; align-items: center; background: var(--ciel); border-radius: 18px; padding: .8rem 1rem; margin-bottom: 1rem; }
+.pl-temoin > svg { width: 90px; height: 90px; flex: none; }
+.pl-suspects { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; }
+.pl-suspect { position: relative; background: var(--carte); border: 3px solid var(--trait); border-radius: 18px; padding: .5rem .6rem .7rem; display: grid; gap: .3rem; justify-items: center; text-align: center; }
+.pl-suspect > svg { width: 100%; max-width: 150px; height: auto; aspect-ratio: 1; }
+.pl-suspect h4 { margin: 0; font-family: var(--titre); font-size: 1.15rem; display: flex; align-items: center; gap: .4rem; }
+.pl-suspect p { margin: 0; font-size: .95rem; color: var(--doux); }
+.pl-suspect .boutons { display: flex; gap: .4rem; width: 100%; }
+.pl-suspect .boutons button { flex: 1; border-radius: 12px; padding: .35rem .2rem; font-weight: 700; font-size: .95rem; }
+.pl-barrer { border: 3px solid var(--trait); background: var(--carte); color: var(--doux); }
+.pl-accuser { border: 3px solid var(--faux); background: var(--faux); color: #ffffff; }
+.pl-suspect.innocent > *:not(.boutons) { opacity: .35; }
+.pl-suspect.innocent::after {
+  content: ""; position: absolute; inset: 6% 12% 40%; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 4px), var(--faux) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px)),
+              linear-gradient(to top left, transparent calc(50% - 4px), var(--faux) calc(50% - 4px) calc(50% + 4px), transparent calc(50% + 4px));
+}
+.pl-fin { margin-top: 1rem; padding: 1rem 1.2rem; border-radius: 18px; background: var(--ok-pale); border: 3px solid var(--ok); }
+.pl-fin h3 { margin-top: 0; color: var(--ok); }
+.pl-fin svg { width: 100%; max-width: 520px; height: auto; display: block; border-radius: 14px; margin-bottom: .6rem; }
+
+/* Boutons et retours */
+.pl-btn { border: none; border-radius: 14px; padding: .6rem 1.3rem; font-size: 1.1rem; font-weight: 700; background: var(--orange); color: #ffffff; }
+.pl-btn:hover { filter: brightness(1.06); }
+.pl-btn.sec { background: transparent; color: var(--encre); border: 3px solid var(--trait); }
+.pl-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.pl-retour { font-weight: 700; min-height: 1.5em; margin-top: .6rem; font-size: 1.15rem; }
+.pl-retour.ok { color: var(--ok); }
+.pl-retour.faux { color: var(--faux); }
+.pl-memo { border: 3px dashed var(--ciel-fort); background: var(--ciel); border-radius: 16px; padding: .9rem 1.1rem; margin: .4rem 0 1rem; }
+.pl-memo-titre { font-family: var(--titre); font-weight: 700; color: var(--ciel-fort); text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; margin-bottom: .3rem; }
+
+/* Orchestre (jeu de mime) */
+.pl-orchestre { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .7rem; }
+
+/* Corrigé */
+.pl-corrige { margin-top: 3rem; border-top: 3px solid var(--trait); padding-top: 1rem; font-size: 1rem; }
+.pl-corrige summary { cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.2rem; }
+.pl-corrige ul { padding-left: 1.2rem; }
+
+@media (max-width: 720px) {
+  .pl-coloriage, .pl-relier { grid-template-columns: 1fr; }
+  .pl-ordre-pool, .pl-ordre-rep { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .pl-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-suspects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl *, .pl *::before, .pl *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="pl" id="pl">
+
+<div class="pl-hero"><img src="img/couverture.svg" alt="Le loup gris près de la mare. Où est le canard ?"></div>
+
+<div class="pl-barre">
+  <div class="pl-chrono">
+    <output id="pl-temps">45:00</output>
+    <button type="button" id="pl-go">Démarrer</button>
+    <button type="button" id="pl-zero">Remettre à 45</button>
+  </div>
+  <div class="pl-notes" id="pl-notes" aria-hidden="true"></div>
+</div>
+
+<ol class="pl-plan" id="pl-plan">
+  <li data-m="1"><a href="#pl-m1">1. L'histoire en images</a><span class="min">8 min</span></li>
+  <li data-m="2"><a href="#pl-m2">2. Qui fait quoi ?</a><span class="min">5 min</span></li>
+  <li data-m="3"><a href="#pl-m3">3. L'histoire dans l'ordre</a><span class="min">4 min</span></li>
+  <li data-m="4"><a href="#pl-m4">4. Cherche et trouve</a><span class="min">6 min</span></li>
+  <li data-m="5"><a href="#pl-m5">5. Les instruments</a><span class="min">8 min</span></li>
+  <li data-m="6"><a href="#pl-m6">6. Le coloriage</a><span class="min">7 min</span></li>
+  <li data-m="7"><a href="#pl-m7">7. Qui a pris le canard ?</a><span class="min">3 min</span></li>
+  <li data-m="8"><a href="#pl-m8">8. La fin et l'orchestre</a><span class="min">4 min</span></li>
+</ol>
+
+<div class="pl-carnet">
+  <h3>Mon carnet de détective</h3>
+  <div class="pl-indices" id="pl-indices"></div>
+</div>
+
+<!-- 1. HISTOIRE -->
+<section class="pl-mission" id="pl-m1">
+  <div class="pl-tete"><span class="pl-num">1</span><h2>L'histoire en images</h2><span class="pl-duree">⏱ 8 min</span></div>
+  <p>Écoute l'histoire. Clique sur une image pour l'écouter encore.</p>
+  <div class="pl-actions" style="margin:0 0 1rem"><button type="button" class="pl-btn" id="pl-tout-lire">🔊 Écouter toute l'histoire</button>
+    <a class="pl-btn sec" style="text-decoration:none" href="https://www.youtube.com/watch?v=eAqSYmtWAe8" target="_blank" rel="noopener">🎧 La vraie musique de Prokofiev</a></div>
+  <div class="pl-scenes" id="pl-scenes"></div>
+  <div class="pl-actions"><button type="button" class="pl-btn" id="pl-histoire-fini">J'ai écouté l'histoire !</button></div>
+</section>
+
+<!-- 2. COMPRÉHENSION -->
+<section class="pl-mission" id="pl-m2">
+  <div class="pl-tete"><span class="pl-num">2</span><h2>Qui fait quoi ?</h2><span class="pl-duree">⏱ 5 min</span></div>
+  <p class="pl-consigne">Écoute la question. Clique sur la bonne image.</p>
+  <div class="pl-jeu">
+    <div class="pl-question" id="pl-q-texte"></div>
+    <div class="pl-options" id="pl-q-options"></div>
+  </div>
+  <div id="pl-gagne-1" class="pl-gagne" hidden></div>
+</section>
+
+<!-- 3. ORDRE -->
+<section class="pl-mission" id="pl-m3">
+  <div class="pl-tete"><span class="pl-num">3</span><h2>L'histoire dans l'ordre</h2><span class="pl-duree">⏱ 4 min</span></div>
+  <p class="pl-consigne">Clique sur les images dans l'ordre de l'histoire : 1, 2, 3, 4. Pour enlever une image, clique dessus en bas.</p>
+  <div class="pl-ordre-pool" id="pl-ordre-pool"></div>
+  <div class="pl-ordre-rep" id="pl-ordre-rep"></div>
+  <p class="pl-retour" id="pl-retour-3" aria-live="polite"></p>
+  <div id="pl-gagne-2" class="pl-gagne" hidden></div>
+</section>
+
+<!-- 4. CHERCHE ET TROUVE -->
+<section class="pl-mission" id="pl-m4">
+  <div class="pl-tete"><span class="pl-num">4</span><h2>Cherche et trouve</h2><span class="pl-duree">⏱ 6 min</span></div>
+  <div class="pl-question" id="pl-trouve-cible"></div>
+  <div class="pl-jardin"><svg id="pl-jardin" viewBox="0 0 1000 560" role="img" aria-label="Le jardin de Pierre : la maison, le mur, le portail, le grand arbre, la mare et la forêt"></svg></div>
+  <p class="pl-retour" id="pl-retour-4" aria-live="polite"></p>
+  <ul class="pl-a-trouver" id="pl-a-trouver"></ul>
+  <div id="pl-gagne-3" class="pl-gagne" hidden></div>
+</section>
+
+<!-- 5. INSTRUMENTS -->
+<section class="pl-mission" id="pl-m5">
+  <div class="pl-tete"><span class="pl-num">5</span><h2>Les instruments de l'orchestre</h2><span class="pl-duree">⏱ 8 min</span></div>
+  <p>Dans la musique, chaque personnage a son instrument. Clique pour écouter.</p>
+  <div class="pl-duo" id="pl-duo"></div>
+  <div class="pl-memo">
+    <div class="pl-memo-titre">Je retiens</div>
+    <p class="pl-dire" style="margin:0">Je joue <strong>du</strong> violon, <strong>de la</strong> flûte, <strong>des</strong> timbales. <span id="pl-hp-jouer"></span></p>
+  </div>
+  <h3>Jeu : qui joue ?</h3>
+  <p class="pl-consigne">Clique sur un personnage, puis sur son instrument.</p>
+  <div class="pl-relier">
+    <div id="pl-rel-perso"><h4>Les personnages</h4></div>
+    <div id="pl-rel-instru"><h4>Les instruments</h4></div>
+  </div>
+  <p class="pl-retour" id="pl-retour-5" aria-live="polite"></p>
+  <div id="pl-gagne-4" class="pl-gagne" hidden></div>
+</section>
+
+<!-- 6. COLORIAGE -->
+<section class="pl-mission" id="pl-m6">
+  <div class="pl-tete"><span class="pl-num">6</span><h2>Le coloriage de l'oiseau</h2><span class="pl-duree">⏱ 7 min</span></div>
+  <p>L'oiseau a vu quelque chose ! Mais il veut d'abord retrouver ses couleurs. <strong>Choisis une couleur, puis clique sur le dessin.</strong></p>
+  <div class="pl-coloriage">
+    <svg id="pl-dessin" viewBox="0 0 400 300" role="img" aria-label="Dessin à colorier : le soleil, l'arbre, l'oiseau, le canard, le chat et la mare"></svg>
+    <div>
+      <div class="pl-palette" id="pl-palette"></div>
+      <ul class="pl-consignes" id="pl-consignes"></ul>
+      <div class="pl-actions"><button type="button" class="pl-btn" id="pl-color-verif">J'ai fini !</button></div>
+    </div>
+  </div>
+  <p class="pl-retour" id="pl-retour-6" aria-live="polite"></p>
+  <div id="pl-gagne-5" class="pl-gagne" hidden></div>
+</section>
+
+<!-- 7. ENQUÊTE -->
+<section class="pl-mission" id="pl-m7">
+  <div class="pl-tete"><span class="pl-num">7</span><h2>Qui a pris le canard ?</h2><span class="pl-duree">⏱ 3 min</span></div>
+  <p>Regarde ton carnet de détective. Barre les innocents. Puis clique sur « C'est lui ! ».</p>
+  <div class="pl-suspects" id="pl-suspects"></div>
+  <p class="pl-retour" id="pl-retour-7" aria-live="polite"></p>
+</section>
+
+<!-- 8. FIN -->
+<section class="pl-mission" id="pl-m8">
+  <div class="pl-tete"><span class="pl-num">8</span><h2>La fin de l'histoire et l'orchestre</h2><span class="pl-duree">⏱ 4 min</span></div>
+  <p class="pl-consigne" id="pl-fin-attente">La fin de l'histoire apparaît quand tu as trouvé qui a pris le canard (mission 7).</p>
+  <div class="pl-fin" id="pl-fin" hidden>
+    <h3>Bravo, détective ! C'est le loup !</h3>
+    <div id="pl-fin-image"></div>
+    <p class="pl-dire" id="pl-fin-texte"></p>
+  </div>
+  <h3>Jeu : on joue à l'orchestre !</h3>
+  <p>La maîtresse ou le maître dit un personnage. Tout le monde fait le geste de son instrument et dit : « Je joue du violon ! »</p>
+  <div class="pl-orchestre" id="pl-orchestre"></div>
+  <div class="pl-actions"><button type="button" class="pl-btn" id="pl-orchestre-fini">On a joué !</button></div>
+</section>
+
+<details class="pl-corrige">
+  <summary>Pour l'enseignant : déroulé et corrigé</summary>
+  <ul>
+    <li><strong>Public :</strong> enfants de 4 à 6 ans, niveau A2 à l'oral. Les enfants ne lisent pas encore : l'adulte lit ou clique sur les haut-parleurs. Idéal au tableau interactif, en groupe.</li>
+    <li><strong>Avant :</strong> écouter un extrait de la vraie musique (lien dans la mission 1), par exemple le thème de l'oiseau (la flûte) et celui du loup (les cors).</li>
+    <li><strong>Indices :</strong> 1. une plume du canard près de la mare · 2. une grosse patte (pas le grand-père : il a des chaussures ; pas les chasseurs : ils ont des bottes) · 3. un poil gris (pas le chat : il est orange) · 4. on entend les cors (l'instrument du loup) · 5. l'oiseau : « Il est gris, il a de grandes dents. » → <strong>le loup</strong>.</li>
+    <li><strong>Qui fait quoi :</strong> l'oiseau (dans l'arbre) · le canard (dans la mare) · le chat (veut attraper l'oiseau) · le grand-père (en colère) · le loup (sort de la forêt).</li>
+    <li><strong>Ordre :</strong> Pierre ouvre le portail → le canard nage → le chat veut attraper l'oiseau → le grand-père ramène Pierre.</li>
+    <li><strong>Instruments :</strong> Pierre → les violons · l'oiseau → la flûte · le canard → le hautbois · le chat → la clarinette · le grand-père → le basson · le loup → les cors · les chasseurs → les timbales.</li>
+    <li><strong>Coloriage :</strong> soleil jaune, arbre vert, tronc marron, oiseau bleu, bec du canard orange, chat orange, mare bleue.</li>
+    <li><strong>Prolongement :</strong> dessiner son animal préféré et choisir son instrument ; jouer à « Jacques a dit » avec les instruments.</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('pl');
+  if (!R) return;
+  var K = '#2b2b3a';
+  var ST = ' stroke="' + K + '" stroke-width="3" stroke-linejoin="round"';
+  var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+  /* ---------- Voix ---------- */
+  function voix() { try { return speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; } catch (e) { return null; } }
+  function enonce(t) { var u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 0.8; u.pitch = 1.1; var v = voix(); if (v) u.voice = v; return u; }
+  function dire(t) { try { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); speechSynthesis.speak(enonce(t)); } catch (e) {} }
+  function direSuite(liste, quandCommence) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      liste.forEach(function (t, i) { var u = enonce(t); u.onstart = function () { if (quandCommence) quandCommence(i); }; speechSynthesis.speak(u); });
+    } catch (e) {}
+  }
+  function hp(t) { return '<button type="button" class="pl-hp" data-dire="' + t.replace(/"/g, '&quot;') + '" aria-label="Écouter">' + HP + '</button>'; }
+  R.addEventListener('click', function (ev) { var b = ev.target.closest('[data-dire]'); if (b) dire(b.getAttribute('data-dire')); });
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function svg(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>'; }
+  function retour(id, ok, t) { var r = document.getElementById(id); r.textContent = t; r.className = 'pl-retour ' + (ok ? 'ok' : 'faux'); }
+
+  /* ---------- Personnages (boîte 120 x 120) ---------- */
+  var D = {};
+  D.oiseau = function () {
+    return '<path d="M32 66 l-20 -10 l4 18 z" fill="#2f7fbf"' + ST + '/><ellipse cx="58" cy="68" rx="30" ry="24" fill="#4aa3df"' + ST + '/>' +
+      '<circle cx="82" cy="46" r="17" fill="#4aa3df"' + ST + '/><path d="M97 42 L114 47 L97 53 Z" fill="#f5a623"' + ST + '/>' +
+      '<circle cx="87" cy="42" r="3.5" fill="' + K + '"/><path d="M42 64 q16 -20 32 0 q-16 12 -32 0 z" fill="#2f7fbf"' + ST + '/>' +
+      '<path d="M52 91 l-3 14 M66 91 l3 14 M44 106 h10 M64 106 h10" stroke="#f5a623" stroke-width="4" stroke-linecap="round"/>';
+  };
+  D.canard = function () {
+    return '<path d="M30 92 l-6 10 h14 z M62 94 l-4 10 h14 z" fill="#f5a623"' + ST + '/>' +
+      '<path d="M18 70 q0 -24 40 -20 q30 0 32 20 q-2 24 -36 24 q-36 0 -36 -24 z" fill="#ffffff"' + ST + '/>' +
+      '<path d="M8 60 l14 4 l-8 10 z" fill="#ffffff"' + ST + '/>' +
+      '<rect x="74" y="40" width="14" height="24" fill="#ffffff"/><circle cx="84" cy="36" r="16" fill="#ffffff"' + ST + '/>' +
+      '<path d="M97 34 q14 0 16 6 q-4 6 -16 4 z" fill="#f5a623"' + ST + '/><circle cx="88" cy="32" r="3.2" fill="' + K + '"/>' +
+      '<path d="M36 70 q14 -14 32 -2 q-14 12 -32 2 z" fill="#e3e8ee"' + ST + '/>';
+  };
+  D.chat = function () {
+    return '<path d="M82 100 q30 -4 22 -40" stroke="' + K + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M82 100 q30 -4 22 -40" stroke="#f08a3c" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="60" cy="82" rx="26" ry="28" fill="#f08a3c"' + ST + '/>' +
+      '<path d="M50 70 q4 8 0 16 M70 70 q-4 8 0 16" stroke="#c4621f" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="50" cy="108" rx="7" ry="5" fill="#f08a3c"' + ST + '/><ellipse cx="70" cy="108" rx="7" ry="5" fill="#f08a3c"' + ST + '/>' +
+      '<path d="M43 34 L44 12 L58 26 Z M77 34 L76 12 L62 26 Z" fill="#f08a3c"' + ST + '/><circle cx="60" cy="44" r="21" fill="#f08a3c"' + ST + '/>' +
+      '<ellipse cx="52" cy="42" rx="3.5" ry="5" fill="#3f8a3a"/><ellipse cx="68" cy="42" rx="3.5" ry="5" fill="#3f8a3a"/><path d="M57 50 h6 l-3 4 z" fill="#ff8fa3"/>' +
+      '<path d="M44 52 h-14 M44 56 l-13 4 M76 52 h14 M76 56 l13 4" stroke="' + K + '" stroke-width="1.8"/><path d="M54 58 q6 5 12 0" stroke="' + K + '" stroke-width="2" fill="none"/>';
+  };
+  D.loup = function () {
+    return '<path d="M24 70 q-20 -4 -16 -28 q8 14 20 16 z" fill="#8a8f98"' + ST + '/>' +
+      '<rect x="30" y="80" width="11" height="22" fill="#8a8f98"' + ST + '/><rect x="64" y="80" width="11" height="22" fill="#8a8f98"' + ST + '/>' +
+      '<ellipse cx="52" cy="74" rx="34" ry="20" fill="#8a8f98"' + ST + '/>' +
+      '<ellipse cx="35" cy="104" rx="11" ry="6" fill="#6c717a"' + ST + '/><ellipse cx="70" cy="104" rx="11" ry="6" fill="#6c717a"' + ST + '/>' +
+      '<path d="M76 38 L78 16 L90 32 Z M88 36 L98 18 L100 40 Z" fill="#8a8f98"' + ST + '/><circle cx="84" cy="50" r="17" fill="#8a8f98"' + ST + '/>' +
+      '<path d="M80 42 L112 54 L108 64 L80 66 Z" fill="#8a8f98"' + ST + '/>' +
+      '<path d="M88 64 l3 7 l3 -7 M96 64 l3 7 l3 -7" fill="#ffffff" stroke="' + K + '" stroke-width="1.5"/>' +
+      '<circle cx="111" cy="56" r="4" fill="' + K + '"/><circle cx="86" cy="46" r="4.5" fill="#ffd34d" stroke="' + K + '" stroke-width="1.5"/><circle cx="87" cy="46" r="1.8" fill="' + K + '"/>';
+  };
+  function humain(o) {
+    var s = '';
+    s += '<rect x="48" y="78" width="10" height="26" fill="' + o.bas + '"' + ST + '/><rect x="62" y="78" width="10" height="26" fill="' + o.bas + '"' + ST + '/>';
+    if (o.pieds === 'bottes') s += '<path d="M46 92 h13 v16 h-17 q0 -6 4 -6 z M61 92 h13 v10 q4 0 4 6 h-17 z" fill="' + K + '"/>';
+    else s += '<path d="M58 104 v6 h-18 q0 -6 8 -6 z M62 104 v6 h18 q0 -6 -8 -6 z" fill="#6b3e1f"' + ST + '/>';
+    s += '<path d="M42 50 Q34 64 36 78 M78 50 Q86 64 84 78" stroke="' + K + '" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M42 50 Q34 64 36 78 M78 50 Q86 64 84 78" stroke="' + o.haut + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M40 48 Q60 42 80 48 L82 82 L38 82 Z" fill="' + o.haut + '"' + ST + '/>';
+    if (o.echarpe) s += '<path d="M46 46 Q60 54 74 46 L74 52 Q60 60 46 52 Z M66 54 l4 16 l-8 -2 z" fill="' + o.echarpe + '"' + ST + '/>';
+    s += '<circle cx="36" cy="80" r="5" fill="' + o.peau + '"' + ST + '/><circle cx="84" cy="80" r="5" fill="' + o.peau + '"' + ST + '/>';
+    if (o.canne) s += '<path d="M86 80 V110 M86 80 q0 -8 -8 -8" stroke="#8a5a2b" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    s += '<circle cx="60" cy="30" r="16" fill="' + o.peau + '"' + ST + '/>';
+    if (o.cheveux) s += '<path d="M44 28 Q44 12 60 12 Q76 12 76 28 Q70 20 60 20 Q50 20 44 28 Z" fill="' + o.cheveux + '"/>';
+    if (o.chapeau) s += '<path d="M40 22 h40 v4 h-40 z M47 22 q0 -14 13 -14 q13 0 13 14 z" fill="' + o.chapeau + '"' + ST + '/>';
+    if (o.bonnet) s += '<path d="M44 24 q0 -16 16 -16 q16 0 16 16 z" fill="' + o.bonnet + '"' + ST + '/><circle cx="60" cy="8" r="4" fill="#ffffff"' + ST + '/>';
+    s += '<circle cx="55" cy="30" r="2" fill="' + K + '"/><circle cx="65" cy="30" r="2" fill="' + K + '"/>';
+    if (o.lunettes) s += '<circle cx="55" cy="30" r="5" fill="none" stroke="' + K + '" stroke-width="2"/><circle cx="65" cy="30" r="5" fill="none" stroke="' + K + '" stroke-width="2"/>';
+    if (o.barbe) s += '<path d="M46 34 Q60 56 74 34 Q68 40 60 40 Q52 40 46 34 Z" fill="#f2f2f2"' + ST + '/>';
+    else s += '<path d="M55 37 Q60 41 65 37" stroke="' + K + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    if (o.colere) s += '<path d="M50 23 l8 3 M70 23 l-8 3" stroke="' + K + '" stroke-width="2.5" stroke-linecap="round"/>';
+    return s;
+  }
+  D.pierre = function () { return humain({ peau: '#f2c9a0', cheveux: '#8a5a2b', bonnet: '#3b8fc4', haut: '#f0c93a', bas: '#3b4a7a', echarpe: '#3f8a3a' }); };
+  D.grandpere = function (colere) { return humain({ peau: '#f0c39b', chapeau: '#6b3e1f', haut: '#8a6f9e', bas: '#5a4a3a', barbe: true, lunettes: true, canne: true, colere: colere }); };
+  D.chasseurs = function () {
+    var c = { peau: '#e8b48a', chapeau: '#3f6b3a', haut: '#6b8f3a', bas: '#5a4a3a', pieds: 'bottes' };
+    return '<g transform="translate(-14 4) scale(.82)">' + humain(c) + '</g><g transform="translate(36 4) scale(.82)">' + humain({ peau: '#c98e62', chapeau: '#3f6b3a', haut: '#6b8f3a', bas: '#5a4a3a', pieds: 'bottes' }) + '</g>';
+  };
+  /* Instruments */
+  var I = {};
+  I.violon = function () {
+    return '<path d="M30 104 L98 18" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M34 100 L100 22" stroke="#e8e0cc" stroke-width="2"/>' +
+      '<rect x="55" y="8" width="10" height="32" rx="3" fill="#3b2a1a"' + ST + '/>' +
+      '<path d="M60 34 c-16 0 -20 12 -13 20 c-10 7 -10 26 4 32 c5 2 13 2 18 0 c14 -6 14 -25 4 -32 c7 -8 3 -20 -13 -20 z" fill="#c0712b"' + ST + '/>' +
+      '<path d="M52 60 q-3 6 0 12 M68 60 q3 6 0 12" stroke="' + K + '" stroke-width="2.5" fill="none"/><path d="M57 36 V84 M63 36 V84" stroke="#f2e6c9" stroke-width="1.5"/><rect x="52" y="86" width="16" height="5" rx="2" fill="#3b2a1a"/>';
+  };
+  I.flute = function () {
+    var k = '';
+    for (var x = 36; x <= 92; x += 11) k += '<circle cx="' + x + '" cy="60" r="3.5" fill="#8a929e"/>';
+    return '<rect x="6" y="54" width="108" height="12" rx="6" fill="#d5dae1"' + ST + '/>' + k + '<ellipse cx="18" cy="60" rx="4" ry="3" fill="' + K + '"/>';
+  };
+  I.hautbois = function () {
+    var k = '';
+    for (var y = 34; y <= 86; y += 12) k += '<circle cx="60" cy="' + y + '" r="3" fill="#d5dae1"/>';
+    return '<path d="M58 4 h4 v10 h-4 z" fill="#d9b779"/><path d="M55 14 h10 l5 86 q-10 6 -20 0 z" fill="#2b2b2b"' + ST + '/>' + k;
+  };
+  I.clarinette = function () {
+    var k = '';
+    for (var y = 30; y <= 80; y += 10) k += '<circle cx="60" cy="' + y + '" r="3" fill="#d5dae1"/>';
+    return '<path d="M55 6 h10 v6 h-10 z" fill="#5a5a5a"/><rect x="53" y="12" width="14" height="78" rx="3" fill="#2b2b2b"' + ST + '/><path d="M53 88 h14 l10 18 h-34 z" fill="#2b2b2b"' + ST + '/>' + k + '<path d="M53 40 h14 M53 66 h14" stroke="#d5dae1" stroke-width="2"/>';
+  };
+  I.basson = function () {
+    return '<path d="M54 22 q-6 -14 -24 -10" stroke="#c9ced6" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<rect x="48" y="8" width="16" height="104" rx="6" fill="#9a5a2e"' + ST + '/><rect x="64" y="40" width="12" height="72" rx="5" fill="#b06a38"' + ST + '/>' +
+      '<path d="M48 24 h16 M48 100 h28" stroke="#e0c08a" stroke-width="3"/><circle cx="56" cy="60" r="3" fill="#e0c08a"/><circle cx="56" cy="74" r="3" fill="#e0c08a"/>';
+  };
+  I.cor = function () {
+    return '<circle cx="54" cy="56" r="30" fill="none" stroke="#c99a1e" stroke-width="9"/><circle cx="54" cy="56" r="30" fill="none" stroke="#f1c84b" stroke-width="5"/>' +
+      '<circle cx="54" cy="56" r="15" fill="none" stroke="#c99a1e" stroke-width="5"/>' +
+      '<path d="M78 74 q16 12 32 8 l-8 -22 q-10 10 -24 14 z" fill="#f1c84b"' + ST + '/><path d="M30 40 l-14 -10" stroke="#c99a1e" stroke-width="5" stroke-linecap="round"/>';
+  };
+  I.timbales = function () {
+    return '<path d="M26 96 l-8 18 M94 96 l8 18 M60 100 v16" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M16 54 h88 q-4 44 -44 48 q-40 -4 -44 -48 z" fill="#c87533"' + ST + '/><ellipse cx="60" cy="54" rx="44" ry="11" fill="#f3ead8"' + ST + '/>' +
+      '<path d="M28 18 L54 50 M92 18 L66 50" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="16" r="8" fill="#f3ead8"' + ST + '/><circle cx="94" cy="16" r="8" fill="#f3ead8"' + ST + '/>';
+  };
+
+  /* Indices (images) */
+  var IMG_IND = {
+    plume: '<path d="M30 92 Q40 40 86 14 Q76 60 30 92 Z" fill="#ffffff"' + ST + '/><path d="M30 92 L76 26" stroke="' + K + '" stroke-width="2.5"/><path d="M44 66 l-8 -4 M52 56 l-8 -5 M60 46 l-7 -6 M50 70 l8 2 M58 60 l9 1 M66 48 l8 0" stroke="' + K + '" stroke-width="1.6"/>',
+    patte: '<ellipse cx="60" cy="68" rx="22" ry="18" fill="#6c717a"/><ellipse cx="34" cy="42" rx="9" ry="12" fill="#6c717a"/><ellipse cx="51" cy="30" rx="9" ry="12" fill="#6c717a"/><ellipse cx="69" cy="30" rx="9" ry="12" fill="#6c717a"/><ellipse cx="86" cy="42" rx="9" ry="12" fill="#6c717a"/>',
+    poil: '<path d="M30 90 Q40 50 34 20 M42 92 Q56 56 54 16 M54 92 Q66 60 74 22 M64 94 Q80 66 92 34" stroke="#8a8f98" stroke-width="6" fill="none" stroke-linecap="round"/>',
+    cor: I.cor(),
+    oiseau: D.oiseau()
+  };
+  var INDICES = [
+    { k: 'plume', txt: 'Une plume du canard, près de la mare.' },
+    { k: 'patte', txt: 'Une grosse patte. Ce n’est pas une chaussure, ce n’est pas une botte.' },
+    { k: 'poil', txt: 'Un poil gris.' },
+    { k: 'cor', txt: 'Près de la mare, on entend les cors.' },
+    { k: 'oiseau', txt: 'L’oiseau dit : « Il est gris. Il a de grandes dents ! »' }
+  ];
+  var boiteInd = document.getElementById('pl-indices');
+  boiteInd.innerHTML = INDICES.map(function (d, i) { return '<div class="pl-ind" id="pl-ind-' + (i + 1) + '"><div class="q">?</div><span>Indice ' + (i + 1) + '</span></div>'; }).join('');
+  var trouves = {}, finies = {};
+  var notes = document.getElementById('pl-notes');
+  for (var n = 0; n < 8; n++) notes.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24"><path class="pl-note" d="M9 17.5a3 3 0 1 1-2-2.8V4l11-2v12.5a3 3 0 1 1-2-2.8V6.3L9 7.6z"/></svg>');
+  function finir(m) {
+    if (finies[m]) return;
+    finies[m] = true;
+    var s = document.getElementById('pl-m' + m); if (s) s.classList.add('fait');
+    var li = R.querySelector('#pl-plan li[data-m="' + m + '"]'); if (li) li.classList.add('fait');
+    var p = notes.querySelectorAll('.pl-note')[m - 1]; if (p) p.classList.add('on');
+  }
+  function indice(n, boxId) {
+    if (trouves[n]) return;
+    trouves[n] = true;
+    var d = INDICES[n - 1];
+    var el = document.getElementById('pl-ind-' + n);
+    el.classList.add('trouve');
+    el.innerHTML = svg('0 0 120 120', IMG_IND[d.k]) + '<span><strong>Indice ' + n + '</strong><br>' + d.txt + '</span>' + hp(d.txt);
+    var box = document.getElementById(boxId);
+    box.innerHTML = svg('0 0 120 120', IMG_IND[d.k]) + '<div><strong>Bravo ! Indice ' + n + ' :</strong> ' + d.txt + '</div>' + hp('Indice ' + n + '. ' + d.txt);
+    box.hidden = false;
+    dire('Bravo ! Indice ' + n + '. ' + d.txt);
+  }
+
+  /* ---------- Chrono ---------- */
+  var reste = 2700, minuteur = null;
+  function afficherTemps() { var m = Math.floor(reste / 60), s = reste % 60; document.getElementById('pl-temps').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+  document.getElementById('pl-go').addEventListener('click', function () {
+    var b = this;
+    if (minuteur) { clearInterval(minuteur); minuteur = null; b.textContent = 'Reprendre'; return; }
+    b.textContent = 'Pause';
+    minuteur = setInterval(function () { if (reste > 0) { reste--; afficherTemps(); } if (reste === 0) { clearInterval(minuteur); minuteur = null; b.textContent = 'Terminé'; } }, 1000);
+  });
+  document.getElementById('pl-zero').addEventListener('click', function () { if (minuteur) { clearInterval(minuteur); minuteur = null; } reste = 2700; afficherTemps(); document.getElementById('pl-go').textContent = 'Démarrer'; });
+
+  /* ---------- Décors ---------- */
+  function arbre(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-10" y="0" width="20" height="70" fill="#8a5a2b"' + ST + '/><path d="M8 20 l28 -16" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><circle cx="-24" cy="-6" r="30" fill="#4f9a47"' + ST + '/><circle cx="24" cy="-10" r="32" fill="#4f9a47"' + ST + '/><circle cx="0" cy="-34" r="34" fill="#5cab52"' + ST + '/></g>'; }
+  function mare(x, y, rx, ry) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="#5ab0e0"' + ST + '/><path d="M' + (x - rx * .5) + ' ' + y + ' q12 -6 24 0 M' + (x + rx * .1) + ' ' + (y + ry * .4) + ' q12 -6 24 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>'; }
+  function mur(x, y, w, h) {
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#c9b79a"' + ST + '/>';
+    for (var yy = y + 16; yy < y + h; yy += 16) s += '<path d="M' + x + ' ' + yy + ' H' + (x + w) + '" stroke="#a8957a" stroke-width="2"/>';
+    return s;
+  }
+  function portail(x, y, ouvert) {
+    var s = '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="8" height="70" fill="#6b3e1f"/><rect x="' + (x + 58) + '" y="' + (y - 6) + '" width="8" height="70" fill="#6b3e1f"/>';
+    if (ouvert) s += '<path d="M' + (x + 60) + ' ' + y + ' l26 14 v44 l-26 -10 z" fill="#8a5a2b"' + ST + '/>';
+    else s += '<rect x="' + x + '" y="' + y + '" width="58" height="58" fill="#8a5a2b"' + ST + '/>';
+    return s;
+  }
+  function maison(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="0" y="40" width="110" height="80" fill="#f3e2c4"' + ST + '/><polygon points="-10,42 55,-6 120,42" fill="#c4553c"' + ST + '/><rect x="42" y="72" width="26" height="48" fill="#6b3e1f"' + ST + '/><rect x="12" y="56" width="22" height="20" fill="#cfe9f7"' + ST + '/><rect x="78" y="56" width="22" height="20" fill="#cfe9f7"' + ST + '/></g>'; }
+  function foret(x, y) { var s = ''; [[0, 10, 34], [40, -6, 40], [84, 8, 36], [120, -2, 38]].forEach(function (t) { s += '<circle cx="' + (x + t[0]) + '" cy="' + (y + t[1]) + '" r="' + t[2] + '" fill="#2f6b3a"' + ST + '/>'; }); return s; }
+  function fond(w, h, sol) { return '<rect width="' + w + '" height="' + h + '" fill="#cfe9f7"/><circle cx="' + (w - 40) + '" cy="36" r="22" fill="#ffd34d"/><rect y="' + sol + '" width="' + w + '" height="' + (h - sol) + '" fill="#9bd27a"/>'; }
+  function place(f, x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + f + '</g>'; }
+
+  /* ---------- 1. Histoire ---------- */
+  var SCENES = [
+    { t: 'Voici Pierre. Il habite avec son grand-père. Un matin, Pierre ouvre le portail et va dans la prairie.',
+      d: fond(320, 200, 130) + maison(12, 48, .7) + mur(96, 110, 70, 30) + portail(170, 92, true) + place(D.pierre(), 222, 70, .95) },
+    { t: 'Dans le grand arbre, il y a un petit oiseau. C’est l’ami de Pierre.',
+      d: fond(320, 200, 140) + arbre(200, 90, 1.05) + place(D.oiseau(), 222, 30, .5) + place(D.pierre(), 40, 80, .95) },
+    { t: 'Le canard arrive. Il va nager dans la mare.',
+      d: fond(320, 200, 120) + mare(170, 158, 110, 30) + place(D.canard(), 120, 92, .75) },
+    { t: 'Le chat arrive doucement. Il veut attraper l’oiseau ! L’oiseau vole dans l’arbre.',
+      d: fond(320, 200, 140) + arbre(220, 90, 1.05) + place(D.oiseau(), 236, 22, .5) + place(D.chat(), 40, 84, .9) },
+    { t: 'Le grand-père est en colère : « Pierre, attention ! Le loup peut venir ! » Il ramène Pierre à la maison.',
+      d: fond(320, 200, 130) + maison(190, 40, .75) + place(D.grandpere(true), 36, 70, .95) + place(D.pierre(), 120, 76, .9) },
+    { t: 'Le loup sort de la forêt. Le chat grimpe dans l’arbre. Et le canard… Oh non ! Où est le canard ?',
+      d: fond(320, 200, 130) + foret(220, 120) + arbre(110, 96, .9) + place(D.chat(), 92, 20, .45) + mare(70, 170, 56, 18) + place(D.loup(), 170, 84, .95) + '<text x="70" y="182" font-family="Andika, sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">?</text>' }
+  ];
+  document.getElementById('pl-scenes').innerHTML = SCENES.map(function (s, i) {
+    return '<button type="button" class="pl-scene" data-i="' + i + '" data-dire="' + s.t.replace(/"/g, '&quot;') + '">' + svg('0 0 320 200', s.d) + '<span class="txt"><span class="n">' + (i + 1) + '</span><span>' + s.t + '</span></span></button>';
+  }).join('');
+  document.getElementById('pl-tout-lire').addEventListener('click', function () {
+    var cartes = R.querySelectorAll('.pl-scene');
+    direSuite(SCENES.map(function (s) { return s.t; }), function (i) { cartes.forEach(function (c, j) { c.classList.toggle('lit', i === j); }); });
+  });
+  document.getElementById('pl-histoire-fini').addEventListener('click', function () { finir(1); dire('Bravo ! Maintenant, réponds aux questions.'); document.getElementById('pl-m2').scrollIntoView({ behavior: 'smooth' }); });
+
+  /* ---------- 2. Qui fait quoi ? ---------- */
+  var QUESTIONS = [
+    { q: 'Qui est dans l’arbre ? C’est l’ami de Pierre.', bon: 'oiseau', opts: ['oiseau', 'chat', 'canard'] },
+    { q: 'Qui nage dans la mare ?', bon: 'canard', opts: ['canard', 'loup', 'oiseau'] },
+    { q: 'Qui veut attraper l’oiseau ?', bon: 'chat', opts: ['chat', 'canard', 'pierre'] },
+    { q: 'Qui est en colère ?', bon: 'grandpere', opts: ['grandpere', 'pierre', 'oiseau'] },
+    { q: 'Qui sort de la forêt ?', bon: 'loup', opts: ['loup', 'chat', 'grandpere'] }
+  ];
+  var qIdx = 0;
+  function poserQ() {
+    var q = QUESTIONS[qIdx];
+    document.getElementById('pl-q-texte').innerHTML = hp(q.q) + '<span>' + q.q + '</span><span class="pl-prog">' + (qIdx + 1) + ' / ' + QUESTIONS.length + '</span>';
+    document.getElementById('pl-q-options').innerHTML = melanger(q.opts).map(function (o, i) {
+      return '<button type="button" data-k="' + o + '" aria-label="Image ' + (i + 1) + '">' + svg('0 0 120 120', D[o]()) + '</button>';
+    }).join('');
+  }
+  document.getElementById('pl-q-options').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || this.dataset.attente) return;
+    var q = QUESTIONS[qIdx];
+    if (b.dataset.k === q.bon) {
+      b.classList.add('ok'); dire('Oui ! Bravo !');
+      var z = this; z.dataset.attente = '1';
+      setTimeout(function () {
+        delete z.dataset.attente; qIdx++;
+        if (qIdx < QUESTIONS.length) { poserQ(); dire(QUESTIONS[qIdx].q); }
+        else { document.getElementById('pl-q-texte').textContent = 'Super ! Tu as bien compris l’histoire.'; z.innerHTML = ''; finir(2); indice(1, 'pl-gagne-1'); }
+      }, 900);
+    } else { b.classList.remove('non'); void b.offsetWidth; b.classList.add('non'); dire('Non, essaie encore !'); }
+  });
+  poserQ();
+
+  /* ---------- 3. Ordre ---------- */
+  var ORDRE = [0, 2, 3, 4];
+  var pris = [];
+  var poolEl = document.getElementById('pl-ordre-pool'), repEl = document.getElementById('pl-ordre-rep');
+  var melange = melanger(ORDRE);
+  function dessinerOrdre() {
+    poolEl.innerHTML = melange.map(function (i) {
+      return '<button type="button" data-i="' + i + '" class="' + (pris.indexOf(i) !== -1 ? 'pris' : '') + '" aria-label="Image">' + svg('0 0 320 200', SCENES[i].d) + '</button>';
+    }).join('');
+    var cases = '';
+    for (var k = 0; k < 4; k++) {
+      if (pris[k] !== undefined) cases += '<button type="button" class="pl-case pleine" data-k="' + k + '"><span class="rang">' + (k + 1) + '</span>' + svg('0 0 320 200', SCENES[pris[k]].d) + '</button>';
+      else cases += '<div class="pl-case">' + (k + 1) + '</div>';
+    }
+    repEl.innerHTML = cases;
+  }
+  poolEl.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || b.classList.contains('pris') || pris.length >= 4) return;
+    var i = Number(b.dataset.i);
+    pris.push(i); dire(SCENES[i].t); dessinerOrdre();
+    if (pris.length === 4) {
+      var bons = 0;
+      repEl.querySelectorAll('.pl-case').forEach(function (c, k) { var ok = pris[k] === ORDRE[k]; c.classList.add(ok ? 'ok' : 'non'); if (ok) bons++; });
+      if (bons === 4) { retour('pl-retour-3', true, 'Bravo ! L’histoire est dans l’ordre.'); finir(3); indice(2, 'pl-gagne-2'); }
+      else { retour('pl-retour-3', false, 'Oh ! Les images rouges ne sont pas à la bonne place. Clique dessus pour les enlever.'); dire('Oh ! Essaie encore.'); }
+    }
+  });
+  repEl.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.pl-case.pleine');
+    if (!b || finies[3]) return;
+    pris.splice(Number(b.dataset.k), 1); dessinerOrdre(); document.getElementById('pl-retour-3').textContent = '';
+  });
+  dessinerOrdre();
+
+  /* ---------- 4. Cherche et trouve ---------- */
+  function jardin() {
+    var s = fond(1000, 560, 330);
+    s += '<path d="M0 330 Q250 300 500 320 T1000 310 V560 H0 Z" fill="#8fcf6b"/>';
+    s += maison(30, 150, 1.4);
+    s += mur(200, 270, 210, 70);
+    s += portail(410, 276, true);
+    s += '<path d="M260 266 q-12 -18 6 -22 q20 -2 14 18 q-6 14 -20 4" stroke="#c9a15a" stroke-width="6" fill="none"/><path d="M262 262 q8 -8 14 0" stroke="#c9a15a" stroke-width="5" fill="none"/>';
+    s += foret(810, 280) + foret(900, 330);
+    s += arbre(640, 240, 1.9);
+    s += place(D.oiseau(), 690, 120, .55);
+    s += mare(370, 460, 170, 52);
+    s += '<g transform="translate(540 466) rotate(-20) scale(1.6)">' + '<path d="M0 30 Q6 8 26 -4 Q22 18 0 30 Z" fill="#ffffff"' + ST + '/><path d="M0 30 L22 0" stroke="' + K + '" stroke-width="2"/></g>';
+    [[600, 500], [660, 470], [720, 495], [780, 460]].forEach(function (p) { s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(.5)">' + IMG_IND.patte + '</g>'; });
+    s += '<g transform="translate(850 420) scale(.7)">' + IMG_IND.poil + '</g>';
+    return s;
+  }
+  var ZONES = [
+    { id: 'maison', label: 'la maison', x: 107, y: 230, r: 95 },
+    { id: 'mur', label: 'le mur', x: 305, y: 305, r: 60 },
+    { id: 'portail', label: 'le portail', x: 445, y: 305, r: 50 },
+    { id: 'arbre', label: 'l’arbre', x: 640, y: 210, r: 110 },
+    { id: 'oiseau', label: 'l’oiseau', x: 723, y: 154, r: 40 },
+    { id: 'mare', label: 'la mare', x: 370, y: 460, r: 110 },
+    { id: 'foret', label: 'la forêt', x: 900, y: 300, r: 80 },
+    { id: 'corde', label: 'la corde', x: 270, y: 255, r: 32 },
+    { id: 'plume', label: 'la plume', x: 560, y: 488, r: 42 },
+    { id: 'poil', label: 'le poil gris', x: 893, y: 448, r: 44 }
+  ];
+  var ORDRE_TROUVE = melanger(['maison', 'arbre', 'mare', 'portail', 'oiseau', 'corde']).concat(['plume', 'poil']);
+  var jz = document.getElementById('pl-jardin');
+  jz.innerHTML = jardin() + ZONES.map(function (z) {
+    return '<g class="pl-zone" data-id="' + z.id + '" tabindex="0" role="button" aria-label="' + z.label + '"><circle cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/></g>';
+  }).join('');
+  function zone(id) { return ZONES.filter(function (z) { return z.id === id; })[0]; }
+  var tIdx = 0;
+  var listeT = document.getElementById('pl-a-trouver');
+  listeT.innerHTML = ORDRE_TROUVE.map(function (id) { return '<li>' + zone(id).label + '</li>'; }).join('');
+  function cibleT(parler) {
+    listeT.querySelectorAll('li').forEach(function (li, i) { li.classList.toggle('actuel', i === tIdx); li.classList.toggle('fait', i < tIdx); });
+    if (tIdx >= ORDRE_TROUVE.length) return;
+    var t = 'Trouve ' + zone(ORDRE_TROUVE[tIdx]).label + '.';
+    document.getElementById('pl-trouve-cible').innerHTML = hp(t) + '<span>' + t + '</span><span class="pl-prog">' + (tIdx + 1) + ' / ' + ORDRE_TROUVE.length + '</span>';
+    if (parler) dire(t);
+  }
+  function clicJardin(g) {
+    if (tIdx >= ORDRE_TROUVE.length) return;
+    var z = zone(g.dataset.id);
+    if (z.id === ORDRE_TROUVE[tIdx]) {
+      g.classList.add('trouve'); tIdx++;
+      if (z.id === 'poil') {
+        retour('pl-retour-4', true, 'Bravo ! Un poil gris, près de la forêt !');
+        document.getElementById('pl-trouve-cible').textContent = 'Tu as tout trouvé !';
+        cibleT(false); finir(4); indice(3, 'pl-gagne-3');
+      } else {
+        var t = z.id === 'plume' ? 'Oui ! C’est la plume du canard. Et regarde les grosses pattes !' : 'Oui ! C’est ' + z.label + ' !';
+        retour('pl-retour-4', true, t); dire(t); cibleT(false);
+        setTimeout(function () { cibleT(true); }, 1600);
+      }
+    } else {
+      var t2 = 'Non, ça, c’est ' + z.label + '.';
+      retour('pl-retour-4', false, t2); dire(t2);
+    }
+  }
+  jz.addEventListener('click', function (ev) { var g = ev.target.closest('.pl-zone'); if (g) clicJardin(g); });
+  jz.addEventListener('keydown', function (ev) { var g = ev.target.closest('.pl-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); clicJardin(g); } });
+  cibleT(false);
+
+  /* ---------- 5. Instruments ---------- */
+  var PAIRES = [
+    { p: 'pierre', pn: 'Pierre', i: 'violon', inst: 'les violons', art: 'du violon' },
+    { p: 'oiseau', pn: 'l’oiseau', i: 'flute', inst: 'la flûte', art: 'de la flûte' },
+    { p: 'canard', pn: 'le canard', i: 'hautbois', inst: 'le hautbois', art: 'du hautbois' },
+    { p: 'chat', pn: 'le chat', i: 'clarinette', inst: 'la clarinette', art: 'de la clarinette' },
+    { p: 'grandpere', pn: 'le grand-père', i: 'basson', inst: 'le basson', art: 'du basson' },
+    { p: 'loup', pn: 'le loup', i: 'cor', inst: 'les cors', art: 'du cor' },
+    { p: 'chasseurs', pn: 'les chasseurs', i: 'timbales', inst: 'les timbales', art: 'des timbales' }
+  ];
+  function maj(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  document.getElementById('pl-duo').innerHTML = PAIRES.map(function (x) {
+    var phrase = maj(x.pn) + ', c’est ' + x.inst + '.';
+    return '<button type="button" data-dire="' + phrase + '">' + svg('0 0 120 120', D[x.p]()) + '<span class="eg">=</span>' + svg('0 0 120 120', I[x.i]()) + '<span class="noms">' + maj(x.pn) + ' · ' + x.inst + '</span></button>';
+  }).join('');
+  document.getElementById('pl-hp-jouer').innerHTML = hp('Je joue du violon. Je joue de la flûte. Je joue des timbales.');
+  var relP = document.getElementById('pl-rel-perso'), relI = document.getElementById('pl-rel-instru');
+  melanger(PAIRES).forEach(function (x) { relP.insertAdjacentHTML('beforeend', '<button type="button" data-k="' + x.p + '" aria-label="' + x.pn + '">' + svg('0 0 120 120', D[x.p]()) + '</button>'); });
+  melanger(PAIRES).forEach(function (x) { relI.insertAdjacentHTML('beforeend', '<button type="button" data-k="' + x.p + '" aria-label="' + x.inst + '">' + svg('0 0 120 120', I[x.i]()) + '</button>'); });
+  var persoChoisi = null, relFaits = 0;
+  relP.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || b.classList.contains('fait')) return;
+    relP.querySelectorAll('.choisi').forEach(function (x) { x.classList.remove('choisi'); });
+    b.classList.add('choisi'); persoChoisi = b;
+    var x = PAIRES.filter(function (p) { return p.p === b.dataset.k; })[0];
+    dire(maj(x.pn) + '. Quel est son instrument ?');
+  });
+  relI.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b || b.classList.contains('fait')) return;
+    if (!persoChoisi) { dire('Clique d’abord sur un personnage.'); return; }
+    var x = PAIRES.filter(function (p) { return p.p === persoChoisi.dataset.k; })[0];
+    if (b.dataset.k === persoChoisi.dataset.k) {
+      b.classList.add('fait'); persoChoisi.classList.remove('choisi'); persoChoisi.classList.add('fait'); persoChoisi = null; relFaits++;
+      dire('Oui ! ' + maj(x.pn) + ', c’est ' + x.inst + ' !');
+      if (relFaits === PAIRES.length) { retour('pl-retour-5', true, 'Bravo ! Tu connais tous les instruments.'); finir(5); setTimeout(function () { indice(4, 'pl-gagne-4'); }, 1800); }
+    } else { b.classList.remove('non'); void b.offsetWidth; b.classList.add('non'); dire('Non, essaie encore !'); }
+  });
+
+  /* ---------- 6. Coloriage ---------- */
+  var COUL = { rouge: '#e63946', bleu: '#3a86ff', vert: '#3fae49', jaune: '#ffd23f', orange: '#ff8c2b', marron: '#8a5a2b', gris: '#9aa0a8', rose: '#ff8fc7' };
+  var REGIONS = [
+    { id: 'soleil', c: 'jaune', t: 'Le soleil est jaune.' },
+    { id: 'feuillage', c: 'vert', t: 'L’arbre est vert.' },
+    { id: 'tronc', c: 'marron', t: 'Le tronc est marron.' },
+    { id: 'oiseau', c: 'bleu', t: 'L’oiseau est bleu.' },
+    { id: 'bec', c: 'orange', t: 'Le bec du canard est orange.' },
+    { id: 'chat', c: 'orange', t: 'Le chat est orange.' },
+    { id: 'mare', c: 'bleu', t: 'La mare est bleue.' }
+  ];
+  var W = ' fill="#ffffff" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"';
+  var dessin = '<rect x="0" y="220" width="400" height="80" fill="#eef7e8"/>' +
+    '<g class="pl-region" data-r="soleil"><circle cx="60" cy="55" r="32"' + W + '/></g>' +
+    '<g class="pl-region" data-r="tronc"><rect x="282" y="150" width="28" height="100"' + W + '/></g>' +
+    '<g class="pl-region" data-r="feuillage"><circle cx="262" cy="118" r="36"' + W + '/><circle cx="330" cy="114" r="38"' + W + '/><circle cx="296" cy="78" r="42"' + W + '/></g>' +
+    '<g class="pl-region" data-r="oiseau"><path d="M270 82 l-14 -6 l3 12 z"' + W + '/><ellipse cx="288" cy="84" rx="20" ry="15"' + W + '/><circle cx="305" cy="70" r="11"' + W + '/></g>' +
+    '<path d="M314 68 l10 3 l-10 4 z" fill="#ffffff" stroke="' + K + '" stroke-width="2"/><circle cx="308" cy="67" r="2.5" fill="' + K + '"/>' +
+    '<g class="pl-region" data-r="mare"><ellipse cx="120" cy="262" rx="100" ry="28"' + W + '/></g>' +
+    '<path d="M70 252 q-2 -16 30 -14 q22 0 24 14 q-2 16 -26 16 q-28 0 -28 -16 z" fill="#ffffff" stroke="' + K + '" stroke-width="3"/><circle cx="118" cy="230" r="12" fill="#ffffff" stroke="' + K + '" stroke-width="3"/><circle cx="121" cy="227" r="2.5" fill="' + K + '"/>' +
+    '<g class="pl-region" data-r="bec"><path d="M128 228 q12 0 14 5 q-4 5 -14 3 z"' + W + '/></g>' +
+    '<g class="pl-region" data-r="chat"><path d="M228 268 q24 -2 18 -30" stroke="' + K + '" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="212" cy="246" rx="20" ry="22"' + W + '/><path d="M198 222 l1 -16 l10 10 z M226 222 l-1 -16 l-10 10 z"' + W + '/><circle cx="212" cy="222" r="15"' + W + '/></g>' +
+    '<circle cx="207" cy="220" r="2" fill="' + K + '"/><circle cx="217" cy="220" r="2" fill="' + K + '"/><path d="M200 227 h-10 M224 227 h10" stroke="' + K + '" stroke-width="1.5"/>';
+  var des = document.getElementById('pl-dessin');
+  des.innerHTML = dessin;
+  var pal = document.getElementById('pl-palette'), couleurChoisie = 'jaune';
+  pal.innerHTML = Object.keys(COUL).map(function (k) { return '<button type="button" data-c="' + k + '" style="background:' + COUL[k] + '" aria-label="' + k + '" aria-pressed="' + (k === 'jaune') + '"></button>'; }).join('');
+  pal.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    couleurChoisie = b.dataset.c;
+    pal.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    dire(couleurChoisie);
+  });
+  document.getElementById('pl-consignes').innerHTML = REGIONS.map(function (r) { return '<li data-r="' + r.id + '">' + hp(r.t) + '<span>' + r.t + '</span></li>'; }).join('');
+  var peint = {};
+  des.addEventListener('click', function (ev) {
+    var g = ev.target.closest('.pl-region'); if (!g) return;
+    g.classList.remove('non');
+    peint[g.dataset.r] = couleurChoisie;
+    Array.prototype.forEach.call(g.children, function (c) { if (c.getAttribute('fill') !== 'none') c.setAttribute('fill', COUL[couleurChoisie]); else c.setAttribute('stroke', COUL[couleurChoisie]); });
+  });
+  document.getElementById('pl-color-verif').addEventListener('click', function () {
+    var bons = 0;
+    REGIONS.forEach(function (r) {
+      var ok = peint[r.id] === r.c;
+      var li = R.querySelector('#pl-consignes li[data-r="' + r.id + '"]'); li.classList.toggle('ok', ok);
+      var g = des.querySelector('[data-r="' + r.id + '"]');
+      g.classList.remove('non'); if (!ok) { void g.getBoundingClientRect(); g.classList.add('non'); }
+      if (ok) bons++;
+    });
+    if (bons === REGIONS.length) { retour('pl-retour-6', true, 'Magnifique ! L’oiseau est content.'); finir(6); setTimeout(function () { indice(5, 'pl-gagne-5'); }, 1500); }
+    else { retour('pl-retour-6', false, bons + ' sur ' + REGIONS.length + '. Les parties qui clignotent ne sont pas de la bonne couleur.'); dire('Presque ! Regarde ce qui clignote.'); }
+  });
+
+  /* ---------- 7. Suspects ---------- */
+  var SUSPECTS = [
+    { id: 'chat', nom: 'le chat', d: D.chat(), info: 'Il est orange. Il a des petites pattes.', non: 'Non ! Le chat est orange, et le poil est gris.' },
+    { id: 'grandpere', nom: 'le grand-père', d: D.grandpere(false), info: 'Il a des chaussures.', non: 'Non ! Le grand-père a des chaussures, pas de grosses pattes.' },
+    { id: 'loup', nom: 'le loup', d: D.loup(), info: 'Il est gris. Il a de grosses pattes.' },
+    { id: 'chasseurs', nom: 'les chasseurs', d: D.chasseurs(), info: 'Ils ont des bottes.', non: 'Non ! Les chasseurs ont des bottes, pas de grosses pattes.' }
+  ];
+  var sus = document.getElementById('pl-suspects');
+  sus.innerHTML = SUSPECTS.map(function (s) {
+    return '<div class="pl-suspect" data-id="' + s.id + '">' + svg('0 0 120 120', s.d) + '<h4>' + maj(s.nom) + hp(maj(s.nom) + '. ' + s.info) + '</h4><p>' + s.info + '</p>' +
+      '<div class="boutons"><button type="button" class="pl-barrer">Barrer</button><button type="button" class="pl-accuser">C’est lui !</button></div></div>';
+  }).join('');
+  sus.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || b.classList.contains('pl-hp')) return;
+    var carte = b.closest('.pl-suspect'), s = SUSPECTS.filter(function (x) { return x.id === carte.dataset.id; })[0];
+    if (b.classList.contains('pl-barrer')) { var on = carte.classList.toggle('innocent'); b.textContent = on ? 'Annuler' : 'Barrer'; return; }
+    var n = Object.keys(trouves).length;
+    if (n < 5) { retour('pl-retour-7', false, 'Attends ! Trouve d’abord les 5 indices (tu en as ' + n + ').'); dire('Attends ! Il faut trouver les cinq indices.'); return; }
+    if (s.id === 'loup') {
+      retour('pl-retour-7', true, 'Oui ! C’est le loup ! Il est gris, il a de grosses pattes et de grandes dents.');
+      finir(7);
+      document.getElementById('pl-fin').hidden = false;
+      document.getElementById('pl-fin-attente').hidden = true;
+      lireFin();
+      document.getElementById('pl-m8').scrollIntoView({ behavior: 'smooth' });
+    } else { retour('pl-retour-7', false, s.non); dire(s.non); }
+  });
+
+  /* ---------- 8. Fin et orchestre ---------- */
+  var FIN = 'Pierre prend une grosse corde. Il grimpe sur le mur. L’oiseau vole autour du loup. Pierre attrape le loup par la queue ! Les chasseurs arrivent. Tout le monde emmène le loup au zoo. Et dans le ventre du loup, on entend : coin coin ! Le canard est vivant !';
+  var imgFin = fond(520, 260, 190) + mur(20, 150, 230, 50) + place(D.pierre(), 120, 44, .9) + '<path d="M180 110 q60 30 120 70" stroke="#c9a15a" stroke-width="5" fill="none"/>' +
+    place(D.loup(), 280, 120, 1.1) + place(D.oiseau(), 300, 30, .55) + place(D.chasseurs(), 400, 120, 1) +
+    '<text x="350" y="190" font-family="Andika, sans-serif" font-size="20" font-weight="700" fill="' + K + '">coin coin !</text>';
+  document.getElementById('pl-fin-image').innerHTML = svg('0 0 520 260', imgFin);
+  document.getElementById('pl-fin-texte').innerHTML = hp(FIN) + '<span>' + FIN + '</span>';
+  function lireFin() { dire('Bravo, détective ! C’est le loup ! ' + FIN); }
+  document.getElementById('pl-orchestre').innerHTML = PAIRES.map(function (x) {
+    var ph = 'Je joue ' + x.art + ' !';
+    return '<button type="button" class="pl-carte" data-dire="' + maj(x.pn) + ' ! ' + ph + '">' + svg('0 0 120 120', I[x.i]()) + '<span>' + ph + '</span></button>';
+  }).join('');
+  document.getElementById('pl-orchestre-fini').addEventListener('click', function () { finir(8); dire('Bravo, les musiciens ! Au revoir !'); });
+})();
+</script>
+```

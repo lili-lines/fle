@@ -2,7 +2,7 @@
 title: "La citrouille géante a disparu !"
 subtitle: "Une enquête dans la ville, CE2"
 description: "Une enquête façon Cluedo le soir d'Halloween : qui a emporté Gaston, la citrouille géante de la place de la Mairie ?"
-categories: [ce2, enquête, halloween]
+categories: [ce2, enquête, ville, halloween]
 order: 7
 title-slide-attributes:
   data-background-image: img/citrouille.svg

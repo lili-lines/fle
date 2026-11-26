@@ -1,0 +1,89 @@
+---
+title: "Qui a pris le gâteau de Lola ?"
+description: "Une enquête façon Cluedo pendant une fête d'anniversaire : 8 suspects, une activité par suspect innocent (lecture, jours, mois et saisons, couleurs, il y a / il n'y a pas, formes et nombres, bataille navale, jeu de logique) et le coupable trouvé par déduction, tout à la fin."
+categories: [a1, enquête, anniversaire]
+image: img/titre.svg
+order: 15
+---
+
+#a1 #enquête #anniversaire · ⏱ 1 h 30 à 2 h
+
+## L'histoire
+
+Samedi 4 juillet, c'est l'anniversaire de Lola la lapine : elle a 8 ans. À 15 h 25, le gâteau est sur la table de la cuisine ; à 15 h 35, il a disparu ! Il y a 8 suspects, les invités : Oscar l'ours, Rita la renarde, Hugo le hibou, Pingo le pingouin, Mimi la chatte, Suzie la souris, Hector le hérisson et Max le chien. Chaque suspect porte un chapeau de fête d'une couleur, avec des formes.
+
+**Chaque activité innocente un suspect, et un seul.** Aucun indice ne montre directement le voleur : on le trouve par déduction, à la fin, parce que c'est le seul qui n'est pas barré. C'est **Hector** : aujourd'hui, c'est aussi son anniversaire (il a 6 ans sur sa carte, 7 ans aujourd'hui), mais personne ne le sait. Triste, il est entré par la petite fenêtre ronde et il a emporté le gâteau dans la cabane du jardin pour souffler une bougie. À la fin, Lola et Hector soufflent les bougies ensemble.
+
+## Le matériel
+
+- Le **carnet d'enquête** (recopié par les élèves, diapo 4) : on y note l'âge et le chapeau de chaque suspect, puis on barre un suspect à chaque activité.
+- Une **ardoise** et un feutre par élève pour la bataille navale.
+- Facultatif : la photo de la piscine (diapo 8) imprimée en noir et blanc, et des crayons de couleur.
+
+## Le déroulé et les indices
+
+| Activité | Thème | Indice | Suspect innocent |
+|---|---|---|---|
+| 1. La fête de Lola | lecture courte, il y a, heures | Hugo dort dans l'arbre de 15 h à 16 h, tout le monde l'entend | Hugo |
+| 2. Les jours, les mois et les saisons, puis l'agenda de Rita | jours, mois, saisons, date | samedi, Rita est chez le dentiste de 15 h à 16 h 15, elle arrive à la fête à 16 h 30 | Rita |
+| 3. La photo de Mamie (+ grammaire : les couleurs au féminin) | couleurs, nombres | à 15 h 30, dans la piscine, il y a un chapeau rouge à cercles blancs : celui de Max (celui de Rita est vert) | Max |
+| 4. La cuisine, avant et après | il y a / il n'y a pas | des traces de pattes, pas de palmes | Pingo |
+| 5. Les fenêtres de la cuisine | formes, nombres | le voleur est passé par la petite fenêtre ronde ; Oscar est trop grand | Oscar |
+| 6. La bataille navale | formes, nombres de 11 à 16 | le bateau secret de Papa Lapin : « À 15 h 30, je joue avec MIMI » | Mimi |
+| 7. Qui est sur le trampoline ? | jeu de logique, il n'y a pas de | la personne du trampoline, à 15 h 30, c'est Suzie | Suzie |
+| Qui a pris le gâteau ? | déduction | le seul suspect qui n'est pas barré | **Hector, le voleur** |
+
+Après la déduction : les aveux d'Hector (texte à trous), puis l'écriture d'une carte d'anniversaire pour Hector.
+
+## La grille secrète de Papa Lapin (activité 6)
+
+L'enseignant joue Papa Lapin : il garde cette grille cachée, et toute la classe joue contre lui. Quand une case est touchée, il donne la lettre ou le nombre.
+
+| | cercle | carré | triangle | rectangle | losange | étoile |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| **11** | | | | | | |
+| **12** | | | | | | **M** |
+| **13** | | | | | | **I** |
+| **14** | | | | | | **M** |
+| **15** | | | | | | **I** |
+| **16** | **15 h** | **30** | | | | |
+
+Réponse : « À **15 h 30**, je joue avec **MIMI**. » Une diapo montre ensuite la grille corrigée.
+
+## Corrigé
+
+**Le carnet** : Oscar, 9 ans, chapeau bleu à étoiles jaunes · Rita, 8 ans, vert à cercles blancs · Hugo, 7 ans, violet à étoiles blanches · Pingo, 6 ans, blanc à losanges bleus · Mimi, 8 ans, rose à cœurs rouges · Suzie, 7 ans, jaune à triangles verts · Hector, 6 ans, orange à carrés jaunes · Max, 8 ans, rouge à cercles blancs.
+
+**Activité 1** : 1. samedi 4 juillet · 2. 8 ans · 3. rose et blanc (avec des étoiles jaunes), 8 bougies · 4. entre 15 h 25 et 15 h 35 · 5. il dort dans le grand arbre (il ronfle). → Hugo est innocent.
+
+**Activité 2, les jours, les mois et les saisons** : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche. Le printemps : mars, avril, mai · l'été : juin, juillet, août · l'automne : septembre, octobre, novembre · l'hiver : décembre, janvier, février (découpage simplifié, comme dans les méthodes pour enfants).
+
+**Activité 2, l'agenda de Rita** : 1. mardi 30 juin, jeudi 2 juillet, dimanche 5 juillet · 2. un samedi ; c'est en été · 3. chez le dentiste (de 15 h à 16 h 15) · 4. à 16 h 30. → Rita est innocente.
+
+**Activité 3** : le chapeau est rouge (1), les cercles sont blancs (2) ; la bouée est jaune et orange (4 et 6) ; le parasol est violet et jaune (8 et 4). Le chapeau rouge à cercles blancs est celui de **Max** : à 15 h 30, il plonge dans la piscine. Le chapeau de Rita a aussi des cercles blancs, mais il est vert. → Max est innocent.
+
+**Grammaire** : 1. verte · 2. bleue · 3. violette · 4. blanche · 5. noire · 6. rouge · 7. rose.
+
+**Activité 4, les différences** : à 15 h 35, il n'y a pas de gâteau (ni de bougies) ; la fenêtre ronde est ouverte ; il y a des traces de pattes ; il y a des miettes sur l'assiette et par terre ; une chaise est par terre.
+
+**Activité 4, les traces** : elles vont de la fenêtre (le plan de travail) à la table. Ce sont des **pattes** (un coussinet et quatre doigts ronds). Pingo a des **palmes** : ce n'est pas lui. → Pingo est innocent.
+
+**Activité 5** : 1. 5 fenêtres · 2. carrée, rectangulaire, en losange, ronde, et une fenêtre triangulaire dans le toit · 3. la fenêtre ronde (avec une caisse en dessous pour monter) · 4. 12 fanions et 5 ballons · 5. non, Oscar est trop grand. → Oscar est innocent.
+
+**Activité 6** : voir la grille de Papa Lapin ci-dessus. → Mimi est innocente.
+
+**Activité 7** : indice 1 : Rita, Mimi et Max ont 8 ans (✘). Indice 2 : le chapeau d'Oscar est bleu, celui d'Hector est orange (✘). Indice 3 : Hugo a des étoiles, Pingo a des losanges (✘). Il reste **Suzie** (7 ans, chapeau jaune à triangles verts). → Suzie est innocente.
+
+**Qui a pris le gâteau ?** Le seul suspect qui n'est pas barré : **Hector**.
+
+**Les aveux d'Hector** : juillet · anniversaire · ans · triste · ronde · cabane · bougie.
+
+## Les textes à lire
+
+### Activité 1 : la fête de Lola
+
+> Samedi 4 juillet, c'est l'anniversaire de Lola. Elle a 8 ans ! Dans la cuisine, il y a un grand gâteau. Il est rose et blanc. Il y a des étoiles jaunes et 8 bougies. Dans le jardin, il y a des ballons, une piscine et un trampoline. Les invités jouent. À 15 h 25, Lola regarde le gâteau : il est sur la table. À 15 h 35, Lola entre dans la cuisine… Il n'y a pas de gâteau ! Et Hugo le hibou ? Il dort dans le grand arbre, de 15 h à 16 h. Il fait : « Rrrr… Rrrr… ». Tout le monde l'entend !
+
+### Les aveux d'Hector
+
+> Pardon, Lola ! C'est moi, Hector. Aujourd'hui, c'est le 4 juillet. C'est aussi mon anniversaire ! Sur ma carte, j'ai 6 ans… mais aujourd'hui, j'ai 7 ans ! Personne ne le sait. Je suis triste. À 15 h 30, j'entre dans la cuisine par la petite fenêtre ronde. Je prends le gâteau. Dans la cabane du jardin, je souffle une bougie, une seule. Pardon !

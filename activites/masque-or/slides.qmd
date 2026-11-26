@@ -1,0 +1,326 @@
+---
+title: "Qui a volé le masque d'or ?"
+subtitle: "Une enquête en ville le soir d'Halloween, ados FLE A1+"
+description: "Une enquête façon Cluedo dans les rues de Montfrisson : 6 suspects déguisés, 6 activités sur la ville, les magasins et les transports (lecture, plan, tickets de caisse, pictionary, dessin dicté sur ardoise, grammaire, dessin dans le dos) et le coupable trouvé par déduction, à la fin."
+categories: [a1, ado, enquête, ville, halloween]
+order: 17
+title-slide-attributes:
+  data-background-image: img/titre.svg
+  data-background-size: auto 34%
+  data-background-position: 50% 7%
+format:
+  revealjs:
+    theme: [simple, ../../assets/fle.scss]
+    chalkboard: true
+    include-after-body: ../../assets/outil-texte.html
+    slide-number: true
+    width: 1280
+    height: 720
+---
+
+## L'affaire {.titre-bandeau background-image="img/rue.svg" background-size="contain" background-color="#3b2f6b"}
+
+::: {.absolute top=92 left=14 width=300 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.48em;"}
+Montfrisson, samedi 31 octobre, 17 h 30.
+
+Ce soir, c'est le **concours de costumes** d'Halloween. Le premier prix : **le masque d'or**.
+
+Mais le masque a **disparu** de la vitrine de la Boutique des Frissons !
+
+**Qui a volé le masque d'or ?**
+:::
+
+## Activité 1 : lecture, le journal {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {style="font-family: Georgia, serif; background: #fbf6ee; border: 2px solid #5f5a66; padding: 0.3em 0.9em; font-size: 0.88em; line-height: 1.5;"}
+[LE PETIT JOURNAL DE MONTFRISSON · samedi 31 octobre]{style="font-size: 0.8em; letter-spacing: 1px; color: #5f5a66;"}
+
+[Le masque d'or a disparu !]{style="font-size: 1.45em; font-weight: 700; color: #7d3c98;"}
+
+Ce soir, à 20 heures, c'est le grand concours de costumes d'Halloween, place de la Mairie. Le premier prix est magnifique : un masque d'or.
+
+Cet après-midi, le masque est dans la vitrine de la Boutique des Frissons, rue des Lanternes. « À 17 heures, il est là, dit Mme Lune, la vendeuse. À 17 h 30, il n'y a plus de masque ! »
+
+Six jeunes sont venus à la boutique cet après-midi pour acheter des accessoires : Inès, Malik, Chloé, Théo, Yasmine et Lucas. Ils participent tous au concours.
+
+La police cherche le voleur. Vous pouvez l'aider ?
+:::
+:::
+::: {.column width="42%"}
+**Lis** l'article et **réponds**.
+
+1. Quand et où est le concours ?
+2. Quel est le premier prix ?
+3. Où est la Boutique des Frissons ?
+4. Le masque disparaît entre ____ et ____ .
+5. Combien de jeunes sont venus à la boutique ? Pourquoi ?
+:::
+::::
+
+## Activité 1 : le plan de Montfrisson {.smaller}
+
+:::: {.columns}
+::: {.column width="64%"}
+![](img/plan.svg)
+:::
+::: {.column width="36%"}
+1. Trouve la Boutique des Frissons. Qu'est-ce qu'il y a **à côté** ? Et **en face** ?
+2. Où est la pharmacie ? Elle est **près** ou **loin** de la boutique ?
+3. Le bus 4 va de la gare au ____ . Il passe rue des Lanternes ?
+4. Où sont le cinéma et l'école de musique ?
+
+::: {.callout-tip}
+## Rappel
+
+à côté de · en face de · entre… et… · près de · loin de\
+de + le = **du** : à côté **du** cinéma\
+de + la = **de la** : en face **de la** boutique
+:::
+:::
+::::
+
+## Les suspects
+
+![](img/suspects.svg){height="440" fig-align="center"}
+
+::: {style="font-size: 0.85em;"}
+**Présente** les suspects : *Elle s'appelle Inès. Elle a 15 ans. Elle est déguisée en sorcière. Elle aime la musique.*
+:::
+
+## Le carnet d'enquête {.smaller}
+
+:::: {.columns}
+::: {.column width="66%"}
+::: {style="font-size: 0.95em;"}
+| Suspect | Où est-il entre 17 h et 17 h 30 ? | Innocent ? |
+|---|---|:-:|
+| Inès | | |
+| Malik | | |
+| Chloé | | |
+| Théo | | |
+| Yasmine | | |
+| Lucas | | |
+:::
+:::
+::: {.column width="34%"}
+**Recopie** le carnet.
+
+Dans les activités 2 à 6, il y a **un indice** : un suspect est **innocent**. **Barre**-le !
+
+À la fin, un seul suspect n'est pas barré…
+:::
+::::
+
+## Activité 2 : les magasins de la ville
+
+![](img/magasins.svg){height="405" fig-align="center"}
+
+::: {style="font-size: 0.85em;"}
+Qu'est-ce qu'on achète ici ? *À la boulangerie, on achète du pain.*\
+du pain · des médicaments · des livres · des fruits et du lait · de la viande · des fleurs · du poisson · des costumes
+:::
+
+## Activité 2 : les tickets de caisse {.smaller}
+
+![](img/tickets.svg){height="440" fig-align="center"}
+
+::: {style="font-size: 0.9em;"}
+La police a trouvé 4 tickets, mais le nom du magasin est déchiré ! **1.** C'est quel magasin ? À quelle heure ? **2.** Qui est dans un magasin entre 17 h et 17 h 30 ? Ce magasin est à **30 minutes** à pied de la boutique : **barre** un suspect.
+:::
+
+## Activité 3 : le pictionary des transports
+
+![](img/transports.svg){height="305" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="55%"}
+**Choisis** un transport en secret. **Dessine**-le sur ton ardoise. Les autres devinent : *C'est le tramway !*
+:::
+::: {.column width="45%"}
+::: {.indice}
+Et toi ? Comment tu vas au collège ? Et en ville, le samedi ?
+:::
+:::
+::::
+
+## Activité 3 : le voyage de Yasmine {.smaller}
+
+![](img/bus.svg){height="375" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+1. À quelle heure part le bus ? D'où ?
+2. Le bus passe rue des Lanternes ? (regarde le plan)
+:::
+::: {.column width="50%"}
+3. À quelle heure Yasmine entre au stade ? Pourquoi ?
+
+**Barre** un suspect.
+:::
+::::
+
+## Activité 4 : dessine sur ton ardoise {.smaller}
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/ardoise.svg)
+:::
+::: {.column width="55%"}
+La **caméra 2** filme la place de la Mairie. **Lis** (ou **écoute**) et **dessine** la scène sur ton ardoise.
+
+::: {style="background: #fbf3e4; border-left: 6px solid #FFAC00; padding: 0.25em 0.8em; font-size: 0.9em; line-height: 1.45;"}
+1. Au milieu, dessine une grande fontaine ronde.
+2. Derrière la fontaine, dessine la mairie, avec une horloge. Il est 17 h 15.
+3. À gauche de la fontaine, dessine un arrêt de bus et un banc.
+4. À droite de la fontaine, dessine trois citrouilles.
+5. Devant la fontaine, dessine un garçon déguisé en squelette, sur un skate.
+6. En haut, à droite, dessine la lune.
+:::
+:::
+::::
+
+## Activité 4 : la vidéo de la caméra {.smaller}
+
+![](img/camera.svg){height="440" fig-align="center"}
+
+**Compare** avec ton dessin. Qui est sur la place ? À quelle heure ? (regarde les trois images)
+
+**Barre** un suspect.
+
+## Activité 5 : la grammaire {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+**Aller au, à la, à l', aux** et les transports. À 16 h 30, Malik écrit à sa mère. **Complète** avec *au, à la, à l', aux, en* ou *à*.
+
+::: {style="background: #f4f1fb; border-radius: 12px; padding: 0.3em 0.8em; font-size: 0.86em; line-height: 1.55;"}
+**Maman** : Tu es où, Malik ?\
+**Malik** : Je vais (1) ____ cinéma avec Adam. On y va (2) ____ métro.\
+**Maman** : D'accord. Et après ?\
+**Malik** : Après, on va (3) ____ place de la Mairie pour le concours. Attends, Adam va (4) ____ toilettes. 😂\
+**Maman** : Ton père arrive (5) ____ gare à 19 h. Il rentre (6) ____ taxi.\
+**Malik** : Et toi ?\
+**Maman** : Je travaille (7) ____ hôpital jusqu'à 19 h. Après, je vais (8) ____ concours (9) ____ vélo !
+:::
+:::
+::: {.column width="44%"}
+::: {.callout-tip}
+## Rappel
+
+**aller à** + un lieu :\
+à + le → **au** : au cinéma\
+à + la → **à la** : à la gare\
+à + l' → **à l'** : à l'hôpital\
+à + les → **aux** : aux toilettes
+
+**Les transports** :\
+dans le transport → **en** : en bus, en métro, en taxi, en voiture, en train\
+sur le transport → **à** : à vélo, à skate, à trottinette… et **à pied**
+:::
+:::
+::::
+
+## Activité 5 : où est Malik ?
+
+![](img/cinema.svg){height="420" fig-align="center"}
+
+Où est Malik à 17 h 20 ? Avec qui ? Jusqu'à quelle heure ? **Barre** un suspect.
+
+## Activité 6 : dessine dans le dos {.smaller}
+
+:::: {.columns}
+::: {.column width="40%"}
+Mettez-vous **en file**, l'un derrière l'autre.
+
+1. Le **dernier** regarde un symbole.
+2. Il le dessine **avec le doigt** dans le dos de la personne devant lui.
+3. Et ainsi de suite…
+4. La **première** personne dessine sur l'ardoise et dit le lieu : *C'est la pharmacie !*
+
+::: {.indice style="text-align: center;"}
+Chut ! On ne parle pas ! 🤫
+:::
+:::
+::: {.column width="60%"}
+![](img/symboles.svg)
+:::
+::::
+
+::: {.notes}
+Pour s'entraîner, l'enseignant montre un symbole au dernier de la file (pharmacie, bus, M du métro…). Faire deux ou trois tours, puis passer à la carte secrète (diapo suivante).
+:::
+
+## La carte secrète
+
+![](img/carte_secrete.svg){height="460" fig-align="center"}
+
+::: {style="text-align: center;"}
+Seulement le **dernier** de la file regarde !
+:::
+
+## Activité 6 : l'école de musique {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+![](img/musique.svg)
+:::
+::: {.column width="40%"}
+Le symbole est une **note de musique**. C'est le symbole de… l'école de musique !
+
+1. Lis le tableau. Quel est le cours ? À quelle heure ?
+2. Qui est à l'école de musique entre 17 h et 18 h ?
+
+**Barre** un suspect.
+:::
+::::
+
+## Qui a volé le masque d'or ? {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/suspects.svg)
+:::
+::: {.column width="45%"}
+**Relis** ton carnet. Cinq suspects sont **innocents**. Un seul n'est pas barré : c'est le voleur !
+
+**Qui est-ce ?**
+
+**Explique** avec ton carnet :
+
+*Chloé est innocente : à 17 h 12, elle est à la pharmacie.*\
+*Yasmine est innocente : …*
+:::
+::::
+
+## Les aveux de Lucas {.smaller}
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/aveux.svg)
+:::
+::: {.column width="55%"}
+::: {style="font-family: Georgia, serif; background: #fbf3e4; border-left: 6px solid #e67e22; padding: 0.3em 1em; font-size: 0.9em; line-height: 1.55;"}
+Oui, c'est moi… À 17 h 20, je suis entré dans la boutique pour acheter du maquillage orange. Mme Lune était au téléphone, au fond du magasin. J'ai vu le masque d'or dans la vitrine…
+
+Je voulais faire une **farce** d'Halloween : porter le masque au concours et faire peur à mes amis ! Alors, je l'ai caché dans mon costume de citrouille.
+
+Je suis désolé, madame Lune. Je vous rends le masque !
+:::
+
+1. À quelle heure Lucas est-il entré dans la boutique ?
+2. Que faisait Mme Lune ?
+3. Pourquoi a-t-il pris le masque ? Où l'a-t-il caché ?
+:::
+::::
+
+## Le concours de costumes {.titre-bandeau background-image="img/fin.svg" background-size="contain" background-color="#1f2350"}
+
+::: {.absolute bottom=14 left=14 width=400 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.52em;"}
+Lucas a rendu le masque. Le concours commence ! 🎃
+
+**Vote** : quel est le meilleur costume ? Pourquoi ?
+
+*Je préfère le costume de… parce que…*
+:::

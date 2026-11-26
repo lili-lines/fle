@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 610" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="780" height="610" rx="14" fill="#8a5a2b"/>
+<rect x="12" y="12" width="756" height="586" rx="6" fill="#2f4a3a"/>
+<g fill="#ffffff" opacity=".05"><ellipse cx="200" cy="120" rx="160" ry="30"/><ellipse cx="560" cy="300" rx="190" ry="34"/><ellipse cx="300" cy="470" rx="170" ry="26"/></g>
+<circle cx="46" cy="58" r="17" fill="none" stroke="#f4f1ea" stroke-width="2.5"/><text x="46" y="65" text-anchor="middle" font-size="20" font-weight="700" fill="#f4f1ea">1</text>
+<rect x="93.85" y="41.85" width="32.3" height="32.3" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="182.0,39.2 200.9,71.9 163.1,71.9" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="237.85" y="41.85" width="32.3" height="32.3" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="326.0,39.2 344.9,71.9 307.1,71.9" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="381.85" y="41.85" width="32.3" height="32.3" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="446" y="34" width="48" height="48" rx="8" fill="none" stroke="#f9e79f" stroke-width="3" stroke-dasharray="7 5"/><text x="470" y="69" text-anchor="middle" font-size="30" font-weight="700" fill="#f9e79f">?</text>
+<circle cx="46" cy="122" r="17" fill="none" stroke="#f4f1ea" stroke-width="2.5"/><text x="46" y="129" text-anchor="middle" font-size="20" font-weight="700" fill="#f4f1ea">2</text>
+<circle cx="110" cy="122" r="19" fill="#f5b7b1" fill-opacity=".14" stroke="#f5b7b1" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="182" cy="122" r="19" fill="#f5b7b1" fill-opacity=".14" stroke="#f5b7b1" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="254.0,103.2 272.9,135.9 235.1,135.9" fill="#f5b7b1" fill-opacity=".14" stroke="#f5b7b1" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="326" cy="122" r="19" fill="#f5b7b1" fill-opacity=".14" stroke="#f5b7b1" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="398" cy="122" r="19" fill="#f5b7b1" fill-opacity=".14" stroke="#f5b7b1" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="470.0,103.2 488.9,135.9 451.1,135.9" fill="#f5b7b1" fill-opacity=".14" stroke="#f5b7b1" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="542" cy="122" r="19" fill="#f5b7b1" fill-opacity=".14" stroke="#f5b7b1" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="590" y="98" width="48" height="48" rx="8" fill="none" stroke="#f9e79f" stroke-width="3" stroke-dasharray="7 5"/><text x="614" y="133" text-anchor="middle" font-size="30" font-weight="700" fill="#f9e79f">?</text>
+<circle cx="46" cy="186" r="17" fill="none" stroke="#f4f1ea" stroke-width="2.5"/><text x="46" y="193" text-anchor="middle" font-size="20" font-weight="700" fill="#f4f1ea">3</text>
+<text x="92" y="194" font-size="23" font-style="italic" fill="#f4f1ea">« J'ai 4 côtés égaux et 4 angles droits. Qui suis-je ? »</text>
+<rect x="666" y="162" width="48" height="48" rx="8" fill="none" stroke="#f9e79f" stroke-width="3" stroke-dasharray="7 5"/><text x="690" y="197" text-anchor="middle" font-size="30" font-weight="700" fill="#f9e79f">?</text>
+<circle cx="46" cy="250" r="17" fill="none" stroke="#f4f1ea" stroke-width="2.5"/><text x="46" y="257" text-anchor="middle" font-size="20" font-weight="700" fill="#f4f1ea">4</text>
+<rect x="93.85" y="233.85" width="32.3" height="32.3" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="182.0,228.2 203.8,250.0 182.0,271.9 160.2,250.0" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="254.0,228.2 275.9,250.0 254.0,271.9 232.2,250.0" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="309.85" y="233.85" width="32.3" height="32.3" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="398.0,228.2 419.9,250.0 398.0,271.9 376.1,250.0" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="470.0,228.2 491.9,250.0 470.0,271.9 448.1,250.0" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="525.85" y="233.85" width="32.3" height="32.3" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="590" y="226" width="48" height="48" rx="8" fill="none" stroke="#f9e79f" stroke-width="3" stroke-dasharray="7 5"/><text x="614" y="261" text-anchor="middle" font-size="30" font-weight="700" fill="#f9e79f">?</text>
+<circle cx="46" cy="314" r="17" fill="none" stroke="#f4f1ea" stroke-width="2.5"/><text x="46" y="321" text-anchor="middle" font-size="20" font-weight="700" fill="#f4f1ea">5</text>
+<text x="92" y="322" font-size="23" font-style="italic" fill="#f4f1ea">« Je n'ai aucun côté et aucun sommet. Qui suis-je ? »</text>
+<rect x="666" y="290" width="48" height="48" rx="8" fill="none" stroke="#f9e79f" stroke-width="3" stroke-dasharray="7 5"/><text x="690" y="325" text-anchor="middle" font-size="30" font-weight="700" fill="#f9e79f">?</text>
+<circle cx="46" cy="378" r="17" fill="none" stroke="#f4f1ea" stroke-width="2.5"/><text x="46" y="385" text-anchor="middle" font-size="20" font-weight="700" fill="#f4f1ea">6</text>
+<polygon points="110.0,359.1 128.9,391.9 91.1,391.9" fill="#f9e79f" fill-opacity=".14" stroke="#f9e79f" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="165.85" y="361.85" width="32.3" height="32.3" fill="#f9e79f" fill-opacity=".14" stroke="#f9e79f" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="254.0,359.1 273.0,372.8 265.7,395.1 242.3,395.1 235.0,372.8" fill="#f9e79f" fill-opacity=".14" stroke="#f9e79f" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="302" y="354" width="48" height="48" rx="8" fill="none" stroke="#f9e79f" stroke-width="3" stroke-dasharray="7 5"/><text x="326" y="389" text-anchor="middle" font-size="30" font-weight="700" fill="#f9e79f">?</text>
+<path d="M36 438 H744" stroke="#f4f1ea" stroke-width="2" stroke-dasharray="4 8" opacity=".6"/>
+<text x="390.0" y="472" text-anchor="middle" font-size="22" font-weight="700" fill="#f9e79f">Le code secret</text>
+<polygon points="72.0,499.4 88.9,528.8 55.1,528.8" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="72" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f1ea">H</text>
+<rect x="140.75" y="504.1" width="42.5" height="23.799999999999997" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="162" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f1ea">A</text>
+<circle cx="252" cy="516" r="17" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="252" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f1ea">E</text>
+<polygon points="342.0,498.4 347.0,511.1 360.6,512.0 350.1,520.6 353.5,533.8 342.0,526.5 330.5,533.8 333.9,520.6 323.4,512.0 337.0,511.1" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="342" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f1ea">L</text>
+<rect x="417.55" y="501.55" width="28.9" height="28.9" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="432" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f1ea">R</text>
+<polygon points="522.0,499.1 539.0,511.5 532.5,531.4 511.5,531.4 505.0,511.5" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="522" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f1ea">O</text>
+<polygon points="612.0,496.4 631.5,516.0 612.0,535.5 592.5,516.0" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="612" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f1ea">B</text>
+<polygon points="719.9,516.0 710.9,531.5 693.1,531.5 684.1,516.0 693.1,500.5 710.9,500.5" fill="#f4f1ea" fill-opacity=".14" stroke="#f4f1ea" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="702" y="566" text-anchor="middle" font-size="24" font-weight="700" fill="#f4f1ea">S</text>
+<g transform="translate(720,44)" fill="none" stroke="#f4f1ea" stroke-width="2.2" opacity=".8"><ellipse rx="16" ry="20"/><circle cx="-6" cy="-6" r="5"/><circle cx="6" cy="-6" r="5"/><path d="M-3 2 l3 4 l3 -4 M-14 -18 l4 6 M14 -18 l-4 6"/></g>
+</svg>

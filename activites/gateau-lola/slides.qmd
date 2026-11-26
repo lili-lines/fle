@@ -1,0 +1,512 @@
+---
+title: "Qui a pris le gâteau de Lola ?"
+subtitle: "Une enquête pour débutants, FLE A1"
+description: "Une enquête façon Cluedo pendant une fête d'anniversaire : 8 suspects, une activité par suspect innocent (lecture, jours, mois et saisons, couleurs, il y a / il n'y a pas, formes et nombres, bataille navale, jeu de logique) et le coupable trouvé par déduction, tout à la fin."
+categories: [a1, enquête, anniversaire]
+order: 15
+title-slide-attributes:
+  data-background-image: img/titre.svg
+  data-background-size: auto 34%
+  data-background-position: 50% 7%
+format:
+  revealjs:
+    theme: [simple, ../../assets/fle.scss]
+    chalkboard: true
+    include-after-body: ../../assets/outil-texte.html
+    slide-number: true
+    width: 1280
+    height: 720
+---
+
+## L'affaire {.titre-bandeau background-image="img/fete.svg" background-size="contain" background-color="#8fd0f2"}
+
+::: {.absolute top=92 left=14 width=430 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.55em;"}
+Aujourd'hui, c'est l'anniversaire de **Lola la lapine**. 🎂
+
+Dans le jardin, il y a **8 invités**.
+
+À 15 h 35, Lola entre dans la cuisine… **Le gâteau a disparu !**
+
+**Qui a pris le gâteau de Lola ?**
+:::
+
+## Les suspects
+
+![](img/suspects.svg){height="470" fig-align="center"}
+
+::: {style="font-size: 0.8em;"}
+**Présente** les suspects : *Il s'appelle Oscar. C'est un ours. Il a 9 ans. Il aime l'automne.*
+:::
+
+## Le carnet d'enquête {.smaller}
+
+:::: {.columns}
+::: {.column width="64%"}
+::: {style="font-size: 0.95em;"}
+| Suspect | Âge | Son chapeau | Innocent ? Pourquoi ? |
+|---|:-:|---|---|
+| Oscar l'ours | | | |
+| Rita la renarde | | | |
+| Hugo le hibou | | | |
+| Pingo le pingouin | | | |
+| Mimi la chatte | | | |
+| Suzie la souris | | | |
+| Hector le hérisson | | | |
+| Max le chien | | | |
+:::
+:::
+::: {.column width="36%"}
+**Recopie** le carnet.
+
+**Complète** avec les cartes : l'âge et le chapeau (la couleur et les formes).
+
+Dans chaque activité, il y a **un indice** : un suspect est **innocent**. **Barre**-le !
+
+À la fin, un seul suspect n'est pas barré…
+
+::: {.callout-tip}
+## Rappel
+
+Oscar **a** 9 ans.\
+**Son** chapeau **est** bleu, avec **des** étoiles jaunes.
+:::
+:::
+::::
+
+## Activité 1 : la fête de Lola {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+**Lis** le texte.
+
+::: {style="font-family: Georgia, serif; background: #fbf3e4; border-left: 6px solid #FFAC00; padding: 0.3em 0.9em; font-size: 0.92em; line-height: 1.5;"}
+Samedi 4 juillet, c'est l'anniversaire de Lola. Elle a 8 ans !
+
+Dans la cuisine, il y a un grand gâteau. Il est rose et blanc. Il y a des étoiles jaunes et 8 bougies.
+
+Dans le jardin, il y a des ballons, une piscine et un trampoline. Les invités jouent.
+
+À 15 h 25, Lola regarde le gâteau : il est sur la table.\
+À 15 h 35, Lola entre dans la cuisine… Il n'y a pas de gâteau !
+
+Et Hugo le hibou ? Il dort dans le grand arbre, de 15 h à 16 h. Il fait : « Rrrr… Rrrr… ». Tout le monde l'entend !
+:::
+:::
+::: {.column width="42%"}
+1. Quel jour est la fête ?
+2. Lola a quel âge ?
+3. Le gâteau est de quelle couleur ? Il y a combien de bougies ?
+4. Le gâteau disparaît entre ___ h ___ et ___ h ___ .
+5. À 15 h 30, où est Hugo ? Qu'est-ce qu'il fait ?
+
+**Barre** un suspect dans ton carnet !
+:::
+::::
+
+## Activité 2 : les jours, les mois et les saisons {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+**1.** Remets les jours dans l'ordre.
+
+::: {.indice style="text-align: center;"}
+jeudi · lundi · dimanche · mercredi · samedi · mardi · vendredi
+:::
+
+**2.** Range les 12 mois dans les saisons.
+
+::: {.grille style="font-size: 0.8em;"}
+| 🌸 le printemps | ☀️ l'été | 🍂 l'automne | ❄️ l'hiver |
+|:-:|:-:|:-:|:-:|
+| &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+| &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+| &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+:::
+
+**3.** Et toi ? *Mon anniversaire est le … . C'est **en** / **au** … .*
+:::
+::: {.column width="42%"}
+::: {.callout-tip}
+## Rappel
+
+**Les jours** : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.
+
+**Les mois** : janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre.
+
+**Les saisons** : **au** printemps · **en** été · **en** automne · **en** hiver.
+
+**La date** : le 4 juillet = le **quatre** juillet ; le 1^er^ juillet = le **premier** juillet.
+:::
+:::
+::::
+
+## Activité 2 : l'agenda de Rita {.smaller}
+
+![](img/agenda.svg){height="385" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="50%"}
+1. **Écris** les jours qui manquent.
+2. Le 4 juillet, c'est quel jour ? C'est en quelle saison ?
+:::
+::: {.column width="50%"}
+3. Samedi, à 15 h 30, où est Rita ?
+4. À quelle heure arrive-t-elle à la fête ?
+
+**Barre** un suspect !
+:::
+::::
+
+## Activité 3 : la photo de Mamie {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+![](img/photo_nb.svg){height="520"}
+:::
+::: {.column width="40%"}
+À 15 h 30, Mamie Lapin prend une photo de la piscine. Mais l'imprimante n'a plus de couleurs !
+
+::: {style="font-size: 0.95em; line-height: 2.1;"}
+[1&nbsp;rouge]{style="background:#e53935; color:#fff; padding: 0.1em 0.45em; border-radius: 8px; font-weight: 700;"} [2&nbsp;blanc]{style="background:#ffffff; color:#1c1c2e; border: 2px solid #9aa0a6; padding: 0.05em 0.45em; border-radius: 8px; font-weight: 700;"} [3&nbsp;bleu]{style="background:#42a5f5; color:#fff; padding: 0.1em 0.45em; border-radius: 8px; font-weight: 700;"} [4&nbsp;jaune]{style="background:#fdd835; color:#1c1c2e; padding: 0.1em 0.45em; border-radius: 8px; font-weight: 700;"}\
+[5&nbsp;vert]{style="background:#66bb6a; color:#fff; padding: 0.1em 0.45em; border-radius: 8px; font-weight: 700;"} [6&nbsp;orange]{style="background:#fb8c00; color:#fff; padding: 0.1em 0.45em; border-radius: 8px; font-weight: 700;"} [7&nbsp;rose]{style="background:#f48fb1; color:#1c1c2e; padding: 0.1em 0.45em; border-radius: 8px; font-weight: 700;"} [8&nbsp;violet]{style="background:#8e44ad; color:#fff; padding: 0.1em 0.45em; border-radius: 8px; font-weight: 700;"}
+:::
+
+**Lis** le code et **colorie** (ou **dis**) :
+
+- Le chapeau est … . Les cercles sont … .
+- La bouée est … et … .
+- Le parasol est … et … .
+
+Dans l'eau, il y a un chapeau… C'est le chapeau de qui ?
+:::
+::::
+
+## Activité 3 : la photo en couleurs {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+![](img/photo_couleur.svg){height="520"}
+:::
+::: {.column width="40%"}
+Dans la piscine, un invité **plonge** : on voit seulement **son chapeau** !
+
+C'est un chapeau **rouge**, avec des **cercles blancs**.
+
+Regarde ton carnet : c'est le chapeau de qui ?
+
+Rita a aussi des cercles blancs… Mais son chapeau est de quelle couleur ?
+
+À 15 h 30, cet invité est dans la piscine : il est **innocent**.
+
+**Barre** un suspect !
+:::
+::::
+
+## Grammaire : les couleurs au féminin {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+**Complète** avec la couleur au féminin.
+
+::: {style="font-size: 1.05em; line-height: 2;"}
+1. un ballon **vert** → une fleur ________
+2. un chapeau **bleu** → une piscine ________
+3. un parasol **violet** → une serviette ________
+4. un nuage **blanc** → une étoile ________
+5. un chat **noir** → une souris ________
+6. un chapeau **rouge** → une bouée ________
+7. un gâteau **rose** → une bougie ________
+:::
+:::
+::: {.column width="45%"}
+::: {.callout-tip}
+## Rappel
+
+Au féminin, on ajoute souvent un **-e** :\
+un ballon vert → une fleur vert**e**\
+bleu → bleu**e** · noir → noir**e** · gris → gris**e**
+
+**Attention** :\
+violet → violet**te** · blanc → blan**che**
+
+**Pas de changement** :\
+rouge · jaune · rose (il y a déjà un -e)\
+orange · marron
+:::
+:::
+::::
+
+## Activité 4 : la cuisine, avant et après {.smaller}
+
+![](img/cuisine.svg){height="350" fig-align="center"}
+
+:::: {.columns}
+::: {.column width="55%"}
+**Trouve** 5 différences. **Dis** :
+
+*À 15 h 25, il y a un gâteau.*\
+*À 15 h 35, il n'y a pas de gâteau.*
+:::
+::: {.column width="45%"}
+::: {.callout-tip}
+## Rappel
+
+Il y a **un** gâteau. → Il n'y a **pas de** gâteau.\
+Il y a **une** chaise. → Il n'y a **pas de** chaise.\
+Il y a **des** traces. → Il n'y a **pas de** traces.\
+pas de + voyelle → pas **d'**étoiles
+:::
+:::
+::::
+
+## Activité 4 : les traces {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/cuisine.svg){width="100%"}
+
+![](img/pattes.svg){height="150" fig-align="center"}
+:::
+::: {.column width="44%"}
+À 15 h 35, dans la cuisine, **il y a des traces** par terre.
+
+1. Où sont les traces ? Elles vont de la ________ à la ________ .
+2. Ce sont **des pattes** ou **des palmes** ?
+3. Regarde les cartes des suspects. Qui a **des palmes** ?
+
+Le voleur n'a pas de palmes : ce n'est pas lui !
+
+**Barre** un suspect !
+:::
+::::
+
+## Activité 5 : les fenêtres de la cuisine {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+![](img/fenetres.svg){width="100%"}
+
+::: {.callout-tip}
+## Rappel
+
+un cercle → une fenêtre **ronde** · un carré → **carrée**\
+un rectangle → **rectangulaire** · un triangle → **triangulaire**\
+un losange → **en losange**
+:::
+:::
+::: {.column width="42%"}
+Voici le mur de la cuisine. La porte est **fermée à clé** 🔒.
+
+1. Il y a combien de fenêtres ?
+2. Quelle est la forme de chaque fenêtre ?
+3. Quelle fenêtre est **ouverte** ? Par où passe le voleur ?
+4. **Compte** : il y a combien de fanions ? de ballons ?
+5. La fenêtre ronde est petite : 30 cm ! Oscar peut passer ?
+
+**Barre** un suspect !
+:::
+::::
+
+## Activité 6 : la bataille navale {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/bataille.svg){height="560"}
+:::
+::: {.column width="50%"}
+**1.** **Recopie** la grille sur ton ardoise.
+
+**2.** **Dessine** tes bateaux, en ligne ou en colonne :
+
+- 1 bateau de **3 cases** ;
+- 1 bateau de **2 cases**.
+
+**3.** **Joue** avec ton voisin. Cache ton ardoise !
+
+::: {.indice}
+— Le triangle 13 ?\
+— À l'eau ! / Touché ! / Coulé !
+:::
+
+::: {.callout-tip}
+## Rappel
+
+11 **onze** · 12 **douze** · 13 **treize**\
+14 **quatorze** · 15 **quinze** · 16 **seize**
+
+**le** cercle, **le** carré… mais **l'**étoile
+:::
+:::
+::::
+
+## Activité 6 : le bateau secret de Papa Lapin {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+Papa Lapin a caché **2 bateaux** sur sa grille :
+
+- 1 bateau de **4 cases** : dans chaque case, il y a **une lettre** ;
+- 1 bateau de **2 cases** : dans chaque case, il y a **un nombre**.
+
+**Toute la classe** joue contre Papa Lapin (ton professeur) : coule ses deux bateaux !
+
+**Remets** les lettres et les nombres dans l'ordre du bateau, et **complète** :
+:::
+::: {.column width="45%"}
+::: {.indice style="font-size: 1.05em; line-height: 1.9;"}
+Papa Lapin : « Pendant la fête, je joue à la bataille navale dans le salon.
+
+À ____ h ____ , je joue avec
+
+\_\_\_ \_\_\_ \_\_\_ \_\_\_ !
+
+On joue de 15 h à 16 h. »
+:::
+
+**Barre** un suspect !
+:::
+::::
+
+::: {.notes}
+La grille secrète de Papa Lapin (à ne pas montrer avant la fin de la partie) : le bateau de 4 cases est dans la colonne **étoile**, de **12 à 15** : étoile 12 = M, étoile 13 = I, étoile 14 = M, étoile 15 = I. Le bateau de 2 cases est sur la ligne **16** : cercle 16 = 15 h, carré 16 = 30. Réponse : « À 15 h 30, je joue avec MIMI. » La diapo suivante montre la grille corrigée.
+:::
+
+## Le bateau de Papa Lapin, corrigé {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/bataille_papa.svg){height="560"}
+:::
+::: {.column width="50%"}
+::: {.indice style="font-size: 1.1em; line-height: 1.7;"}
+Papa Lapin : « Pendant la fête, je joue à la bataille navale dans le salon.
+
+À **15 h 30**, je joue avec **MIMI** !
+
+On joue de 15 h à 16 h. »
+:::
+
+Mimi est dans le salon avec Papa Lapin : elle est **innocente**.
+:::
+::::
+
+## Activité 7 : qui est sur le trampoline ? {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+À 15 h 30, Léo, le petit frère de Lola (3 ans), saute sur le trampoline avec un invité. Mais il ne sait pas son nom !
+
+::: {.indice style="line-height: 1.6;"}
+La personne du trampoline…
+
+1. … n'a pas 8 ans.
+2. … n'a pas de chapeau bleu et pas de chapeau orange.
+3. … n'a pas d'étoiles et pas de losanges sur son chapeau.
+:::
+:::
+::: {.column width="58%"}
+Regarde ton carnet et **complète** la grille avec ✔ ou ✘.
+
+::: {.grille style="font-size: 0.72em;"}
+| | indice 1 | indice 2 | indice 3 |
+|---|:-:|:-:|:-:|
+| **Oscar** | | | |
+| **Rita** | | | |
+| **Hugo** | | | |
+| **Pingo** | | | |
+| **Mimi** | | | |
+| **Suzie** | | | |
+| **Hector** | | | |
+| **Max** | | | |
+:::
+
+Qui est sur le trampoline ? Cet invité est **innocent** : **barre**-le !
+:::
+::::
+
+## Qui a pris le gâteau ? {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/suspects.svg)
+:::
+::: {.column width="45%"}
+**Relis** ton carnet.
+
+7 suspects sont **innocents**. Un seul n'est pas barré : c'est le voleur !
+
+**Qui est-ce ?**
+
+**Explique** avec ton carnet :
+
+*Ce n'est pas Hugo, parce qu'il dort dans l'arbre.*\
+*Ce n'est pas Rita, parce que…*
+:::
+::::
+
+## Les aveux d'Hector {.smaller}
+
+:::: {.columns}
+::: {.column width="42%"}
+![](img/aveux.svg)
+
+Lola sourit : « Oh, Hector ! **Joyeux anniversaire !** Viens, on partage le gâteau ! »
+:::
+::: {.column width="58%"}
+::: {style="background: #eee9f7; border-radius: 10px; padding: 0.2em 0.8em; font-size: 0.95em; text-align: center; margin-bottom: 0.4em;"}
+anniversaire · juillet · ans · triste · ronde · cabane · bougie
+:::
+
+::: {style="font-family: Georgia, serif; background: #fbf3e4; border-left: 6px solid #e67e22; padding: 0.3em 1em; font-size: 0.9em; line-height: 1.75;"}
+Pardon, Lola ! C'est moi, Hector.
+
+Aujourd'hui, c'est le 4 __________ . C'est aussi mon __________ ! Sur ma carte, j'ai 6 ans… mais aujourd'hui, j'ai 7 ______ !
+
+Personne ne le sait. Je suis __________ .
+
+À 15 h 30, j'entre dans la cuisine par la petite fenêtre __________ . Je prends le gâteau.
+
+Dans la __________ du jardin, je souffle une __________ , une seule. Pardon !
+:::
+:::
+::::
+
+## Écriture : une carte pour Hector {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+**Écris** une carte d'anniversaire pour Hector.
+
+::: {style="background:#f7f3ea; padding: 0.4em 0.9em; font-family: Georgia, serif; line-height: 1.95; font-size: 0.95em;"}
+Joyeux anniversaire, Hector !\
+Aujourd'hui, tu as ______ ans.\
+Ton anniversaire est le ______ ______ : c'est en ______ .\
+Mon cadeau pour toi est un(e) ______ ______ .\
+Sur le papier cadeau, il y a des ______ .\
+Il n'y a pas de ______ .\
+Bisous, ______
+:::
+:::
+::: {.column width="44%"}
+**Dessine** ton cadeau dans la carte.
+
+![](img/carte.svg){height="200"}
+
+::: {.callout-tip}
+## Rappel
+
+un ballon **rouge** · une boîte **verte**\
+Il y a **des** étoiles. Il n'y a **pas de** cœurs.
+:::
+:::
+::::
+
+## Joyeux anniversaire ! {.titre-bandeau background-image="img/fin.svg" background-size="contain" background-color="#8fd0f2"}
+
+::: {.absolute bottom=14 left=14 width=380 style="background: rgba(255,255,255,.62); color: #1c1c2e; border-radius: 14px; padding: 0.15em 0.6em; font-size: 0.52em;"}
+Lola et Hector soufflent les bougies **ensemble**. 🎂
+
+Tout le monde chante : « Joyeux anniversaire ! »
+
+Le mystère est résolu. **Bravo, détectives !**
+:::

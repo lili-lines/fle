@@ -1,0 +1,76 @@
+---
+title: "Qui a mangé la soupe de Mamie Sorcière ?"
+description: "Une enquête d'Halloween dans la cuisine de Mamie Sorcière : 8 petits monstres suspects, 7 missions (j'aime / je n'aime pas, les repas de la journée, dessin dicté, jeu des ombres, lecture de mots, chemin sur un quadrillage, dessin dans le dos), puis une recette d'Halloween à préparer et une recette à inventer."
+categories: [< 6 ans, a1, enquête, cuisine, halloween]
+image: img/titre.svg
+order: 16
+---
+
+#<6ans #a1 #enquête #cuisine #halloween · ⏱ 2 ou 3 séances de 30 à 45 minutes · 👧 conçu pour un groupe de 4 enfants
+
+## L'histoire
+
+C'est Halloween. Ce matin, Mamie Sorcière a préparé une grande soupe de citrouille pour la fête du soir. Mais à 4 heures, à l'heure du goûter, la marmite est vide ! Il y a 8 suspects, les petits monstres de la maison : Boubou le fantôme, Momo la momie, Vampi le vampire, Minuit le chat noir, Zigzag l'araignée, Croc le loup-garou, Frankie le monstre et Chauvette la chauve-souris. Sur sa carte, chaque monstre montre un aliment qu'il aime (❤️) et un aliment qu'il n'aime pas (✘).
+
+**Chaque mission innocente un monstre, et un seul.** Aucun indice ne montre le voleur : on le trouve à la fin, parce que c'est le seul qui n'est pas barré. C'est **Boubou** : il a bu toute la soupe de citrouille… et il est devenu tout orange ! Comme il n'y a plus de soupe pour la fête, on prépare une recette d'Halloween, puis chacun invente la sienne.
+
+## Le matériel
+
+- Le **carnet de détective** (diapo 6) imprimé pour chaque enfant, ou affiché en grand : on barre un monstre à chaque mission.
+- Des feuilles et des crayons de couleur pour le dessin dicté.
+- La **grille du chemin** (diapo 16) imprimée, et les **cartes du chemin** (diapo 17) imprimées et découpées.
+- Une **ardoise** pour le dessin dans le dos.
+- Pour la recette d'Halloween (4 enfants) : 2 bananes, des pépites de chocolat, 4 clémentines, 1 branche de céleri, 4 assiettes. **Vérifier les allergies.**
+- La feuille d'écriture (diapo 27) imprimée.
+
+## Le déroulé et les indices
+
+| Mission | Activité | Ce qu'on travaille | Indice | Innocent |
+|---|---|---|---|---|
+| — | Ce matin : la soupe de citrouille | recette à relier (action ↔ ustensile) | | |
+| — | Au goûter, observe la cuisine | illustration à observer, compter, l'heure | il est 4 heures : l'heure du goûter | |
+| 1 | J'aime, je n'aime pas | les aliments, *j'aime / je n'aime pas* | le voleur aime la soupe ; Zigzag n'aime pas la soupe | Zigzag |
+| 2 | Les repas de la journée | le matin, le midi, l'après-midi, le soir ; les repas | au goûter, Momo est au parc | Momo |
+| 3 | Écoute et dessine | dessin dicté (en haut, en bas, à droite, à gauche, dans, sous) | au goûter, Minuit dort dans le jardin | Minuit |
+| 4 | Le jeu des ombres | jeu de logique avec illustration | l'ombre dans le jardin est celle de Frankie | Frankie |
+| 5 | La liste de Chauvette | lecture de mots (POMMES, LAIT, PAIN, FRAISES) | au goûter, Chauvette est au marché | Chauvette |
+| 6 | Le jeu du chemin | quadrillage, *à droite, à gauche, en haut, en bas* | le chemin D mène à Croc, qui goûte dans le jardin | Croc |
+| 7 | Dessine dans le dos | jeu en file, dessin au doigt | la carte secrète est une lune : le panneau de Vampi, qui dort le jour | Vampi |
+| Fin | Qui a mangé la soupe ? | déduction | le seul monstre qui n'est pas barré | **Boubou** |
+
+Après l'enquête : la recette d'Halloween (fantômes bananes et mandarines citrouilles), une recette d'Halloween à inventer avec les ingrédients (*Dans ma soupe, il y a…*), puis l'écriture (repasser SOUPE et MIAM, copier le nom de sa soupe).
+
+## Le dessin dicté (mission 3)
+
+À lire lentement, deux fois, en montrant les directions :
+
+> En haut, dessine un grand soleil jaune. En bas, au milieu, dessine un grand panier. Dans le panier, dessine un chat noir. Il dort : ses yeux sont fermés. À droite du panier, dessine un bol de lait. Sous le bol, dessine un poisson bleu. À gauche, dessine 3 fleurs rouges.
+
+## Le jeu du chemin (mission 6)
+
+Un enfant dessine le chemin (au tableau avec la touche C, ou sur la grille imprimée) sans voir la carte. Les trois autres le guident, une case à la fois. On part toujours de la marmite, en haut à gauche. On change de dessinateur à chaque carte.
+
+| Carte | Le chemin | L'arrivée |
+|---|---|---|
+| A | → → ↓ | la pomme |
+| B | ↓ ↓ ↓ | le gâteau |
+| C | → → → → | le fromage |
+| D (l'indice) | ↓ → ↓ → ↓ → ↓ → | le buisson : Croc et ses saucisses |
+
+## Corrigé
+
+**La soupe de citrouille** : couper → le couteau ; verser l'eau → la carafe ; mélanger → la cuillère ; faire cuire → le feu.
+
+**Observe la cuisine** : il y a 8 bols ; il est 4 heures, l'heure du goûter.
+
+**Mission 1** : Zigzag n'aime pas la soupe (elle aime les mouches).
+
+**Mission 2** : le petit-déjeuner (le matin), le déjeuner (le midi), le goûter (l'après-midi), le dîner (le soir). Au goûter, Momo mange du pain, du chocolat et une pomme au parc.
+
+**Mission 4** : les ombres, de gauche à droite : Frankie, Zigzag, Boubou, Chauvette, Momo, Croc, Minuit, Vampi. L'ombre du jardin a une tête carrée et des boulons : c'est Frankie.
+
+**Mission 5** : POMMES → la pomme ; LAIT → le lait ; PAIN → le pain ; FRAISES → la fraise. L'horloge du marché montre 4 heures.
+
+**Mission 7** : la carte secrète est une lune.
+
+**Le coupable** : Boubou, le fantôme, devenu tout orange.

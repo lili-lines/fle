@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" font-family="Andika, Segoe UI, sans-serif">
+<rect width="1200" height="420" fill="#2a2350"/>
+<g fill="#ffffff"><circle cx="60" cy="50" r="2"/><circle cx="180" cy="120" r="1.5"/><circle cx="260" cy="40" r="2.5"/><circle cx="420" cy="90" r="1.5"/><circle cx="520" cy="30" r="2"/><circle cx="700" cy="60" r="1.5"/><circle cx="1120" cy="60" r="2"/><circle cx="1160" cy="300" r="1.5"/><circle cx="90" cy="330" r="2"/><circle cx="330" cy="380" r="1.5"/><circle cx="640" cy="390" r="2"/><circle cx="980" cy="380" r="1.5"/></g>
+<polygon points="1040,70 1048,92 1072,92 1053,106 1060,128 1040,115 1020,128 1027,106 1008,92 1032,92" fill="#ffd23f"/>
+<polygon points="150,200 156,216 173,216 159,226 165,242 150,232 135,242 141,226 127,216 144,216" fill="#ff8fc7"/>
+<ellipse cx="600" cy="225" rx="270" ry="48" fill="none" stroke="#ffd23f" stroke-width="10" transform="rotate(-12 600 225)"/>
+<circle cx="600" cy="215" r="150" fill="#8e5bd6" stroke="#ffffff" stroke-width="4"/>
+<path d="M480 150 q50 -30 90 0 q30 40 -20 60 q-60 10 -70 -60 z" fill="#e63946"/>
+<path d="M620 100 q60 -6 90 40 q-30 30 -80 10 q-30 -20 -10 -50 z" fill="#3a86ff"/>
+<path d="M500 260 q40 -20 80 10 q10 40 -40 50 q-40 -10 -40 -60 z" fill="#2bb673"/>
+<path d="M640 230 q50 -20 90 20 q-10 50 -60 50 q-40 -20 -30 -70 z" fill="#ff8c2b"/>
+<circle cx="590" cy="195" r="22" fill="#ffd23f"/>
+<path d="M330 225 A270 48 0 0 0 870 225" fill="none" stroke="#ffd23f" stroke-width="10" transform="rotate(-12 600 225)"/>
+<g transform="translate(930 260) rotate(-30)">
+<path d="M-60 -12 C-90 -14 -120 -4 -135 0 C-120 4 -90 14 -60 12 Z" fill="#ff8c2b"/>
+<path d="M-56 -20 L-76 -46 L-30 -20 Z M-56 20 L-76 46 L-30 20 Z" fill="#e63946" stroke="#ffffff" stroke-width="3"/>
+<path d="M-62 -20 L30 -20 Q75 -20 90 0 Q75 20 30 20 L-62 20 Z" fill="#ffffff"/>
+<circle cx="30" cy="0" r="11" fill="#3a86ff"/>
+</g>
+<text x="600" y="405" fill="#ffffff" font-size="26" text-anchor="middle" letter-spacing="3">KOLORA</text>
+</svg>

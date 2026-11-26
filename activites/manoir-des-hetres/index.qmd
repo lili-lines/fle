@@ -1,0 +1,872 @@
+---
+title: "Le Mystère du Manoir des Hêtres, enquête B1+"
+description: "Une enquête d'environ 2 heures à la manière d'Agatha Christie, sans aucun spoiler : chapitres à lire avec questions de compréhension, culture, vocabulaire du roman policier, discours rapporté au passé, plus-que-parfait et conditionnel passé, fouille illustrée, jeu de logique, accusation et twist final."
+categories: [b1+, adulte, enquête, littérature]
+image: img/couverture.svg
+order: 22
+html-table-processing: none
+resources:
+  - img/*
+---
+
+```{=html}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
+<style>
+/* Mise en page : une colonne façon roman policier des années 30 ; chaque mission réussie révèle une lettre d'un mot de code */
+.ac {
+  --encre: #241c17;
+  --doux: #6a5d52;
+  --papier: #f7f0e1;
+  --carte: #fffaf0;
+  --trait: #e2d5bd;
+  --nuit: #16213a;
+  --vert: #1f4d3f;
+  --vert-pale: #e4eee8;
+  --bordeaux: #7a1f2b;
+  --bordeaux-pale: #f6e4e4;
+  --or: #b8893a;
+  --or-pale: #f6ecd6;
+  --ok: #2e7048;
+  --ok-pale: #e3f1e7;
+  --faux: #b23a32;
+  --faux-pale: #f9e5e2;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  --machine: "Special Elite", "Courier New", monospace;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.ac * { box-sizing: border-box; }
+.ac h2, .ac h3, .ac h4 { font-family: var(--titre); color: var(--encre); text-wrap: balance; }
+.ac h2 { font-size: 1.55rem; margin: 0; padding: 0; border: 0; }
+.ac h3 { font-size: 1.15rem; margin: 1.5rem 0 .5rem; }
+.ac p { margin: 0 0 .8rem; }
+.ac button { font-family: var(--texte); cursor: pointer; }
+
+.ac-hero { border-radius: 14px; overflow: hidden; margin: 0 0 1rem; box-shadow: 0 10px 28px rgba(22, 33, 58, .25); }
+.ac-hero svg { display: block; width: 100%; height: auto; }
+.ac-garantie { display: flex; gap: .8rem; align-items: flex-start; background: var(--or-pale); border: 1px solid var(--or); border-radius: 10px; padding: .8rem 1rem; font-size: .95rem; margin-bottom: 1.4rem; }
+.ac-garantie strong { color: var(--bordeaux); }
+.ac-garantie svg { flex: 0 0 34px; width: 34px; height: 34px; }
+
+.ac-lettre { background: var(--carte); border: 1px solid var(--trait); padding: 1.4rem 1.6rem; font-family: var(--machine); font-size: 1rem; line-height: 1.7; box-shadow: 0 2px 0 var(--trait), 0 8px 20px rgba(0,0,0,.06); transform: rotate(-.4deg); margin: 0 0 1.6rem; position: relative; }
+.ac-lettre::before { content: "TÉLÉGRAMME / LETTRE"; position: absolute; top: -.75rem; left: 1rem; background: var(--bordeaux); color: #ffffff; font-size: .7rem; letter-spacing: .12em; padding: .1rem .6rem; font-family: var(--texte); }
+.ac-lettre .sig { text-align: right; margin: 0; }
+
+.ac-carnet { position: sticky; top: 0; z-index: 5; background: var(--nuit); color: #f3e6c4; border-radius: 12px; padding: .7rem 1rem; display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; margin: 0 0 1.6rem; }
+.ac-carnet .lbl { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: #d8b46a; }
+.ac-code { display: flex; gap: .35rem; }
+.ac-code span { width: 2.1rem; height: 2.5rem; border: 2px solid #d8b46a; border-radius: 6px; display: grid; place-items: center; font-family: var(--machine); font-size: 1.4rem; color: #d8b46a; }
+.ac-code span.on { background: #f3e6c4; color: var(--bordeaux); border-color: #f3e6c4; }
+.ac-carnet .etat { font-size: .9rem; }
+.ac-carnet .etat b { color: #ffffff; }
+
+.ac-plan { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .3rem 1.4rem; font-size: .95rem; }
+.ac-plan li { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--trait); padding: .2rem 0; }
+.ac-plan li span:last-child { color: var(--doux); white-space: nowrap; padding-left: .6rem; }
+.ac-plan li.fait span:first-child::after { content: " ✓"; color: var(--ok); font-weight: 700; }
+
+.ac-persos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; margin: 0 0 2rem; }
+.ac-perso { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: .6rem .7rem .8rem; text-align: center; }
+.ac-perso svg { width: 100%; max-width: 120px; height: auto; display: block; margin: 0 auto .3rem; background: var(--or-pale); border-radius: 50% 50% 10px 10px; }
+.ac-perso h4 { margin: 0; font-size: 1rem; }
+.ac-perso p { margin: .2rem 0 0; font-size: .85rem; color: var(--doux); line-height: 1.4; }
+
+.ac-mission { border-top: 3px double var(--or); padding-top: 1.4rem; margin: 2.4rem 0 0; }
+.ac-mission-tete { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; }
+.ac-num { flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--bordeaux); color: #ffffff; display: grid; place-items: center; font-family: var(--titre); font-weight: 700; font-size: 1.1rem; }
+.ac-mission.fait .ac-num { background: var(--ok); }
+.ac-duree { margin-left: auto; color: var(--doux); font-size: .88rem; white-space: nowrap; }
+.ac-consigne { font-style: italic; color: var(--doux); }
+
+.ac-chap { background: var(--carte); border: 1px solid var(--trait); border-left: 5px solid var(--bordeaux); border-radius: 4px 12px 12px 4px; padding: 1.2rem 1.4rem; margin: 0 0 1.2rem; font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; line-height: 1.75; }
+.ac-chap .chap-titre { display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-family: var(--titre); font-size: 1.1rem; color: var(--bordeaux); margin: 0 0 .7rem; }
+.ac-chap p:first-of-type::first-letter { float: left; font-family: var(--titre); font-size: 3.2rem; line-height: .9; padding: .25rem .5rem 0 0; color: var(--bordeaux); }
+.ac-chap .note-pastiche { font-family: var(--texte); font-size: .8rem; color: var(--doux); margin: .6rem 0 0; }
+.ac-ecouter { border: 1px solid var(--bordeaux); background: transparent; color: var(--bordeaux); border-radius: 999px; padding: .2rem .8rem; font-size: .85rem; white-space: nowrap; }
+.ac-ecouter:hover { background: var(--bordeaux); color: #ffffff; }
+
+.ac-qs { display: grid; gap: .8rem; }
+.ac-q { background: #ffffff; border: 1px solid var(--trait); border-radius: 10px; padding: .8rem 1rem; }
+.ac-q.juste { border-color: var(--ok); background: var(--ok-pale); }
+.ac-q-t { font-weight: 700; margin: 0 0 .5rem; display: flex; gap: .6rem; }
+.ac-q-t .n { flex: 0 0 auto; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--nuit); color: #ffffff; display: grid; place-items: center; font-size: .85rem; margin-top: .1rem; }
+.ac-opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ac-opts button { border: 2px solid var(--trait); background: var(--carte); color: var(--encre); border-radius: 8px; padding: .35rem .8rem; font-size: .98rem; text-align: left; line-height: 1.4; }
+.ac-opts button:hover:not(:disabled) { border-color: var(--nuit); }
+.ac-opts button.ok { border-color: var(--ok); background: var(--ok); color: #ffffff; }
+.ac-opts button.non { border-color: var(--faux); background: var(--faux-pale); color: var(--faux); text-decoration: line-through; }
+.ac-opts button:disabled { cursor: default; }
+.ac-expl { margin: .5rem 0 0; font-size: .92rem; }
+.ac-expl.ok { color: var(--ok); }
+.ac-expl.non { color: var(--faux); }
+
+.ac-rappel { background: var(--vert-pale); border: 2px dashed var(--vert); border-radius: 12px; padding: 1rem 1.2rem; margin: .4rem 0 1.2rem; }
+.ac-rappel h4 { margin: 0 0 .4rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--vert); font-family: var(--texte); }
+.ac-rappel table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: .4rem 0; }
+.ac-rappel th, .ac-rappel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid #c9dbd0; vertical-align: top; }
+.ac-rappel th { color: var(--vert); font-size: .85rem; }
+.ac-rappel .ex { font-style: italic; color: var(--doux); }
+
+.ac-btn { border: none; background: var(--bordeaux); color: #ffffff; border-radius: 8px; padding: .55rem 1.2rem; font-weight: 700; font-size: 1rem; }
+.ac-btn:hover { background: #5e1520; }
+.ac-btn.sec { background: transparent; color: var(--bordeaux); border: 2px solid var(--bordeaux); }
+.ac-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1rem 0 0; }
+.ac-retour { font-weight: 700; margin: .6rem 0 0; min-height: 1.4em; }
+.ac-retour.ok { color: var(--ok); }
+.ac-retour.faux { color: var(--faux); }
+.ac-lettre-gagnee { display: flex; align-items: center; gap: 1rem; background: var(--nuit); color: #f3e6c4; border-radius: 10px; padding: .7rem 1rem; margin: 1rem 0 0; }
+.ac-lettre-gagnee b { font-family: var(--machine); font-size: 2rem; color: #ffffff; width: 2.6rem; height: 3rem; display: grid; place-items: center; border: 2px solid #d8b46a; border-radius: 6px; }
+
+.ac-voc { display: grid; gap: .5rem; }
+.ac-voc-l { display: grid; grid-template-columns: minmax(130px, 180px) 1fr; gap: .6rem; align-items: center; background: #ffffff; border: 1px solid var(--trait); border-radius: 10px; padding: .45rem .7rem; }
+.ac-voc-l b { font-family: var(--titre); }
+.ac-voc-l select { width: 100%; font: inherit; font-size: .95rem; padding: .35rem .5rem; border: 2px solid var(--trait); border-radius: 8px; background: var(--carte); color: var(--encre); }
+.ac-voc-l.ok { border-color: var(--ok); background: var(--ok-pale); }
+.ac-voc-l.non { border-color: var(--faux); background: var(--faux-pale); }
+
+.ac-conj { display: grid; gap: .55rem; }
+.ac-conj-l { background: #ffffff; border: 1px solid var(--trait); border-radius: 10px; padding: .55rem .8rem; line-height: 2.1; }
+.ac-conj-l input { font: inherit; width: 12.5rem; max-width: 100%; border: none; border-bottom: 2px solid var(--nuit); background: var(--or-pale); padding: 0 .4rem; color: var(--encre); }
+.ac-conj-l .inf { color: var(--doux); font-size: .9rem; }
+.ac-conj-l.ok { border-color: var(--ok); background: var(--ok-pale); }
+.ac-conj-l.ok input { border-color: var(--ok); background: transparent; color: var(--ok); font-weight: 700; }
+.ac-conj-l.non { border-color: var(--faux); background: var(--faux-pale); }
+.ac-conj-l .sol { display: block; font-size: .88rem; color: var(--faux); line-height: 1.4; }
+
+.ac-biblio { position: relative; }
+.ac-biblio svg { display: block; width: 100%; height: auto; border-radius: 12px; border: 3px solid var(--encre); touch-action: manipulation; }
+.ac-zone { cursor: pointer; }
+.ac-zone circle { fill: transparent; }
+.ac-zone:hover circle { stroke: #f3e6c4; stroke-width: 3; stroke-dasharray: 8 6; }
+.ac-zone.vu circle { stroke: #f4c55b; stroke-width: 5; fill: rgba(244, 197, 91, .15); }
+.ac-zone:focus { outline: none; }
+.ac-zone:focus-visible circle { stroke: #ffffff; stroke-width: 5; stroke-dasharray: 10 6; }
+.ac-compteur { font-weight: 700; margin: .6rem 0; }
+.ac-fiches { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6rem; margin: .4rem 0 0; }
+.ac-fiche { background: var(--carte); border: 1px solid var(--trait); border-top: 4px solid var(--or); border-radius: 8px; padding: .6rem .8rem; font-size: .93rem; line-height: 1.5; }
+.ac-fiche b { display: block; font-family: var(--titre); color: var(--bordeaux); }
+
+.ac-notes { font-family: var(--machine); background: var(--carte); border: 1px solid var(--trait); padding: 1rem 1.2rem; margin: 0 0 1rem; line-height: 1.7; }
+.ac-notes ol { margin: 0; padding-left: 1.4rem; }
+.ac-grille-wrap { overflow-x: auto; }
+.ac-grille { border-collapse: collapse; margin: 0 auto; font-size: .9rem; background: #ffffff; }
+.ac-grille th, .ac-grille td { border: 1px solid #cdbfa5; text-align: center; padding: 0; }
+.ac-grille thead th { padding: .3rem .25rem; font-weight: 700; background: var(--or-pale); min-width: 4.6rem; line-height: 1.2; }
+.ac-grille thead tr:first-child th { background: var(--nuit); color: #f3e6c4; font-family: var(--titre); }
+.ac-grille tbody th { text-align: left; padding: .3rem .6rem; background: var(--or-pale); white-space: nowrap; }
+.ac-grille td button { width: 100%; height: 2.6rem; border: none; background: transparent; font-size: 1.2rem; font-weight: 700; color: var(--encre); }
+.ac-grille td button[data-v="1"] { color: var(--faux); }
+.ac-grille td button[data-v="2"] { color: var(--ok); background: var(--ok-pale); }
+.ac-grille .sep { border-left: 3px solid var(--nuit); }
+
+.ac-verrou { background: var(--or-pale); border: 2px dashed var(--or); border-radius: 12px; padding: 1rem 1.2rem; font-weight: 700; color: var(--doux); }
+.ac-suspects { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
+.ac-suspect { border: 3px solid var(--trait); background: var(--carte); border-radius: 12px; padding: .6rem; text-align: center; color: var(--encre); }
+.ac-suspect svg { width: 100%; max-width: 110px; height: auto; display: block; margin: 0 auto .3rem; background: var(--or-pale); border-radius: 50% 50% 10px 10px; }
+.ac-suspect span { display: block; font-family: var(--titre); font-weight: 700; }
+.ac-suspect[aria-pressed="true"] { border-color: var(--bordeaux); background: var(--bordeaux-pale); }
+.ac-mobiles { display: grid; gap: .45rem; margin: 1rem 0 0; }
+.ac-mobiles label { display: flex; gap: .6rem; align-items: flex-start; background: #ffffff; border: 1px solid var(--trait); border-radius: 10px; padding: .5rem .8rem; cursor: pointer; }
+.ac-mobiles input { margin-top: .35rem; accent-color: var(--bordeaux); }
+.ac-recap { background: var(--ok-pale); border: 1px solid var(--ok); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0 0; }
+.ac-recap ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+
+.ac-twist { background: var(--nuit); color: #f3e6c4; border-radius: 14px; padding: 1.4rem 1.6rem; margin: 1.2rem 0 0; }
+.ac-twist .ac-chap { background: #fffaf0; color: var(--encre); }
+.ac-twist h3 { color: #f3e6c4; margin-top: 0; }
+.ac-livre { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 1rem; }
+
+.ac-ecrire textarea { width: 100%; min-height: 220px; font: inherit; padding: .8rem 1rem; border: 2px solid var(--trait); border-radius: 10px; background: #ffffff; color: var(--encre); line-height: 1.6; }
+.ac-check { list-style: none; padding: 0; margin: .6rem 0; display: grid; gap: .3rem; }
+.ac-check label { display: flex; gap: .5rem; align-items: flex-start; cursor: pointer; }
+.ac-check input { margin-top: .4rem; accent-color: var(--ok); }
+.ac-mots { color: var(--doux); font-size: .9rem; }
+
+.ac details.ac-prof { margin: 2.6rem 0 0; border: 1px solid var(--trait); border-radius: 12px; background: var(--carte); padding: .8rem 1.2rem; }
+.ac details.ac-prof summary { cursor: pointer; font-family: var(--titre); font-weight: 700; }
+.ac details.ac-prof table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .6rem 0; }
+.ac details.ac-prof td, .ac details.ac-prof th { border-bottom: 1px solid var(--trait); padding: .3rem .4rem; text-align: left; vertical-align: top; }
+
+@media (max-width: 560px) {
+  .ac-voc-l { grid-template-columns: 1fr; }
+  .ac-chap { padding: 1rem; }
+  .ac-lettre { padding: 1.2rem 1rem; transform: none; }
+}
+</style>
+
+<div class="ac" id="ac">
+
+<div class="ac-hero">
+<svg viewBox="0 0 1200 420" role="img" aria-label="Le Manoir des Hêtres la nuit : une seule fenêtre éclairée, et derrière le rideau, une silhouette avec une canne">
+<rect width="1200" height="420" fill="#16213a"/>
+<circle cx="1090" cy="138" r="38" fill="#f3e6c4"/><circle cx="1106" cy="130" r="33" fill="#16213a"/>
+<g fill="#f3e6c4" opacity=".7"><circle cx="120" cy="60" r="2"/><circle cx="300" cy="40" r="1.6"/><circle cx="520" cy="70" r="2"/><circle cx="760" cy="36" r="1.6"/><circle cx="1120" cy="160" r="2"/><circle cx="860" cy="150" r="1.4"/><circle cx="210" cy="150" r="1.4"/></g>
+<g fill="#0b1222"><ellipse cx="140" cy="330" rx="110" ry="130"/><ellipse cx="1080" cy="320" rx="120" ry="140"/><rect x="0" y="360" width="1200" height="60"/></g>
+<g fill="#0e1729"><path d="M380 360 V200 L470 130 L560 200 V360 Z"/><rect x="540" y="180" width="300" height="180"/><path d="M520 190 L690 110 L860 190 Z"/><rect x="760" y="120" width="24" height="50"/></g>
+<rect x="600" y="230" width="60" height="80" fill="#f4c55b"/>
+<path d="M640 308 v-38 q0 -10 -8 -14 a9 9 0 1 0 -8 0 q-8 4 -8 14 v38 z" fill="#3a2a10"/><path d="M652 308 L646 262" stroke="#3a2a10" stroke-width="3"/>
+<path d="M630 232 V308 M602 270 H658" stroke="#0e1729" stroke-width="4"/>
+<g fill="#22324f"><rect x="420" y="240" width="34" height="46"/><rect x="720" y="240" width="34" height="46"/><rect x="780" y="240" width="34" height="46"/></g>
+<g transform="translate(250 330)"><circle r="7" fill="#f3e6c4" opacity=".85"/><path d="M0 7 v18" stroke="#f3e6c4" stroke-width="2" opacity=".6"/></g>
+<rect x="24" y="24" width="1152" height="372" fill="none" stroke="#b8893a" stroke-width="3"/>
+<rect x="36" y="36" width="1128" height="348" fill="none" stroke="#b8893a" stroke-width="1"/>
+<text x="600" y="92" font-family="Fraunces, Georgia, serif" font-size="46" fill="#f3e6c4" text-anchor="middle">Le Mystère du Manoir des Hêtres</text>
+<text x="600" y="128" font-family="Fraunces, Georgia, serif" font-size="20" font-style="italic" fill="#d8b46a" text-anchor="middle">une enquête à la manière d’Agatha Christie · FLE B1+</text>
+</svg>
+</div>
+
+<div class="ac-garantie">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="none" stroke="#7a1f2b" stroke-width="4"/><path d="M25 25 L36 36" stroke="#7a1f2b" stroke-width="5" stroke-linecap="round"/></svg>
+<div><strong>Garanti sans spoiler.</strong> Les « chapitres » de cette enquête sont des <strong>pastiches originaux</strong> écrits à la manière d’Agatha Christie, pas des extraits de ses romans : aucune intrigue, aucun coupable de ses livres n’est révélé. Vous pouvez continuer à la lire tranquillement.</div>
+</div>
+
+<div class="ac-lettre">
+<p>Honfleur, vendredi soir.</p>
+<p>Cher détective,</p>
+<p>Ce week-end, Edmond Delorme, collectionneur, réunit notre club de lecture au Manoir des Hêtres. Il veut nous montrer son trésor : la première édition, dédicacée, du tout premier roman d’Agatha Christie, <em>La Mystérieuse Affaire de Styles</em> (1920).</p>
+<p>J’ai un mauvais pressentiment. Venez, je vous en prie. J’écris un roman sur ce week-end : je vous enverrai mes chapitres un par un. Lisez-les attentivement. Tout est dedans.</p>
+<p class="sig">Hortense Lavigne,<br>romancière (pas encore publiée)</p>
+</div>
+
+<div class="ac-carnet" aria-live="polite">
+  <div><div class="lbl">Mot de code</div><div class="ac-code"><span id="ac-l1">?</span><span id="ac-l2">?</span><span id="ac-l3">?</span><span id="ac-l4">?</span><span id="ac-l5">?</span></div></div>
+  <div class="etat">Fouille : <b id="ac-etat-fouille">0 / 7</b></div>
+  <div class="etat">Logique : <b id="ac-etat-logique">à faire</b></div>
+</div>
+
+<ol class="ac-plan">
+  <li data-m="1"><span>1. Qui était Agatha Christie ?</span><span>10 min</span></li>
+  <li data-m="2"><span>2. Chapitre 1 : le dîner</span><span>15 min</span></li>
+  <li data-m="3"><span>3. Les mots de l’enquête</span><span>10 min</span></li>
+  <li data-m="4"><span>4. Chapitre 2 et discours rapporté</span><span>25 min</span></li>
+  <li data-m="5"><span>5. Plus-que-parfait et conditionnel passé</span><span>15 min</span></li>
+  <li data-m="6"><span>6. Chapitre 3 : la fouille</span><span>15 min</span></li>
+  <li data-m="7"><span>7. Les notes d’Hortense (logique)</span><span>15 min</span></li>
+  <li data-m="8"><span>8. Chapitre 4 et accusation</span><span>10 min</span></li>
+  <li data-m="9"><span>9. Le dernier chapitre et votre lettre</span><span>20 min</span></li>
+</ol>
+
+<h3>Les personnes présentes au manoir</h3>
+<div class="ac-persos" id="ac-persos"></div>
+
+<!-- 1 -->
+<section class="ac-mission" id="ac-m1">
+  <div class="ac-mission-tete"><span class="ac-num">1</span><h2>Qui était Agatha Christie ?</h2><span class="ac-duree">10 min</span></div>
+  <p class="ac-consigne">Avant d’entrer au manoir, un peu de culture. Vrai ou faux ? Une explication apparaît après chaque réponse.</p>
+  <div class="ac-qs" id="ac-culture"></div>
+  <div id="ac-g1"></div>
+</section>
+
+<!-- 2 -->
+<section class="ac-mission" id="ac-m2">
+  <div class="ac-mission-tete"><span class="ac-num">2</span><h2>Chapitre 1 : le dîner</h2><span class="ac-duree">15 min</span></div>
+  <div class="ac-chap" id="ac-ch1">
+    <div class="chap-titre"><span>Chapitre 1. Une vitrine fermée à clé</span><button type="button" class="ac-ecouter" data-lire="ac-ch1">▶ Écouter</button></div>
+    <p>Le Manoir des Hêtres se dressait au bout d’une longue allée de gravier, sous un ciel couleur d’ardoise. Quand nous sommes arrivés, Edmond Delorme nous attendait sur le perron, appuyé sur sa canne à pommeau d’argent. Il souriait, mais ses mains tremblaient légèrement.</p>
+    <p>Le dîner a été servi à vingt heures précises. Il y avait là le colonel Fauré, droit comme un i, qui racontait ses années en Inde à qui voulait l’entendre ; Inès Moreau, la jeune bibliothécaire de la ville, qui notait tout dans un petit carnet bleu ; et Victor, le neveu d’Edmond, qui avait déjà bu trop de vin et se plaignait de « ces banquiers qui ne comprennent rien à rien ».</p>
+    <p>Au dessert, Edmond nous a conduits dans la bibliothèque. Derrière la vitre d’une petite vitrine fermée à clé, le livre reposait sur un coussin de velours rouge. « Il est assuré pour deux cent mille euros », a-t-il annoncé fièrement. Inès s’est penchée vers la vitre plus longtemps que les autres. Puis elle a froncé les sourcils, comme si quelque chose la gênait, et elle a écrit trois mots dans son carnet.</p>
+    <p>Edmond a glissé la petite clé dans la poche de son gilet. « Personne d’autre que moi ne peut ouvrir cette vitrine », a-t-il dit en riant. Personne n’a ri avec lui.</p>
+    <p class="note-pastiche">Pastiche original à la manière d’Agatha Christie.</p>
+  </div>
+  <div class="ac-qs" id="ac-q1"></div>
+  <div id="ac-g2"></div>
+</section>
+
+<!-- 3 -->
+<section class="ac-mission" id="ac-m3">
+  <div class="ac-mission-tete"><span class="ac-num">3</span><h2>Les mots de l’enquête</h2><span class="ac-duree">10 min</span></div>
+  <p class="ac-consigne">Un bon détective a besoin des bons mots. Associez chaque mot à sa définition, puis vérifiez.</p>
+  <div class="ac-voc" id="ac-voc"></div>
+  <div class="ac-actions"><button type="button" class="ac-btn" id="ac-voc-verif">Vérifier</button></div>
+  <p class="ac-retour" id="ac-voc-retour" aria-live="polite"></p>
+  <div id="ac-g3"></div>
+</section>
+
+<!-- 4 -->
+<section class="ac-mission" id="ac-m4">
+  <div class="ac-mission-tete"><span class="ac-num">4</span><h2>Chapitre 2 et discours rapporté</h2><span class="ac-duree">25 min</span></div>
+  <div class="ac-chap" id="ac-ch2">
+    <div class="chap-titre"><span>Chapitre 2. Un bruit de verre à minuit</span><button type="button" class="ac-ecouter" data-lire="ac-ch2">▶ Écouter</button></div>
+    <p>À vingt-trois heures, chacun est monté dans sa chambre. Moi, je n’arrivais pas à dormir ; je suis donc descendue dans le jardin avec mon cahier. La lune était si claire que je pouvais écrire sans lampe.</p>
+    <p>À minuit, un bruit de verre brisé a déchiré le silence. Je me suis retournée vers la maison : une seule fenêtre était éclairée, celle de la bibliothèque. Derrière le rideau, j’ai cru voir une silhouette… mais déjà, la lumière s’éteignait.</p>
+    <p>J’ai couru jusqu’au manoir. Le colonel est sorti du salon, Victor de la cuisine, Inès a dévalé l’escalier en robe de chambre. La vitrine était brisée, le coussin de velours, vide. Edmond est arrivé le dernier. Il répétait : « On m’a volé ! On m’a volé ! » Curieusement, il était tout habillé, et il tenait sa canne à la main.</p>
+    <p>Le lendemain matin, l’inspecteur Garnier a interrogé tout le monde dans le salon. J’ai noté leurs paroles mot pour mot. Les voici : à vous de les rapporter.</p>
+    <p class="note-pastiche">Pastiche original à la manière d’Agatha Christie.</p>
+  </div>
+  <div class="ac-qs" id="ac-q2"></div>
+
+  <h3>Rappel : le discours rapporté au passé</h3>
+  <div class="ac-rappel">
+    <h4>Je retiens</h4>
+    <p style="margin:0 0 .4rem">Quand le verbe introducteur est au passé (<em>il a dit que, elle a expliqué que, il a demandé si</em>), les temps changent : c’est la <strong>concordance des temps</strong>.</p>
+    <table>
+      <tr><th>Il dit…</th><th>Il a dit que…</th><th>Exemple</th></tr>
+      <tr><td>présent</td><td>imparfait</td><td class="ex">« Je dors. » → Il a dit qu’il dormait.</td></tr>
+      <tr><td>passé composé</td><td>plus-que-parfait</td><td class="ex">« J’ai vu. » → Il a dit qu’il avait vu.</td></tr>
+      <tr><td>futur</td><td>conditionnel présent</td><td class="ex">« Je partirai. » → Il a dit qu’il partirait.</td></tr>
+      <tr><td>impératif</td><td>de + infinitif</td><td class="ex">« Sortez ! » → Il nous a ordonné de sortir.</td></tr>
+      <tr><td>question oui / non</td><td>si + phrase</td><td class="ex">« Tu viens ? » → Il a demandé si je venais.</td></tr>
+      <tr><td>que / qu’est-ce que</td><td>ce que</td><td class="ex">« Que fais-tu ? » → Il a demandé ce que je faisais.</td></tr>
+    </table>
+    <p style="margin:.4rem 0 0">Et les repères de temps : <em>aujourd’hui → ce jour-là · hier → la veille · demain → le lendemain · ici → là</em>.</p>
+  </div>
+  <p class="ac-consigne">Choisissez la bonne phrase rapportée. Attention, ces paroles contiennent peut-être des indices…</p>
+  <div class="ac-qs" id="ac-gram"></div>
+  <div id="ac-g4"></div>
+</section>
+
+<!-- 5 -->
+<section class="ac-mission" id="ac-m5">
+  <div class="ac-mission-tete"><span class="ac-num">5</span><h2>Plus-que-parfait et conditionnel passé</h2><span class="ac-duree">15 min</span></div>
+  <div class="ac-rappel">
+    <h4>Je retiens</h4>
+    <table>
+      <tr><th>Temps</th><th>Formation</th><th>Emploi</th></tr>
+      <tr><td><strong>Plus-que-parfait</strong></td><td><em>avoir / être</em> à l’imparfait + participe passé<br><span class="ex">il avait pris, elle était partie</span></td><td>une action passée <strong>avant</strong> une autre action passée<br><span class="ex">Quand je suis arrivée, il était déjà parti.</span></td></tr>
+      <tr><td><strong>Conditionnel passé</strong></td><td><em>avoir / être</em> au conditionnel + participe passé<br><span class="ex">il aurait pris, elle serait partie</span></td><td>1. une information <strong>non confirmée</strong> (presse, police)<br><span class="ex">Le voleur serait entré par la fenêtre.</span><br>2. l’<strong>irréel du passé</strong> : si + plus-que-parfait → conditionnel passé<br><span class="ex">Si j’avais dormi, je n’aurais rien vu.</span></td></tr>
+    </table>
+    <p style="margin:.3rem 0 0">Avec <em>être</em>, le participe s’accorde avec le sujet : <em>elle était descendue</em>.</p>
+  </div>
+  <p class="ac-consigne">Conjuguez le verbe entre parenthèses. Vous avez deux essais par phrase.</p>
+  <div class="ac-conj" id="ac-conj"></div>
+  <div class="ac-actions"><button type="button" class="ac-btn" id="ac-conj-verif">Vérifier</button></div>
+  <p class="ac-retour" id="ac-conj-retour" aria-live="polite"></p>
+  <div id="ac-g5"></div>
+</section>
+
+<!-- 6 -->
+<section class="ac-mission" id="ac-m6">
+  <div class="ac-mission-tete"><span class="ac-num">6</span><h2>Chapitre 3 : la fouille</h2><span class="ac-duree">15 min</span></div>
+  <div class="ac-chap" id="ac-ch3">
+    <div class="chap-titre"><span>Chapitre 3. Méfiez-vous des évidences</span><button type="button" class="ac-ecouter" data-lire="ac-ch3">▶ Écouter</button></div>
+    <p>L’inspecteur Garnier a examiné la bibliothèque pendant une heure, puis il est reparti en haussant les épaules : « Un cambrioleur venu de l’extérieur, sans aucun doute. Ces collectionneurs ne ferment jamais leurs fenêtres. » Je n’en suis pas si sûre.</p>
+    <p>Je suis restée seule dans la pièce. Tout semblait à sa place : les hauts rayonnages, le grand bureau d’acajou, la cheminée encore tiède, le fauteuil de cuir où Victor laisse toujours traîner quelque chose. Par terre, des éclats de verre brillaient au soleil.</p>
+    <p>Dans les romans policiers, le petit détail que tout le monde oublie est souvent le plus important. Alors, cher détective, c’est à vous : fouillez cette pièce et ne négligez rien.</p>
+    <p class="note-pastiche">Pastiche original à la manière d’Agatha Christie.</p>
+  </div>
+  <p class="ac-consigne">Cliquez sur les endroits suspects de la bibliothèque. Il y a <strong>7 choses</strong> à examiner. Attention aux fausses pistes !</p>
+  <div class="ac-biblio"><svg id="ac-biblio" viewBox="0 0 1000 600" role="img" aria-label="La bibliothèque du manoir : rayonnages, fenêtre, vitrine brisée, cheminée, bureau, canne, fauteuil et cendrier"></svg></div>
+  <p class="ac-compteur" id="ac-compteur">Objets examinés : 0 / 7</p>
+  <div class="ac-fiches" id="ac-fiches"></div>
+  <div class="ac-qs" id="ac-q3" hidden style="margin-top:1rem"></div>
+</section>
+
+<!-- 7 -->
+<section class="ac-mission" id="ac-m7">
+  <div class="ac-mission-tete"><span class="ac-num">7</span><h2>Les notes d’Hortense : jeu de logique</h2><span class="ac-duree">15 min</span></div>
+  <p class="ac-consigne">À minuit, où étaient les quatre invités, et que faisaient-ils ? Lisez les notes d’Hortense. Dans la grille, cliquez une fois pour mettre ✗ (impossible), deux fois pour ✓ (certain), trois fois pour effacer.</p>
+  <div class="ac-notes">
+    <ol>
+      <li>Moi, Hortense, je n’ai pas quitté le jardin de toute la soirée.</li>
+      <li>La personne qui était dans la cuisine avait faim.</li>
+      <li>La personne qui écrivait était dehors, sous la lune.</li>
+      <li>Le colonel ne mange jamais après vingt heures.</li>
+      <li>Victor n’a pas ouvert un journal de la soirée, et il n’est pas remonté dans sa chambre.</li>
+      <li>Au manoir, il n’y a de téléphone que dans les chambres.</li>
+      <li>Inès n’a pas lu le journal.</li>
+    </ol>
+  </div>
+  <div class="ac-grille-wrap"><table class="ac-grille" id="ac-grille"></table></div>
+  <div class="ac-actions"><button type="button" class="ac-btn" id="ac-log-verif">Vérifier</button><button type="button" class="ac-btn sec" id="ac-log-aide">Un coup de pouce</button><button type="button" class="ac-btn sec" id="ac-log-eff">Tout effacer</button></div>
+  <p class="ac-retour" id="ac-log-retour" aria-live="polite"></p>
+</section>
+
+<!-- 8 -->
+<section class="ac-mission" id="ac-m8">
+  <div class="ac-mission-tete"><span class="ac-num">8</span><h2>Chapitre 4 et accusation</h2><span class="ac-duree">10 min</span></div>
+  <p class="ac-verrou" id="ac-ch4-attente">Le chapitre 4 est encore scellé.</p>
+  <div id="ac-ch4-bloc" hidden>
+    <div class="ac-chap" id="ac-ch4">
+      <div class="chap-titre"><span>Chapitre 4. Ce que la bibliothécaire avait vu</span><button type="button" class="ac-ecouter" data-lire="ac-ch4">▶ Écouter</button></div>
+      <p>Ce matin, Inès est venue frapper à ma porte. Elle serrait son petit carnet bleu contre elle.</p>
+      <p>« Hortense, je dois vous dire quelque chose. Hier soir, devant la vitrine, j’ai remarqué un détail : la dédicace d’Agatha Christie était écrite au stylo à bille. »</p>
+      <p>Je n’ai pas compris tout de suite. Elle a ouvert son carnet et m’a montré les trois mots qu’elle avait notés : <em>stylo à bille ?!</em> « En 1920, le stylo à bille n’existait pas, a-t-elle expliqué. On écrivait à la plume et à l’encre. Ce livre n’était pas l’original. C’était une copie. »</p>
+      <p>COPIE. Le mot est resté suspendu entre nous. Si le livre de la vitrine était faux, le voleur n’avait volé… rien du tout. Ou plutôt : quelqu’un avait voulu faire croire à un vol.</p>
+      <p>Cher détective, vous avez maintenant toutes les cartes en main. Qui a organisé ce faux cambriolage ? Et pourquoi ?</p>
+      <p class="note-pastiche">Pastiche original à la manière d’Agatha Christie.</p>
+    </div>
+    <h3>Qui a organisé le faux vol ?</h3>
+    <div class="ac-suspects" id="ac-suspects"></div>
+    <h3>Pour quelle raison ?</h3>
+    <div class="ac-mobiles" id="ac-mobiles"></div>
+    <div class="ac-actions"><button type="button" class="ac-btn" id="ac-accuser">Je porte mon accusation</button></div>
+    <p class="ac-retour" id="ac-acc-retour" aria-live="polite"></p>
+    <div class="ac-recap" id="ac-recap" hidden></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ac-mission" id="ac-m9">
+  <div class="ac-mission-tete"><span class="ac-num">9</span><h2>Le dernier chapitre et votre lettre</h2><span class="ac-duree">20 min</span></div>
+  <p class="ac-verrou" id="ac-fin-attente">Le dernier chapitre s’ouvrira quand vous aurez démasqué le coupable.</p>
+  <div id="ac-fin" hidden>
+    <div class="ac-twist">
+      <h3>Un dernier paquet est arrivé pour vous…</h3>
+      <svg class="ac-livre" viewBox="0 0 420 220" role="img" aria-label="Un vieux livre ouvert, avec une dédicace à l’encre">
+        <path d="M20 40 Q110 18 210 40 V200 Q110 178 20 200 Z" fill="#f3e6c4" stroke="#b8893a" stroke-width="3"/>
+        <path d="M400 40 Q310 18 210 40 V200 Q310 178 400 200 Z" fill="#efe0bb" stroke="#b8893a" stroke-width="3"/>
+        <g stroke="#c8b48a" stroke-width="2"><path d="M44 70 H186 M44 90 H186 M44 110 H176 M44 130 H186 M44 150 H160"/></g>
+        <text x="305" y="88" font-family="Georgia, serif" font-size="16" fill="#7a1f2b" text-anchor="middle">THE MYSTERIOUS</text>
+        <text x="305" y="110" font-family="Georgia, serif" font-size="16" fill="#7a1f2b" text-anchor="middle">AFFAIR AT STYLES</text>
+        <text x="305" y="130" font-family="Georgia, serif" font-size="12" fill="#6a5d52" text-anchor="middle">1920</text>
+        <path d="M250 160 q14 -16 26 0 t26 0 t26 -4 q10 -8 18 2" stroke="#1d2f6b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <text x="60" y="185" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#6a5d52">encre et plume…</text>
+      </svg>
+      <div class="ac-chap" id="ac-ch5">
+        <div class="chap-titre"><span>Chapitre 5. Le dernier mot</span><button type="button" class="ac-ecouter" data-lire="ac-ch5">▶ Écouter</button></div>
+        <p>Edmond a tout avoué devant l’inspecteur Garnier. Couvert de dettes, il avait vendu le vrai livre à Londres au mois de mars. Il avait fait fabriquer une copie, puis il avait cassé sa propre vitrine avec sa canne pour toucher l’argent de l’assurance.</p>
+        <p>Tout le monde s’est tourné vers moi pour me féliciter. J’ai souri, et j’ai sorti de mon sac un petit paquet enveloppé de papier brun. À l’intérieur, un livre ancien à la couverture fanée : <em>La Mystérieuse Affaire de Styles</em>, 1920. Sur la première page, une dédicace, à l’encre et à la plume.</p>
+        <p>Oui, cher détective. Le lot 47, c’est moi qui l’ai acheté, à Londres, le 14 mars. Quand j’ai lu le nom du vendeur sur le reçu, j’ai compris. Et quand Edmond a annoncé qu’il montrerait « son » livre à tout le club, j’ai deviné ce qu’il préparait.</p>
+        <p>Le catalogue dans le tiroir ? C’est moi qui l’y avais glissé. La lettre de la banque ? Edmond l’avait jetée au feu ; je l’ai simplement empêchée de brûler tout à fait. Il fallait bien vous aider un peu. Et vous inviter, vous, plutôt que de tout raconter à l’inspecteur, c’était tellement plus romanesque…</p>
+        <p>Quant au livre, je l’offre à la bibliothèque d’Inès. Les livres sont faits pour être lus, pas pour dormir derrière une vitre.</p>
+        <p style="text-align:right;margin:0"><em>H. L.</em></p>
+        <p class="note-pastiche">Pastiche original à la manière d’Agatha Christie.</p>
+      </div>
+    </div>
+    <div class="ac-qs" id="ac-q5" style="margin-top:1rem"></div>
+
+    <h3>À vous d’écrire : votre lettre à Hortense</h3>
+    <div class="ac-ecrire">
+      <p>Répondez à Hortense (120 à 160 mots). Racontez-lui ce que vous avez découvert et comment, et dites ce qui se serait passé sans elle.</p>
+      <ul class="ac-check">
+        <li><label><input type="checkbox"> au moins <strong>3 phrases au discours rapporté</strong> (<em>Inès m’a expliqué que…, l’inspecteur pensait que…</em>)</label></li>
+        <li><label><input type="checkbox"> au moins <strong>2 verbes au plus-que-parfait</strong> (<em>Edmond avait vendu…</em>)</label></li>
+        <li><label><input type="checkbox"> au moins <strong>1 phrase à l’irréel du passé</strong> (<em>Si vous n’aviez pas…, je n’aurais jamais…</em>)</label></li>
+        <li><label><input type="checkbox"> <strong>3 mots de l’enquête</strong> (alibi, mobile, indice, fausse piste…)</label></li>
+        <li><label><input type="checkbox"> une formule pour commencer et une pour finir la lettre</label></li>
+      </ul>
+      <textarea id="ac-texte" placeholder="Chère Hortense, …"></textarea>
+      <p class="ac-mots" id="ac-mots">0 mot</p>
+    </div>
+  </div>
+</section>
+
+<details class="ac-prof">
+<summary>Pour l’enseignant : déroulé et corrigé</summary>
+<p><strong>Public :</strong> adultes ou grands ados, B1+. <strong>Durée :</strong> environ 2 h, ou deux séances (missions 1 à 5, puis 6 à 9). L’écriture peut se faire à la maison.</p>
+<table>
+<tr><th>Mission</th><th>Objectif</th><th>Corrigé</th></tr>
+<tr><td>1. Culture</td><td>Biographie, sans spoiler</td><td>V · F (Poirot est belge) · V · V · F (Miss Marple est une vieille dame de village) · V</td></tr>
+<tr><td>2. Chapitre 1</td><td>Compréhension, inférence</td><td>Manoir près d’Honfleur · nervosité d’Edmond · Inès prend des notes · Victor a peut-être des soucis d’argent · seul Edmond a la clé · le regard d’Inès sur la vitrine</td></tr>
+<tr><td>3. Vocabulaire</td><td>Lexique du policier</td><td>alibi, mobile, témoin, indice, suspect, coupable, fausse piste, avouer</td></tr>
+<tr><td>4. Chapitre 2 + grammaire</td><td>Discours rapporté au passé</td><td>Les bonnes réponses s’affichent en vert. Indices cachés : Edmond « dormait » mais était habillé ; Victor révèle les dettes de son oncle.</td></tr>
+<tr><td>5. Conjugaison</td><td>PQP et conditionnel passé</td><td>avait préparé · avait vécu · avait pris · était descendu · serait entré · aurait manqué · avait regardé · aurait reconnu</td></tr>
+<tr><td>6. Fouille</td><td>Lire des indices, distinguer les fausses pistes</td><td>Preuves : fenêtre fermée de l’intérieur, serrure ouverte à la clé, éclat de verre sur la canne, lettre de la banque, catalogue (lot 47 vendu). Fausses pistes : gants de Victor, cigare du colonel.</td></tr>
+<tr><td>7. Logique</td><td>Raisonner, lire des négations</td><td>Hortense : jardin, écrire · Colonel : salon, lire le journal · Inès : chambre, téléphoner · Victor : cuisine, manger. Personne dans la bibliothèque.</td></tr>
+<tr><td>8. Accusation</td><td>Argumenter</td><td>Mot de code COPIE. Coupable : Edmond Delorme. Mobile : dettes, vente du vrai livre, faux vol pour toucher l’assurance.</td></tr>
+<tr><td>9. Twist et écriture</td><td>Production écrite</td><td>Twist : Hortense avait acheté le vrai livre et a guidé l’enquête (catalogue glissé dans le tiroir). Lettre à Hortense avec la grille d’autocorrection.</td></tr>
+</table>
+<p><strong>Prolongements :</strong> débat « Hortense a-t-elle bien agi ? » ; jeu de rôle de l’interrogatoire d’Edmond ; présenter oralement le roman de Christie qu’on est en train de lire, sans révéler la fin.</p>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('ac');
+  if (!R) return;
+  function $(id) { return document.getElementById(id); }
+  var K = '#241c17';
+  var ST = ' stroke="' + K + '" stroke-width="2.5" stroke-linejoin="round"';
+
+  /* ---------- Outils ---------- */
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function norm(s) { return String(s).toLowerCase().replace(/[’`']/g, '\'').replace(/\s+/g, ' ').trim(); }
+  function voix() { try { return speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; } catch (e) { return null; } }
+  function dire(t) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 0.95; var v = voix(); if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  R.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-lire]'); if (!b) return;
+    var c = $(b.getAttribute('data-lire'));
+    var t = Array.prototype.map.call(c.querySelectorAll('p:not(.note-pastiche)'), function (p) { return p.textContent; }).join(' ');
+    dire(t);
+  });
+  function retour(id, ok, t) { var r = $(id); r.textContent = t; r.className = 'ac-retour ' + (ok ? 'ok' : 'faux'); }
+
+  /* ---------- Code COPIE ---------- */
+  var CODE = 'COPIE', lettres = {}, fouilleOK = false, logiqueOK = false;
+  function marquer(m) {
+    var s = $('ac-m' + m); if (s) s.classList.add('fait');
+    var li = R.querySelector('.ac-plan li[data-m="' + m + '"]'); if (li) li.classList.add('fait');
+  }
+  function gagner(m) {
+    if (lettres[m]) return;
+    lettres[m] = CODE.charAt(m - 1);
+    var c = $('ac-l' + m); c.textContent = lettres[m]; c.classList.add('on');
+    $('ac-g' + m).innerHTML = '<div class="ac-lettre-gagnee"><b>' + lettres[m] + '</b><span>Mission réussie ! Vous gagnez la lettre <strong>' + lettres[m] + '</strong> du mot de code.' + (Object.keys(lettres).length === 5 ? ' Le mot est complet : <strong>COPIE</strong>. Qu’est-ce que cela peut bien vouloir dire ?' : '') + '</span></div>';
+    marquer(m);
+    verrou();
+  }
+  function verrou() {
+    var n = Object.keys(lettres).length, manque = [];
+    if (n < 5) manque.push('le mot de code (' + n + ' lettre' + (n > 1 ? 's' : '') + ' sur 5)');
+    if (!fouilleOK) manque.push('la fouille de la bibliothèque (mission 6)');
+    if (!logiqueOK) manque.push('le jeu de logique (mission 7)');
+    if (manque.length) { $('ac-ch4-attente').textContent = 'Le chapitre 4 est encore scellé. Il vous manque : ' + manque.join(', ') + '.'; }
+    else { $('ac-ch4-attente').hidden = true; $('ac-ch4-bloc').hidden = false; }
+  }
+
+  /* ---------- QCM ---------- */
+  function qcm(boxId, items, fini) {
+    var box = $(boxId), ok = {};
+    box.innerHTML = items.map(function (it, i) {
+      var opts = it.o.map(function (t, j) { return { t: t, j: j }; });
+      if (!it.fixe) opts = melanger(opts);
+      return '<div class="ac-q" data-i="' + i + '"><p class="ac-q-t"><span class="n">' + (i + 1) + '</span><span>' + it.q + '</span></p><div class="ac-opts">' +
+        opts.map(function (o) { return '<button type="button" data-j="' + o.j + '">' + o.t + '</button>'; }).join('') + '</div><p class="ac-expl" hidden></p></div>';
+    }).join('');
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.ac-opts button'); if (!b || b.disabled) return;
+      var q = b.closest('.ac-q'), i = Number(q.dataset.i), it = items[i];
+      if (ok[i]) return;
+      var e = q.querySelector('.ac-expl');
+      if (Number(b.dataset.j) === (it.b || 0)) {
+        ok[i] = true; b.classList.add('ok'); q.classList.add('juste');
+        q.querySelectorAll('.ac-opts button').forEach(function (x) { x.disabled = true; });
+        if (it.e) { e.textContent = it.e; e.className = 'ac-expl ok'; e.hidden = false; } else e.hidden = true;
+        if (Object.keys(ok).length === items.length && fini) fini();
+      } else {
+        b.classList.add('non'); b.disabled = true;
+        e.textContent = it.h || 'Pas tout à fait. Relisez le passage et réessayez.'; e.className = 'ac-expl non'; e.hidden = false;
+      }
+    });
+  }
+
+  /* ---------- Portraits ---------- */
+  function buste(o) {
+    var s = '<path d="M12 132 Q14 94 60 90 Q106 94 108 132 Z" fill="' + o.habit + '"' + ST + '/>';
+    if (o.col) s += o.col;
+    s += '<rect x="52" y="74" width="16" height="20" fill="' + o.peau + '"' + ST + '/>';
+    if (o.derriere) s += o.derriere;
+    s += '<ellipse cx="60" cy="52" rx="24" ry="28" fill="' + o.peau + '"' + ST + '/>';
+    if (o.cheveux) s += o.cheveux;
+    s += '<circle cx="51" cy="50" r="2.6" fill="' + K + '"/><circle cx="69" cy="50" r="2.6" fill="' + K + '"/>';
+    s += '<path d="M60 52 q-3 8 2 9" stroke="' + K + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    if (o.sourcils) s += o.sourcils;
+    s += o.bouche || '<path d="M53 67 Q60 71 67 67" stroke="' + K + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    if (o.plus) s += o.plus;
+    return s;
+  }
+  var P = {};
+  P.edmond = buste({
+    peau: '#ecc7a3', habit: '#2b2b33',
+    col: '<path d="M48 92 L60 112 L72 92 Z" fill="#ffffff"' + ST + '/><path d="M51 94 L60 99 L51 104 Z M69 94 L60 99 L69 104 Z" fill="#7a1f2b"' + ST + '/>',
+    cheveux: '<path d="M36 56 Q33 36 44 30 Q40 44 41 60 Z M84 56 Q87 36 76 30 Q80 44 79 60 Z" fill="#c9c9c9"' + ST + '/>',
+    sourcils: '<path d="M46 44 l9 -1 M65 43 l9 1" stroke="#9a9a9a" stroke-width="2.5" stroke-linecap="round"/>',
+    bouche: '<path d="M47 63 Q54 58 60 61 Q66 58 73 63 Q66 66 60 64 Q54 66 47 63 Z" fill="#b5b5b5"' + ST + '/>',
+    plus: '<circle cx="69" cy="50" r="7" fill="none" stroke="#b8893a" stroke-width="2"/><path d="M76 52 q6 10 2 22" stroke="#b8893a" stroke-width="1.2" fill="none"/>'
+  });
+  P.colonel = buste({
+    peau: '#e3b08c', habit: '#6b6a3a',
+    col: '<path d="M50 92 L60 104 L70 92 Z" fill="#e9e4da"' + ST + '/><circle cx="38" cy="112" r="4" fill="#d8b46a"' + ST + '/><circle cx="48" cy="114" r="4" fill="#d8b46a"' + ST + '/><rect x="34" y="102" width="8" height="5" fill="#7a1f2b"/><rect x="44" y="104" width="8" height="5" fill="#1f4d3f"/>',
+    sourcils: '<path d="M44 43 q6 -5 12 -1 M64 42 q6 -4 12 1" stroke="#f2f2f2" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+    bouche: '<path d="M38 64 Q50 54 60 60 Q70 54 82 64 Q70 63 60 65 Q50 63 38 64 Z" fill="#f2f2f2"' + ST + '/>'
+  });
+  P.ines = buste({
+    peau: '#c99572', habit: '#2f5d8a',
+    col: '<path d="M48 92 L60 104 L54 110 Z M72 92 L60 104 L66 110 Z" fill="#ffffff"' + ST + '/>',
+    derriere: '<path d="M34 60 Q30 24 60 22 Q90 24 86 60 L86 80 L34 80 Z" fill="#2a1d17"/>',
+    cheveux: '<path d="M36 52 Q38 28 60 28 Q82 28 84 52 Q76 38 66 36 Q56 44 38 48 Z" fill="#2a1d17"/>',
+    plus: '<circle cx="51" cy="50" r="7" fill="none" stroke="' + K + '" stroke-width="2"/><circle cx="69" cy="50" r="7" fill="none" stroke="' + K + '" stroke-width="2"/><path d="M58 50 h4" stroke="' + K + '" stroke-width="2"/>'
+  });
+  P.victor = buste({
+    peau: '#f0cfb0', habit: '#e9e4da',
+    col: '<path d="M47 92 L60 102 L73 92" fill="none"' + ST + '/><path d="M58 98 L64 98 L67 122 L61 128 L56 120 Z" fill="#b23a32"' + ST + ' transform="rotate(10 60 110)"/>',
+    cheveux: '<path d="M36 48 Q34 24 50 22 L48 12 L58 21 L64 10 L69 22 L80 16 L78 28 Q88 34 84 48 Q78 34 60 33 Q44 34 36 48 Z" fill="#8a5a2b"' + ST + '/>',
+    bouche: '<path d="M54 68 Q60 65 67 69" stroke="' + K + '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+  });
+  P.hortense = buste({
+    peau: '#f2d2b6', habit: '#5b3a7a',
+    col: '<g fill="#fdf8ee"' + ST.replace('2.5', '1') + '><circle cx="46" cy="96" r="3.4"/><circle cx="52" cy="100" r="3.4"/><circle cx="60" cy="102" r="3.4"/><circle cx="68" cy="100" r="3.4"/><circle cx="74" cy="96" r="3.4"/></g>',
+    derriere: '<g fill="#e4e1dc"' + ST.replace('2.5', '1.5') + '><circle cx="37" cy="52" r="8"/><circle cx="36" cy="64" r="8"/><circle cx="83" cy="52" r="8"/><circle cx="84" cy="64" r="8"/></g>',
+    cheveux: '<path d="M30 42 Q32 12 60 12 Q88 12 90 42 Q60 34 30 42 Z" fill="#5b3a7a"' + ST + '/><path d="M32 38 Q60 30 88 38" stroke="#d8b46a" stroke-width="4" fill="none"/><path d="M82 34 Q100 10 92 0 Q84 16 78 32" fill="#d8b46a"' + ST.replace('2.5', '1.5') + '/>',
+    bouche: '<path d="M54 67 Q60 72 66 67" stroke="#a5303b" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+  });
+  var PERSOS = [
+    { id: 'edmond', nom: 'Edmond Delorme', role: 'le collectionneur, propriétaire du manoir' },
+    { id: 'colonel', nom: 'Le colonel Fauré', role: 'militaire à la retraite, grand bavard' },
+    { id: 'ines', nom: 'Inès Moreau', role: 'jeune bibliothécaire, toujours un carnet à la main' },
+    { id: 'victor', nom: 'Victor Delorme', role: 'le neveu d’Edmond, un peu trop fêtard' },
+    { id: 'hortense', nom: 'Hortense Lavigne', role: 'romancière amateur, celle qui vous a invité·e' }
+  ];
+  function portrait(id) { return '<svg viewBox="0 0 120 132" aria-hidden="true">' + P[id] + '</svg>'; }
+  $('ac-persos').innerHTML = PERSOS.map(function (p) { return '<div class="ac-perso">' + portrait(p.id) + '<h4>' + p.nom + '</h4><p>' + p.role + '</p></div>'; }).join('');
+
+  /* ---------- 1. Culture ---------- */
+  var VF = ['Vrai', 'Faux'];
+  qcm('ac-culture', [
+    { q: 'Agatha Christie est née en 1890 à Torquay, au bord de la mer, en Angleterre.', o: VF, fixe: true, b: 0, e: 'Vrai. Elle a passé son enfance dans le Devon, au sud-ouest de l’Angleterre.' },
+    { q: 'Son détective le plus célèbre, Hercule Poirot, est français.', o: VF, fixe: true, b: 1, e: 'Faux ! Poirot est belge, et il n’aime pas du tout qu’on le prenne pour un Français.' },
+    { q: 'Pendant la Première Guerre mondiale, elle a travaillé dans la pharmacie d’un hôpital. Elle y a beaucoup appris sur les poisons.', o: VF, fixe: true, b: 0, e: 'Vrai. Ces connaissances se retrouvent dans beaucoup de ses intrigues.' },
+    { q: 'En décembre 1926, elle a mystérieusement disparu pendant onze jours.', o: VF, fixe: true, b: 0, e: 'Vrai. On l’a retrouvée dans un hôtel du nord de l’Angleterre. Elle n’a jamais vraiment expliqué ce qui s’était passé.' },
+    { q: 'Miss Marple, son autre grande détective, est une jeune policière de Londres.', o: VF, fixe: true, b: 1, e: 'Faux. Miss Marple est une vieille dame qui vit dans un petit village anglais. Elle connaît si bien la nature humaine que rien ne lui échappe.' },
+    { q: 'Elle est l’auteure de fiction la plus vendue de tous les temps.', o: VF, fixe: true, b: 0, e: 'Vrai. On estime à plus de deux milliards le nombre de ses livres vendus, dans des dizaines de langues.' }
+  ], function () { gagner(1); });
+
+  /* ---------- 2. Chapitre 1 ---------- */
+  qcm('ac-q1', [
+    { q: 'Où se passe l’histoire ?', o: ['Dans un manoir, près d’Honfleur', 'Dans un hôtel parisien', 'Dans un train vers Londres'], e: 'La lettre d’Hortense vient d’Honfleur, et l’action se passe au Manoir des Hêtres.' },
+    { q: 'Comment est Edmond quand les invités arrivent ?', o: ['Il sourit, mais il semble nerveux', 'Il est en colère contre Victor', 'Il est malade et reste au lit'], e: 'Il sourit, mais « ses mains tremblaient légèrement ».' },
+    { q: 'Que fait Inès pendant le dîner ?', o: ['Elle note tout dans un carnet', 'Elle raconte ses voyages en Inde', 'Elle boit trop de vin'], e: 'C’est le colonel qui parle de l’Inde, et Victor qui boit trop.' },
+    { q: 'Victor critique « ces banquiers qui ne comprennent rien à rien ». Qu’est-ce qu’on peut en déduire ?', o: ['Il a peut-être des problèmes d’argent', 'Il travaille dans une banque', 'Il veut devenir banquier'], e: 'C’est une inférence : le texte ne le dit pas, mais on peut le supposer. Un bon lecteur de romans policiers fait attention à ces détails… sans conclure trop vite.' },
+    { q: 'Selon Edmond, qui peut ouvrir la vitrine ?', o: ['Lui seul, parce qu’il a la clé', 'Tous les membres du club', 'Le colonel et Victor'], e: '« Personne d’autre que moi ne peut ouvrir cette vitrine. » Retenez bien cette phrase.' },
+    { q: 'Quelle réaction d’Inès est étrange ?', o: ['Elle regarde le livre longtemps et fronce les sourcils', 'Elle refuse d’entrer dans la bibliothèque', 'Elle rit très fort'], e: 'Elle a aussi écrit trois mots dans son carnet. Lesquels ? Mystère… pour l’instant.' }
+  ], function () { gagner(2); });
+
+  /* ---------- 3. Vocabulaire ---------- */
+  var VOC = [
+    ['un alibi', 'la preuve qu’on était ailleurs au moment du crime'],
+    ['un mobile', 'la raison qui pousse quelqu’un à commettre un crime'],
+    ['un témoin', 'une personne qui a vu ou entendu quelque chose'],
+    ['un indice', 'un petit signe qui aide à découvrir la vérité'],
+    ['un suspect', 'une personne qu’on soupçonne'],
+    ['le coupable', 'la personne qui a commis le crime'],
+    ['une fausse piste', 'un indice qui conduit à une mauvaise conclusion'],
+    ['avouer', 'reconnaître qu’on a fait quelque chose de mal']
+  ];
+  var defs = melanger(VOC.map(function (v, i) { return i; }));
+  $('ac-voc').innerHTML = VOC.map(function (v, i) {
+    return '<div class="ac-voc-l" data-i="' + i + '"><b>' + v[0] + '</b><select aria-label="Définition de ' + v[0] + '"><option value="">Choisir la définition…</option>' +
+      defs.map(function (d) { return '<option value="' + d + '">' + VOC[d][1] + '</option>'; }).join('') + '</select></div>';
+  }).join('');
+  $('ac-voc-verif').addEventListener('click', function () {
+    var bons = 0;
+    R.querySelectorAll('.ac-voc-l').forEach(function (l) {
+      var ok = l.querySelector('select').value === l.dataset.i;
+      l.classList.toggle('ok', ok); l.classList.toggle('non', !ok); if (ok) bons++;
+    });
+    if (bons === VOC.length) { retour('ac-voc-retour', true, 'Parfait, détective ! Vous parlez déjà comme un inspecteur.'); gagner(3); }
+    else retour('ac-voc-retour', false, bons + ' sur ' + VOC.length + '. Corrigez les lignes en rouge.');
+  });
+
+  /* ---------- 4. Chapitre 2 + discours rapporté ---------- */
+  var fait4 = { comp: false, gram: false };
+  function fin4() { if (fait4.comp && fait4.gram) gagner(4); }
+  qcm('ac-q2', [
+    { q: 'Pourquoi Hortense était-elle dans le jardin à minuit ?', o: ['Elle n’arrivait pas à dormir et voulait écrire', 'Elle cherchait le chat du manoir', 'Elle attendait un rendez-vous secret'] },
+    { q: 'Qu’a-t-elle vu, au moment du bruit ?', o: ['Une fenêtre éclairée, celle de la bibliothèque', 'Un homme qui courait dans le jardin', 'Une voiture qui partait'] },
+    { q: 'Hortense a-t-elle reconnu la silhouette ?', o: ['Non, la lumière s’est éteinte trop vite', 'Oui, c’était Victor', 'Oui, c’était le colonel'] },
+    { q: 'Quel détail sur Edmond semble curieux à Hortense ?', o: ['Il arrive le dernier, tout habillé, avec sa canne', 'Il pleure devant la vitrine', 'Il appelle tout de suite la police'], e: 'Un homme réveillé en pleine nuit par un bruit est en général en pyjama, non ?' }
+  ], function () { fait4.comp = true; fin4(); });
+  qcm('ac-gram', [
+    { q: 'Edmond : « Je dormais profondément. » → Edmond a affirmé…', o: ['qu’il dormait profondément.', 'qu’il dort profondément.', 'qu’il dormira profondément.'], e: 'L’imparfait reste à l’imparfait. Mais alors, pourquoi était-il habillé ?' },
+    { q: 'Victor : « J’ai eu faim et je suis descendu. » → Victor a expliqué…', o: ['qu’il avait eu faim et qu’il était descendu.', 'qu’il a eu faim et qu’il est descendu.', 'qu’il aurait faim et qu’il descendrait.'], e: 'Passé composé → plus-que-parfait.' },
+    { q: 'Le colonel : « Je n’ai rien entendu. » → Le colonel a déclaré…', o: ['qu’il n’avait rien entendu.', 'qu’il n’entendra rien.', 'qu’il n’a rien entendu.'], e: 'Passé composé → plus-que-parfait.' },
+    { q: 'Inès : « Je partirai demain matin. » → Inès a annoncé…', o: ['qu’elle partirait le lendemain matin.', 'qu’elle partira demain matin.', 'qu’elle partait demain matin.'], e: 'Futur → conditionnel présent, et demain → le lendemain.' },
+    { q: 'L’inspecteur : « Ne touchez à rien ! » → L’inspecteur nous a ordonné…', o: ['de ne toucher à rien.', 'que nous ne touchons à rien.', 'si nous touchions à rien.'], e: 'Impératif → de + infinitif.' },
+    { q: 'Edmond : « Est-ce que quelqu’un a vu ma clé ? » → Edmond a demandé…', o: ['si quelqu’un avait vu sa clé.', 'est-ce que quelqu’un a vu sa clé.', 'que quelqu’un avait vu sa clé.'], e: 'Question oui / non → si. Attention aussi au possessif : ma → sa. Mais la clé n’était-elle pas dans la poche de son gilet ?' },
+    { q: 'L’inspecteur : « Que faisiez-vous ici hier soir ? » → L’inspecteur leur a demandé…', o: ['ce qu’ils faisaient là la veille au soir.', 'que faisaient-ils ici hier soir.', 'qu’est-ce qu’ils faisaient ici hier soir.'], e: 'Que → ce que, ici → là, hier → la veille.' },
+    { q: 'Victor, à voix basse : « Mon oncle a des dettes énormes. » → Victor m’a confié…', o: ['que son oncle avait des dettes énormes.', 'que mon oncle a des dettes énormes.', 'que son oncle aura des dettes énormes.'], e: 'Présent → imparfait, mon → son. Tiens, tiens… voilà une information intéressante.' }
+  ], function () { fait4.gram = true; fin4(); });
+
+  /* ---------- 5. Conjugaison ---------- */
+  var CONJ = [
+    { a: 'Quand nous sommes arrivés au manoir, Edmond', v: 'préparer', p: 'le champagne.', r: ['avait préparé'] },
+    { a: 'Au dîner, le colonel a raconté qu’il', v: 'vivre', p: 'dix ans en Inde.', r: ['avait vécu'] },
+    { a: 'Le matin, la vitrine était vide : quelqu’un', v: 'prendre', p: 'le livre pendant la nuit.', r: ['avait pris'] },
+    { a: 'Victor a avoué qu’il', v: 'descendre', p: 'à la cuisine vers minuit.', r: ['était descendu'] },
+    { a: 'Selon le journal local, le voleur', v: 'entrer', p: 'par la fenêtre. (information non confirmée)', r: ['serait entré'] },
+    { a: 'Si Hortense avait dormi, elle', v: 'manquer', p: 'la lumière de la bibliothèque.', r: ['aurait manqué'] },
+    { a: 'Si l’inspecteur', v: 'regarder', p: 'la fenêtre de plus près, il aurait compris.', r: ['avait regardé'] },
+    { a: 'Avec une meilleure lampe, Hortense', v: 'reconnaître', p: 'la silhouette.', r: ['aurait reconnu'] }
+  ];
+  var essais = CONJ.map(function () { return 0; });
+  $('ac-conj').innerHTML = CONJ.map(function (c, i) {
+    return '<div class="ac-conj-l" data-i="' + i + '">' + c.a + ' <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + c.v + '"> <span class="inf">(' + c.v + ')</span> ' + c.p + '<span class="sol" hidden></span></div>';
+  }).join('');
+  $('ac-conj-verif').addEventListener('click', function () {
+    var bons = 0;
+    R.querySelectorAll('.ac-conj-l').forEach(function (l) {
+      var i = Number(l.dataset.i), c = CONJ[i], inp = l.querySelector('input'), sol = l.querySelector('.sol');
+      if (l.classList.contains('ok')) { bons++; return; }
+      if (!inp.value.trim()) { l.classList.remove('non'); return; }
+      var ok = c.r.some(function (r) { return norm(r) === norm(inp.value); });
+      if (ok) { l.classList.add('ok'); l.classList.remove('non'); inp.readOnly = true; sol.hidden = true; bons++; }
+      else {
+        essais[i]++; l.classList.add('non');
+        sol.textContent = essais[i] >= 2 ? 'Réponse : ' + c.r[0] + '. Recopiez-la pour valider.' : 'Pas encore. Relisez le rappel : quel auxiliaire, à quel temps ?';
+        sol.hidden = false;
+      }
+    });
+    if (bons === CONJ.length) { retour('ac-conj-retour', true, 'Bravo ! Tous les verbes sont justes.'); gagner(5); }
+    else retour('ac-conj-retour', false, bons + ' sur ' + CONJ.length + ' : continuez !');
+  });
+
+  /* ---------- 6. Fouille de la bibliothèque ---------- */
+  function biblio() {
+    var s = '<rect width="1000" height="600" fill="#2f4a3f"/>';
+    for (var x = 0; x < 1000; x += 40) s += '<path d="M' + x + ' 0 V470" stroke="#29423a" stroke-width="2"/>';
+    s += '<rect y="470" width="1000" height="130" fill="#6b4a32"/><ellipse cx="520" cy="530" rx="330" ry="50" fill="#7a1f2b"/><ellipse cx="520" cy="530" rx="300" ry="38" fill="none" stroke="#b8893a" stroke-width="3"/>';
+    /* rayonnages */
+    s += '<rect x="20" y="50" width="250" height="420" fill="#5a3a22"' + ST + '/>';
+    var cols = ['#7a1f2b', '#1f4d3f', '#b8893a', '#2f5d8a', '#5b3a7a', '#8a5a2b', '#3a3a3a'];
+    for (var r = 0; r < 4; r++) {
+      var y = 60 + r * 100, xx = 30, k = r * 3;
+      while (xx < 255) { var w = 10 + ((k * 7) % 9); s += '<rect x="' + xx + '" y="' + (y + 18 + (k % 3) * 4) + '" width="' + w + '" height="' + (70 - (k % 3) * 4) + '" fill="' + cols[k % cols.length] + '"/>'; xx += w + 2; k++; }
+      s += '<rect x="20" y="' + (y + 88) + '" width="250" height="10" fill="#3e2716"/>';
+    }
+    /* fenêtre */
+    s += '<rect x="300" y="90" width="140" height="240" fill="#cfe3ee"' + ST + '/><path d="M370 90 V330 M300 210 H440" stroke="#5a3a22" stroke-width="7"/>';
+    s += '<rect x="363" y="200" width="14" height="20" rx="3" fill="#b8893a"' + ST + '/>';
+    s += '<path d="M290 80 Q300 200 286 340 L316 340 Q312 200 318 80 Z M450 80 Q440 200 454 340 L424 340 Q428 200 422 80 Z" fill="#7a1f2b"' + ST + '/><rect x="280" y="72" width="180" height="12" fill="#b8893a"' + ST + '/>';
+    /* vitrine */
+    s += '<path d="M478 400 L470 470 M552 400 L560 470" stroke="#3e2716" stroke-width="8"/><rect x="465" y="390" width="100" height="16" fill="#5a3a22"' + ST + '/>';
+    s += '<rect x="472" y="300" width="86" height="90" fill="#dfeef3" opacity=".75"' + ST + '/><path d="M480 382 h70 v-14 h-70 z" fill="#b23a32"' + ST + '/>';
+    s += '<path d="M498 304 L512 336 L494 352 M512 336 L540 326 M512 336 L520 372" stroke="#8aa3ad" stroke-width="2" fill="none"/>';
+    [[480, 490], [500, 498], [526, 492], [548, 500], [566, 488], [512, 506]].forEach(function (p) { s += '<path d="M' + p[0] + ' ' + p[1] + ' l8 -6 l4 8 z" fill="#e6f3f7" stroke="#8aa3ad" stroke-width="1"/>'; });
+    /* cheminée */
+    s += '<rect x="600" y="290" width="170" height="180" fill="#9a948a"' + ST + '/><rect x="590" y="280" width="190" height="16" fill="#7d776e"' + ST + '/><path d="M630 470 V350 Q685 310 740 350 V470 Z" fill="#1d1a17"/>';
+    s += '<path d="M640 470 q20 -14 40 -4 q20 -10 50 4 z" fill="#6b6259"/><path d="M670 452 l22 -6 l6 12 l-20 6 z" fill="#f2ead8" stroke="#3a3a3a" stroke-width="1"/><path d="M670 452 l8 10" stroke="#3a3a3a" stroke-width="2"/>';
+    s += '<rect x="660" y="240" width="50" height="40" rx="6" fill="#b8893a"' + ST + '/><circle cx="685" cy="260" r="13" fill="#fffaf0"' + ST.replace('2.5', '1.5') + '/><path d="M685 260 V250 M685 260 h7" stroke="' + K + '" stroke-width="2"/>';
+    /* bureau + catalogue */
+    s += '<rect x="800" y="360" width="190" height="20" fill="#6b2f1d"' + ST + '/><rect x="810" y="380" width="170" height="90" fill="#7a3a24"' + ST + '/><rect x="840" y="395" width="110" height="30" fill="#8a4a2c"' + ST + '/><circle cx="895" cy="410" r="4" fill="#d8b46a"/>';
+    s += '<path d="M848 395 l6 -14 h80 l-4 14 z" fill="#f2ead8"' + ST.replace('2.5', '1.5') + '/><text x="892" y="392" font-family="Georgia, serif" font-size="10" fill="#7a1f2b" text-anchor="middle">LONDON · LOT 47</text>';
+    s += '<rect x="900" y="320" width="50" height="40" fill="#1f4d3f"' + ST + '/><path d="M906 340 h38" stroke="#d8b46a" stroke-width="2"/>';
+    /* canne */
+    s += '<path d="M790 470 L762 336" stroke="#2b1a10" stroke-width="7" stroke-linecap="round"/><circle cx="760" cy="330" r="10" fill="#d9dde2"' + ST + '/><path d="M756 326 l8 6" stroke="#ffffff" stroke-width="2"/>';
+    /* fauteuil + gants */
+    s += '<path d="M120 500 V400 Q120 370 150 370 H230 Q260 370 260 400 V500 Z" fill="#6b3a22"' + ST + '/><rect x="105" y="430" width="30" height="70" rx="10" fill="#7d4528"' + ST + '/><rect x="245" y="430" width="30" height="70" rx="10" fill="#7d4528"' + ST + '/><rect x="135" y="450" width="110" height="40" rx="6" fill="#7d4528"' + ST + '/>';
+    s += '<path d="M160 452 q4 -16 14 -12 l2 -6 q4 -2 6 4 l4 -4 q5 0 4 6 l2 10 z M190 456 q6 -14 16 -8 l2 -6 q4 -1 5 5 l5 -2 q4 2 2 7 l0 8 z" fill="#c9a15a"' + ST.replace('2.5', '1.5') + '/>';
+    /* guéridon + cendrier */
+    s += '<path d="M290 440 V490 M270 494 H310" stroke="#3e2716" stroke-width="6"/><ellipse cx="290" cy="438" rx="34" ry="8" fill="#5a3a22"' + ST + '/><ellipse cx="290" cy="430" rx="18" ry="6" fill="#c9ced6"' + ST.replace('2.5', '1.5') + '/><path d="M282 428 l22 -6" stroke="#6b3a22" stroke-width="5" stroke-linecap="round"/><path d="M304 421 q6 -10 0 -18 q-6 -8 2 -16" stroke="#ccc" stroke-width="2" fill="none" opacity=".7"/>';
+    return s;
+  }
+  var ZONES = [
+    { id: 'fenetre', label: 'la fenêtre', x: 370, y: 210, r: 72, t: 'La fenêtre', d: 'Elle est fermée de l’intérieur et le loquet n’a pas été forcé. Aucun cambrioleur n’est entré par ici, contrairement à ce que pense l’inspecteur.', preuve: true },
+    { id: 'vitrine', label: 'la vitrine', x: 515, y: 350, r: 58, t: 'La vitrine', d: 'La vitre est brisée… mais la serrure est ouverte, sans aucune trace. On l’a ouverte avec la clé, puis on a cassé la vitre pour faire croire à un vol.', preuve: true },
+    { id: 'cheminee', label: 'la cheminée', x: 684, y: 440, r: 46, t: 'La cheminée', d: 'Dans les cendres, un morceau de lettre à moitié brûlé : « … Banque de Normandie… retard de paiement… M. Delorme… dernier avertissement. »', preuve: true },
+    { id: 'bureau', label: 'le bureau', x: 895, y: 400, r: 58, t: 'Le tiroir du bureau', d: 'Un catalogue de vente aux enchères, Londres, 14 mars. Le lot 47 est entouré : « Première édition dédicacée, The Mysterious Affair at Styles, 1920. VENDU. »', preuve: true },
+    { id: 'canne', label: 'la canne', x: 768, y: 352, r: 32, t: 'La canne d’Edmond', d: 'Le pommeau d’argent est rayé, et un minuscule éclat de verre y est resté accroché.', preuve: true },
+    { id: 'fauteuil', label: 'le fauteuil', x: 190, y: 440, r: 56, t: 'Les gants de Victor', d: 'Victor oublie ses gants partout. Ils sont propres, sans le moindre éclat de verre. Fausse piste !', preuve: false },
+    { id: 'cendrier', label: 'le cendrier', x: 292, y: 424, r: 30, t: 'Le cigare du colonel', d: 'Le colonel fume partout dans la maison, même ici. Ce cigare ne prouve rien. Fausse piste !', preuve: false }
+  ];
+  var bz = $('ac-biblio');
+  bz.innerHTML = biblio() + ZONES.map(function (z) { return '<g class="ac-zone" data-id="' + z.id + '" tabindex="0" role="button" aria-label="Examiner ' + z.label + '"><circle cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/></g>'; }).join('');
+  var vus = {};
+  function examiner(g) {
+    var z = ZONES.filter(function (x) { return x.id === g.dataset.id; })[0];
+    if (vus[z.id]) return;
+    vus[z.id] = true; g.classList.add('vu');
+    $('ac-fiches').insertAdjacentHTML('beforeend', '<div class="ac-fiche"><b>' + z.t + (z.preuve ? '' : ' ✗') + '</b>' + z.d + '</div>');
+    var n = Object.keys(vus).length;
+    $('ac-compteur').textContent = 'Objets examinés : ' + n + ' / ' + ZONES.length;
+    $('ac-etat-fouille').textContent = n + ' / ' + ZONES.length;
+    if (n === ZONES.length) { $('ac-q3').hidden = false; }
+  }
+  bz.addEventListener('click', function (ev) { var g = ev.target.closest('.ac-zone'); if (g) examiner(g); });
+  bz.addEventListener('keydown', function (ev) { var g = ev.target.closest('.ac-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); examiner(g); } });
+  qcm('ac-q3', [
+    { q: 'Que prouvent la fenêtre et la vitrine ?', o: ['Le « voleur » était dans la maison et il avait la clé', 'Un cambrioleur est entré par la fenêtre', 'La vitrine s’est cassée toute seule'], e: 'Et qui avait la clé, d’après le chapitre 1 ?' },
+    { q: 'Pourquoi les gants et le cigare sont-ils des fausses pistes ?', o: ['Ils ne prouvent pas que leur propriétaire était là à minuit', 'Ils appartiennent au voleur', 'Ils ont été cassés pendant la nuit'] }
+  ], function () { fouilleOK = true; marquer(6); verrou(); });
+
+  /* ---------- 7. Logique ---------- */
+  var GENS = ['Hortense', 'Le colonel', 'Inès', 'Victor'];
+  var LIEUX = ['salon', 'cuisine', 'chambre', 'jardin'];
+  var ACTS = ['lire le journal', 'manger', 'téléphoner', 'écrire'];
+  var SOL = [{ l: 3, a: 3 }, { l: 0, a: 0 }, { l: 2, a: 2 }, { l: 1, a: 1 }];
+  var g = '<thead><tr><th></th><th colspan="4">Où ?</th><th colspan="4" class="sep">Que faisait-il ou elle ?</th></tr><tr><th></th>' +
+    LIEUX.map(function (l) { return '<th>' + l + '</th>'; }).join('') + ACTS.map(function (a, i) { return '<th' + (i === 0 ? ' class="sep"' : '') + '>' + a + '</th>'; }).join('') + '</tr></thead><tbody>';
+  GENS.forEach(function (p, i) {
+    g += '<tr><th>' + p + '</th>';
+    LIEUX.forEach(function (l, k) { g += '<td><button type="button" data-p="' + i + '" data-g="l" data-k="' + k + '" data-v="0" aria-label="' + p + ', ' + l + '"></button></td>'; });
+    ACTS.forEach(function (a, k) { g += '<td' + (k === 0 ? ' class="sep"' : '') + '><button type="button" data-p="' + i + '" data-g="a" data-k="' + k + '" data-v="0" aria-label="' + p + ', ' + a + '"></button></td>'; });
+    g += '</tr>';
+  });
+  var grille = $('ac-grille');
+  grille.innerHTML = g + '</tbody>';
+  var SYM = ['', '✗', '✓'];
+  grille.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || logiqueOK) return;
+    var v = (Number(b.dataset.v) + 1) % 3; b.dataset.v = v; b.textContent = SYM[v];
+  });
+  function cellule(p, gr, k) { return grille.querySelector('button[data-p="' + p + '"][data-g="' + gr + '"][data-k="' + k + '"]'); }
+  $('ac-log-verif').addEventListener('click', function () {
+    if (logiqueOK) return;
+    var faux = 0, vides = 0;
+    SOL.forEach(function (s, p) {
+      ['l', 'a'].forEach(function (gr) {
+        var coches = []; for (var k = 0; k < 4; k++) if (cellule(p, gr, k).dataset.v === '2') coches.push(k);
+        if (coches.length === 0) vides++;
+        else if (coches.length > 1 || coches[0] !== s[gr]) faux++;
+      });
+    });
+    if (faux) retour('ac-log-retour', false, 'Il y a ' + faux + ' erreur' + (faux > 1 ? 's' : '') + ' parmi vos ✓. Relisez les notes une par une.');
+    else if (vides) retour('ac-log-retour', false, 'Pas d’erreur pour l’instant, mais il manque encore ' + vides + ' ✓ (un lieu et une activité par personne).');
+    else {
+      logiqueOK = true;
+      retour('ac-log-retour', true, 'Exact ! Hortense écrivait dans le jardin, le colonel lisait le journal au salon, Inès téléphonait de sa chambre et Victor mangeait à la cuisine. Conclusion : aucun des quatre invités n’était dans la bibliothèque à minuit…');
+      $('ac-etat-logique').textContent = 'résolu ✓';
+      marquer(7); verrou();
+    }
+  });
+  var aides = [
+    'Commencez par la note 1 : Hortense était au jardin. Avec la note 3, que faisait-elle ?',
+    'Notes 2 et 6 : on mange dans la cuisine, on téléphone dans une chambre. Il reste donc le salon pour… ?',
+    'Victor ne lit pas et n’est pas dans sa chambre : il ne peut être qu’à un seul endroit.',
+    'Il reste le colonel et Inès. La note 7 vous donne la réponse.'
+  ], aideN = 0;
+  $('ac-log-aide').addEventListener('click', function () { retour('ac-log-retour', true, 'Coup de pouce ' + (aideN + 1) + ' : ' + aides[aideN]); aideN = Math.min(aideN + 1, aides.length - 1); });
+  $('ac-log-eff').addEventListener('click', function () { if (logiqueOK) return; grille.querySelectorAll('button').forEach(function (b) { b.dataset.v = '0'; b.textContent = ''; }); $('ac-log-retour').textContent = ''; });
+
+  /* ---------- 8. Accusation ---------- */
+  var NON = {
+    colonel: 'Non. Le colonel lisait le journal au salon, et il n’avait pas la clé. Son cigare n’était qu’une fausse piste.',
+    ines: 'Non. Inès téléphonait de sa chambre, elle n’avait pas la clé… et c’est elle qui a découvert que le livre était une copie !',
+    victor: 'Non. Victor mangeait à la cuisine, ses gants étaient propres, et c’est lui qui a parlé des dettes de son oncle.',
+    hortense: 'Non. Hortense était dans le jardin : c’est elle qui a vu la fenêtre éclairée. Mais gardez un œil sur elle… elle en sait peut-être plus qu’elle ne le dit.'
+  };
+  var choix = null;
+  $('ac-suspects').innerHTML = PERSOS.map(function (p) { return '<button type="button" class="ac-suspect" data-id="' + p.id + '" aria-pressed="false">' + portrait(p.id) + '<span>' + p.nom + '</span></button>'; }).join('');
+  $('ac-suspects').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ac-suspect'); if (!b) return;
+    choix = b.dataset.id;
+    R.querySelectorAll('.ac-suspect').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+  var MOBILES = [
+    { v: 'dettes', t: 'Il ou elle avait besoin d’argent : le vrai livre avait déjà été vendu, et le faux vol devait rapporter l’argent de l’assurance.' },
+    { v: 'jalousie', t: 'Il ou elle était jaloux ou jalouse de la collection et voulait la détruire.' },
+    { v: 'vengeance', t: 'Il ou elle voulait se venger d’un autre membre du club en le faisant accuser.' }
+  ];
+  $('ac-mobiles').innerHTML = melanger(MOBILES).map(function (m) { return '<label><input type="radio" name="ac-mobile" value="' + m.v + '"><span>' + m.t + '</span></label>'; }).join('');
+  $('ac-accuser').addEventListener('click', function () {
+    var m = R.querySelector('input[name="ac-mobile"]:checked');
+    if (!choix || !m) { retour('ac-acc-retour', false, 'Choisissez une personne et une raison.'); return; }
+    if (choix !== 'edmond') { retour('ac-acc-retour', false, NON[choix]); return; }
+    if (m.value !== 'dettes') { retour('ac-acc-retour', false, 'C’est la bonne personne, mais pas la bonne raison. Repensez à la lettre de la cheminée et au catalogue du bureau.'); return; }
+    retour('ac-acc-retour', true, 'Bravo, détective ! Edmond Delorme a organisé le faux vol.');
+    var rc = $('ac-recap');
+    rc.innerHTML = '<strong>Votre raisonnement :</strong><ul><li>La fenêtre était fermée de l’intérieur : le « voleur » était dans la maison.</li><li>La vitrine a été ouverte avec la clé, et seul Edmond l’avait.</li><li>Un éclat de verre était accroché à sa canne, et il est arrivé le dernier, tout habillé.</li><li>Aucun des quatre invités n’était dans la bibliothèque à minuit.</li><li>La lettre de la banque donne le mobile : des dettes.</li><li>Le catalogue et le stylo à bille prouvent que le livre de la vitrine était une COPIE : le vrai avait été vendu en mars.</li></ul>';
+    rc.hidden = false;
+    marquer(8);
+    $('ac-fin-attente').hidden = true; $('ac-fin').hidden = false;
+    setTimeout(function () { $('ac-m9').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 900);
+  });
+
+  /* ---------- 9. Twist ---------- */
+  qcm('ac-q5', [
+    { q: 'Qui avait acheté le vrai livre ?', o: ['Hortense, à Londres, le 14 mars', 'Inès, pour sa bibliothèque', 'Le colonel, pendant un voyage'] },
+    { q: 'Qui avait mis le catalogue dans le tiroir du bureau ?', o: ['Hortense', 'Edmond', 'L’inspecteur Garnier'], e: 'Depuis le début, quelqu’un vous guidait…' },
+    { q: 'Que va devenir le livre ?', o: ['Hortense l’offre à la bibliothèque d’Inès', 'Il retourne dans la vitrine d’Edmond', 'Il est revendu aux enchères'] }
+  ], function () { marquer(9); });
+
+  /* ---------- Écriture ---------- */
+  var ta = $('ac-texte');
+  try { var brouillon = localStorage.getItem('ac-lettre-hortense'); if (brouillon) ta.value = brouillon; } catch (e) {}
+  function compter() { var n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0; $('ac-mots').textContent = n + (n > 1 ? ' mots' : ' mot') + (n >= 120 && n <= 160 ? ' ✓' : ' (objectif : 120 à 160)'); }
+  ta.addEventListener('input', function () { compter(); try { localStorage.setItem('ac-lettre-hortense', ta.value); } catch (e) {} });
+  compter();
+
+  verrou();
+})();
+</script>
+```
