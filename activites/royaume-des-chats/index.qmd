@@ -1,0 +1,1058 @@
+---
+title: "Le royaume des chats : qui est le chat robot ? (A1, Les Loustics 2)"
+description: "Une enquête au royaume gothique de Griffelune : un des neuf chats du château est un robot, mais il ressemble exactement à un vrai chat ! Chaque activité donne un indice qui élimine un chat : lecture, conjugaison avec rappel, grammaire avec rappel, petit bac, texte à trous, dictée à dessiner, analyse d'illustration, grille des directions, puis écriture créative."
+categories: [a1, loustics, enquête, conjugaison, grammaire, lecture, écriture]
+image: img/couverture.svg
+order: 27
+html-table-processing: none
+resources:
+  - img/*
+---
+
+```{=html}
+<style>
+/* Ambiance gothique douce : violet nuit, or, bordeaux. Chaque indice résolu marque un chat « VRAI CHAT ». */
+.rc {
+  --encre: #2a2233;
+  --doux: #6b6478;
+  --nuit: #2a1838;
+  --prune: #4a2a5e;
+  --prune-pale: #efe8f5;
+  --bordeaux: #8e1f3a;
+  --bordeaux-pale: #f8e6ea;
+  --or: #d9a43a;
+  --or-pale: #fbf3df;
+  --parchemin: #fbf6ea;
+  --trait: #ddd3e6;
+  --ok: #2e8b57;
+  --ok-pale: #e3f4ea;
+  --faux: #c8374b;
+  --faux-pale: #fbe6ea;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.rc * { box-sizing: border-box; }
+.rc h2, .rc h3, .rc h4 { font-family: var(--titre); color: var(--nuit); text-wrap: balance; }
+.rc h2 { font-size: 1.45rem; margin: 0; padding: 0; border: 0; }
+.rc h3 { font-size: 1.12rem; margin: 1.2rem 0 .5rem; }
+.rc p { margin: 0 0 .8rem; }
+.rc button { font-family: var(--texte); cursor: pointer; }
+
+.rc-scene { border-radius: 18px; overflow: hidden; border: 3px solid var(--nuit); background: var(--nuit); }
+.rc-scene svg { display: block; width: 100%; height: auto; }
+.rc-intro { background: var(--parchemin); border: 2px solid var(--or); border-radius: 14px; padding: 1rem 1.2rem; margin: 1rem 0 1.2rem; position: relative; }
+.rc-intro p:last-child { margin: 0; }
+.rc-lettre { font-family: var(--titre); font-style: italic; color: var(--bordeaux); background: #fff; border-left: 4px solid var(--bordeaux); padding: .4rem .8rem; border-radius: 6px; }
+
+.rc-barre { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; background: var(--nuit); color: #fff; border-radius: 14px; padding: .35rem .9rem; margin: 0 0 1.2rem; box-shadow: 0 3px 0 var(--or); }
+.rc-barre .lbl { font-size: .88rem; font-weight: 700; }
+.rc-tetes { display: flex; flex-wrap: wrap; gap: .1rem; }
+.rc-ts { position: relative; width: 38px; height: 34px; }
+.rc-ts svg { width: 100%; height: 100%; display: block; }
+.rc-ts.vrai { opacity: .35; }
+.rc-ts.vrai::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; color: #7be08a; font-size: 1.5rem; font-weight: 700; }
+.rc-barre .cpt { margin-left: auto; font-size: .9rem; }
+
+.rc-plan { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .2rem 1.4rem; font-size: 1rem; }
+.rc-plan li { border-bottom: 1px dotted var(--trait); padding: .15rem 0; }
+.rc-plan li.fait::after { content: " 🐾"; }
+
+/* galerie des chats */
+.rc-galerie { background: linear-gradient(#2a1838, #3d2352); border-radius: 16px; padding: .8rem; margin: 0 0 1rem; border: 3px solid var(--or); }
+.rc-galerie h2 { color: #f3ecd2; margin: 0 0 .6rem .2rem; font-size: 1.25rem; }
+.rc-chats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .55rem; }
+.rc-chat { position: relative; background: var(--parchemin); border-radius: 50% 50% 10px 10px / 18% 18% 10px 10px; padding: .6rem .5rem .6rem; text-align: center; border: 3px solid var(--or); }
+.rc-chat svg { width: 100%; max-width: 100px; height: auto; display: block; margin: 0 auto; }
+.rc-chat h4 { margin: .1rem 0 .15rem; font-size: 1.08rem; color: var(--bordeaux); }
+.rc-chat p { font-size: .9rem; line-height: 1.35; margin: 0; }
+.rc-chat .tampon { display: none; position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg); border: 3px solid var(--ok); color: var(--ok); font-weight: 700; font-size: 1rem; padding: .1rem .4rem; border-radius: 6px; background: rgba(255,255,255,.9); white-space: nowrap; }
+.rc-chat.vrai svg, .rc-chat.vrai h4, .rc-chat.vrai p { opacity: .4; }
+.rc-chat.vrai .tampon { display: block; }
+.rc-chat.robot { border-color: var(--bordeaux); box-shadow: 0 0 0 4px var(--bordeaux); }
+.rc-chat.robot .tampon { display: block; border-color: var(--bordeaux); color: var(--bordeaux); }
+.rc-carnet { background: var(--parchemin); border: 2px dashed var(--prune); border-radius: 12px; padding: .6rem .9rem .6rem 2.1rem; margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.45; }
+.rc-carnet li { margin-bottom: .35rem; }
+.rc-carnet:empty::before { content: "Pas encore d’indice. Réussis une activité !"; color: var(--doux); margin-left: -1.2rem; }
+
+.rc-mission { border-top: 4px solid var(--prune-pale); padding-top: 1.3rem; margin: 2.2rem 0 0; }
+.rc-tete { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.rc-num { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--prune); color: #fff; display: grid; place-items: center; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; border: 2px solid var(--or); }
+.rc-mission.fait .rc-num { background: var(--ok); }
+.rc-ico { margin-left: auto; flex: 0 0 auto; width: 70px; }
+.rc-ico svg { width: 100%; height: auto; display: block; }
+.rc-consigne { font-weight: 700; color: var(--prune); }
+
+.rc-rappel { background: var(--or-pale); border: 2px solid var(--or); border-radius: 14px; padding: .7rem 1rem; margin: 0 0 1rem; font-size: 1rem; }
+.rc-rappel summary { cursor: pointer; font-weight: 700; color: #7a5410; font-family: var(--titre); font-size: 1.1rem; }
+.rc-rappel table { border-collapse: collapse; margin: .5rem 0; font-size: .98rem; }
+.rc-rappel th, .rc-rappel td { border: 1px solid #e6d3a3; padding: .15rem .55rem; text-align: left; }
+.rc-rappel th { background: #f3e3b8; }
+.rc-rappel .term { color: var(--bordeaux); font-weight: 700; }
+.rc-tables { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.rc-btn { border: 2px solid var(--prune); background: var(--prune); color: #fff; border-radius: 999px; padding: .4rem 1.1rem; font-weight: 700; font-size: 1rem; }
+.rc-btn.sec { background: #fff; color: var(--prune); }
+.rc-btn.prof { background: #fff; color: var(--doux); border-color: var(--trait); font-weight: 400; font-size: .9rem; }
+.rc-btn:disabled { opacity: .45; cursor: default; }
+.rc-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; align-items: center; }
+
+.rc-texte { background: var(--parchemin); border: 2px solid var(--trait); border-radius: 14px; padding: .8rem 1.1rem; line-height: 2.4; margin: 0 0 .8rem; }
+.rc-texte p { margin: 0 0 .5rem; }
+.rc-lecture p { line-height: 1.8; }
+.rc-trou { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; margin: 0 .1rem; }
+.rc-trou small { font-size: .72rem; color: var(--doux); margin-top: .1rem; }
+.rc-trou input { font-family: var(--texte); font-size: 1.05rem; width: 7.2rem; text-align: center; border: 0; border-bottom: 2px solid var(--prune); background: #fff; border-radius: 6px 6px 0 0; padding: .05rem .2rem; color: var(--encre); }
+.rc-texte select { font-family: var(--texte); font-size: 1rem; border: 2px solid var(--prune); border-radius: 8px; background: #fff; color: var(--encre); padding: .05rem .2rem; }
+.rc .ok-c { border-color: var(--ok) !important; background: var(--ok-pale) !important; }
+.rc .non-c { border-color: var(--faux) !important; background: var(--faux-pale) !important; }
+
+/* QCM */
+.rc-qs { display: grid; gap: .6rem; }
+.rc-q { background: #fff; border: 2px solid var(--trait); border-radius: 14px; padding: .6rem .8rem; }
+.rc-q.ok { border-color: var(--ok); }
+.rc-q .t { display: flex; align-items: center; gap: .5rem; font-weight: 700; margin-bottom: .45rem; }
+.rc-opts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.rc-opts button { border: 2px solid var(--trait); background: #fff; border-radius: 999px; padding: .3rem .9rem; font-size: 1rem; color: var(--encre); text-align: left; }
+.rc-opts button:hover:not(:disabled) { border-color: var(--prune); }
+.rc-opts button.ok { border-color: var(--ok); background: var(--ok-pale); font-weight: 700; }
+.rc-opts button.non { border-color: var(--faux); background: var(--faux-pale); text-decoration: line-through; }
+.rc-opts button:disabled { cursor: default; }
+.rc-q input.nb { width: 4rem; font-size: 1.2rem; text-align: center; font-family: var(--texte); border: 2px solid var(--prune); border-radius: 8px; }
+
+/* texte à trous à étiquettes */
+.rc-banque { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .6rem; padding: .5rem; background: var(--prune-pale); border-radius: 12px; }
+.rc-banque button { border: 2px solid var(--prune); background: #fff; border-radius: 8px; padding: .1rem .7rem; font-size: 1.05rem; color: var(--encre); }
+.rc-banque button.utilise { opacity: .3; }
+.rc-case { display: inline-block; min-width: 6.5rem; border: 2px dashed var(--prune); border-radius: 8px; padding: 0 .4rem; text-align: center; background: #fff; color: var(--encre); font-size: 1.02rem; line-height: 1.6; vertical-align: middle; }
+.rc-case.actif { border-style: solid; box-shadow: 0 0 0 3px var(--or); }
+.rc-case:empty::before { content: "…"; color: var(--doux); }
+
+/* petit bac */
+.rc-bac-lettre { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0 0 .8rem; }
+.rc-bac-lettre .l { width: 4.2rem; height: 4.2rem; border-radius: 14px; background: var(--prune); color: #f3ecd2; display: grid; place-items: center; font-family: var(--titre); font-size: 2.6rem; font-weight: 700; border: 3px solid var(--or); }
+.rc-chrono { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--bordeaux); font-size: 1.2rem; }
+.rc-bac { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .5rem; }
+.rc-bac label { background: #fff; border: 2px solid var(--trait); border-radius: 12px; padding: .4rem .6rem; display: flex; flex-direction: column; gap: .2rem; font-weight: 700; }
+.rc-bac input { font-family: var(--texte); font-size: 1.1rem; border: 0; border-bottom: 2px solid var(--prune); padding: .1rem .2rem; }
+.rc-bac label.ok { border-color: var(--ok); background: var(--ok-pale); }
+.rc-bac label.non { border-color: var(--faux); background: var(--faux-pale); }
+.rc-idees { font-size: .95rem; color: var(--doux); }
+
+/* dessin */
+.rc-dessin { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 760px) { .rc-dessin { grid-template-columns: minmax(0, 1fr); } }
+.rc-dessin canvas { width: 100%; aspect-ratio: 4 / 3; background: #fff; border: 3px dashed var(--prune); border-radius: 14px; touch-action: none; display: block; }
+.rc-couleurs { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+.rc-couleurs button { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--trait); }
+.rc-couleurs button.actif { box-shadow: 0 0 0 3px var(--encre); }
+.rc-dictee { background: var(--parchemin); border: 2px solid var(--or); border-radius: 12px; padding: .7rem .9rem; }
+.rc-dictee .prog { font-weight: 700; color: var(--prune); }
+.rc-dictee ol { margin: .4rem 0 0; padding-left: 1.3rem; font-size: .98rem; }
+.rc-dictee details summary { cursor: pointer; color: var(--doux); font-size: .92rem; }
+
+/* grille */
+.rc-grille-zone { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 760px) { .rc-grille-zone { grid-template-columns: minmax(0, 1fr); } }
+.rc-grille { border-radius: 14px; overflow: hidden; border: 3px solid var(--nuit); }
+.rc-grille svg { display: block; width: 100%; height: auto; }
+.rc-grille:focus { outline: 3px solid var(--or); }
+.rc-fleches { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; max-width: 300px; }
+.rc-fleches button { border: 2px solid var(--prune); background: #fff; color: var(--prune); border-radius: 12px; padding: .45rem .3rem; font-weight: 700; font-size: 1rem; }
+.rc-fleches .h { grid-column: 2; }
+.rc-fleches .g { grid-column: 1; grid-row: 2; }
+.rc-fleches .d { grid-column: 3; grid-row: 2; }
+.rc-fleches .b { grid-column: 2; grid-row: 3; }
+.rc-ici { font-size: 1rem; margin: .6rem 0; }
+
+/* écriture */
+.rc-ecrire { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 760px) { .rc-ecrire { grid-template-columns: minmax(0, 1fr); } }
+.rc-ecrire textarea { width: 100%; min-height: 13rem; font-family: var(--texte); font-size: 1.08rem; line-height: 1.75; border: 2px solid var(--prune); border-radius: 12px; padding: .6rem .8rem; background: var(--parchemin) repeating-linear-gradient(transparent 0 1.85rem, #e6dcef 1.85rem 1.9rem); color: var(--encre); resize: vertical; }
+.rc-checks { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .25rem; font-size: .98rem; }
+.rc-checks li::before { content: "○ "; color: var(--doux); font-weight: 700; }
+.rc-checks li.ok { color: var(--ok); font-weight: 700; }
+.rc-checks li.ok::before { content: "✓ "; }
+.rc-etapes { background: var(--prune-pale); border-radius: 12px; padding: .6rem .8rem .6rem 2.2rem; margin: 0 0 1rem; }
+.rc-etapes li { margin-bottom: .2rem; }
+.rc-boite { background: var(--prune-pale); border-radius: 12px; padding: .6rem .8rem; font-size: .95rem; }
+.rc-boite b { display: block; margin: .35rem 0 .2rem; color: var(--prune); }
+.rc-puces { display: flex; flex-wrap: wrap; gap: .3rem; }
+.rc-puces button { border: 1.5px solid var(--prune); background: #fff; color: var(--encre); border-radius: 999px; padding: .05rem .6rem; font-size: .92rem; line-height: 1.6; }
+
+/* indice */
+.rc-indice { margin-top: 1rem; background: var(--parchemin); border: 3px solid var(--or); border-radius: 14px; padding: .8rem 1rem; }
+.rc-indice .tt { font-family: var(--titre); font-weight: 700; font-size: 1.15rem; color: var(--bordeaux); margin: 0 0 .3rem; display: flex; align-items: center; gap: .5rem; }
+.rc-indice .txt { background: #fff; border-left: 4px solid var(--bordeaux); border-radius: 6px; padding: .5rem .7rem; font-size: 1.08rem; }
+.rc-indice .q { font-weight: 700; margin: .6rem 0 .4rem; }
+.rc-choix { display: flex; flex-wrap: wrap; gap: .4rem; }
+.rc-choix button { border: 3px solid var(--trait); background: #fff; border-radius: 12px; padding: .15rem .3rem .25rem; width: 84px; font-size: .85rem; color: var(--encre); line-height: 1.2; }
+.rc-choix button svg { width: 100%; height: auto; display: block; }
+.rc-choix button.non { border-color: var(--faux); background: var(--faux-pale); }
+.rc-choix button.ok { border-color: var(--ok); background: var(--ok-pale); }
+.rc-choix button.cache { display: none; }
+.rc-indice.resolu .rc-choix button:not(.ok) { display: none; }
+
+.rc-retour { min-height: 1.5rem; font-weight: 700; margin: .5rem 0 0; }
+.rc-retour.ok { color: var(--ok); }
+.rc-retour.faux { color: var(--faux); }
+
+.rc-accuse { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: .5rem; }
+.rc-accuse button { border: 3px solid var(--trait); background: #fff; border-radius: 12px; padding: .3rem; font-size: .92rem; font-weight: 700; color: var(--encre); }
+.rc-accuse button svg { width: 100%; max-width: 86px; height: auto; display: block; margin: 0 auto; }
+.rc-accuse button.cache { display: none; }
+.rc-accuse button.non { border-color: var(--faux); }
+.rc-recit { background: var(--parchemin); border: 2px solid var(--bordeaux); border-radius: 14px; padding: .9rem 1.1rem; margin: 1rem 0; }
+.rc-recit h3 { margin: 0 0 .4rem; color: var(--bordeaux); display: flex; gap: .5rem; align-items: center; }
+.rc-bravo { background: var(--ok-pale); border: 2px solid var(--ok); border-radius: 14px; padding: .8rem 1rem; margin-top: 1rem; font-weight: 700; }
+
+.rc-prof { margin-top: 2.5rem; border: 2px solid var(--trait); border-radius: 14px; padding: .8rem 1rem; background: #fff; font-size: .98rem; }
+.rc-prof summary { cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; }
+.rc-prof li { margin-bottom: .35rem; }
+
+@media (prefers-reduced-motion: reduce) { .rc *, .rc *::before, .rc *::after { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="rc" id="rc">
+
+<div class="rc-scene" id="rc-hero"></div>
+
+<div class="rc-intro">
+  <p>Bienvenue dans le royaume de <strong>Griffelune</strong>, où il fait presque toujours nuit. Ce matin, la reine <strong>Séraphine</strong> a trouvé une lettre mystérieuse :</p>
+  <p class="rc-lettre">« Un des neuf chats du château est un ROBOT. Il ressemble exactement à un vrai chat ! »</p>
+  <p><strong>Ta mission :</strong> trouve le chat robot. Chaque activité réussie te donne un <strong>indice</strong>. L'indice prouve qu'un chat est un <strong>vrai chat</strong>. Lis bien les fiches des chats pour savoir lequel ! À la fin, il restera un seul chat… le robot.</p>
+</div>
+
+<div class="rc-barre">
+  <span class="lbl">Les chats :</span>
+  <div class="rc-tetes" id="rc-tetes"></div>
+  <span class="cpt" id="rc-cpt">Vrais chats : 0 / 8</span>
+</div>
+
+<div class="rc-galerie">
+  <h2>🕯️ Les neuf chats du château</h2>
+  <div class="rc-chats" id="rc-chats"></div>
+</div>
+<h3>📜 Mon carnet d'indices</h3>
+<ol class="rc-carnet" id="rc-carnet"></ol>
+
+<ol class="rc-plan" id="rc-plan">
+  <li data-m="1">1. Lecture : la nuit du gardien</li>
+  <li data-m="2">2. Conjugaison : le cuisinier</li>
+  <li data-m="3">3. Grammaire : l'atelier de couture</li>
+  <li data-m="4">4. Le petit bac du royaume</li>
+  <li data-m="5">5. Texte à trous : la bibliothèque</li>
+  <li data-m="6">6. Dictée à dessiner : le magicien</li>
+  <li data-m="7">7. Analyse d'illustration : le royaume</li>
+  <li data-m="8">8. La grille : écoute les directions</li>
+  <li data-m="9">9. Qui est le chat robot ?</li>
+  <li data-m="10">10. Écriture : le journal secret</li>
+</ol>
+
+<!-- 1 -->
+<section class="rc-mission" id="rc-m1">
+  <div class="rc-tete"><span class="rc-num">1</span><h2>Lecture : la nuit du gardien</h2><span class="rc-ico" data-ico="lanterne"></span></div>
+  <p class="rc-consigne">Lis l'histoire, puis réponds aux questions.</p>
+  <div class="rc-texte rc-lecture" id="rc-lecture"></div>
+  <div class="rc-qs" id="rc-q1"></div>
+  <div class="rc-indice" id="rc-ind-1" hidden></div>
+</section>
+
+<!-- 2 -->
+<section class="rc-mission" id="rc-m2">
+  <div class="rc-tete"><span class="rc-num">2</span><h2>Conjugaison : le cuisinier</h2><span class="rc-ico" data-ico="marmite"></span></div>
+  <details class="rc-rappel" open>
+    <summary>📖 Rappel : le présent</summary>
+    <p style="margin:.4rem 0">Les verbes en <strong>-ER</strong> (parler, manger, aimer…) : on enlève <strong>-er</strong> et on ajoute la terminaison.</p>
+    <div class="rc-tables">
+      <table><tr><th colspan="2">parler</th></tr>
+        <tr><td>je</td><td>parl<span class="term">e</span></td></tr><tr><td>tu</td><td>parl<span class="term">es</span></td></tr><tr><td>il / elle</td><td>parl<span class="term">e</span></td></tr>
+        <tr><td>nous</td><td>parl<span class="term">ons</span></td></tr><tr><td>vous</td><td>parl<span class="term">ez</span></td></tr><tr><td>ils / elles</td><td>parl<span class="term">ent</span></td></tr></table>
+      <table><tr><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr>
+        <tr><td>je suis</td><td>j'ai</td><td>je vais</td><td>je fais</td></tr><tr><td>tu es</td><td>tu as</td><td>tu vas</td><td>tu fais</td></tr>
+        <tr><td>il est</td><td>il a</td><td>il va</td><td>il fait</td></tr><tr><td>nous sommes</td><td>nous avons</td><td>nous allons</td><td>nous faisons</td></tr>
+        <tr><td>vous êtes</td><td>vous avez</td><td>vous allez</td><td>vous faites</td></tr><tr><td>ils sont</td><td>ils ont</td><td>ils vont</td><td>ils font</td></tr></table>
+    </div>
+    <p style="margin:0">⚠️ Attention : <strong>nous mangeons</strong> (avec un <strong>e</strong> !).</p>
+  </details>
+  <p class="rc-consigne">Le cuisinier du château parle. Écris le verbe au présent.</p>
+  <div class="rc-texte" id="rc-t2"></div>
+  <div class="rc-actions"><button type="button" class="rc-btn" id="rc-v2">Vérifier</button></div>
+  <p class="rc-retour" id="rc-retour-2" aria-live="polite"></p>
+  <div class="rc-indice" id="rc-ind-2" hidden></div>
+</section>
+
+<!-- 3 -->
+<section class="rc-mission" id="rc-m3">
+  <div class="rc-tete"><span class="rc-num">3</span><h2>Grammaire : l'atelier de couture</h2><span class="rc-ico" data-ico="aiguille"></span></div>
+  <details class="rc-rappel" open>
+    <summary>📖 Rappel : l'adjectif (masculin, féminin, pluriel)</summary>
+    <p style="margin:.4rem 0">L'adjectif s'accorde avec le nom.</p>
+    <ul style="margin:0 0 .3rem">
+      <li><strong>Féminin :</strong> on ajoute souvent <span class="term">-e</span> : petit → petit<span class="term">e</span>, noir → noir<span class="term">e</span>.</li>
+      <li>Si l'adjectif finit déjà par <strong>-e</strong>, il ne change pas : rouge → rouge.</li>
+      <li><strong>Attention :</strong> blanc → blan<span class="term">che</span>, roux → rou<span class="term">sse</span>, gentil → gentil<span class="term">le</span>, gros → gros<span class="term">se</span>, beau → <span class="term">belle</span>.</li>
+      <li><strong>Pluriel :</strong> on ajoute <span class="term">-s</span> : noir → noir<span class="term">s</span>, noire → noire<span class="term">s</span>.</li>
+    </ul>
+  </details>
+  <h3>a. Choisis le bon adjectif</h3>
+  <div class="rc-texte" id="rc-t3"></div>
+  <h3>b. Écris l'adjectif au féminin</h3>
+  <div class="rc-texte" id="rc-t3b"></div>
+  <div class="rc-actions"><button type="button" class="rc-btn" id="rc-v3">Vérifier</button></div>
+  <p class="rc-retour" id="rc-retour-3" aria-live="polite"></p>
+  <div class="rc-indice" id="rc-ind-3" hidden></div>
+</section>
+
+<!-- 4 -->
+<section class="rc-mission" id="rc-m4">
+  <div class="rc-tete"><span class="rc-num">4</span><h2>Le petit bac du royaume</h2><span class="rc-ico" data-ico="lettres"></span></div>
+  <p class="rc-consigne">Tire une lettre. Trouve un mot qui commence par cette lettre pour chaque catégorie. Tu as 3 minutes !</p>
+  <div class="rc-bac-lettre">
+    <div class="l" id="rc-lettre">?</div>
+    <button type="button" class="rc-btn" id="rc-tirer">🎲 Tirer une lettre</button>
+    <span class="rc-chrono" id="rc-chrono">3:00</span>
+  </div>
+  <div class="rc-bac" id="rc-bac"></div>
+  <div class="rc-actions"><button type="button" class="rc-btn" id="rc-v4" disabled>J'ai fini !</button><button type="button" class="rc-btn prof" id="rc-p4">✔ Le professeur valide</button></div>
+  <p class="rc-retour" id="rc-retour-4" aria-live="polite"></p>
+  <p class="rc-idees" id="rc-idees"></p>
+  <div class="rc-indice" id="rc-ind-4" hidden></div>
+</section>
+
+<!-- 5 -->
+<section class="rc-mission" id="rc-m5">
+  <div class="rc-tete"><span class="rc-num">5</span><h2>Texte à trous : la bibliothèque</h2><span class="rc-ico" data-ico="livres"></span></div>
+  <p class="rc-consigne">Clique sur une case vide, puis sur le bon mot. Attention : il y a deux mots en trop !</p>
+  <div class="rc-banque" id="rc-banque"></div>
+  <div class="rc-texte" id="rc-t5"></div>
+  <div class="rc-actions"><button type="button" class="rc-btn" id="rc-v5">Vérifier</button><button type="button" class="rc-btn sec" id="rc-r5">Effacer</button></div>
+  <p class="rc-retour" id="rc-retour-5" aria-live="polite"></p>
+  <div class="rc-indice" id="rc-ind-5" hidden></div>
+</section>
+
+<!-- 6 -->
+<section class="rc-mission" id="rc-m6">
+  <div class="rc-tete"><span class="rc-num">6</span><h2>Dictée à dessiner : le magicien</h2><span class="rc-ico" data-ico="pinceau"></span></div>
+  <p class="rc-consigne">Écoute bien ton professeur : il lit la dictée phrase par phrase. Dessine ce que tu entends !</p>
+  <div class="rc-dessin">
+    <div>
+      <canvas id="rc-canvas" width="800" height="600" aria-label="Zone de dessin"></canvas>
+      <div class="rc-couleurs" id="rc-couleurs"></div>
+      <div class="rc-actions"><button type="button" class="rc-btn sec" id="rc-gomme">🧽 Gomme</button><button type="button" class="rc-btn sec" id="rc-effacer">Tout effacer</button></div>
+    </div>
+    <div class="rc-dictee">
+      <p class="prog">La dictée : 7 phrases</p>
+      <details><summary>Voir le texte (pour le professeur ou pour vérifier à la fin)</summary><ol id="rc-dtexte"></ol></details>
+      <div class="rc-actions"><button type="button" class="rc-btn" id="rc-v6">J'ai fini mon dessin !</button><button type="button" class="rc-btn prof" id="rc-p6">✔ Le professeur valide</button></div>
+      <p class="rc-retour" id="rc-retour-6" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="rc-indice" id="rc-ind-6" hidden></div>
+</section>
+
+<!-- 7 -->
+<section class="rc-mission" id="rc-m7">
+  <div class="rc-tete"><span class="rc-num">7</span><h2>Analyse d'illustration : le royaume</h2><span class="rc-ico" data-ico="loupe"></span></div>
+  <p class="rc-consigne">Observe bien l'illustration du royaume de Griffelune. Prends ton temps : il y a beaucoup de détails !</p>
+  <div class="rc-scene" id="rc-royaume2"></div>
+  <div class="rc-qs" id="rc-q7" style="margin-top:.8rem"></div>
+  <div class="rc-indice" id="rc-ind-7" hidden></div>
+</section>
+
+<!-- 8 -->
+<section class="rc-mission" id="rc-m8">
+  <div class="rc-tete"><span class="rc-num">8</span><h2>La grille : écoute les directions</h2><span class="rc-ico" data-ico="boussole"></span></div>
+  <p class="rc-consigne">Pars de la case DÉPART. Écoute ton professeur et déplace la patte avec les flèches. Où arrives-tu ?</p>
+  <div class="rc-grille-zone">
+    <div class="rc-grille" id="rc-grille" tabindex="0" aria-label="Grille : utilise les flèches du clavier"></div>
+    <div>
+      <div class="rc-fleches">
+        <button type="button" class="h" data-dir="h">⬆ en haut</button>
+        <button type="button" class="g" data-dir="g">⬅ à gauche</button>
+        <button type="button" class="d" data-dir="d">➡ à droite</button>
+        <button type="button" class="b" data-dir="b">⬇ en bas</button>
+      </div>
+      <p class="rc-ici" id="rc-ici">Tu es sur la case DÉPART.</p>
+      <div class="rc-actions"><button type="button" class="rc-btn" id="rc-v8">Je suis arrivé(e) !</button><button type="button" class="rc-btn sec" id="rc-r8">↺ Recommencer</button></div>
+      <div class="rc-actions"><button type="button" class="rc-btn prof" id="rc-p8">✔ Le professeur valide</button></div>
+      <details class="rc-dictee" style="margin-top:.6rem"><summary>Les directions (pour le professeur)</summary><ol id="rc-dir8" style="margin:.4rem 0 0"></ol></details>
+      <p class="rc-retour" id="rc-retour-8" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="rc-indice" id="rc-ind-8" hidden></div>
+</section>
+
+<!-- 9 -->
+<section class="rc-mission" id="rc-m9">
+  <div class="rc-tete"><span class="rc-num">9</span><h2>Le chat robot</h2><span class="rc-ico" data-ico="plume"></span></div>
+  <p>Il reste un seul chat sans indice ? Alors c'est lui, le robot ! Clique sur ce chat. Attention : s'il reste plusieurs chats, la reine refuse !</p>
+  <div class="rc-accuse" id="rc-accuse"></div>
+  <p class="rc-retour" id="rc-retour-9" aria-live="polite"></p>
+  <div id="rc-fin" hidden>
+    <div class="rc-recit" id="rc-recit"></div>
+    <h3>As-tu bien compris ?</h3>
+    <div class="rc-qs" id="rc-q9"></div>
+    <p class="rc-consigne">Maintenant, va à l'activité 10 : écris le journal secret du chat robot !</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="rc-mission" id="rc-m10">
+  <div class="rc-tete"><span class="rc-num">10</span><h2>Écriture créative : le journal secret du chat robot</h2><span class="rc-ico" data-ico="plume"></span></div>
+  <div class="rc-scene" id="rc-journal-img" style="margin-bottom:1rem"></div>
+  <p class="rc-consigne">Imagine : tu es le chat robot du château. Personne ne connaît ton secret ! Le soir, tu écris dans ton journal.</p>
+  <ol class="rc-etapes">
+    <li><strong>Qui es-tu ?</strong> Ton nom, ta couleur, ton travail au château.</li>
+    <li><strong>Ce que tu peux faire et ce que tu ne peux pas faire :</strong> je peux… / je ne peux pas…</li>
+    <li><strong>Ton rêve :</strong> je voudrais…</li>
+  </ol>
+  <div class="rc-ecrire">
+    <div>
+      <textarea id="rc-journal" aria-label="Le journal secret du chat robot" placeholder="Cher journal, je suis le chat robot du château…"></textarea>
+      <ul class="rc-checks" id="rc-checks">
+        <li data-c="phrases">Au moins 5 phrases</li>
+        <li data-c="peux">« je peux » ou « je ne peux pas »</li>
+        <li data-c="voudrais">« je voudrais »</li>
+        <li data-c="mots">Au moins 2 mots du royaume (château, reine, nuit, cloche…)</li>
+      </ul>
+      <div class="rc-actions"><button type="button" class="rc-btn" id="rc-v9" disabled>J'ai fini !</button><button type="button" class="rc-btn prof" id="rc-p9">✔ Le professeur valide</button></div>
+      <p class="rc-retour" id="rc-retour-9b" aria-live="polite"></p>
+    </div>
+    <div class="rc-boite" id="rc-boite9">
+      <strong>Boîte à idées</strong> <span style="color:var(--doux)">(clique pour ajouter)</span>
+      <b>1. Qui es-tu ?</b>
+      <div class="rc-puces"><button type="button">Cher journal,</button><button type="button">Je suis le chat robot du château.</button><button type="button">Personne ne connaît mon secret.</button><button type="button">Quand je marche, je fais tic-tac.</button></div>
+      <b>2. Je peux… / Je ne peux pas…</b>
+      <div class="rc-puces"><button type="button">Je peux voir dans la nuit.</button><button type="button">Je peux courir très vite.</button><button type="button">Je peux parler à la lune.</button><button type="button">Je ne peux pas manger de poisson.</button><button type="button">Je ne peux pas dormir.</button><button type="button">Je ne peux pas ronronner.</button></div>
+      <b>3. Je voudrais…</b>
+      <div class="rc-puces"><button type="button">Je voudrais être un vrai chat.</button><button type="button">Je voudrais avoir un ami.</button><button type="button">Je voudrais danser au bal de la reine.</button></div>
+      <b>Mots du royaume</b>
+      <div class="rc-puces"><button type="button">le château</button><button type="button">la reine</button><button type="button">la nuit</button><button type="button">la lune</button><button type="button">la cloche</button><button type="button">la tour</button></div>
+    </div>
+  </div>
+  <div class="rc-bravo" id="rc-bravo" hidden></div>
+</section>
+
+<details class="rc-prof">
+  <summary>Pour l'enseignant : corrigé, dictées et pistes</summary>
+  <ul>
+    <li><strong>Principe :</strong> chaque activité réussie donne un indice : un chat fait une chose qu'un robot ne peut pas faire (manger, dormir, ronronner…). L'indice ne donne pas le nom : l'élève relit les fiches (le métier de chaque chat) pour trouver qui est un vrai chat. Le robot, <strong>Velours</strong>, n'a aucun signe visuel : on le trouve seulement par élimination.</li>
+    <li><strong>1. Lecture :</strong> minuit · en haut de la tour · tic-tac · une chauve-souris · vrai · son cœur bat. Indice : le cœur du gardien de la tour bat → <strong>Minuit</strong>.</li>
+    <li><strong>2. Conjugaison :</strong> suis · prépare · coupent · ont · allons · aimes · mange · faisons · êtes (les accents oubliés sont acceptés avec un conseil). Indice : le cuisinier mange → <strong>Pistache</strong>.</li>
+    <li><strong>3. Grammaire :</strong> gentille · blanche · rousse · noire · violets · rouges · noire · fatiguée · petit ; b. contente · grise · blanche · belle. Indice : la couturière dort → <strong>Cannelle</strong>.</li>
+    <li><strong>4. Petit bac :</strong> lettres possibles B, G, J, M, O, R, V. Le jeu vérifie seulement la première lettre (au moins 3 mots) : à vous de valider le sens et l'orthographe. Indice : le jardinier a des puces → <strong>Charbon</strong>.</li>
+    <li><strong>5. Texte à trous :</strong> livres · araignée · bougie · fenêtre · lune · lit · stylo · ronronne (intrus : souris, cloche). Indice : la bibliothécaire ronronne → <strong>Opaline</strong>.</li>
+    <li><strong>6. Dictée à dessiner</strong> (à lire lentement, deux fois) : <span id="rc-prof-dictee"></span> Indice : le magicien boit → <strong>Grimoire</strong>.</li>
+    <li><strong>7. Analyse d'illustration :</strong> 5 chauves-souris · 4 tours pointues · un chat sur un balai · des yeux de chat · des poissons · une pelote de laine · il joue du violon · c'est la nuit · une statue de chat · mystérieuse. Indice : la violoniste perd ses poils → <strong>Brume</strong>.</li>
+    <li><strong>8. Grille</strong> (dictée à lire) : <span id="rc-prof-grille"></span> Arrivée : le coffre. Vous pouvez aussi inventer votre propre trajet et cliquer sur « Le professeur valide ». Indice : le garde du pont-levis est malade → <strong>Ombre</strong>.</li>
+    <li><strong>9. Fin :</strong> le robot est Velours. Questions : un vieil horloger · pour sonner les cloches · être un vrai chat. </li>
+    <li><strong>10. Écriture créative :</strong> le journal secret du chat robot, toujours visible (aucun nom, pas de spoiler) : on peut le faire en fin de séance, en devoir ou avant l'enquête. 5 phrases minimum avec « je peux / je ne peux pas », « je voudrais » et 2 mots du royaume ; la boîte à idées aide les élèves qui bloquent. Prolongement : dessiner son chat robot, ou écrire la réponse de la reine.</li>
+    <li><strong>Pistes :</strong> faire justifier chaque élimination à l'oral (« Pistache est un vrai chat parce qu'il mange ») ; inverser la grille (l'élève dicte, le professeur déplace la patte) ; décrire un chat de la galerie pour le faire deviner ; jouer une deuxième partie de petit bac avec une autre lettre.</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('rc');
+  if (!R) return;
+  function $(id) { return document.getElementById(id); }
+
+  /* DESSINS */
+  var K = '#1f1828';
+  function st(w) { return ' stroke="' + K + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"'; }
+  var ST = st(2.5);
+  function svg(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>'; }
+  function place(f, x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + f + '</g>'; }
+  function hasard(g) { var r = g; return function () { r = (r * 9301 + 49297) % 233280; return r / 233280; }; }
+  function etoileP(cx, cy, r) { var p = []; for (var k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); } return p.join(' '); }
+
+  /* --- les chats (boîte 120 x 160, assis, de face) --- */
+  function chat(o) {
+    var s = '', f = o.fur, v = o.ventre || f, pt = o.points, oe = pt || f;
+    if (o.dos) s += o.dos;
+    var qc = pt || o.queue || f;
+    s += '<path d="M82 148 Q116 150 112 118 Q110 100 100 96" stroke="' + K + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M82 148 Q116 150 112 118 Q110 100 100 96" stroke="' + qc + '" stroke-width="8.5" fill="none" stroke-linecap="round"/>';
+    if (o.motif === 'tigre') s += '<path d="M106 128 l8 -2 M104 112 l8 -4" stroke="' + o.ray + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M38 150 Q30 118 44 96 Q60 84 76 96 Q90 118 82 150 Z" fill="' + f + '"' + ST + '/>';
+    if (o.motif === 'calico') s += '<path d="M40 128 Q44 112 56 114 Q58 130 44 140 Z" fill="' + o.p1 + '"/><path d="M70 100 Q82 104 82 122 Q74 120 70 110 Z" fill="' + o.p2 + '"/>';
+    if (o.motif === 'tigre') s += '<path d="M40 112 q7 2 11 -1 M38 124 q7 2 11 -1 M80 112 q-7 2 -11 -1 M82 124 q-7 2 -11 -1" stroke="' + o.ray + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M50 100 Q60 94 70 100 Q74 120 60 128 Q46 120 50 100 Z" fill="' + v + '"/>';
+    var pat = o.motif === 'smoking' ? o.blanc : (pt || f);
+    s += '<rect x="44" y="120" width="13" height="32" rx="6" fill="' + f + '"' + ST + '/><rect x="63" y="120" width="13" height="32" rx="6" fill="' + f + '"' + ST + '/>';
+    s += '<ellipse cx="50" cy="151" rx="9" ry="5" fill="' + pat + '"' + ST + '/><ellipse cx="70" cy="151" rx="9" ry="5" fill="' + pat + '"' + ST + '/>';
+    if (o.cou) s += o.cou;
+    if (o.tient) s += o.tient;
+    var oG = o.motif === 'calico' ? o.p1 : oe, oD = o.motif === 'calico' ? o.p2 : oe;
+    s += '<path d="M30 52 L30 18 L54 36 Z" fill="' + oG + '"' + ST + '/><path d="M90 52 L90 18 L66 36 Z" fill="' + oD + '"' + ST + '/>';
+    s += '<path d="M34 44 L34 26 L47 36 Z" fill="' + (o.oreilleIn || '#f4b6c2') + '"/><path d="M86 44 L86 26 L73 36 Z" fill="' + (o.oreilleIn || '#f4b6c2') + '"/>';
+    s += '<ellipse cx="60" cy="62" rx="36" ry="31" fill="' + f + '"' + ST + '/>';
+    if (o.motif === 'calico') s += '<path d="M25 58 Q26 36 46 32 Q52 46 40 58 Q30 64 25 58 Z" fill="' + o.p1 + '"/><path d="M72 32 Q92 36 95 56 Q86 58 78 48 Z" fill="' + o.p2 + '"/>';
+    if (o.motif === 'tigre') s += '<path d="M54 35 l2 9 M60 33 v11 M66 35 l-2 9 M26 60 h9 M27 67 h8 M94 60 h-9 M93 67 h-8" stroke="' + o.ray + '" stroke-width="3" stroke-linecap="round"/>';
+    if (o.motif === 'smoking') s += '<path d="M60 40 Q54 56 46 70 Q48 88 60 90 Q72 88 74 70 Q66 56 60 40 Z" fill="' + o.blanc + '"/>';
+    if (pt) s += '<ellipse cx="60" cy="72" rx="17" ry="14" fill="' + pt + '"/>';
+    s += '<ellipse cx="60" cy="75" rx="12" ry="8" fill="' + (o.museau || v) + '"/>';
+    s += '<ellipse cx="46" cy="60" rx="7.5" ry="8" fill="' + o.yeux + '"' + st(2) + '/><ellipse cx="74" cy="60" rx="7.5" ry="8" fill="' + o.yeux + '"' + st(2) + '/>';
+    s += '<ellipse cx="46" cy="60.5" rx="2.2" ry="6.3" fill="' + K + '"/><ellipse cx="74" cy="60.5" rx="2.2" ry="6.3" fill="' + K + '"/><circle cx="48.5" cy="56.5" r="1.8" fill="#fff"/><circle cx="76.5" cy="56.5" r="1.8" fill="#fff"/>';
+    s += '<circle cx="38" cy="72" r="4.5" fill="#f4a3a3" opacity=".55"/><circle cx="82" cy="72" r="4.5" fill="#f4a3a3" opacity=".55"/>';
+    s += '<path d="M56 70 h8 l-4 5 z" fill="#e57a93"' + st(1.2) + '/><path d="M60 75 q-2 5 -7 3 M60 75 q2 5 7 3" stroke="' + K + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    var mc = o.moustaches || K;
+    s += '<path d="M47 74 L24 70 M47 77 L24 79 M73 74 L96 70 M73 77 L96 79" stroke="' + mc + '" stroke-width="1.3" stroke-linecap="round"/>';
+    if (o.dessus) s += o.dessus;
+    return s;
+  }
+  function cape(c) { return '<path d="M38 92 Q18 132 26 154 H94 Q102 132 82 92 Z" fill="' + c + '"' + ST + '/><path d="M30 150 h60" stroke="#d9a43a" stroke-width="3"/>'; }
+  var CHATS = {
+    minuit: { fur: '#3a3344', ventre: '#4c4458', yeux: '#f2c94c', moustaches: '#cfc6dc', dos: cape('#5a2d73'),
+      cou: '<path d="M42 92 Q60 102 78 92" stroke="#5a2d73" stroke-width="6" fill="none"/><circle cx="60" cy="97" r="4" fill="#d9a43a"' + st(1.5) + '/>',
+      tient: '<path d="M93 106 q0 -9 8 -9 q8 0 8 9" stroke="#b0a8bb" stroke-width="2.5" fill="none"/><rect x="91" y="106" width="20" height="24" rx="3" fill="#ffd36b"' + st(2) + '/><path d="M101 106 v24 M91 118 h20" stroke="#8a6a2a" stroke-width="1.5"/><rect x="89" y="129" width="24" height="5" rx="1" fill="#5a4a3a"' + st(1.5) + '/>' },
+    brume: { fur: '#9a96a6', ventre: '#cdc9d6', yeux: '#7bc47f',
+      cou: '<path d="M40 90 q5 8 10 0 q5 8 10 0 q5 8 10 0 q5 8 10 0" fill="#fff" stroke="' + K + '" stroke-width="1.5"/>',
+      tient: '<g transform="rotate(-25 98 124)"><path d="M98 106 q-9 0 -9 9 q0 5 4 7 q-5 3 -5 9 q0 10 10 10 q10 0 10 -10 q0 -6 -5 -9 q4 -2 4 -7 q0 -9 -9 -9 z" fill="#a0522d"' + st(2) + '/><rect x="96.5" y="88" width="3" height="20" fill="#3a2a1a"/><path d="M95 120 h6 M95 126 h6" stroke="#3a2a1a" stroke-width="1.5"/></g><path d="M80 100 L116 142" stroke="#d9c9a3" stroke-width="2"/>' },
+    pistache: { fur: '#e08a3c', ventre: '#f6d9b0', yeux: '#7bc47f', motif: 'tigre', ray: '#b5602a',
+      tient: '<path d="M96 148 L102 110" stroke="#a8672e" stroke-width="4" stroke-linecap="round"/><ellipse cx="103" cy="103" rx="6" ry="8" fill="#a8672e"' + st(1.5) + '/>',
+      dessus: '<path d="M38 36 Q28 18 42 14 Q48 2 60 7 Q72 0 78 14 Q92 16 82 36 Z" fill="#fff"' + ST + '/><rect x="38" y="30" width="44" height="10" rx="2" fill="#fff"' + ST + '/>' },
+    opaline: { fur: '#f4f1ea', ventre: '#ffffff', yeux: '#e8a33a',
+      tient: '<rect x="44" y="112" width="32" height="24" rx="2" fill="#5a2d73"' + st(2) + '/><path d="M60 112 v24" stroke="#d9a43a" stroke-width="2"/><path d="M48 119 h8 M64 119 h8 M48 125 h8 M64 125 h8" stroke="#d9a43a" stroke-width="1.5"/>',
+      dessus: '<path d="M24 22 l12 7 l-12 7 z M48 22 l-12 7 l12 7 z" fill="#7a4fb0"' + st(1.5) + '/><circle cx="36" cy="29" r="3.2" fill="#7a4fb0"' + st(1.2) + '/>' },
+    charbon: { fur: '#3a3344', ventre: '#f4f1ea', blanc: '#f4f1ea', yeux: '#f2c94c', motif: 'smoking', museau: '#f4f1ea', moustaches: '#8a8398',
+      cou: '<path d="M44 90 Q60 98 76 90 L60 108 Z" fill="#2e6b3a"' + st(2) + '/>',
+      tient: '<path d="M98 148 Q96 124 100 108" stroke="#2e6b3a" stroke-width="3" fill="none"/><path d="M99 122 q9 -6 11 2 q-7 4 -11 -2z" fill="#2e6b3a"/><circle cx="100" cy="102" r="8.5" fill="#3a1a2a"' + st(2) + '/><path d="M95 100 q5 -7 10 0 q-5 7 -10 0" fill="#7a2a44"/>' },
+    cannelle: { fur: '#f6f1e7', ventre: '#ffffff', yeux: '#7bc47f', motif: 'calico', p1: '#e08a3c', p2: '#3a3344',
+      cou: '<path d="M38 88 Q60 100 82 88" stroke="#e8c547" stroke-width="5" fill="none"/><path d="M44 92 L41 128 M78 92 L81 126" stroke="#e8c547" stroke-width="5"/><path d="M43 100 h4 M42 108 h4 M42 116 h4 M79 100 h4 M80 108 h4 M80 116 h4" stroke="#8a6a2a" stroke-width="1"/>',
+      tient: '<path d="M93 120 l-4 -10 M100 118 l1 -11 M106 122 l6 -7" stroke="#9aa3ad" stroke-width="1.8"/><circle cx="89" cy="109" r="2" fill="#d9a43a"/><circle cx="101" cy="106" r="2" fill="#5a2d73"/><circle cx="112" cy="114" r="2" fill="#2e6b3a"/><circle cx="100" cy="128" r="10" fill="#b8322a"' + st(2) + '/><path d="M92 126 q8 4 16 0" stroke="#8a1f1f" stroke-width="1.5" fill="none"/>' },
+    grimoire: { fur: '#efe3cf', ventre: '#f7efe2', yeux: '#5aa9e6', points: '#6b4a3a', oreilleIn: '#a07a68', museau: '#7d5a48',
+      tient: '<path d="M94 148 L106 108" stroke="#3a2a1a" stroke-width="3.5" stroke-linecap="round"/><polygon points="' + etoileP(107, 103, 8) + '" fill="#ffd23f"' + st(1.2) + '/>',
+      dessus: '<path d="M32 40 L64 -14 L88 40 Z" fill="#4a2a5e"' + ST + '/><path d="M22 40 Q60 30 98 40 Q60 50 22 40 Z" fill="#3a2350"' + st(2) + '/><polygon points="' + etoileP(56, 20, 5) + '" fill="#ffd23f"/><polygon points="' + etoileP(70, 8, 4) + '" fill="#ffd23f"/><circle cx="48" cy="32" r="1.8" fill="#ffd23f"/>' },
+    velours: { fur: '#7d8aa3', ventre: '#a9b3c6', yeux: '#e08a3c',
+      cou: '<path d="M38 88 Q60 98 82 88 L82 94 Q60 104 38 94 Z" fill="#8e1f3a"' + st(2) + '/><path d="M60 97 l-9 -5 v10 z M60 97 l9 -5 v10 z" fill="#8e1f3a"' + st(1.5) + '/>',
+      tient: '<path d="M101 106 v-9" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/><path d="M101 106 q-10 0 -10 12 q0 6 -4 8 h28 q-4 -2 -4 -8 q0 -12 -10 -12 z" fill="#d9a43a"' + st(2) + '/><circle cx="101" cy="129" r="2.6" fill="#8a6a2a"/>' },
+    ombre: { fur: '#5a5560', ventre: '#8a8590', yeux: '#c6d84a', motif: 'tigre', ray: '#38333e', moustaches: '#cfc6dc',
+      cou: '<path d="M44 96 Q60 90 76 96 L74 124 Q60 132 46 124 Z" fill="#b8bfc9"' + st(2) + '/><path d="M60 94 v34" stroke="#8a929e" stroke-width="2"/>',
+      tient: '<path d="M102 152 V58" stroke="#7a4a2a" stroke-width="4"/><path d="M102 58 l-6 -2 l6 -16 l6 16 z" fill="#b8bfc9"' + st(1.5) + '/><path d="M102 64 l15 5 l-15 5 z" fill="#8e1f3a"/>' }
+  };
+  function perso(k) { return chat(CHATS[k]); }
+
+  /* --- objets et icônes --- */
+  function chauveSouris(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 0 Q-10 -14 -30 -10 Q-24 -4 -26 4 Q-18 0 -14 6 Q-8 0 0 4 Q8 0 14 6 Q18 0 26 4 Q24 -4 30 -10 Q10 -14 0 0 Z" fill="#140c1e"/><ellipse cx="0" cy="0" rx="6" ry="8" fill="#140c1e"/><path d="M-5 -6 l-1 -7 l4 4 M5 -6 l1 -7 l-4 4" fill="#140c1e" stroke="#140c1e" stroke-width="2"/><circle cx="-2" cy="-2" r="1.2" fill="#ffd36b"/><circle cx="2" cy="-2" r="1.2" fill="#ffd36b"/></g>';
+  }
+  function poissonF(x, y, s, c) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 0 Q14 -9 28 0 Q14 9 0 0 Z" fill="' + c + '"' + st(1.5) + '/><path d="M28 0 l8 -6 v12 z" fill="' + c + '"' + st(1.5) + '/><circle cx="6" cy="-1" r="1.4" fill="' + K + '"/></g>'; }
+  function lanternePoteau(x, y) { return '<circle cx="' + x + '" cy="' + (y - 52) + '" r="26" fill="url(#rcHalo)"/><path d="M' + x + ' ' + y + ' V' + (y - 46) + ' q0 -6 6 -6" stroke="#140c1e" stroke-width="4" fill="none"/><path d="M' + (x - 7) + ' ' + (y - 60) + ' h14 l-2 14 h-10 z" fill="#ffd36b"' + st(2) + '/><path d="M' + (x - 9) + ' ' + (y - 60) + ' l9 -7 l9 7 z" fill="#140c1e"/>'; }
+  function toitChat(xl, xr, yb, yt, c) {
+    var m = (xl + xr) / 2;
+    return '<path d="M' + xl + ' ' + yb + ' L' + (m - 11) + ' ' + yt + ' L' + (m - 4) + ' ' + (yt + 12) + ' L' + (m + 4) + ' ' + (yt + 12) + ' L' + (m + 11) + ' ' + yt + ' L' + xr + ' ' + yb + ' Z" fill="' + c + '"' + ST + '/><path d="M' + (m - 10) + ' ' + (yt + 6) + ' l1 -2 l3 6 z M' + (m + 10) + ' ' + (yt + 6) + ' l-1 -2 l-3 6 z" fill="#b06a8e"/>';
+  }
+  function oeilFenetre(x, y, w, couleur) { w = w || 12; return '<path d="M' + (x - w) + ' ' + y + ' Q' + x + ' ' + (y - w * .9) + ' ' + (x + w) + ' ' + y + ' Q' + x + ' ' + (y + w * .9) + ' ' + (x - w) + ' ' + y + ' Z" fill="' + (couleur || '#ffd36b') + '"' + st(2) + '/><ellipse cx="' + x + '" cy="' + y + '" rx="' + (w * .2) + '" ry="' + (w * .62) + '" fill="#2a1838"/>'; }
+  function maisonChat(x, y, w, h, mur, toit, sens) {
+    var s = '<rect x="' + (x + w * .6) + '" y="' + (y - 34) + '" width="12" height="30" fill="#3a2a40"' + st(2) + '/>';
+    s += '<circle cx="' + (x + w * .6 + 8) + '" cy="' + (y - 46) + '" r="7" fill="#b0a8bb" opacity=".45"/><circle cx="' + (x + w * .6 + (sens ? 0 : 16)) + '" cy="' + (y - 62) + '" r="9" fill="#b0a8bb" opacity=".3"/>';
+    s += '<path d="M' + x + ' ' + (y + h) + ' L' + (x + 3) + ' ' + y + ' L' + (x + w - 2) + ' ' + (y + 3) + ' L' + (x + w) + ' ' + (y + h) + ' Z" fill="' + mur + '"' + ST + '/>';
+    s += toitChat(x - 10, x + w + 10, y + 4, y - w * .55, toit);
+    s += oeilFenetre(x + w * .3, y + h * .35, 11) + '<rect x="' + (x + w * .58) + '" y="' + (y + h * .25) + '" width="' + (w * .24) + '" height="' + (h * .22) + '" fill="#ffd36b"' + st(2) + '/><path d="M' + (x + w * .7) + ' ' + (y + h * .25) + ' v' + (h * .22) + '" stroke="#5a3a1a" stroke-width="2"/>';
+    s += '<path d="M' + (x + w * .2) + ' ' + (y + h) + ' V' + (y + h * .68) + ' Q' + (x + w * .3) + ' ' + (y + h * .55) + ' ' + (x + w * .4) + ' ' + (y + h * .68) + ' V' + (y + h) + ' Z" fill="#3a2230"' + st(2) + '/>';
+    return s;
+  }
+  function pelote(x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"' + ST + '/><path d="M' + (x - r * .8) + ' ' + (y - r * .3) + ' Q' + x + ' ' + (y - r * .9) + ' ' + (x + r * .7) + ' ' + (y + r * .2) + ' M' + (x - r * .9) + ' ' + (y + r * .2) + ' Q' + x + ' ' + (y - r * .3) + ' ' + (x + r * .5) + ' ' + (y + r * .8) + ' M' + (x - r * .3) + ' ' + (y - r * .9) + ' Q' + (x + r * .1) + ' ' + y + ' ' + (x - r * .2) + ' ' + (y + r * .95) + '" stroke="#7a1f2a" stroke-width="' + Math.max(1.5, r / 14).toFixed(1) + '" fill="none"/>'; }
+
+  function royaume(id) {
+    var s = '<defs><linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a1e"/><stop offset=".6" stop-color="#341d4a"/><stop offset="1" stop-color="#5a3468"/></linearGradient><radialGradient id="rcHalo"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient><radialGradient id="' + id + 'l"><stop offset=".55" stop-color="#f3ecd2" stop-opacity=".5"/><stop offset="1" stop-color="#f3ecd2" stop-opacity="0"/></radialGradient><linearGradient id="' + id + 'e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5a6e"/><stop offset="1" stop-color="#16303f"/></linearGradient></defs>';
+    s += '<rect width="1200" height="720" fill="url(#' + id + 'c)"/>';
+    var rnd = hasard(17);
+    for (var i = 0; i < 90; i++) { var sx = rnd() * 1200, sy = rnd() * 380; s += '<circle cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="' + (.6 + rnd() * 1.6).toFixed(1) + '" fill="#fff" opacity="' + (.4 + rnd() * .6).toFixed(2) + '"/>'; }
+    s += '<polygon points="' + etoileP(1010, 70, 7) + '" fill="#fff6d0"/><polygon points="' + etoileP(300, 260, 5) + '" fill="#fff6d0"/>';
+    /* lune et chat sur un balai */
+    s += '<circle cx="840" cy="150" r="130" fill="url(#' + id + 'l)"/><circle cx="840" cy="150" r="74" fill="#f3ecd2"/><circle cx="812" cy="128" r="10" fill="#e4dbbd"/><circle cx="866" cy="178" r="13" fill="#e4dbbd"/><circle cx="872" cy="116" r="6" fill="#e4dbbd"/>';
+    s += '<g transform="translate(836 166) rotate(-10)" fill="#1a1024"><path d="M-82 8 L70 -6" stroke="#1a1024" stroke-width="5" stroke-linecap="round"/><path d="M-80 8 l-26 -12 l4 10 l-8 2 l8 4 l-6 8 l28 -6 z"/>' +
+      '<ellipse cx="-4" cy="-10" rx="18" ry="13"/><circle cx="16" cy="-26" r="12"/><path d="M8 -34 l2 -12 l6 8 z M20 -36 l6 -10 l2 12 z"/><path d="M-20 -10 q-18 -4 -24 -22 q4 0 8 6" stroke="#1a1024" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 -16 q24 4 30 -8 q-10 0 -18 2 z" fill="#8e1f3a"/><path d="M-6 0 l4 8 M6 0 l2 8" stroke="#1a1024" stroke-width="5" stroke-linecap="round"/></g>';
+    /* nuages */
+    s += '<path d="M640 230 q30 -20 60 -4 q24 -14 50 2 q30 -6 40 10 H630 q-6 -6 10 -8 z" fill="#6a4a7e" opacity=".55"/><path d="M60 330 q30 -16 60 -2 q20 -12 44 2 q26 -4 34 10 H52 z" fill="#6a4a7e" opacity=".45"/><path d="M960 300 q24 -16 50 -2 q22 -10 40 4 q20 -2 28 10 H952 z" fill="#6a4a7e" opacity=".45"/>';
+    /* chauves-souris (5) */
+    [[470, 120, .9], [395, 200, .75], [690, 70, .7], [1030, 250, .85], [1110, 160, .7]].forEach(function (b) { s += chauveSouris(b[0], b[1], b[2]); });
+    /* montgolfière pelote */
+    s += '<path d="M140 238 L156 286 M200 238 L184 286" stroke="#d9c9a3" stroke-width="1.5"/>' + pelote(170, 196, 50, '#b8322a') + '<path d="M120 200 q-30 20 -24 60 q6 40 -20 70" stroke="#b8322a" stroke-width="2.5" fill="none" stroke-dasharray="1 0"/>';
+    s += '<path d="M150 286 h40 l-4 22 h-32 z" fill="#a8672e"' + st(2) + '/><path d="M154 294 h32" stroke="#7a4a2a" stroke-width="1.5"/>';
+    s += '<g transform="translate(170 280)"><path d="M-10 -8 l-2 -10 l7 6 z M10 -8 l2 -10 l-7 6 z" fill="#e08a3c"' + st(1.5) + '/><ellipse cx="0" cy="-4" rx="12" ry="10" fill="#e08a3c"' + st(1.8) + '/><ellipse cx="-4" cy="-5" rx="1.6" ry="2.6" fill="' + K + '"/><ellipse cx="4" cy="-5" rx="1.6" ry="2.6" fill="' + K + '"/><path d="M14 -2 l12 -8" stroke="#e08a3c" stroke-width="4" stroke-linecap="round"/></g>';
+    /* montagnes */
+    s += '<path d="M0 420 L70 330 L120 370 L200 290 L270 360 L340 310 L420 380 L1000 380 L1060 300 L1120 350 L1200 290 V720 H0 Z" fill="#2a1838"/>';
+    for (var x = 20; x < 1200; x += 60) { if (x > 380 && x < 980) continue; var y0 = 420 - (x % 120 === 20 ? 10 : 0); s += '<path d="M' + x + ' ' + y0 + ' v-28 M' + x + ' ' + (y0 - 18) + ' l-8 -8 M' + x + ' ' + (y0 - 22) + ' l7 -9" stroke="#1a1024" stroke-width="3" stroke-linecap="round"/>'; }
+    /* colline */
+    s += '<path d="M200 560 Q380 420 600 410 Q820 420 1000 560 Z" fill="#3a2550"/>';
+    /* clocher (cloche) */
+    s += '<rect x="790" y="292" width="46" height="200" fill="#7a7088"' + ST + '/><path d="M800 336 V312 Q813 298 826 312 V336 Z" fill="#1a1024"' + st(2) + '/><path d="M813 312 q-7 0 -7 9 q0 4 -3 6 h20 q-3 -2 -3 -6 q0 -9 -7 -9 z" fill="#d9a43a"' + st(1.5) + '/>' + toitChat(782, 844, 294, 214, '#4a2a5e') + oeilFenetre(813, 380, 9);
+    /* donjon */
+    s += '<rect x="545" y="208" width="110" height="140" fill="#7a7088"' + ST + '/>' + toitChat(530, 670, 210, 104, '#4a2a5e');
+    s += oeilFenetre(578, 250, 13) + oeilFenetre(622, 250, 13);
+    s += '<circle cx="600" cy="305" r="22" fill="#8e1f3a"' + ST + '/>';
+    var vit = ['#5a2d73', '#d9a43a', '#2b5a6e', '#8e1f3a', '#5a2d73', '#d9a43a'];
+    for (var k = 0; k < 6; k++) { var a1 = k * Math.PI / 3, a2 = (k + 1) * Math.PI / 3; s += '<path d="M600 305 L' + (600 + 19 * Math.cos(a1)).toFixed(1) + ' ' + (305 + 19 * Math.sin(a1)).toFixed(1) + ' A19 19 0 0 1 ' + (600 + 19 * Math.cos(a2)).toFixed(1) + ' ' + (305 + 19 * Math.sin(a2)).toFixed(1) + ' Z" fill="' + vit[k] + '" stroke="' + K + '" stroke-width="1"/>'; }
+    s += '<path d="M592 312 L592 300 L596 304 L604 304 L608 300 L608 312 Q600 318 592 312 Z" fill="#1a1024"/>';
+    /* tours gauche et droite */
+    s += '<rect x="445" y="240" width="50" height="232" fill="#706780"' + ST + '/>' + toitChat(434, 506, 242, 166, '#3a2350') + oeilFenetre(470, 290, 10) + '<rect x="466" y="340" width="8" height="18" rx="3" fill="#1a1024"/>';
+    s += '<rect x="705" y="250" width="50" height="222" fill="#706780"' + ST + '/>' + toitChat(694, 766, 252, 178, '#3a2350') + oeilFenetre(730, 300, 10) + '<rect x="726" y="350" width="8" height="18" rx="3" fill="#1a1024"/>';
+    /* drapeaux poissons */
+    s += '<path d="M459 166 V132 M719 178 V144" stroke="#1a1024" stroke-width="3"/>' + poissonF(460, 138, 1, '#d9a43a') + poissonF(720, 150, 1, '#8e1f3a');
+    /* rempart */
+    s += '<rect x="430" y="340" width="340" height="132" fill="#857b93"' + ST + '/>';
+    for (var c = 430; c < 770; c += 22) s += '<rect x="' + c + '" y="326" width="13" height="16" fill="#857b93"' + st(2) + '/>';
+    [[446, 380, 30], [500, 420, 26], [700, 410, 34], [520, 360, 22], [740, 440, 24], [462, 448, 22]].forEach(function (b) { s += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="12" fill="none" stroke="#6b6478" stroke-width="2"/>'; });
+    s += '<path d="M436 470 q10 -30 -2 -60 q14 10 10 30 M440 430 q10 -6 14 4 M434 452 q-8 -4 -4 -12" stroke="#2e6b3a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="446" cy="420" r="3" fill="#3f8a4d"/><circle cx="452" cy="440" r="3" fill="#3f8a4d"/>';
+    /* porte et herse */
+    s += '<path d="M572 472 V420 Q572 394 600 394 Q628 394 628 420 V472 Z" fill="#140c1e"' + ST + '/><path d="M580 404 V430 M590 398 V430 M600 396 V430 M610 398 V430 M620 404 V430 M574 416 H626" stroke="#8a7a5a" stroke-width="2.5"/>';
+    /* balcon et violoniste */
+    s += '<path d="M652 396 V368 Q666 352 680 368 V396 Z" fill="#ffd36b"' + st(2) + '/>' + place(perso('brume'), 650, 352, .26) + '<rect x="640" y="394" width="52" height="7" fill="#6b6478"' + st(2) + '/><path d="M644 401 v12 M656 401 v12 M668 401 v12 M680 401 v12 M690 401 v12" stroke="#4a4258" stroke-width="2.5"/>';
+    s += '<text x="694" y="362" font-size="16" fill="#ffd36b" font-family="serif">♪</text><text x="704" y="346" font-size="13" fill="#ffd36b" font-family="serif">♫</text>';
+    /* gargouilles */
+    [[432, 326, 1], [768, 326, -1]].forEach(function (g) { s += '<g transform="translate(' + g[0] + ' ' + g[1] + ') scale(' + g[2] + ' 1)"><path d="M-2 -10 q-14 -12 -20 -4 q6 2 8 6 q-8 0 -10 6 q8 -2 12 2 z" fill="#5a5266"' + st(1.5) + '/><ellipse cx="4" cy="-8" rx="8" ry="9" fill="#6b6478"' + st(1.5) + '/><circle cx="8" cy="-20" r="7" fill="#6b6478"' + st(1.5) + '/><path d="M4 -26 l1 -7 l4 5 z M10 -26 l4 -6 l1 7 z" fill="#6b6478"' + st(1.2) + '/><circle cx="10" cy="-21" r="1.4" fill="#ffd36b"/></g>'; });
+    /* trou de souris */
+    s += '<path d="M500 472 v-10 q8 -12 16 0 v10 z" fill="#140c1e"/><circle cx="508" cy="466" r="4.5" fill="#b0a8bb"/><circle cx="504.5" cy="462" r="2.4" fill="#b0a8bb"/><circle cx="511.5" cy="462" r="2.4" fill="#b0a8bb"/><circle cx="506.5" cy="466" r=".9" fill="' + K + '"/><circle cx="509.5" cy="466" r=".9" fill="' + K + '"/>';
+    /* douves et pont-levis */
+    s += '<path d="M380 472 H830 Q846 488 830 506 H380 Q364 488 380 472 Z" fill="url(#' + id + 'e)"' + ST + '/>';
+    s += '<path d="M440 492 q10 -4 20 0 M520 498 q10 -4 20 0 M680 494 q10 -4 20 0 M760 490 q8 -4 16 0" stroke="#ffd36b" stroke-width="2" opacity=".6" fill="none"/>';
+    s += '<g transform="translate(456 486) rotate(-30)">' + poissonF(0, 0, .8, '#e08a3c') + '</g><path d="M448 492 q8 -16 22 -8" stroke="#9fd0e6" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/><g transform="translate(752 484) rotate(25)">' + poissonF(0, 0, .75, '#d9a43a') + '</g><circle cx="748" cy="498" r="2" fill="#9fd0e6"/><circle cx="742" cy="496" r="1.5" fill="#9fd0e6"/>';
+    s += '<path d="M572 472 L628 472 L640 516 L560 516 Z" fill="#7a4a2a"' + ST + '/><path d="M566 486 h68 M563 500 h74" stroke="#5a3418" stroke-width="2"/><path d="M574 420 L562 514 M626 420 L638 514" stroke="#b0a8bb" stroke-width="2" stroke-dasharray="4 2"/>';
+    s += place(perso('ombre'), 636, 440, .24);
+    /* chemin et lanternes */
+    s += '<path d="M566 516 Q510 560 556 604 Q606 652 534 720 L652 720 Q712 650 652 600 Q612 562 634 516 Z" fill="#6e6280"/>';
+    var r2 = hasard(3); for (var p = 0; p < 40; p++) { var py = 522 + r2() * 196, px = 560 + (r2() - .5) * 60 + (py > 600 ? (py - 600) * -.2 : 0); s += '<ellipse cx="' + px.toFixed(0) + '" cy="' + py.toFixed(0) + '" rx="5" ry="3" fill="#5a4e6a"/>'; }
+    s += lanternePoteau(528, 572) + lanternePoteau(682, 592) + lanternePoteau(504, 676) + lanternePoteau(700, 690);
+    /* arbres tordus, chouette, chat fantôme */
+    s += '<path d="M290 560 Q296 480 280 420 Q270 380 250 360 M282 440 Q310 420 336 424 M276 400 Q248 396 230 380 M290 500 Q320 480 340 490" stroke="#140c1e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M336 424 v14" stroke="#140c1e" stroke-width="1.5"/>';
+    s += '<path d="M330 438 h12 l-2 10 h-8 z" fill="#ffd36b"' + st(1.5) + '/><circle cx="336" cy="443" r="16" fill="url(#rcHalo)"/>';
+    s += '<g transform="translate(246 350)"><ellipse cx="0" cy="0" rx="12" ry="14" fill="#6b4a3a"' + st(1.5) + '/><path d="M-9 -10 l-3 -8 l7 4 z M9 -10 l3 -8 l-7 4 z" fill="#6b4a3a"/><circle cx="-4.5" cy="-4" r="4.5" fill="#ffd36b"/><circle cx="4.5" cy="-4" r="4.5" fill="#ffd36b"/><circle cx="-4.5" cy="-4" r="1.8" fill="' + K + '"/><circle cx="4.5" cy="-4" r="1.8" fill="' + K + '"/><path d="M-2 1 l2 4 l2 -4 z" fill="#e08a3c"/></g>';
+    s += '<path d="M940 560 Q930 480 950 420 Q960 390 990 372 M944 450 Q910 430 890 436 M952 410 Q980 404 1000 390 M938 500 Q906 490 894 500" stroke="#140c1e" stroke-width="9" fill="none" stroke-linecap="round"/>';
+    s += '<g transform="translate(1060 420)" opacity=".85"><path d="M-18 20 Q-20 -6 -12 -14 L-14 -28 L-4 -18 Q0 -19 4 -18 L14 -28 L12 -14 Q20 -6 18 20 Q12 14 8 22 Q4 14 0 22 Q-4 14 -8 22 Q-12 14 -18 20 Z" fill="#eef0ff"' + st(1.5) + '/><ellipse cx="-5" cy="-4" rx="2" ry="3" fill="' + K + '"/><ellipse cx="5" cy="-4" rx="2" ry="3" fill="' + K + '"/><path d="M-2 3 q2 2 4 0" stroke="' + K + '" stroke-width="1.2" fill="none"/></g>';
+    /* maisons de la ville */
+    s += maisonChat(30, 590, 100, 130, '#5a4a6a', '#3a2350', 1) + maisonChat(150, 610, 92, 110, '#6b5070', '#4a2a5e') + maisonChat(262, 600, 100, 120, '#584a66', '#3a2350', 1);
+    s += maisonChat(760, 610, 92, 110, '#6b5070', '#4a2a5e') + maisonChat(872, 594, 100, 126, '#584a66', '#3a2350', 1) + maisonChat(992, 606, 92, 114, '#5a4a6a', '#4a2a5e') + maisonChat(1102, 590, 88, 130, '#6b5070', '#3a2350', 1);
+    s += '<path d="M150 640 h-22" stroke="#140c1e" stroke-width="3"/><rect x="104" y="642" width="44" height="22" rx="3" fill="#d9c9a3"' + st(1.5) + '/>' + poissonF(112, 653, .75, '#2b5a6e');
+    s += '<path d="M1084 640 h18" stroke="#140c1e" stroke-width="3"/><rect x="1062" y="642" width="40" height="24" rx="3" fill="#d9c9a3"' + st(1.5) + '/>' + pelote(1082, 654, 8, '#7a4fb0');
+    /* fontaine à statue de chat */
+    s += '<ellipse cx="420" cy="690" rx="52" ry="13" fill="#2b5a6e"' + ST + '/><path d="M368 690 v12 q52 16 104 0 v-12" fill="#6b6478"' + ST + '/><rect x="412" y="648" width="16" height="40" fill="#857b93"' + st(2) + '/>';
+    s += '<g transform="translate(420 646)"><ellipse cx="0" cy="-10" rx="10" ry="12" fill="#9a90a8"' + st(1.5) + '/><circle cx="0" cy="-26" r="8" fill="#9a90a8"' + st(1.5) + '/><path d="M-7 -30 l0 -8 l5 5 z M7 -30 l0 -8 l-5 5 z" fill="#9a90a8"' + st(1.2) + '/><path d="M8 -12 q12 -10 18 -2" stroke="#9a90a8" stroke-width="3" fill="none"/></g>';
+    s += '<path d="M424 626 q20 -10 30 40 M416 626 q-20 -10 -30 40" stroke="#9fd0e6" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>';
+    /* toile d'araignée */
+    s += '<g stroke="#d8d0e6" stroke-width="1.2" fill="none" opacity=".7"><path d="M1200 0 L1110 0 M1200 0 L1120 50 M1200 0 L1150 86 M1200 0 L1200 96"/><path d="M1180 0 Q1184 12 1190 18 Q1196 22 1200 22 M1155 0 Q1160 24 1172 36 Q1186 46 1200 46 M1130 0 Q1136 36 1158 58 Q1178 72 1200 72"/></g><path d="M1140 60 V110" stroke="#d8d0e6" stroke-width="1"/><circle cx="1140" cy="114" r="5" fill="#140c1e"/><path d="M1134 110 l-5 -3 M1134 114 h-6 M1146 110 l5 -3 M1146 114 h6" stroke="#140c1e" stroke-width="1.5"/>';
+    /* brume et lucioles */
+    s += '<path d="M0 560 Q200 540 400 556 T800 552 T1200 558 V580 Q1000 570 800 578 T400 574 T0 580 Z" fill="#e8e0f0" opacity=".18"/>';
+    var r3 = hasard(29); for (var l = 0; l < 22; l++) s += '<circle cx="' + (r3() * 1200).toFixed(0) + '" cy="' + (430 + r3() * 260).toFixed(0) + '" r="2" fill="#fff2a0" opacity="' + (.5 + r3() * .5).toFixed(2) + '"/>';
+    return s;
+  }
+  var ICO = {
+    lanterne: function () { return '<path d="M40 18 q0 -10 10 -10 q10 0 10 10" stroke="#6b6478" stroke-width="3" fill="none"/><rect x="36" y="18" width="28" height="40" rx="4" fill="#ffd36b"' + ST + '/><path d="M50 18 v40 M36 38 h28" stroke="#8a6a2a" stroke-width="2"/><rect x="32" y="58" width="36" height="8" rx="2" fill="#4a2a5e"' + st(2) + '/>' + chauveSouris(80, 20, .5); },
+    marmite: function () { return '<path d="M22 36 h56 v18 q0 18 -28 18 q-28 0 -28 -18 z" fill="#3a3344"' + ST + '/><rect x="18" y="30" width="64" height="8" rx="4" fill="#4a4258"' + st(2) + '/><path d="M38 24 q-4 -8 2 -14 M52 24 q4 -8 -2 -14 M64 24 q-4 -8 2 -14" stroke="#b0a8bb" stroke-width="2.5" fill="none" stroke-linecap="round"/>' + poissonF(40, 50, .6, '#e08a3c'); },
+    aiguille: function () { return pelote(40, 46, 20, '#8e1f3a') + '<path d="M60 70 L88 14" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/><ellipse cx="86" cy="18" rx="2" ry="4" fill="none" stroke="#6b6478" stroke-width="1.5" transform="rotate(27 86 18)"/><path d="M86 18 Q100 40 70 58 Q50 70 58 74" stroke="#d9a43a" stroke-width="1.5" fill="none"/>'; },
+    lettres: function () { return ['B', 'M', 'R'].map(function (l, i) { return '<rect x="' + (8 + i * 30) + '" y="' + (18 + (i % 2) * 10) + '" width="26" height="30" rx="4" fill="#fbf6ea"' + st(2) + '/><text x="' + (21 + i * 30) + '" y="' + (40 + (i % 2) * 10) + '" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="20" font-weight="700" fill="#4a2a5e">' + l + '</text>'; }).join(''); },
+    livres: function () { return '<rect x="14" y="20" width="14" height="50" fill="#8e1f3a"' + st(2) + '/><rect x="30" y="14" width="12" height="56" fill="#5a2d73"' + st(2) + '/><rect x="44" y="24" width="14" height="46" fill="#2b5a6e"' + st(2) + '/><rect x="60" y="56" width="16" height="14" fill="#fff"' + st(2) + '/><path d="M68 56 v-8" stroke="' + K + '" stroke-width="1.5"/><path d="M68 40 q5 5 0 9 q-5 -4 0 -9z" fill="#ffd36b"/>'; },
+    pinceau: function () { return '<rect x="10" y="12" width="58" height="50" rx="4" fill="#fff"' + ST + '/><path d="M20 50 q10 -20 20 -6 q10 14 20 -14" stroke="#5a2d73" stroke-width="3" fill="none"/><circle cx="54" cy="26" r="6" fill="#ffd36b"/><path d="M62 74 L90 30" stroke="#a8672e" stroke-width="5" stroke-linecap="round"/><path d="M90 30 l4 -10 l-10 6 z" fill="#8e1f3a"' + st(1.5) + '/>'; },
+    loupe: function () { return '<circle cx="42" cy="36" r="22" fill="#cfe2f2" fill-opacity=".6" stroke="' + K + '" stroke-width="4"/><path d="M58 52 L84 74" stroke="#7a4a2a" stroke-width="8" stroke-linecap="round"/>' + place(chat(CHATS.velours), 32, 22, .17); },
+    boussole: function () { return '<rect x="12" y="10" width="60" height="60" fill="#fbf6ea"' + st(2) + '/><path d="M32 10 v60 M52 10 v60 M12 30 h60 M12 50 h60" stroke="#ddd3e6" stroke-width="2"/><path d="M22 60 H42 V20 H62" stroke="#8e1f3a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="22" cy="60" r="5" fill="#4a2a5e"/><path d="M62 20 l-7 -5 v10 z" fill="#8e1f3a"/><path d="M84 30 l6 12 l-6 -3 l-6 3 z" fill="#d9a43a"' + st(1.2) + '/>'; },
+    plume: function () { return '<path d="M30 74 Q40 40 82 10 Q70 46 34 70 Z" fill="#fbf6ea"' + ST + '/><path d="M30 74 L70 24" stroke="' + K + '" stroke-width="1.5"/><path d="M20 76 h40" stroke="#4a2a5e" stroke-width="3" stroke-linecap="round"/><circle cx="74" cy="62" r="8" fill="#2a1838"' + st(1.5) + '/>'; }
+  };
+  /* icônes de la grille (centrées en 0,0) */
+  var IC = {
+    bougie: '<rect x="-6" y="-6" width="12" height="22" rx="2" fill="#fbf6ea"' + st(2) + '/><path d="M0 -6 v-4" stroke="' + K + '" stroke-width="1.5"/><path d="M0 -22 q7 8 0 12 q-7 -4 0 -12z" fill="#f2b632"' + st(1.2) + '/>',
+    poisson: poissonF(-18, 0, 1, '#e08a3c'),
+    araignee: '<path d="M0 -24 V-8" stroke="' + K + '" stroke-width="1"/><ellipse cx="0" cy="0" rx="8" ry="9" fill="#2a1838"/><path d="M-6 -3 l-10 -6 M-6 1 h-12 M-6 5 l-10 6 M6 -3 l10 -6 M6 1 h12 M6 5 l10 6" stroke="#2a1838" stroke-width="2"/><circle cx="-3" cy="-2" r="1.4" fill="#ffd36b"/><circle cx="3" cy="-2" r="1.4" fill="#ffd36b"/>',
+    cle: '<circle cx="-10" cy="0" r="8" fill="none" stroke="#d9a43a" stroke-width="4"/><path d="M-2 0 H18 M12 0 v6 M18 0 v8" stroke="#d9a43a" stroke-width="4"/>',
+    chauvesouris: chauveSouris(0, 0, .75),
+    livre: '<rect x="-14" y="-12" width="28" height="22" rx="2" fill="#5a2d73"' + st(2) + '/><path d="M0 -12 v22" stroke="#d9a43a" stroke-width="2"/>',
+    lanterne: '<rect x="-8" y="-10" width="16" height="22" rx="2" fill="#ffd36b"' + st(2) + '/><path d="M-6 -10 q6 -10 12 0" stroke="#6b6478" stroke-width="2" fill="none"/><rect x="-10" y="12" width="20" height="4" fill="#4a2a5e"/>',
+    potion: '<path d="M-5 -16 h10 v8 q12 6 10 18 q-2 10 -15 10 q-13 0 -15 -10 q-2 -12 10 -18 z" fill="#7be08a"' + st(2) + '/><rect x="-6" y="-20" width="12" height="5" fill="#a8672e"/><circle cx="-4" cy="4" r="2" fill="#fff" opacity=".7"/>',
+    rose: '<path d="M0 18 V0" stroke="#2e6b3a" stroke-width="3"/><path d="M0 8 q8 -4 10 2 q-6 2 -10 -2z" fill="#2e6b3a"/><circle cx="0" cy="-4" r="10" fill="#3a1a2a"' + st(2) + '/><path d="M-6 -5 q6 -8 12 0 q-6 7 -12 0" fill="#7a2a44"/>',
+    couronne: '<path d="M-16 8 L-16 -8 L-8 0 L0 -12 L8 0 L16 -8 L16 8 Z" fill="#d9a43a"' + st(2) + '/><circle cx="0" cy="2" r="2.5" fill="#8e1f3a"/>',
+    pelote: pelote(0, 0, 13, '#b8322a'),
+    souris: '<ellipse cx="2" cy="4" rx="12" ry="8" fill="#b0a8bb"' + st(1.5) + '/><circle cx="-8" cy="-2" r="7" fill="#b0a8bb"' + st(1.5) + '/><circle cx="-12" cy="-9" r="4" fill="#f4b6c2"' + st(1.2) + '/><circle cx="-4" cy="-9" r="4" fill="#f4b6c2"' + st(1.2) + '/><circle cx="-10" cy="-2" r="1.2" fill="' + K + '"/><path d="M14 6 q8 2 8 -6" stroke="' + K + '" stroke-width="1.5" fill="none"/>',
+    chapeau: '<path d="M-12 8 L2 -20 L12 8 Z" fill="#4a2a5e"' + st(2) + '/><path d="M-18 8 Q0 2 18 8 Q0 14 -18 8 Z" fill="#3a2350"' + st(1.5) + '/><polygon points="' + etoileP(0, -4, 4) + '" fill="#ffd23f"/>',
+    coffre: '<rect x="-16" y="-6" width="32" height="20" rx="2" fill="#a8672e"' + st(2) + '/><path d="M-16 -6 Q0 -20 16 -6" fill="#c98a4b"' + st(2) + '/><rect x="-3" y="-3" width="6" height="8" fill="#d9a43a"' + st(1.2) + '/>',
+    cloche: '<path d="M0 -16 q-12 0 -12 14 q0 6 -4 8 h32 q-4 -2 -4 -8 q0 -14 -12 -14 z" fill="#d9a43a"' + st(2) + '/><circle cx="0" cy="10" r="3" fill="#8a6a2a"/>',
+    etoile: '<polygon points="' + etoileP(0, 0, 15) + '" fill="#ffd23f"' + st(1.5) + '/>',
+    lune: '<path d="M6 -16 A16 16 0 1 0 6 16 A12 12 0 1 1 6 -16 Z" fill="#f3ecd2"' + st(1.5) + '/>',
+    plume: '<path d="M-12 16 Q-6 -4 14 -18 Q8 4 -10 14 Z" fill="#fbf6ea"' + st(1.5) + '/><path d="M-12 16 L8 -10" stroke="' + K + '" stroke-width="1"/>',
+    tour: '<rect x="-8" y="-6" width="16" height="22" fill="#7a7088"' + st(1.5) + '/>' + toitChat(-12, 12, -5, -22, '#4a2a5e')
+  };
+  function journalScene() {
+    var s = '<defs><linearGradient id="rcJm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2350"/><stop offset="1" stop-color="#241530"/></linearGradient><linearGradient id="rcJc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a1e"/><stop offset="1" stop-color="#3d2352"/></linearGradient><radialGradient id="rcJh"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient></defs>';
+    s += '<rect width="1200" height="420" fill="url(#rcJm)"/>';
+    /* papier peint à motifs de lune */
+    for (var x = 40; x < 1200; x += 90) for (var y = 30; y < 300; y += 80) s += '<path d="M' + (x + ((y / 80) % 2 ? 45 : 0)) + ' ' + y + ' a8 8 0 1 0 8 10 a6 6 0 1 1 -8 -10 z" fill="#4a2e62"/>';
+    /* fenêtre gothique */
+    s += '<path d="M480 300 V120 Q600 -10 720 120 V300 Z" fill="url(#rcJc)" stroke="#1f1828" stroke-width="6"/>';
+    var r = hasard(41); for (var i = 0; i < 30; i++) s += '<circle cx="' + (500 + r() * 200).toFixed(0) + '" cy="' + (70 + r() * 220).toFixed(0) + '" r="' + (.8 + r() * 1.4).toFixed(1) + '" fill="#fff" opacity=".8"/>';
+    s += '<circle cx="650" cy="130" r="34" fill="#f3ecd2"/><circle cx="640" cy="122" r="6" fill="#e4dbbd"/><circle cx="660" cy="142" r="8" fill="#e4dbbd"/>';
+    s += chauveSouris(540, 170, .7);
+    s += '<path d="M480 300 V120 Q600 -10 720 120 V300 M600 40 V300 M480 200 H720" stroke="#1f1828" stroke-width="6" fill="none"/><rect x="466" y="296" width="268" height="14" rx="3" fill="#6b6478" stroke="#1f1828" stroke-width="3"/>';
+    /* rideaux */
+    s += '<path d="M430 20 Q470 160 440 320 L400 320 Q420 160 390 20 Z" fill="#8e1f3a" stroke="#1f1828" stroke-width="3"/><path d="M770 20 Q730 160 760 320 L800 320 Q780 160 810 20 Z" fill="#8e1f3a" stroke="#1f1828" stroke-width="3"/><rect x="370" y="10" width="460" height="14" rx="7" fill="#d9a43a" stroke="#1f1828" stroke-width="3"/>';
+    /* étagère, livres, horloge */
+    s += '<rect x="900" y="150" width="220" height="10" fill="#7a4a2a" stroke="#1f1828" stroke-width="3"/>';
+    [['#5a2d73', 14, 70], ['#8e1f3a', 18, 80], ['#2b5a6e', 12, 64], ['#d9a43a', 16, 74], ['#3a2350', 14, 68]].forEach(function (b, k) { var bx = 910 + k * 22; s += '<rect x="' + bx + '" y="' + (150 - b[2]) + '" width="' + b[1] + '" height="' + b[2] + '" fill="' + b[0] + '" stroke="#1f1828" stroke-width="2.5"/>'; });
+    s += '<circle cx="1080" cy="118" r="26" fill="#fbf6ea" stroke="#1f1828" stroke-width="4"/><path d="M1080 118 V100 M1080 118 L1094 124" stroke="#1f1828" stroke-width="3" stroke-linecap="round"/><path d="M1060 140 l-6 10 M1100 140 l6 10" stroke="#1f1828" stroke-width="3"/>';
+    s += '<g transform="translate(160 90)"><path d="M0 -90 V0" stroke="#d8d0e6" stroke-width="1"/>' + IC.araignee.replace('M0 -24 V-8', 'M0 0 V0') + '</g>';
+    /* bureau */
+    s += '<rect x="0" y="320" width="1200" height="100" fill="#5a3418"/><rect x="0" y="312" width="1200" height="14" fill="#7a4a2a" stroke="#1f1828" stroke-width="3"/>';
+    /* bougie */
+    s += '<circle cx="270" cy="230" r="110" fill="url(#rcJh)"/><rect x="240" y="300" width="60" height="14" rx="4" fill="#d9a43a" stroke="#1f1828" stroke-width="3"/><rect x="256" y="230" width="28" height="72" rx="3" fill="#fbf6ea" stroke="#1f1828" stroke-width="3"/><path d="M262 232 q4 14 -2 22" stroke="#e6dcc8" stroke-width="4" fill="none"/><path d="M270 230 v-8" stroke="#1f1828" stroke-width="2"/><path d="M270 196 q12 14 0 24 q-12 -10 0 -24z" fill="#f2b632" stroke="#1f1828" stroke-width="2"/>';
+    /* journal ouvert */
+    s += '<path d="M330 318 Q420 296 520 312 L520 360 Q420 346 330 366 Z" fill="#fbf6ea" stroke="#1f1828" stroke-width="3"/><path d="M520 312 Q620 296 710 318 L710 366 Q620 346 520 360 Z" fill="#f4ecd8" stroke="#1f1828" stroke-width="3"/>';
+    s += '<text x="356" y="330" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#5a2d73" transform="rotate(-6 356 330)">Cher journal,</text>';
+    [[350, 340, 140], [350, 350, 120], [540, 322, 140], [540, 334, 120], [540, 346, 90]].forEach(function (l) { s += '<path d="M' + l[0] + ' ' + l[1] + ' h' + l[2] + '" stroke="#b0a8bb" stroke-width="2" stroke-dasharray="10 4"/>'; });
+    /* encrier et plume */
+    s += '<path d="M780 296 h40 v22 q0 6 -6 6 h-28 q-6 0 -6 -6 z" fill="#2a1838" stroke="#1f1828" stroke-width="3"/><rect x="788" y="288" width="24" height="10" fill="#2a1838" stroke="#1f1828" stroke-width="3"/>';
+    s += '<path d="M800 290 Q830 200 900 160 Q870 230 806 292 Z" fill="#fbf6ea" stroke="#1f1828" stroke-width="3"/><path d="M800 292 L880 184" stroke="#1f1828" stroke-width="2"/>';
+    /* chat de dos qui écrit (silhouette, aucun indice) */
+    s += '<g transform="translate(600 250)"><path d="M70 64 Q140 70 150 20 Q156 -10 130 -20" stroke="#140c1e" stroke-width="16" fill="none" stroke-linecap="round"/>';
+    s += '<ellipse cx="0" cy="30" rx="70" ry="50" fill="#140c1e"/><circle cx="0" cy="-40" r="48" fill="#140c1e"/><path d="M-40 -66 L-46 -112 L-8 -84 Z M40 -66 L46 -112 L8 -84 Z" fill="#140c1e"/><path d="M-36 -74 L-40 -100 L-16 -82 Z M36 -74 L40 -100 L16 -82 Z" fill="#3a2350"/>';
+    s += '<path d="M-50 -46 h-36 M-50 -38 l-34 6 M50 -46 h36 M50 -38 l34 6" stroke="#6b6478" stroke-width="2" stroke-linecap="round"/>';
+    s += '<path d="M-74 -10 Q-130 10 -118 66" stroke="#140c1e" stroke-width="22" fill="none" stroke-linecap="round"/></g>';
+    s += '<text x="600" y="404" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="24" font-style="italic" fill="#f3ecd2">« Ce soir, j’écris mon secret… »</text>';
+    return s;
+  }
+  /* FIN DESSINS */
+
+  /* ---------- Outils ---------- */
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nb(t) { return t.replace(/« /g, '«\u00a0').replace(/ ([!?:;»])/g, '\u00a0$1'); }
+  function fixe(el) { var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var v = nb(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+  function retour(id, ok, t) { var r = $(id); r.textContent = nb(t); r.className = 'rc-retour ' + (ok ? 'ok' : 'faux'); }
+  function norm(t) { return t.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' '); }
+  function sansAccent(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+  /* ---------- Les chats ---------- */
+  var S = {
+    minuit: { nom: 'Minuit', f: false, fiche: 'Il est noir. Il a des yeux jaunes. C’est le gardien de la tour.' },
+    brume: { nom: 'Brume', f: true, fiche: 'Elle est grise. Elle joue du violon dans la salle de bal.' },
+    pistache: { nom: 'Pistache', f: false, fiche: 'Il est roux avec des rayures. C’est le cuisinier du château.' },
+    opaline: { nom: 'Opaline', f: true, fiche: 'Elle est blanche. Elle travaille à la bibliothèque. Elle adore les livres.' },
+    charbon: { nom: 'Charbon', f: false, fiche: 'Il est noir et blanc. C’est le jardinier. Il aime les roses noires.' },
+    cannelle: { nom: 'Cannelle', f: true, fiche: 'Elle a trois couleurs. C’est la couturière : elle fait les capes de la reine.' },
+    grimoire: { nom: 'Grimoire', f: false, fiche: 'Il a des yeux bleus et un chapeau pointu. C’est le magicien.' },
+    velours: { nom: 'Velours', f: true, fiche: 'Elle est gris-bleu. Elle sonne les cloches de la chapelle à minuit.' },
+    ombre: { nom: 'Ombre', f: false, fiche: 'Il est gris avec des rayures. C’est le garde du pont-levis.' }
+  };
+  var ORDRE = ['minuit', 'brume', 'pistache', 'opaline', 'charbon', 'cannelle', 'grimoire', 'velours', 'ombre'];
+  var ROBOT = 'velours';
+  var INDICES = {
+    1: { k: 'minuit', t: 'Le vétérinaire a écouté le cœur du gardien de la tour : boum, boum ! Un robot n’a pas de cœur.' },
+    2: { k: 'pistache', t: 'Le cuisinier mange une grosse part de tarte au poisson. Un robot ne mange pas !' },
+    3: { k: 'cannelle', t: 'La couturière dort dans son panier. Un robot ne dort jamais !' },
+    4: { k: 'charbon', t: 'Message de la reine : « Le jardinier a des puces ! Il se gratte toute la journée. » Un robot n’a pas de puces.' },
+    5: { k: 'opaline', t: 'La bibliothécaire ronronne quand elle lit. Un robot ne ronronne pas !' },
+    6: { k: 'grimoire', t: 'Le magicien a soif : il boit un grand bol d’eau. Un robot ne boit pas !' },
+    7: { k: 'brume', t: 'Sur le balcon, la violoniste se brosse : il y a des poils gris partout ! Un robot ne perd pas ses poils.' },
+    8: { k: 'ombre', t: 'Dans le coffre, il y a un mot : « Le garde du pont-levis est malade. Il a un rhume : atchoum ! » Un robot n’est jamais malade.' }
+  };
+  var vrais = {}, faits = {};
+  function vraiChat(k) { return S[k].f ? 'une vraie chatte' : 'un vrai chat'; }
+  $('rc-hero').innerHTML = '<svg viewBox="0 0 1200 720" role="img" aria-label="Le royaume des chats de Griffelune, la nuit : un château aux toits en oreilles de chat et aux fenêtres en yeux de chat, la lune avec un chat sur un balai, des chauves-souris, une montgolfière en pelote de laine, des douves avec des poissons, une ville aux maisons tordues, une fontaine à statue de chat, un chat fantôme et une chouette">' + royaume('rcA') +
+    '<g><rect x="330" y="640" width="540" height="62" rx="12" fill="#fbf6ea" stroke="#d9a43a" stroke-width="4"/><text x="600" y="672" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="27" font-weight="700" fill="#8e1f3a">Le royaume de Griffelune</text><text x="600" y="694" text-anchor="middle" font-family="Andika, sans-serif" font-size="16" fill="#2a1838">Qui est le chat robot ?</text></g></svg>';
+  $('rc-royaume2').innerHTML = '<svg viewBox="0 0 1200 720" role="img" aria-label="Le royaume de Griffelune (illustration à observer)">' + royaume('rcB') + '</svg>';
+  $('rc-chats').innerHTML = ORDRE.map(function (k) {
+    return '<div class="rc-chat" id="rc-chat-' + k + '">' + svg('0 -16 120 176', perso(k)) + '<h4>' + S[k].nom + '</h4><p>' + S[k].fiche + '</p><span class="tampon">🐾 ' + (S[k].f ? 'VRAIE CHATTE' : 'VRAI CHAT') + '</span></div>';
+  }).join('');
+  $('rc-tetes').innerHTML = ORDRE.map(function (k) { return '<span class="rc-ts" id="rc-ts-' + k + '" title="' + S[k].nom + '">' + svg('0 -16 120 108', perso(k)) + '</span>'; }).join('');
+  $('rc-carnet').innerHTML = '';
+  $('rc-journal-img').innerHTML = '<svg viewBox="0 0 1200 420" role="img" aria-label="La nuit, un chat vu de dos écrit dans son journal secret, près d’une fenêtre gothique, d’une bougie et d’une plume">' + journalScene() + '</svg>';
+  R.querySelectorAll('.rc-ico').forEach(function (el) { el.innerHTML = svg('0 0 100 80', ICO[el.dataset.ico]()); });
+
+  function finir(m) { if (faits[m]) return; faits[m] = true; $('rc-m' + m).classList.add('fait'); var li = $('rc-plan').querySelector('[data-m="' + m + '"]'); if (li) li.classList.add('fait'); }
+  function maj() {
+    ORDRE.forEach(function (k) {
+      var e = !!vrais[k];
+      $('rc-chat-' + k).classList.toggle('vrai', e); $('rc-ts-' + k).classList.toggle('vrai', e);
+      R.querySelectorAll('[data-chat="' + k + '"]').forEach(function (b) { if (!b.classList.contains('ok')) b.classList.toggle('cache', e); });
+    });
+    $('rc-cpt').textContent = 'Vrais chats : ' + Object.keys(vrais).length + ' / 8';
+  }
+  function reveler(m) {
+    var b = $('rc-ind-' + m); if (!b.hidden) return;
+    var I = INDICES[m];
+    b.innerHTML = '<p class="tt">🔍 Indice n° ' + m + '</p><div class="txt">' + I.t + '</div><p class="q">Qui est un vrai chat ? Relis les fiches des chats !</p><div class="rc-choix">' +
+      ORDRE.map(function (k) { return '<button type="button" data-chat="' + k + '" data-m="' + m + '">' + svg('0 -16 120 176', perso(k)) + S[k].nom + '</button>'; }).join('') + '</div><p class="rc-retour" id="rc-retour-ind-' + m + '" aria-live="polite"></p>';
+    b.hidden = false; fixe(b); maj();
+  }
+  R.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.rc-choix button[data-chat]'); if (!b) return;
+    var m = +b.dataset.m, k = b.dataset.chat, I = INDICES[m], box = $('rc-ind-' + m);
+    if (box.classList.contains('resolu')) return;
+    if (k === I.k) {
+      b.classList.add('ok'); box.classList.add('resolu'); vrais[k] = true;
+      var msg = 'Oui ! ' + S[k].nom + ' est ' + vraiChat(k) + ', pas un robot.';
+      retour('rc-retour-ind-' + m, true, msg);
+      $('rc-carnet').insertAdjacentHTML('beforeend', '<li>' + I.t + ' → <strong>' + S[k].nom + '</strong> est ' + vraiChat(k) + '.</li>'); fixe($('rc-carnet'));
+      maj(); finir(m);
+    } else {
+      b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 900);
+      retour('rc-retour-ind-' + m, false, 'Non. Relis l’indice : de quel métier parle-t-il ? Cherche ce métier dans les fiches.');
+    }
+  });
+
+  function qcm(boxId, items, fini) {
+    var box = $(boxId), ok = {};
+    box.innerHTML = items.map(function (it, i) {
+      var corps = it.nb !== undefined ? '<input class="nb" inputmode="numeric" maxlength="2" data-nb="' + it.nb + '" aria-label="' + it.q + '">' :
+        '<div class="rc-opts">' + (it.fixe ? it.o.map(function (t, j) { return { t: t, j: j }; }) : melanger(it.o.map(function (t, j) { return { t: t, j: j }; }))).map(function (o) { return '<button type="button" data-j="' + o.j + '">' + o.t + '</button>'; }).join('') + '</div>';
+      return '<div class="rc-q" data-i="' + i + '"><div class="t"><span>' + it.q + '</span></div>' + corps + '</div>';
+    }).join('');
+    function verif() { if (Object.keys(ok).length === items.length && fini) fini(); }
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.rc-opts button'); if (!b || b.disabled) return;
+      var q = b.closest('.rc-q'), i = +q.dataset.i, bonne = items[i].b || 0;
+      if (+b.dataset.j === bonne) { b.classList.add('ok'); q.classList.add('ok'); ok[i] = true; q.querySelectorAll('.rc-opts button').forEach(function (x) { x.disabled = true; }); verif(); }
+      else { b.classList.add('non'); b.disabled = true; }
+    });
+    box.addEventListener('input', function (ev) {
+      var inp = ev.target; if (!inp.dataset || inp.dataset.nb === undefined) return;
+      var q = inp.closest('.rc-q'), i = +q.dataset.i;
+      inp.classList.remove('ok-c', 'non-c');
+      if (inp.value.trim() === inp.dataset.nb) { inp.classList.add('ok-c'); q.classList.add('ok'); ok[i] = true; inp.disabled = true; verif(); }
+      else if (inp.value.trim()) inp.classList.add('non-c');
+    });
+  }
+
+  /* ---------- 1. Lecture ---------- */
+  var LEC = [
+    'Il est minuit. Dans le royaume de Griffelune, tout le monde dort. En haut de la grande tour, le gardien regarde la lune. Il porte une cape violette et il a une lanterne.',
+    'Soudain, il entend un bruit bizarre : tic-tac, tic-tac… Qu’est-ce que c’est ? Le gardien descend l’escalier. Il a un peu peur.',
+    'Dans la cour, il y a seulement une chauve-souris. « Ouf ! » dit le gardien. Son cœur bat très fort : boum, boum, boum !',
+    'Le lendemain matin, le vétérinaire écoute son cœur. « Tout va bien. Tu es un vrai chat ! » Mais alors… qui fait tic-tac dans le château ?'
+  ];
+  $('rc-lecture').innerHTML = '<h3 style="margin:0 0 .3rem">La nuit du gardien</h3>' + LEC.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+  qcm('rc-q1', [
+    { q: 'Quelle heure est-il ?', o: ['Il est minuit.', 'Il est midi.', 'Il est huit heures.'] },
+    { q: 'Où est le gardien au début ?', o: ['En haut de la grande tour.', 'Dans la cuisine.', 'Dans le jardin.'] },
+    { q: 'Qu’est-ce qu’il entend ?', o: ['tic-tac, tic-tac', 'miaou, miaou', 'ding, dong'] },
+    { q: 'Qui est dans la cour ?', o: ['une chauve-souris', 'la reine', 'un chien'] },
+    { q: 'Le gardien a un peu peur.', o: ['Vrai', 'Faux'], fixe: true },
+    { q: 'Pourquoi le vétérinaire dit « Tu es un vrai chat » ?', o: ['Parce que son cœur bat.', 'Parce qu’il est noir.', 'Parce qu’il a une lanterne.'] }
+  ], function () { reveler(1); });
+
+  /* ---------- 2. Conjugaison ---------- */
+  var CONJ = ['« Bonjour ! Je ', ['suis', 'être'], ' le cuisinier du château. Le matin, je ', ['prépare', 'préparer'], ' la soupe de poisson. Mes deux apprentis ', ['coupent', 'couper'], ' les carottes. Ils ', ['ont', 'avoir'], ' de grands couteaux. Le jeudi, nous ', ['allons', 'aller'], ' au marché de la ville. Et toi, tu ', ['aimes', 'aimer'], ' la soupe ? À midi, je ', ['mange', 'manger'], ' une grosse part de tarte au poisson. Miam ! Après, nous ', ['faisons', 'faire'], ' la vaisselle. Ce soir, vous ', ['êtes', 'être'], ' invités au grand repas de la reine ! »'];
+  $('rc-t2').innerHTML = CONJ.map(function (p) { return typeof p === 'string' ? p : '<span class="rc-trou"><input data-r="' + p[0] + '" aria-label="' + p[1] + ' au présent" autocomplete="off" spellcheck="false"><small>(' + p[1] + ')</small></span>'; }).join('');
+  $('rc-v2').addEventListener('click', function () {
+    var err = 0, vide = 0, acc = [];
+    $('rc-t2').querySelectorAll('input').forEach(function (i) {
+      i.classList.remove('ok-c', 'non-c'); var v = norm(i.value), r = i.dataset.r;
+      if (!v) { vide++; return; }
+      if (v === r) i.classList.add('ok-c');
+      else if (sansAccent(v) === sansAccent(r)) { i.classList.add('ok-c'); acc.push(r); }
+      else { i.classList.add('non-c'); err++; }
+    });
+    if (vide) { retour('rc-retour-2', false, 'Il reste ' + vide + (vide > 1 ? ' verbes à écrire.' : ' verbe à écrire.')); return; }
+    if (err) { retour('rc-retour-2', false, err + (err > 1 ? ' erreurs' : ' erreur') + '. Regarde le rappel et corrige les cases rouges.'); return; }
+    $('rc-t2').querySelectorAll('input').forEach(function (i) { i.disabled = true; i.value = i.dataset.r; }); $('rc-v2').disabled = true;
+    retour('rc-retour-2', true, 'Bravo, tout est juste !' + (acc.length ? ' Attention aux accents : ' + acc.join(', ') + '.' : ''));
+    reveler(2);
+  });
+
+  /* ---------- 3. Grammaire ---------- */
+  var G3 = ['La couturière est une chatte très ', ['gentille', 'gentil', 'gentilles'], '. Elle a trois couleurs : elle est ', ['blanche', 'blanc', 'blanches'], ', ', ['rousse', 'roux', 'rousses'], ' et ', ['noire', 'noir', 'noirs'], '. Dans son atelier, il y a des tissus ', ['violets', 'violet', 'violette'], ' et des rubans ', ['rouges', 'rouge', 'rougent'], '. Elle coud une cape ', ['noire', 'noir', 'noires'], ' pour la reine. Le soir, elle est très ', ['fatiguée', 'fatigué', 'fatiguées'], '. Alors elle dort dans un ', ['petit', 'petite', 'petits'], ' panier.'];
+  $('rc-t3').innerHTML = G3.map(function (p) { return typeof p === 'string' ? p : '<select aria-label="Choisis le bon adjectif"><option value="">…</option>' + melanger(p.map(function (t, j) { return { t: t, j: j }; })).map(function (o) { return '<option value="' + o.j + '">' + o.t + '</option>'; }).join('') + '</select>'; }).join('');
+  var G3B = [['un chat content', 'une chatte', 'contente'], ['un chat gris', 'une chatte', 'grise'], ['un chat blanc', 'une chatte', 'blanche'], ['un beau chat', 'une', 'belle', 'chatte']];
+  $('rc-t3b').innerHTML = G3B.map(function (g) { return '<p>' + g[0] + ' → ' + g[1] + ' <span class="rc-trou"><input data-r="' + g[2] + '" aria-label="Féminin de ' + g[0] + '" autocomplete="off" spellcheck="false"></span>' + (g[3] ? ' ' + g[3] : '') + '</p>'; }).join('');
+  $('rc-v3').addEventListener('click', function () {
+    var err = 0, vide = 0;
+    $('rc-t3').querySelectorAll('select').forEach(function (s) { s.classList.remove('ok-c', 'non-c'); if (!s.value) { vide++; return; } if (s.value === '0') s.classList.add('ok-c'); else { s.classList.add('non-c'); err++; } });
+    $('rc-t3b').querySelectorAll('input').forEach(function (i) { i.classList.remove('ok-c', 'non-c'); var v = norm(i.value); if (!v) { vide++; return; } if (v === i.dataset.r) i.classList.add('ok-c'); else { i.classList.add('non-c'); err++; } });
+    if (vide) { retour('rc-retour-3', false, 'Il reste ' + vide + ' case(s) vide(s).'); return; }
+    if (err) { retour('rc-retour-3', false, err + ' erreur(s). Relis le rappel : masculin ou féminin ? singulier ou pluriel ?'); return; }
+    R.querySelectorAll('#rc-t3 select, #rc-t3b input').forEach(function (x) { x.disabled = true; }); $('rc-v3').disabled = true;
+    retour('rc-retour-3', true, 'Bravo, tout est juste !'); reveler(3);
+  });
+
+  /* ---------- 4. Petit bac ---------- */
+  var CAT = [['animal', '🐾 Un animal'], ['couleur', '🎨 Une couleur'], ['aliment', '🍽️ Un aliment'], ['objet', '🕯️ Un objet'], ['prenom', '👤 Un prénom']];
+  var LETTRES = ['B', 'G', 'J', 'M', 'O', 'R', 'V'];
+  var IDEES = { B: 'baleine, blanc / bleu, banane, bougie, Bruno', G: 'girafe, gris, gâteau, gant, Gabriel', J: 'jaguar, jaune, jambon, jouet, Julie', M: 'mouton, marron, melon, miroir, Marie', O: 'ours, orange, olive, oreiller, Olivia', R: 'rat, rouge, riz, robot, Romain', V: 'vache, vert / violet, viande, vase, Victor' };
+  var lettre = null, chrono = null, reste = 180, fini4 = false;
+  $('rc-bac').innerHTML = CAT.map(function (c) { return '<label data-c="' + c[0] + '">' + c[1] + '<input disabled autocomplete="off" spellcheck="false"></label>'; }).join('');
+  function majChrono() { $('rc-chrono').textContent = Math.floor(reste / 60) + ':' + ('0' + reste % 60).slice(-2); }
+  $('rc-tirer').addEventListener('click', function () {
+    if (fini4) return;
+    var l; do { l = LETTRES[Math.floor(Math.random() * LETTRES.length)]; } while (l === lettre && LETTRES.length > 1);
+    lettre = l; $('rc-lettre').textContent = l;
+    $('rc-bac').querySelectorAll('label').forEach(function (lab) { lab.classList.remove('ok', 'non'); var i = lab.querySelector('input'); i.disabled = false; i.value = ''; });
+    $('rc-bac').querySelector('input').focus(); $('rc-v4').disabled = false; $('rc-idees').textContent = '';
+    reste = 180; majChrono(); clearInterval(chrono);
+    chrono = setInterval(function () { reste--; majChrono(); if (reste <= 0) { clearInterval(chrono); retour('rc-retour-4', false, '⏰ Le temps est fini ! Clique sur « J’ai fini ».'); } }, 1000);
+  });
+  function premiere(t) { return sansAccent(norm(t)).replace(/^(le|la|les|un|une|l')\s*/, '').charAt(0).toUpperCase(); }
+  $('rc-v4').addEventListener('click', function () {
+    if (!lettre || fini4) return;
+    clearInterval(chrono); var bons = 0;
+    $('rc-bac').querySelectorAll('label').forEach(function (lab) {
+      var v = lab.querySelector('input').value; lab.classList.remove('ok', 'non');
+      if (v.trim() && premiere(v) === lettre && sansAccent(norm(v)).replace(/[^a-z]/g, '').length >= 2) { lab.classList.add('ok'); bons++; } else lab.classList.add('non');
+    });
+    $('rc-idees').textContent = '💡 Des idées avec ' + lettre + ' : ' + IDEES[lettre] + '.';
+    if (bons >= 3) { fini4 = true; $('rc-bac').querySelectorAll('input').forEach(function (i) { i.disabled = true; }); $('rc-v4').disabled = true; retour('rc-retour-4', true, 'Bravo ! ' + bons + ' mots avec la lettre ' + lettre + ' (' + bons * 10 + ' points). Ton professeur vérifie les mots.'); reveler(4); }
+    else retour('rc-retour-4', false, 'Seulement ' + bons + ' mot(s) qui commence(nt) par ' + lettre + '. Il faut au moins 3 mots. Tire une nouvelle lettre et rejoue !');
+  });
+  $('rc-p4').addEventListener('click', function () { if (fini4) return; fini4 = true; clearInterval(chrono); retour('rc-retour-4', true, 'Le professeur a validé le petit bac !'); reveler(4); });
+
+  /* ---------- 5. Texte à trous ---------- */
+  var T5 = ['La bibliothèque du château est grande et un peu sombre. Il y a des ', 'livres', ' partout, du sol au plafond. Une petite ', 'araignée', ' dort dans un coin. La bibliothécaire allume une ', 'bougie', ' et elle s’assoit près de la ', 'fenêtre', '. Dans le ciel, la ', 'lune', ' est ronde et blanche. La bibliothécaire ', 'lit', ' une histoire de dragons. Elle écrit avec un vieux ', 'stylo', '. Elle est contente : elle ', 'ronronne', ' très fort !'];
+  var MOTS5 = melanger(['livres', 'araignée', 'bougie', 'fenêtre', 'lune', 'lit', 'stylo', 'ronronne', 'souris', 'cloche']);
+  var actif5 = null;
+  $('rc-banque').innerHTML = MOTS5.map(function (m) { return '<button type="button" data-mot="' + m + '">' + m + '</button>'; }).join('');
+  $('rc-t5').innerHTML = '<p>' + T5.map(function (p, i) { return i % 2 ? '<button type="button" class="rc-case" data-r="' + p + '" aria-label="Case vide"></button>' : p; }).join('') + '</p>';
+  function cases5() { return Array.prototype.slice.call($('rc-t5').querySelectorAll('.rc-case')); }
+  function activer(c) { cases5().forEach(function (x) { x.classList.toggle('actif', x === c); }); actif5 = c; }
+  function majBanque() { var pris = cases5().map(function (c) { return c.textContent; }); $('rc-banque').querySelectorAll('button').forEach(function (b) { b.classList.toggle('utilise', pris.indexOf(b.dataset.mot) >= 0); }); }
+  activer(cases5()[0]);
+  $('rc-t5').addEventListener('click', function (ev) { var c = ev.target.closest('.rc-case'); if (!c || c.disabled) return; if (c.textContent) { c.textContent = ''; c.classList.remove('ok-c', 'non-c'); majBanque(); } activer(c); });
+  $('rc-banque').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || !actif5 || b.classList.contains('utilise')) return;
+    actif5.textContent = b.dataset.mot; actif5.classList.remove('ok-c', 'non-c'); majBanque();
+    var suiv = cases5().filter(function (c) { return !c.textContent; })[0]; activer(suiv || null);
+  });
+  $('rc-r5').addEventListener('click', function () { cases5().forEach(function (c) { if (!c.disabled) { c.textContent = ''; c.classList.remove('ok-c', 'non-c'); } }); majBanque(); activer(cases5().filter(function (c) { return !c.disabled; })[0] || null); });
+  $('rc-v5').addEventListener('click', function () {
+    var err = 0, vide = 0;
+    cases5().forEach(function (c) { c.classList.remove('ok-c', 'non-c'); if (!c.textContent) { vide++; return; } if (c.textContent === c.dataset.r) c.classList.add('ok-c'); else { c.classList.add('non-c'); err++; } });
+    if (vide) { retour('rc-retour-5', false, 'Il reste ' + vide + ' case(s) vide(s).'); return; }
+    if (err) { retour('rc-retour-5', false, err + ' erreur(s). Clique sur une case rouge pour la vider.'); return; }
+    cases5().forEach(function (c) { c.disabled = true; }); $('rc-v5').disabled = true; $('rc-r5').disabled = true; activer(null);
+    retour('rc-retour-5', true, 'Bravo, le texte est complet !'); reveler(5);
+  });
+
+  /* ---------- 6. Dictée à dessiner ---------- */
+  var DICTEE = [
+    'Dessine un grand chat au milieu de la feuille. C’est le magicien.',
+    'Il a des yeux bleus et de longues moustaches.',
+    'Sur sa tête, il porte un chapeau pointu violet, avec trois étoiles jaunes.',
+    'Dans sa patte droite, il tient une baguette magique.',
+    'À gauche du magicien, il y a une grande marmite verte.',
+    'Au-dessus de la marmite, dessine trois bulles.',
+    'En haut, à droite de la feuille, il y a une lune et deux chauves-souris.'
+  ];
+  $('rc-dtexte').innerHTML = DICTEE.map(function (d) { return '<li>' + d + '</li>'; }).join('');
+  $('rc-prof-dictee').textContent = DICTEE.join(' ');
+  var cv = $('rc-canvas'), cx = cv.getContext('2d'), coul = '#2a1838', trace = false, dessine = false, gomme = false;
+  cx.lineCap = 'round'; cx.lineJoin = 'round';
+  var COULS = ['#2a1838', '#7a4fb0', '#5aa9e6', '#2e8b57', '#ffd23f', '#e08a3c', '#c8374b', '#8a8398', '#7a4a2a'];
+  $('rc-couleurs').innerHTML = COULS.map(function (c, i) { return '<button type="button" data-c="' + c + '" style="background:' + c + '" class="' + (i ? '' : 'actif') + '" aria-label="Couleur"></button>'; }).join('');
+  $('rc-couleurs').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; coul = b.dataset.c; gomme = false; $('rc-gomme').classList.add('sec'); $('rc-couleurs').querySelectorAll('button').forEach(function (x) { x.classList.toggle('actif', x === b); }); });
+  $('rc-gomme').addEventListener('click', function () { gomme = !gomme; $('rc-gomme').classList.toggle('sec', !gomme); });
+  function pt(ev) { var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]; }
+  cv.addEventListener('pointerdown', function (ev) { trace = true; dessine = true; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} var p = pt(ev); cx.globalCompositeOperation = gomme ? 'destination-out' : 'source-over'; cx.lineWidth = gomme ? 30 : 6; cx.strokeStyle = coul; cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(p[0] + .1, p[1] + .1); cx.stroke(); });
+  cv.addEventListener('pointermove', function (ev) { if (!trace) return; var p = pt(ev); cx.lineTo(p[0], p[1]); cx.stroke(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { cv.addEventListener(n, function () { trace = false; }); });
+  $('rc-effacer').addEventListener('click', function () { cx.clearRect(0, 0, cv.width, cv.height); });
+  $('rc-v6').addEventListener('click', function () {
+    if (!dessine) { retour('rc-retour-6', false, 'Ta feuille est vide ! Écoute ton professeur et dessine.'); return; }
+    retour('rc-retour-6', true, 'Super dessin ! Montre-le à ton professeur. Un indice apparaît…'); reveler(6);
+  });
+  $('rc-p6').addEventListener('click', function () { retour('rc-retour-6', true, 'Le professeur a validé le dessin !'); reveler(6); });
+
+  /* ---------- 7. Analyse d'illustration ---------- */
+  qcm('rc-q7', [
+    { q: 'Combien de chauves-souris vois-tu dans le ciel ? Écris le nombre.', nb: '5' },
+    { q: 'Combien de tours ont un toit pointu ?', o: ['4', '2', '6'] },
+    { q: 'Qu’est-ce qu’on voit devant la lune ?', o: ['un chat sur un balai', 'un oiseau', 'un avion'] },
+    { q: 'Les fenêtres du château ressemblent à…', o: ['des yeux de chat', 'des cœurs', 'des étoiles'] },
+    { q: 'Sur les drapeaux, il y a…', o: ['des poissons', 'des souris', 'des fleurs'] },
+    { q: 'Dans le ciel, la montgolfière ressemble à…', o: ['une pelote de laine', 'une citrouille', 'un ballon de foot'] },
+    { q: 'Que fait le chat sur le balcon ?', o: ['Il joue du violon.', 'Il dort.', 'Il mange.'] },
+    { q: 'C’est le jour ou la nuit ? Pourquoi ?', o: ['C’est la nuit : il y a la lune et les étoiles.', 'C’est le jour : il y a le soleil.', 'On ne sait pas.'] },
+    { q: 'Qu’est-ce qu’il y a au milieu de la fontaine ?', o: ['une statue de chat', 'un poisson', 'une cloche'] },
+    { q: 'Pour toi, l’ambiance du royaume est…', o: ['mystérieuse', 'ensoleillée', 'sportive'] }
+  ], function () { reveler(7); });
+
+  /* ---------- 8. La grille ---------- */
+  var COLS = 7, LIGS = 6, CASE = 80;
+  var GR = { '1,5': 'bougie', '3,5': 'poisson', '5,5': 'araignee', '2,4': 'cle', '4,4': 'chauvesouris', '6,4': 'livre', '0,3': 'lanterne', '3,3': 'potion', '5,3': 'rose', '2,2': 'couronne', '4,2': 'pelote', '6,2': 'souris', '1,1': 'chapeau', '3,1': 'coffre', '5,1': 'cloche', '0,0': 'etoile', '2,0': 'lune', '4,0': 'plume', '6,0': 'tour' };
+  var NOMS = { bougie: 'la bougie', poisson: 'le poisson', araignee: 'l’araignée', cle: 'la clé', chauvesouris: 'la chauve-souris', livre: 'le livre', lanterne: 'la lanterne', potion: 'la potion', rose: 'la rose noire', couronne: 'la couronne', pelote: 'la pelote de laine', souris: 'la souris', chapeau: 'le chapeau de magicien', coffre: 'le coffre', cloche: 'la cloche', etoile: 'l’étoile', lune: 'la lune', plume: 'la plume', tour: 'la tour' };
+  var DEP = [0, 5], BUT = [3, 1], pos = DEP.slice(), chemin = [DEP.slice()];
+  var DIR8 = ['Pars de la case DÉPART.', 'Va à droite de 3 cases.', 'Monte de 2 cases.', 'Va à gauche d’1 case.', 'Monte d’1 case.', 'Va à droite de 2 cases.', 'Monte d’1 case.', 'Va à gauche d’1 case.', 'Où es-tu ?'];
+  $('rc-prof-grille').textContent = DIR8.join(' ');
+  function dessinGrille() {
+    var s = '<rect width="' + COLS * CASE + '" height="' + LIGS * CASE + '" fill="#fbf6ea"/>';
+    for (var c = 0; c < COLS; c++) for (var l = 0; l < LIGS; l++) {
+      var x = c * CASE, y = l * CASE, k = c + ',' + l;
+      s += '<rect x="' + x + '" y="' + y + '" width="' + CASE + '" height="' + CASE + '" fill="' + ((c + l) % 2 ? '#f1e9f6' : '#fbf6ea') + '" stroke="#c9bcd6" stroke-width="1.5"/>';
+      if (GR[k]) s += '<g transform="translate(' + (x + 40) + ' ' + (y + 40) + ') scale(1.15)">' + IC[GR[k]] + '</g>';
+    }
+    s += '<rect x="' + DEP[0] * CASE + '" y="' + DEP[1] * CASE + '" width="' + CASE + '" height="' + CASE + '" fill="#4a2a5e"/><text x="' + (DEP[0] * CASE + 40) + '" y="' + (DEP[1] * CASE + 74) + '" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" fill="#f3ecd2">DÉPART</text>';
+    s += '<polyline points="' + chemin.map(function (p) { return (p[0] * CASE + 40) + ',' + (p[1] * CASE + 40); }).join(' ') + '" fill="none" stroke="#8e1f3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity=".8"/>';
+    var px = pos[0] * CASE + 40, py = pos[1] * CASE + 40;
+    s += '<g transform="translate(' + px + ' ' + py + ')"><circle r="26" fill="#d9a43a" opacity=".35"/><ellipse cx="0" cy="6" rx="11" ry="9" fill="#2a1838"/><circle cx="-11" cy="-6" r="4.5" fill="#2a1838"/><circle cx="-4" cy="-12" r="4.5" fill="#2a1838"/><circle cx="4" cy="-12" r="4.5" fill="#2a1838"/><circle cx="11" cy="-6" r="4.5" fill="#2a1838"/></g>';
+    $('rc-grille').innerHTML = svg('0 0 ' + COLS * CASE + ' ' + LIGS * CASE, s);
+    var k2 = pos[0] + ',' + pos[1];
+    $('rc-ici').textContent = (pos[0] === DEP[0] && pos[1] === DEP[1]) ? 'Tu es sur la case DÉPART.' : 'Tu es sur la case : ' + (GR[k2] ? NOMS[GR[k2]] : 'une case vide') + '.';
+  }
+  var fini8 = false;
+  function bouger(d) {
+    if (fini8) return;
+    var n = pos.slice();
+    if (d === 'h') n[1]--; if (d === 'b') n[1]++; if (d === 'g') n[0]--; if (d === 'd') n[0]++;
+    if (n[0] < 0 || n[1] < 0 || n[0] >= COLS || n[1] >= LIGS) { retour('rc-retour-8', false, 'Impossible : c’est le bord de la grille !'); return; }
+    pos = n; chemin.push(n.slice()); $('rc-retour-8').textContent = ''; dessinGrille();
+  }
+  R.querySelectorAll('.rc-fleches button').forEach(function (b) { b.addEventListener('click', function () { bouger(b.dataset.dir); }); });
+  $('rc-grille').addEventListener('keydown', function (ev) { var m = { ArrowUp: 'h', ArrowDown: 'b', ArrowLeft: 'g', ArrowRight: 'd' }[ev.key]; if (m) { ev.preventDefault(); bouger(m); } });
+  $('rc-r8').addEventListener('click', function () { if (fini8) return; pos = DEP.slice(); chemin = [DEP.slice()]; $('rc-retour-8').textContent = ''; dessinGrille(); });
+  $('rc-dir8').innerHTML = DIR8.map(function (d) { return '<li>' + d + '</li>'; }).join('');
+  $('rc-v8').addEventListener('click', function () {
+    if (fini8) return;
+    if (pos[0] === BUT[0] && pos[1] === BUT[1]) { fini8 = true; retour('rc-retour-8', true, 'Bravo ! Tu es sur le coffre. Ouvre-le : il y a un indice…'); reveler(8); }
+    else { var k = pos[0] + ',' + pos[1]; retour('rc-retour-8', false, 'Tu es sur ' + (GR[k] ? NOMS[GR[k]] : 'une case vide') + '. Ce n’est pas le bon endroit. Clique sur « Recommencer » et écoute bien.'); }
+  });
+  $('rc-p8').addEventListener('click', function () { if (fini8) return; fini8 = true; retour('rc-retour-8', true, 'Le professeur a validé le trajet !'); reveler(8); });
+  dessinGrille();
+
+  /* ---------- 9. Le chat robot ---------- */
+  $('rc-accuse').innerHTML = ORDRE.map(function (k) { return '<button type="button" data-chat="' + k + '">' + svg('0 -16 120 176', perso(k)) + S[k].nom + '</button>'; }).join('');
+  var resolu = false;
+  $('rc-accuse').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-chat]'); if (!b || resolu) return;
+    var reste9 = ORDRE.filter(function (k) { return !vrais[k]; });
+    if (reste9.length > 1) { b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 900); retour('rc-retour-9', false, 'La reine dit : « Il reste encore ' + reste9.length + ' chats sans indice. Je veux des preuves ! » Termine les autres activités.'); return; }
+    resolu = true; finir(9); $('rc-chat-' + ROBOT).classList.add('robot'); $('rc-chat-' + ROBOT).querySelector('.tampon').textContent = '⚙️ ROBOT';
+    retour('rc-retour-9', true, 'C’est Velours ! Elle est exactement comme un vrai chat… mais c’est un robot !');
+    var REC = [
+      'La reine Séraphine pose son oreille contre Velours. Elle entend : tic-tac, tic-tac…',
+      'Velours baisse les yeux. « Oui, je suis un chat robot. Il y a cent ans, un vieil horloger m’a fabriquée pour sonner les cloches de la chapelle. »',
+      '« Je ne mange pas, je ne dors pas, je ne ronronne pas… Mais je voudrais être un vrai chat. »',
+      'La reine sourit : « Tu es différente, mais tu es notre amie. Tu restes au château ! »',
+      'Ce soir-là, pour la première fois, Velours essaie de ronronner : « Rrr… clic… rrr ! » Et tout le château rit.'
+    ];
+    $('rc-recit').innerHTML = '<h3>Le secret de Velours</h3>' + REC.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+    $('rc-fin').hidden = false; fixe($('rc-recit')); bravo();
+    qcm('rc-q9', [
+      { q: 'Qui a fabriqué Velours ?', o: ['un vieil horloger', 'la reine', 'le magicien'] },
+      { q: 'Pourquoi ?', o: ['pour sonner les cloches', 'pour faire la cuisine', 'pour garder le pont-levis'] },
+      { q: 'Qu’est-ce que Velours voudrait ?', o: ['être un vrai chat', 'partir du château', 'être la reine'] }
+    ]);
+  });
+  var MOTS9 = ['château', 'reine', 'nuit', 'lune', 'cloche', 'tour', 'royaume', 'chat', 'robot', 'griffelune', 'chapelle', 'chauve-souris', 'minuit'];
+  function nbPhrases(t) { return t.split(/[.!?…]+/).filter(function (p) { return p.trim().split(/\s+/).filter(Boolean).length >= 2; }).length; }
+  function verif9() {
+    var t = $('rc-journal').value, tl = norm(t);
+    var c = { phrases: nbPhrases(t) >= 5, peux: /je (ne )?peux/.test(tl), voudrais: /je voudrais/.test(tl), mots: MOTS9.filter(function (m) { return tl.indexOf(m) >= 0; }).length >= 2 }, tout = true;
+    $('rc-checks').querySelectorAll('li').forEach(function (li) { li.classList.toggle('ok', c[li.dataset.c]); if (!c[li.dataset.c]) tout = false; });
+    $('rc-v9').disabled = !tout || faits[10];
+    try { localStorage.setItem('rc-journal', t); } catch (e) {}
+  }
+  try { $('rc-journal').value = localStorage.getItem('rc-journal') || ''; } catch (e) {}
+  $('rc-journal').addEventListener('input', verif9);
+  $('rc-boite9').addEventListener('click', function (ev) { var b = ev.target.closest('.rc-puces button'); if (!b) return; var ta = $('rc-journal'), v = ta.value; ta.value = v + (v && !/\s$/.test(v) ? ' ' : '') + b.textContent; verif9(); ta.focus(); });
+  function fin9(t) { finir(10); $('rc-v9').disabled = true; retour('rc-retour-9b', true, t); bravo(); }
+  function bravo() {
+    if (!faits[10]) return;
+    $('rc-bravo').textContent = nb(resolu ? 'Bravo, détective ! Tu as trouvé le chat robot et tu as écrit son journal secret. La reine Séraphine te remercie ! 🐾👑' : 'Bravo pour ton journal ! Maintenant, termine l’enquête pour trouver le vrai chat robot du château.');
+    $('rc-bravo').hidden = false;
+  }
+  $('rc-v9').addEventListener('click', function () { fin9('Magnifique ! Lis ton journal à ton professeur.'); });
+  $('rc-p9').addEventListener('click', function () { fin9('Le professeur a validé ton texte !'); });
+  verif9();
+  fixe(R);
+})();
+</script>
+```

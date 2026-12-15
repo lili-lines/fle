@@ -1,0 +1,1096 @@
+---
+title: "Le petit Nicolas et le Noël de la classe, lecture CP-CE1"
+description: "Une histoire de Noël à lire et à écouter, à la manière du Petit Nicolas, avec des activités variées : les personnages, trois petits chapitres, questions, l'histoire dans l'ordre, cherche et trouve dans la classe décorée, calendrier de l'Avent des nombres, décore le sapin (en haut, en bas, à gauche, à droite), les mots de Nicolas, phrases en désordre, les nombres de Noël, lettre au Père Noël et dessin, et une grande enquête à résoudre par élimination : qui a pris l'étoile du sapin ?"
+categories: [cp, ce1, lecture, littérature, noël, enquête]
+image: img/couverture.svg
+order: 25
+html-table-processing: none
+resources:
+  - img/*
+---
+
+```{=html}
+<style>
+/* Mise en page : une colonne façon cahier d'écolier, couleurs de Noël ; chaque mission réussie allume une étoile */
+.pn {
+  --encre: #2b2b3a;
+  --doux: #66667a;
+  --rouge: #b8322a;
+  --rouge-pale: #fbe8e6;
+  --vert: #1f7a4d;
+  --vert-pale: #e2f3ea;
+  --or: #d9a43a;
+  --or-pale: #fff4d8;
+  --papier: #fffdf7;
+  --trait: #e3dfd2;
+  --ok: #2e8b57;
+  --ok-pale: #e3f4ea;
+  --faux: #d0433b;
+  --faux-pale: #fbe8e6;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+.pn * { box-sizing: border-box; }
+.pn h2, .pn h3, .pn h4 { font-family: var(--titre); color: var(--encre); text-wrap: balance; }
+.pn h2 { font-size: 1.5rem; margin: 0; padding: 0; border: 0; }
+.pn h3 { font-size: 1.15rem; margin: 1.3rem 0 .5rem; }
+.pn p { margin: 0 0 .8rem; }
+.pn button { font-family: var(--texte); cursor: pointer; }
+
+.pn-hero { border-radius: 18px; overflow: hidden; margin: 0 0 1rem; border: 3px solid var(--encre); }
+.pn-hero svg { display: block; width: 100%; height: auto; }
+.pn-cli { animation: pn-cli 1.6s ease-in-out infinite alternate; }
+.pn-cli.b { animation-delay: .8s; }
+@keyframes pn-cli { from { opacity: 1; } to { opacity: .35; } }
+.pn-intro { background: var(--or-pale); border-radius: 14px; padding: 1rem 1.2rem; margin: 0 0 1.2rem; }
+
+.pn-barre { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; background: var(--vert); color: #ffffff; border-radius: 14px; padding: .45rem 1rem; margin: 0 0 1.2rem; }
+.pn-barre .lbl { font-size: .9rem; font-weight: 700; }
+.pn-points { display: flex; flex-wrap: wrap; gap: .15rem; }
+.pn-point svg { width: 28px; height: 28px; display: block; }
+.pn-point polygon { fill: rgba(255,255,255,.15); stroke: rgba(255,255,255,.6); stroke-width: 1.5; transition: fill .3s; }
+.pn-point.on polygon { fill: #ffd23f; stroke: #ffffff; }
+
+.pn-plan { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .25rem 1.4rem; font-size: 1rem; }
+.pn-plan li { border-bottom: 1px dotted var(--trait); padding: .15rem 0; }
+.pn-plan li.fait::after { content: " ★"; color: var(--or); font-weight: 700; }
+
+.pn-mission { border-top: 4px solid var(--rouge-pale); padding-top: 1.3rem; margin: 2.2rem 0 0; }
+.pn-tete { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.pn-num { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--rouge); color: #ffffff; display: grid; place-items: center; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; }
+.pn-mission.fait .pn-num { background: var(--ok); }
+.pn-consigne { font-weight: 700; color: var(--vert); }
+
+.pn-hp { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px solid var(--rouge); background: #ffffff; color: var(--rouge); display: inline-grid; place-items: center; padding: 0; vertical-align: middle; }
+.pn-hp svg { width: 1.1rem; height: 1.1rem; }
+.pn-btn { border: 2px solid var(--rouge); background: var(--rouge); color: #ffffff; border-radius: 999px; padding: .4rem 1.1rem; font-weight: 700; font-size: 1rem; }
+.pn-btn.sec { background: #ffffff; color: var(--rouge); }
+.pn-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+
+/* personnages */
+.pn-perso { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
+.pn-carte { background: #ffffff; border: 2px solid var(--trait); border-radius: 14px; padding: .5rem .6rem .7rem; text-align: center; }
+.pn-carte svg { width: 100%; max-width: 120px; height: auto; display: block; margin: 0 auto; }
+.pn-carte h4 { margin: .2rem 0; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: .3rem; }
+.pn-carte p { font-size: .98rem; line-height: 1.45; margin: 0; }
+.pn-qui { margin-top: 1rem; background: var(--vert-pale); border-radius: 14px; padding: .8rem 1rem; }
+.pn-qui .q { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; margin-bottom: .6rem; }
+.pn-qui .q .prog { margin-left: auto; color: var(--doux); font-weight: 400; font-size: .95rem; }
+.pn-choix { display: flex; flex-wrap: wrap; gap: .45rem; }
+.pn-choix button { border: 3px solid var(--trait); background: #ffffff; border-radius: 12px; padding: .2rem .5rem .3rem; width: 96px; font-size: .9rem; color: var(--encre); }
+.pn-choix button svg { width: 100%; height: auto; display: block; }
+.pn-choix button.non { border-color: var(--faux); background: var(--faux-pale); }
+.pn-choix button.ok { border-color: var(--ok); background: var(--ok-pale); }
+
+/* lecture */
+.pn-livre { background: var(--papier); border: 1px solid var(--trait); border-left: 4px solid #e8a3a3; border-radius: 6px; padding: 1rem 1.2rem 1rem 1.4rem; margin: 0 0 1rem; font-size: 1.28rem; line-height: 2.05; background-image: repeating-linear-gradient(transparent 0 2rem, #e9eef7 2rem 2.05rem); }
+.pn-livre h3 { margin: 0 0 .3rem; color: var(--rouge); font-size: 1.25rem; display: flex; align-items: center; gap: .5rem; }
+.pn-ph { cursor: pointer; border-radius: 6px; padding: 0 .1rem; transition: background .2s; }
+.pn-ph:hover { background: var(--or-pale); }
+.pn-ph.lu { background: #ffe58a; }
+.pn-aide { font-size: .95rem; color: var(--doux); margin: -.4rem 0 .8rem; }
+
+/* QCM */
+.pn-qs { display: grid; gap: .6rem; }
+.pn-q { background: #ffffff; border: 2px solid var(--trait); border-radius: 14px; padding: .6rem .8rem; }
+.pn-q.ok { border-color: var(--ok); }
+.pn-q .t { display: flex; align-items: center; gap: .5rem; font-weight: 700; margin-bottom: .45rem; }
+.pn-q .ill { display: block; margin: .1rem 0 .4rem; }
+.pn-q .ill svg { height: 44px; width: auto; max-width: 100%; }
+.pn-opts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.pn-opts button { border: 2px solid var(--trait); background: #ffffff; border-radius: 999px; padding: .3rem .9rem; font-size: 1.05rem; color: var(--encre); }
+.pn-opts button:hover:not(:disabled) { border-color: var(--rouge); }
+.pn-opts button.ok { border-color: var(--ok); background: var(--ok-pale); font-weight: 700; }
+.pn-opts button.non { border-color: var(--faux); background: var(--faux-pale); text-decoration: line-through; }
+.pn-opts button:disabled { cursor: default; }
+
+/* ordre */
+.pn-cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: .5rem 0 1rem; }
+.pn-case { border: 3px dashed var(--trait); border-radius: 12px; min-height: 120px; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.6rem; color: var(--trait); font-weight: 700; padding: .3rem; text-align: center; }
+.pn-case.pleine { border-style: solid; border-color: var(--ok); color: var(--encre); font-size: .9rem; font-weight: 400; line-height: 1.3; }
+.pn-case svg, .pn-vign svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.pn-vignettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.pn-vign { border: 3px solid var(--trait); background: #ffffff; border-radius: 12px; padding: .3rem; font-size: .9rem; line-height: 1.3; color: var(--encre); }
+.pn-vign.non { border-color: var(--faux); }
+.pn-vign.utilise { visibility: hidden; }
+@media (max-width: 640px) { .pn-cases, .pn-vignettes { grid-template-columns: repeat(2, 1fr); } }
+
+/* scènes cliquables */
+.pn-scene { border-radius: 16px; overflow: hidden; border: 3px solid var(--encre); }
+.pn-scene svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.pn-zone { cursor: pointer; }
+.pn-zone circle { fill: transparent; stroke: transparent; }
+.pn-zone:focus { outline: none; }
+.pn-zone:focus-visible circle { stroke: var(--rouge); stroke-width: 4; stroke-dasharray: 8 6; }
+.pn-zone.trouve circle { stroke: var(--ok); stroke-width: 5; fill: rgba(46, 139, 87, .15); }
+.pn-zone.non circle { stroke: var(--faux); stroke-width: 5; }
+.pn-cible { display: flex; align-items: center; gap: .6rem; background: var(--or-pale); border-radius: 12px; padding: .5rem .8rem; margin: 0 0 .6rem; font-size: 1.2rem; font-weight: 700; }
+.pn-cible .prog { margin-left: auto; font-weight: 400; color: var(--doux); font-size: .95rem; }
+
+/* calendrier de l'Avent */
+.pn-avent { display: grid; grid-template-columns: repeat(6, 1fr); gap: .45rem; background: #7a2a22; border: 3px solid var(--encre); border-radius: 16px; padding: .7rem; }
+@media (max-width: 560px) { .pn-avent { grid-template-columns: repeat(4, 1fr); } }
+.pn-porte { aspect-ratio: 1 / 1; border: 2px solid #f2d48a; border-radius: 8px; background: #b8322a; color: #ffffff; font-weight: 700; font-size: 1.5rem; display: grid; place-items: center; padding: 0; position: relative; overflow: hidden; font-family: var(--texte); }
+.pn-porte:nth-child(3n) { background: #1f7a4d; }
+.pn-porte:nth-child(4n+1) { background: #2a5d8f; }
+.pn-porte.non { animation: pn-non .4s; }
+@keyframes pn-non { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.pn-porte.ouverte { background: #fffdf7; color: var(--encre); border-color: var(--or); cursor: default; }
+.pn-porte.ouverte svg { width: 70%; height: auto; }
+.pn-porte .mot { position: absolute; left: 0; right: 0; bottom: 2px; font-size: .62rem; font-weight: 700; line-height: 1.1; }
+.pn-porte .n { position: absolute; top: 2px; left: 5px; font-size: .7rem; color: var(--doux); }
+
+/* sapin à décorer */
+.pn-deco { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 700px) { .pn-deco { grid-template-columns: minmax(0, 1fr); } }
+.pn-deco .arbre { border: 3px solid var(--encre); border-radius: 16px; overflow: hidden; }
+.pn-deco .arbre svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.pn-palette { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin: .5rem 0; }
+.pn-palette button { border: 3px solid var(--trait); background: #ffffff; border-radius: 12px; padding: .25rem; font-size: .88rem; color: var(--encre); line-height: 1.2; }
+.pn-palette button svg { width: 56px; height: 56px; display: block; margin: 0 auto; }
+.pn-palette button.choisi { border-color: var(--rouge); background: var(--rouge-pale); }
+.pn-consignes { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.pn-consignes li { background: #ffffff; border: 2px solid var(--trait); border-radius: 10px; padding: .3rem .6rem; display: flex; align-items: center; gap: .4rem; color: var(--doux); }
+.pn-consignes li.actuel { border-color: var(--rouge); color: var(--encre); font-weight: 700; background: var(--or-pale); }
+.pn-consignes li.fait { border-color: var(--ok); color: var(--ok); }
+.pn-consignes li.fait::after { content: "✓"; margin-left: auto; font-weight: 700; }
+.pn-pos { display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0 0; font-size: .95rem; }
+.pn-pos span { background: var(--vert-pale); border-radius: 999px; padding: .05rem .6rem; }
+
+/* nombres */
+.pn-compte { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .7rem; }
+.pn-cpt { background: #ffffff; border: 2px solid var(--trait); border-radius: 14px; padding: .5rem .7rem .7rem; text-align: center; }
+.pn-cpt.ok { border-color: var(--ok); background: var(--ok-pale); }
+.pn-cpt svg { width: 100%; height: auto; display: block; }
+.pn-cpt label { font-weight: 700; }
+.pn-num-in { font-family: var(--texte); font-size: 1.4rem; width: 3.6rem; text-align: center; border: 2px solid var(--rouge); border-radius: 10px; padding: .1rem; margin-left: .3rem; color: var(--encre); }
+.pn-num-in.ok { border-color: var(--ok); background: var(--ok-pale); }
+.pn-num-in.non { border-color: var(--faux); background: var(--faux-pale); }
+.pn-suite { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.pn-suite .c { width: 3.6rem; height: 3.6rem; border: 3px solid var(--encre); background: #ffffff; border-radius: 6px; display: grid; place-items: center; font-size: 1.5rem; font-weight: 700; }
+.pn-suite .c.noel { background: var(--rouge); color: #ffffff; width: auto; padding: 0 .6rem; font-size: 1.1rem; }
+.pn-suite .c input { width: 100%; height: 100%; border: 0; text-align: center; font-family: var(--texte); font-size: 1.5rem; font-weight: 700; background: var(--or-pale); color: var(--encre); border-radius: 3px; }
+.pn-suite .c.ok input { background: var(--ok-pale); }
+.pn-suite .c.non input { background: var(--faux-pale); }
+.pn-lettres { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .5rem; }
+.pn-lettres label { background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .4rem .6rem; display: flex; align-items: center; justify-content: space-between; gap: .4rem; font-size: 1.15rem; }
+.pn-lettres label.ok { border-color: var(--ok); background: var(--ok-pale); }
+.pn-lettres select { font-family: var(--texte); font-size: 1.15rem; border: 2px solid var(--rouge); border-radius: 8px; background: #ffffff; color: var(--encre); }
+
+/* phrases en désordre */
+.pn-phrase { background: #ffffff; border: 2px solid var(--trait); border-radius: 14px; padding: .6rem .8rem; margin: 0 0 .6rem; }
+.pn-phrase.ok { border-color: var(--ok); background: var(--ok-pale); }
+.pn-ligne { min-height: 2.6rem; border-bottom: 2px dashed var(--trait); display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; padding: .2rem 0 .4rem; margin-bottom: .5rem; }
+.pn-mots { display: flex; flex-wrap: wrap; gap: .35rem; }
+.pn-mot { border: 2px solid var(--vert); background: var(--vert-pale); color: var(--encre); border-radius: 8px; padding: .2rem .7rem; font-size: 1.15rem; }
+.pn-ligne .pn-mot { background: #ffffff; }
+.pn-mot.cache { visibility: hidden; }
+
+/* lettre au Père Noël */
+.pn-ecrire { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 760px) { .pn-ecrire { grid-template-columns: minmax(0, 1fr); } }
+.pn-dessin canvas { width: 100%; aspect-ratio: 1 / 1; background: #ffffff; border: 3px dashed var(--rouge); border-radius: 14px; touch-action: none; display: block; }
+.pn-couleurs { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+.pn-couleurs button { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 0 0 2px var(--trait); }
+.pn-couleurs button.actif { box-shadow: 0 0 0 3px var(--encre); }
+.pn-lettre { background: var(--papier); border: 2px solid var(--or); border-radius: 12px; padding: .9rem 1.1rem; }
+.pn-lettre .l { margin: 0 0 .7rem; line-height: 2.1; }
+.pn-lettre .titre-l { font-family: var(--titre); font-weight: 700; font-size: 1.3rem; color: var(--rouge); }
+.pn-lettre input { font-family: var(--texte); font-size: 1.1rem; border: 0; border-bottom: 2px solid var(--rouge); background: transparent; padding: 0 .2rem; width: 11rem; max-width: 100%; color: var(--encre); }
+.pn-lettre input:focus { outline: none; background: var(--or-pale); }
+.pn-lettre select { font-family: var(--texte); font-size: 1.05rem; border: 2px solid var(--rouge); border-radius: 8px; padding: .1rem .3rem; background: #ffffff; color: var(--encre); }
+.pn-puces { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .25rem; }
+.pn-puces button { border: 1.5px solid var(--vert); background: var(--vert-pale); color: var(--encre); border-radius: 999px; padding: .05rem .6rem; font-size: .92rem; line-height: 1.6; }
+.pn-signe { font-family: var(--titre); font-style: italic; color: var(--rouge); }
+
+/* enquête */
+.pn-enq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.pn-carnet { background: var(--papier); border: 2px solid var(--or); border-radius: 12px; padding: .6rem .8rem .6rem 2rem; margin: 0; min-height: 6rem; font-size: 1rem; line-height: 1.45; }
+.pn-carnet li { margin-bottom: .5rem; }
+.pn-carnet:empty::before { content: "Pas encore d’indice…"; color: var(--doux); margin-left: -1.2rem; }
+.pn-suspects { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin-top: .6rem; }
+.pn-sus { position: relative; background: #ffffff; border: 2px solid var(--trait); border-radius: 14px; padding: .4rem .5rem .6rem; text-align: center; }
+.pn-sus svg { width: 100%; max-width: 100px; height: auto; display: block; margin: 0 auto; }
+.pn-sus h4 { margin: .1rem 0; font-size: 1.05rem; }
+.pn-sus p { font-size: .9rem; line-height: 1.35; margin: 0 0 .4rem; }
+.pn-sus-b { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; }
+.pn-sus-b .pn-btn { font-size: .85rem; padding: .2rem .6rem; }
+.pn-sus.barre { opacity: .55; }
+.pn-sus.barre::after { content: "✗"; position: absolute; inset: 0; display: grid; place-items: start center; padding-top: .2rem; font-size: 6.5rem; line-height: 1; color: var(--faux); pointer-events: none; }
+.pn-sus.barre .pn-sus-b { visibility: hidden; }
+.pn-sus.coupable { border-color: var(--ok); background: var(--ok-pale); }
+.pn-revele { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 1rem; }
+.pn-revele svg { width: 100%; height: auto; }
+@media (max-width: 560px) { .pn-revele { grid-template-columns: minmax(0, 1fr); } .pn-revele svg { max-width: 110px; } }
+
+.pn-retour { min-height: 1.6rem; font-weight: 700; margin: .5rem 0 0; }
+.pn-retour.ok { color: var(--ok); }
+.pn-retour.faux { color: var(--faux); }
+.pn-bravo { background: var(--ok-pale); border: 2px solid var(--ok); border-radius: 14px; padding: .8rem 1rem; margin-top: 1rem; font-weight: 700; }
+
+.pn-prof { margin-top: 2.5rem; border: 2px solid var(--trait); border-radius: 14px; padding: .8rem 1rem; background: #ffffff; font-size: 1rem; }
+.pn-prof summary { cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; }
+.pn-prof li { margin-bottom: .35rem; }
+
+@media (prefers-reduced-motion: reduce) { .pn *, .pn *::before, .pn *::after { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="pn" id="pn">
+
+<div class="pn-hero" id="pn-hero"></div>
+
+<div class="pn-intro">
+  <p><strong>Le Petit Nicolas</strong>, ce sont des livres écrits par René Goscinny et dessinés par Jean-Jacques Sempé. Nicolas est un petit garçon. Il raconte sa vie avec ses copains : l'école, la récré, les bêtises…</p>
+  <p style="margin:0">Voici une histoire de Noël <strong>à la manière du Petit Nicolas</strong>. Clique sur une phrase pour l'écouter. Chaque mission réussie allume une <strong>étoile</strong> !</p>
+</div>
+
+<div class="pn-barre">
+  <span class="lbl">Mes étoiles :</span>
+  <div class="pn-points" id="pn-points"></div>
+</div>
+
+<ol class="pn-plan" id="pn-plan">
+  <li data-m="1">1. Les personnages</li>
+  <li data-m="2">2. Chapitre 1 : le sapin de la classe</li>
+  <li data-m="3">3. Chapitre 2 : l'étoile et la guirlande</li>
+  <li data-m="4">4. Chapitre 3 : le Père Noël de l'école</li>
+  <li data-m="5">5. L'histoire dans l'ordre</li>
+  <li data-m="6">6. Cherche et trouve dans la classe</li>
+  <li data-m="7">7. Le calendrier de l'Avent</li>
+  <li data-m="8">8. Décore le sapin</li>
+  <li data-m="9">9. Les mots de Nicolas</li>
+  <li data-m="10">10. Les nombres de Noël</li>
+  <li data-m="11">11. Ma lettre au Père Noël</li>
+  <li data-m="12">12. L'enquête : qui a pris l'étoile ?</li>
+</ol>
+
+<!-- 1 -->
+<section class="pn-mission" id="pn-m1">
+  <div class="pn-tete"><span class="pn-num">1</span><h2>Les personnages</h2></div>
+  <p class="pn-consigne">Regarde les dessins et lis. Clique sur 🔊 pour écouter.</p>
+  <div class="pn-perso" id="pn-perso"></div>
+  <div class="pn-qui">
+    <div class="q" id="pn-qui-q"></div>
+    <div class="pn-choix" id="pn-qui-choix"></div>
+  </div>
+  <p class="pn-retour" id="pn-retour-1" aria-live="polite"></p>
+</section>
+
+<!-- 2 -->
+<section class="pn-mission" id="pn-m2">
+  <div class="pn-tete"><span class="pn-num">2</span><h2>Chapitre 1 : le sapin de la classe</h2></div>
+  <div class="pn-livre" id="pn-ch1"></div>
+  <p class="pn-aide">💡 Clique sur une phrase pour l'écouter.</p>
+  <h3>As-tu bien lu ?</h3>
+  <div class="pn-qs" id="pn-q2"></div>
+</section>
+
+<!-- 3 -->
+<section class="pn-mission" id="pn-m3">
+  <div class="pn-tete"><span class="pn-num">3</span><h2>Chapitre 2 : l'étoile et la guirlande</h2></div>
+  <div class="pn-livre" id="pn-ch2"></div>
+  <h3>Vrai ou faux ?</h3>
+  <div class="pn-qs" id="pn-q3"></div>
+</section>
+
+<!-- 4 -->
+<section class="pn-mission" id="pn-m4">
+  <div class="pn-tete"><span class="pn-num">4</span><h2>Chapitre 3 : le Père Noël de l'école</h2></div>
+  <div class="pn-livre" id="pn-ch3"></div>
+  <h3>As-tu bien lu ?</h3>
+  <div class="pn-qs" id="pn-q4"></div>
+</section>
+
+<!-- 5 -->
+<section class="pn-mission" id="pn-m5">
+  <div class="pn-tete"><span class="pn-num">5</span><h2>L'histoire dans l'ordre</h2></div>
+  <p class="pn-consigne">Clique sur les images dans le bon ordre : 1, 2, 3, 4.</p>
+  <div class="pn-cases" id="pn-cases"></div>
+  <div class="pn-vignettes" id="pn-vignettes"></div>
+  <p class="pn-retour" id="pn-retour-5" aria-live="polite"></p>
+</section>
+
+<!-- 6 -->
+<section class="pn-mission" id="pn-m6">
+  <div class="pn-tete"><span class="pn-num">6</span><h2>Cherche et trouve dans la classe</h2></div>
+  <p class="pn-consigne">La classe est décorée pour Noël. Écoute le mot et clique sur le dessin.</p>
+  <div class="pn-cible" id="pn-cible"></div>
+  <div class="pn-scene" id="pn-classe"></div>
+  <p class="pn-retour" id="pn-retour-6" aria-live="polite"></p>
+</section>
+
+<!-- 7 -->
+<section class="pn-mission" id="pn-m7">
+  <div class="pn-tete"><span class="pn-num">7</span><h2>Le calendrier de l'Avent</h2></div>
+  <p>Alceste a mangé tous les chocolats de son calendrier ! Heureusement, la maîtresse a fait un calendrier pour la classe. Derrière chaque case, il y a un mot de Noël.</p>
+  <p class="pn-consigne">Écoute le nombre et ouvre la bonne case.</p>
+  <div class="pn-cible" id="pn-cible-7"></div>
+  <div class="pn-avent" id="pn-avent"></div>
+  <p class="pn-retour" id="pn-retour-7" aria-live="polite"></p>
+</section>
+
+<!-- 8 -->
+<section class="pn-mission" id="pn-m8">
+  <div class="pn-tete"><span class="pn-num">8</span><h2>Décore le sapin</h2></div>
+  <p class="pn-consigne">Lis la consigne. Choisis la décoration, puis clique au bon endroit sur le sapin.</p>
+  <div class="pn-deco">
+    <div class="arbre" id="pn-arbre"></div>
+    <div>
+      <ul class="pn-consignes" id="pn-consignes"></ul>
+      <div class="pn-palette" id="pn-palette"></div>
+      <div class="pn-pos"><span>en haut</span><span>en bas</span><span>à gauche</span><span>à droite</span><span>au milieu</span></div>
+    </div>
+  </div>
+  <p class="pn-retour" id="pn-retour-8" aria-live="polite"></p>
+</section>
+
+<!-- 9 -->
+<section class="pn-mission" id="pn-m9">
+  <div class="pn-tete"><span class="pn-num">9</span><h2>Les mots de Nicolas</h2></div>
+  <p>Nicolas parle comme un enfant. Il dit des mots rigolos. Que veulent-ils dire ?</p>
+  <div class="pn-qs" id="pn-q9"></div>
+  <h3>Les phrases en désordre</h3>
+  <p class="pn-consigne">Clique sur les mots dans le bon ordre. Pour enlever un mot, clique dessus sur la ligne.</p>
+  <div id="pn-phrases"></div>
+  <p class="pn-retour" id="pn-retour-9" aria-live="polite"></p>
+</section>
+
+<!-- 10 -->
+<section class="pn-mission" id="pn-m10">
+  <div class="pn-tete"><span class="pn-num">10</span><h2>Les nombres de Noël</h2></div>
+  <h3>a. Compte et écris le nombre</h3>
+  <div class="pn-compte" id="pn-compte"></div>
+  <h3>b. Les petits problèmes de Noël</h3>
+  <div class="pn-qs" id="pn-q10"></div>
+  <h3>c. Le compte à rebours jusqu'à Noël</h3>
+  <p class="pn-consigne">Écris les nombres qui manquent.</p>
+  <div class="pn-suite" id="pn-suite"></div>
+  <h3>d. Les nombres en lettres</h3>
+  <p class="pn-consigne">Choisis le bon nombre.</p>
+  <div class="pn-lettres" id="pn-lettres"></div>
+  <p class="pn-retour" id="pn-retour-10" aria-live="polite"></p>
+</section>
+
+<!-- 11 -->
+<section class="pn-mission" id="pn-m11">
+  <div class="pn-tete"><span class="pn-num">11</span><h2>Ma lettre au Père Noël</h2></div>
+  <p>Comme Nicolas et ses copains, écris ta lettre au Père Noël. Complète les phrases : tu peux cliquer sur les mots verts. Puis <strong>dessine</strong> le cadeau que tu voudrais.</p>
+  <div class="pn-ecrire">
+    <div class="pn-lettre">
+      <p class="l titre-l">Cher Père Noël,</p>
+      <p class="l">Je m'appelle <input id="pn-w1" aria-label="Ton prénom">.</p>
+      <p class="l">Cette année, j'ai été <select id="pn-w2" aria-label="As-tu été sage ?"><option>très sage</option><option>sage</option><option>un peu sage</option><option>pas très sage</option></select>.</p>
+      <p class="l">Je voudrais <input id="pn-w3" aria-label="Le cadeau que tu voudrais">.
+        <span class="pn-puces" data-pour="pn-w3"><button type="button">un livre</button><button type="button">un ballon</button><button type="button">des crayons de couleur</button><button type="button">un jeu</button><button type="button">un vélo</button></span></p>
+      <p class="l">Pour <input id="pn-w4" aria-label="Le prénom d'un copain ou d'une copine" style="width:8rem">, je voudrais <input id="pn-w5" aria-label="Le cadeau pour ton copain ou ta copine">.
+        <span class="pn-puces" data-pour="pn-w5"><button type="button">des chocolats</button><button type="button">une écharpe</button><button type="button">un bonnet</button><button type="button">une peluche</button></span></p>
+      <p class="l">Merci beaucoup ! Bisous,</p>
+      <p class="l pn-signe" id="pn-signe">…</p>
+      <div class="pn-actions"><button type="button" class="pn-btn" id="pn-ecouter">🔊 Écouter ma lettre</button><button type="button" class="pn-btn sec" id="pn-fini">J'envoie ma lettre !</button></div>
+      <p class="pn-retour" id="pn-retour-11" aria-live="polite"></p>
+    </div>
+    <div class="pn-dessin">
+      <canvas id="pn-canvas" width="600" height="600" aria-label="Zone de dessin : dessine ton cadeau"></canvas>
+      <div class="pn-couleurs" id="pn-couleurs"></div>
+      <div class="pn-actions"><button type="button" class="pn-btn sec" id="pn-effacer">Effacer le dessin</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="pn-mission" id="pn-m12">
+  <div class="pn-tete"><span class="pn-num">12</span><h2>L'enquête : qui a pris l'étoile ?</h2></div>
+  <div class="pn-livre" id="pn-ch4"></div>
+  <p class="pn-consigne">1. Cherche les 5 indices cachés dans la classe. Clique sur les bons endroits.</p>
+  <div class="pn-pos" style="margin:0 0 .6rem"><span>une branche du sapin</span><span>la chaise</span><span>le sol sous le sapin</span><span>la fenêtre</span><span>le bureau</span></div>
+  <div class="pn-enq">
+    <div class="pn-scene" id="pn-enq-scene"></div>
+    <div><h3 style="margin-top:0">🔍 Mon carnet d'enquête</h3><ol class="pn-carnet" id="pn-carnet"></ol></div>
+  </div>
+  <p class="pn-retour" id="pn-retour-12a" aria-live="polite"></p>
+  <p class="pn-consigne">2. Lis bien les fiches et regarde bien les vêtements. Si un indice prouve qu'une personne n'a pas pu prendre l'étoile, clique sur « Innocent ». Attention : il faut une preuve ! Quand il ne reste qu'une personne, clique sur « Coupable ! ».</p>
+  <div class="pn-suspects" id="pn-suspects"></div>
+  <p class="pn-retour" id="pn-retour-12" aria-live="polite"></p>
+  <div id="pn-fin-enq" hidden>
+    <div class="pn-revele"><div id="pn-revele-img"></div><div class="pn-livre" id="pn-ch5" style="margin:0"></div></div>
+    <h3>As-tu bien compris ?</h3>
+    <div class="pn-qs" id="pn-q12"></div>
+  </div>
+  <div class="pn-bravo" id="pn-bravo" hidden>Bravo ! Tu as allumé toutes les étoiles. Joyeux Noël ! 🎄 Maintenant, tu peux lire un vrai livre du Petit Nicolas. 📚</div>
+</section>
+
+<details class="pn-prof">
+  <summary>Pour l'enseignant : corrigé et pistes</summary>
+  <ul>
+    <li><strong>Texte :</strong> histoire originale écrite « à la manière du Petit Nicolas » (les textes de Goscinny et les dessins de Sempé sont protégés : les dessins de la page sont originaux). À prolonger avec les vrais livres, montrés ou projetés en classe.</li>
+    <li><strong>Qui est-ce ?</strong> lunettes → Agnan · mange tout le temps → Alceste · sifflet → Rufus · nattes → Marie-Edwige · raconte les histoires → Nicolas · n'a peur de rien → Eudes.</li>
+    <li><strong>Chapitre 1 :</strong> un grand sapin · Rufus · il a mangé tous les chocolats · ils vont décorer la classe.</li>
+    <li><strong>Chapitre 2 :</strong> vrai · faux (c'est Eudes) · vrai · faux (tout le monde a rigolé) · Rufus ressemblait à un cadeau.</li>
+    <li><strong>Chapitre 3 :</strong> le Père Noël · la moustache · il les mange tout de suite · question d'inférence : c'est sans doute monsieur le directeur (même moustache, il tousse quand Alceste le dit).</li>
+    <li><strong>Ordre :</strong> la maîtresse apporte le sapin → Eudes met l'étoile → Rufus emmêlé dans la guirlande → le Père Noël arrive.</li>
+    <li><strong>Calendrier :</strong> 8 nombres entendus (3, 7, 9, 12, 15, 18, 20, 24) ; derrière : sapin, étoile, cadeau, boule, bougie, bonhomme de neige, chaussette, flocon.</li>
+    <li><strong>Sapin :</strong> étoile en haut · boule rouge à gauche · boule bleue à droite · bougie au milieu · cadeaux en bas (la chaussette est un intrus).</li>
+    <li><strong>Mots de Nicolas :</strong> chouette = super · drôlement = très · rigoler = rire · un copain = un ami. Phrases : La maîtresse apporte un sapin. · Rufus est dans la guirlande. · Alceste mange les chocolats.</li>
+    <li><strong>Nombres :</strong> 8 boules, 5 cadeaux, 10 flocons, 6 bougies · 4 + 3 = 7 · 9 − 5 = 4 · 10 − 7 = 3 · 12 − 10 = 2 · 6 + 5 − 2 = 9 · 24 − 14 = 10 · suite : 16, 19, 21, 24 · six = 6, neuf = 9, douze = 12, quinze = 15, vingt = 20, vingt-quatre = 24.</li>
+    <li><strong>Enquête (coupable : Marie-Edwige) :</strong> les indices ne donnent jamais un nom, il faut croiser avec les fiches et les dessins.
+      <ul>
+        <li>Fil de laine verte → seuls Nicolas (écharpe verte), Alceste (bonnet vert), Rufus (pull vert) et Marie-Edwige (écharpe verte) portent du vert : Eudes et Agnan sont innocents.</li>
+        <li>Paillettes sur la chaise : la personne est montée sur la chaise → Agnan a peur des chaises (deuxième preuve pour lui).</li>
+        <li>Pas une miette sous le sapin → ce n'est pas Alceste, qui laisse des miettes partout.</li>
+        <li>Le gardien a vu « le garçon au sifflet » dans la cour de 16 h à 17 h → Rufus est innocent. (Piège : Eudes aime le foot, mais le gardien ne parle pas de lui.)</li>
+        <li>« Le garçon à l'épi part à 16 h » ; l'étoile était encore là à 16 h 15 → Nicolas est innocent.</li>
+        <li>Il reste Marie-Edwige, qui « adore bricoler » : elle a emporté l'étoile cassée pour la réparer. Le jeu refuse d'innocenter quelqu'un sans indice trouvé, et refuse d'accuser tant qu'il reste plusieurs suspects.</li>
+      </ul></li>
+    <li><strong>Pistes :</strong> lire à plusieurs voix ; faire justifier oralement chaque élimination (« Eudes est innocent parce que… ») ; jouer la scène du Père Noël ; afficher les lettres au Père Noël avec les dessins ; faire un vrai calendrier de l'Avent des mots de la classe.</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('pn');
+  if (!R) return;
+  function $(id) { return document.getElementById(id); }
+  var K = '#2b2b3a', ST = ' stroke="#2b2b3a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"', PEAU = '#ffd23f';
+  function st(w) { return ST.replace('2.5', String(w)); }
+
+  /* ---------- Outils ---------- */
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function voix() { try { return speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; } catch (e) { return null; } }
+  function dire(t) {
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t.replace(/[«»]/g, ''));
+      u.lang = 'fr-FR'; u.rate = .85; var v = voix(); if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5q2 3.5 0 7M18.5 6q4 6 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  function hp(t) { return '<button type="button" class="pn-hp" data-dire="' + t.replace(/"/g, '&quot;') + '" aria-label="Écouter">' + HP + '</button>'; }
+  R.addEventListener('click', function (ev) { var b = ev.target.closest('[data-dire]'); if (b) dire(b.getAttribute('data-dire')); });
+  function svg(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>'; }
+  function place(f, x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + f + '</g>'; }
+  function retour(id, ok, t) { var r = $(id); r.textContent = t; r.className = 'pn-retour ' + (ok ? 'ok' : 'faux'); }
+
+  /* ---------- Objets de Noël ---------- */
+  function etoileP(cx, cy, r) { var p = []; for (var k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); } return p.join(' '); }
+  function etoile(cx, cy, r) { return '<polygon points="' + etoileP(cx, cy, r) + '" fill="#ffd23f"' + st(2) + '/>'; }
+  function boule(cx, cy, r, c) { return '<rect x="' + (cx - r * .3) + '" y="' + (cy - r - 4) + '" width="' + (r * .6) + '" height="5" fill="#d9a43a"' + st(1.2) + '/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c + '"' + st(2) + '/><circle cx="' + (cx - r * .35) + '" cy="' + (cy - r * .35) + '" r="' + (r * .25) + '" fill="#ffffff" opacity=".7"/>'; }
+  function cadeau(x, y, w, h, c, rb) {
+    var n = w / 3.5;
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"' + st(2) + '/><path d="M' + (x + w / 2) + ' ' + y + ' v' + h + ' M' + x + ' ' + (y + h / 2) + ' h' + w + '" stroke="' + rb + '" stroke-width="' + Math.max(3, w / 9).toFixed(1) + '"/>' +
+      '<ellipse cx="' + (x + w / 2 - n / 2) + '" cy="' + (y - n / 4) + '" rx="' + (n / 2) + '" ry="' + (n / 3.2) + '" fill="' + rb + '"' + st(1.2) + '/><ellipse cx="' + (x + w / 2 + n / 2) + '" cy="' + (y - n / 4) + '" rx="' + (n / 2) + '" ry="' + (n / 3.2) + '" fill="' + rb + '"' + st(1.2) + '/>';
+  }
+  function bougie(x, y, s) { s = s || 1; return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-6" y="0" width="12" height="30" rx="2" fill="#ffffff"' + st(2) + '/><path d="M-6 8 h12 M-6 18 h12" stroke="#b8322a" stroke-width="3"/><path d="M0 0 v-5" stroke="' + K + '" stroke-width="1.5"/><path d="M0 -20 q8 10 0 15 q-8 -5 0 -15 z" fill="#f2b632"' + st(1.2) + '/><path d="M0 -14 q3 5 0 8 q-3 -3 0 -8 z" fill="#fff3a0"/></g>'; }
+  function chaussette(x, y, s) { s = s || 1; return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 0 h22 v30 q0 8 8 10 q10 3 8 12 q-2 8 -14 6 l-16 -4 q-10 -3 -8 -14 z" fill="#b8322a"' + st(2) + '/><rect x="-3" y="-8" width="28" height="11" rx="3" fill="#ffffff"' + st(2) + '/></g>'; }
+  function flocon(cx, cy, r, c) { c = c || '#ffffff'; var s = '<g stroke="' + c + '" stroke-width="' + Math.max(1.5, r / 7).toFixed(1) + '" stroke-linecap="round" fill="none">'; for (var k = 0; k < 3; k++) { var a = k * Math.PI / 3, dx = r * Math.cos(a), dy = r * Math.sin(a); s += '<path d="M' + (cx - dx).toFixed(1) + ' ' + (cy - dy).toFixed(1) + ' L' + (cx + dx).toFixed(1) + ' ' + (cy + dy).toFixed(1) + '"/>'; } return s + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .25).toFixed(1) + '"/></g>'; }
+  function bonhomme(x, y, s) { s = s || 1; return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><circle cx="0" cy="30" r="22" fill="#ffffff"' + st(2) + '/><circle cx="0" cy="0" r="15" fill="#ffffff"' + st(2) + '/><circle cx="-5" cy="-3" r="2" fill="' + K + '"/><circle cx="5" cy="-3" r="2" fill="' + K + '"/><path d="M0 1 l10 3 l-10 2 z" fill="#f08a3c"/><path d="M-12 12 h24" stroke="#b8322a" stroke-width="6" stroke-linecap="round"/><rect x="-14" y="-14" width="28" height="4" fill="' + K + '"/><rect x="-9" y="-28" width="18" height="15" fill="' + K + '"/><circle cx="0" cy="26" r="2" fill="' + K + '"/><circle cx="0" cy="36" r="2" fill="' + K + '"/></g>'; }
+  function chocolat(x, y) { return '<rect x="' + (x - 9) + '" y="' + (y - 9) + '" width="18" height="18" rx="3" fill="#6b3e1f"' + st(1.5) + '/><path d="M' + (x - 9) + ' ' + y + ' h18 M' + x + ' ' + (y - 9) + ' v18" stroke="#8a5a2b" stroke-width="1.5"/>'; }
+  /* sapin : base du tronc en (0, 0), hauteur 200 environ */
+  function sapin(decor, sansEtoile) {
+    var s = '<rect x="-10" y="-20" width="20" height="24" fill="#8a5a2b"' + st(2) + '/><path d="M-22 2 h44 l-5 22 h-34 z" fill="#b8322a"' + st(2) + '/>';
+    s += '<path d="M0 -200 L40 -140 H22 L62 -82 H40 L84 -20 H-84 L-40 -82 H-62 L-22 -140 H-40 Z" fill="#2e8b57"' + st(2.5) + '/>';
+    s += '<path d="M-30 -146 l8 -6 M20 -90 l10 -6 M-50 -30 l12 -8 M40 -36 l12 -8" stroke="#1f6b43" stroke-width="3" stroke-linecap="round"/>';
+    if (decor) {
+      s += '<path d="M-30 -150 Q0 -128 30 -148 M-50 -94 Q0 -66 52 -92 M-70 -34 Q0 -2 72 -34" stroke="#d9a43a" stroke-width="4" fill="none" stroke-dasharray="2 5" stroke-linecap="round"/>';
+      [[-14, -160, '#b8322a'], [18, -120, '#2a5d8f'], [-34, -104, '#d9a43a'], [30, -74, '#b8322a'], [-12, -60, '#7a4fb0'], [-58, -40, '#2a5d8f'], [56, -42, '#d9a43a'], [6, -30, '#b8322a']].forEach(function (b) { s += boule(b[0], b[1], 7, b[2]); });
+      if (!sansEtoile) s += etoile(0, -204, 16);
+    }
+    return s;
+  }
+
+  /* ---------- Personnages (boîte 120 x 200) ---------- */
+  function croissant(x, y) { return '<path d="M' + (x - 13) + ' ' + (y + 2) + ' Q' + x + ' ' + (y - 14) + ' ' + (x + 13) + ' ' + (y + 2) + ' Q' + x + ' ' + (y - 5) + ' ' + (x - 13) + ' ' + (y + 2) + ' Z" fill="#e8a33a"' + st(2) + '/>'; }
+  function enfant(o) {
+    var s = '', h = o.cheveux || {}, larg = o.rond ? 30 : 24;
+    if (h.style === 'nattes') s += '<path d="M33 52 q-10 20 -4 40" stroke="' + h.col + '" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M87 52 q10 20 4 40" stroke="' + h.col + '" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="29" cy="90" r="5" fill="' + o.ruban + '"' + st(1.5) + '/><circle cx="91" cy="90" r="5" fill="' + o.ruban + '"' + st(1.5) + '/>';
+    s += '<rect x="46" y="138" width="11" height="44" fill="' + PEAU + '"' + ST + '/><rect x="63" y="138" width="11" height="44" fill="' + PEAU + '"' + ST + '/>';
+    s += '<rect x="46" y="160" width="11" height="22" fill="#ffffff"' + ST + '/><rect x="63" y="160" width="11" height="22" fill="#ffffff"' + ST + '/>';
+    s += '<path d="M57 182 h-16 q-4 0 -4 -4 q0 -4 6 -4 h14 z" fill="#3a2a22"' + ST + '/><path d="M63 182 h16 q4 0 4 -4 q0 -4 -6 -4 h-14 z" fill="#3a2a22"' + ST + '/>';
+    if (o.jupe) s += '<path d="M' + (60 - larg) + ' 112 h' + (larg * 2) + ' l8 34 h-' + (larg * 2 + 16) + ' z" fill="' + o.bas + '"' + ST + '/>';
+    else s += '<path d="M' + (60 - larg + 2) + ' 116 h' + (larg * 2 - 4) + ' v26 h-' + (larg - 4) + ' l-2 -10 l-2 10 h-' + (larg - 4) + ' z" fill="' + o.bas + '"' + ST + '/>';
+    var bg = o.brasLeve ? 'M' + (60 - larg) + ' 86 Q' + (52 - larg) + ' 64 ' + (48 - larg) + ' 44' : 'M' + (60 - larg) + ' 86 Q' + (50 - larg) + ' 106 ' + (54 - larg) + ' 126';
+    var bd = o.deuxBras ? 'M' + (60 + larg) + ' 86 Q' + (68 + larg) + ' 64 ' + (72 + larg) + ' 44' : 'M' + (60 + larg) + ' 86 Q' + (70 + larg) + ' 106 ' + (66 + larg) + ' 126';
+    [bg, bd].forEach(function (d) { s += '<path d="' + d + '" stroke="' + K + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + o.haut + '" stroke-width="8" fill="none" stroke-linecap="round"/>'; });
+    var mg = o.brasLeve ? [48 - larg, 42] : [54 - larg, 128], md = o.deuxBras ? [72 + larg, 42] : [66 + larg, 128];
+    s += '<path d="M' + (60 - larg) + ' 84 Q60 74 ' + (60 + larg) + ' 84 L' + (60 + larg + (o.rond ? 4 : 0)) + ' 118 L' + (60 - larg - (o.rond ? 4 : 0)) + ' 118 Z" fill="' + o.haut + '"' + ST + '/>';
+    if (o.motif) s += flocon(50, 100, 4) + flocon(70, 100, 4) + flocon(60, 110, 4);
+    s += '<path d="M52 78 l8 9 l8 -9" fill="#ffffff"' + st(2) + '/>';
+    if (o.echarpe) s += '<path d="M44 78 Q60 88 76 78 L76 84 Q60 94 44 84 Z" fill="' + o.echarpe + '"' + st(2) + '/><path d="M68 86 l4 22 l8 -2 l-4 -20" fill="' + o.echarpe + '"' + st(2) + '/>';
+    if (o.sifflet) s += '<path d="M54 82 q6 14 12 0" fill="none" stroke="#d62828" stroke-width="1.8"/><rect x="56" y="94" width="10" height="6" rx="2" fill="#9aa3ad"' + st(1.5) + '/>';
+    s += '<circle cx="' + mg[0] + '" cy="' + mg[1] + '" r="6" fill="' + PEAU + '"' + st(2) + '/><circle cx="' + md[0] + '" cy="' + md[1] + '" r="6" fill="' + PEAU + '"' + st(2) + '/>';
+    if (o.croissant) s += croissant(md[0] + 2, md[1] - 6);
+    if (o.chocolat) s += chocolat(md[0] + 2, md[1] - 8);
+    if (o.livre) s += '<rect x="' + (md[0] - 10) + '" y="' + (md[1] - 18) + '" width="16" height="22" rx="2" fill="#2f6fb0"' + st(2) + '/>';
+    if (o.tient) s += o.tient(md[0], md[1]);
+    s += '<rect x="55" y="70" width="10" height="8" fill="' + PEAU + '"/>';
+    s += '<circle cx="34" cy="50" r="5" fill="' + PEAU + '"' + st(2) + '/><circle cx="86" cy="50" r="5" fill="' + PEAU + '"' + st(2) + '/>';
+    s += '<circle cx="60" cy="48" r="26" fill="' + PEAU + '"' + ST + '/>';
+    if (h.style === 'epi') s += '<path d="M35 42 Q36 20 60 20 Q84 20 85 42 Q74 30 60 31 Q46 30 35 42 Z" fill="' + h.col + '"/>' + (o.bonnet ? '' : '<path d="M60 21 q-2 -12 6 -16 M60 21 q5 -10 12 -10" stroke="' + h.col + '" stroke-width="3" fill="none" stroke-linecap="round"/>');
+    else if (h.style === 'raie') s += '<path d="M35 44 Q34 20 60 20 Q86 20 85 44 Q80 30 66 28 L62 36 L58 28 Q42 30 35 44 Z" fill="' + h.col + '"/>';
+    else if (h.style === 'boucles') { [38, 46, 54, 62, 70, 78, 84].forEach(function (x, i) { s += '<circle cx="' + x + '" cy="' + (i % 2 ? 24 : 28) + '" r="7" fill="' + h.col + '"/>'; }); s += '<circle cx="35" cy="36" r="6" fill="' + h.col + '"/><circle cx="85" cy="36" r="6" fill="' + h.col + '"/>'; }
+    else if (h.style === 'brosse') s += '<path d="M36 36 l2 -12 l5 8 l3 -12 l5 9 l4 -12 l4 11 l5 -11 l3 12 l5 -9 l4 12 l3 -6 l2 10 Q60 28 36 36 Z" fill="' + h.col + '"/>';
+    else if (h.style === 'nattes') s += '<path d="M34 46 Q34 20 60 20 Q86 20 86 46 Q82 32 60 30 Q38 32 34 46 Z" fill="' + h.col + '"/><path d="M60 20 v11" stroke="#f6e7b0" stroke-width="2"/>';
+    else s += '<path d="M35 42 Q36 21 60 21 Q84 21 85 42 Q74 31 60 31 Q46 31 35 42 Z" fill="' + h.col + '"/>';
+    if (o.bonnet) s += '<path d="M36 36 Q40 12 62 12 Q78 12 86 26 L84 36 Z" fill="' + o.bonnet + '"' + ST + '/><path d="M80 16 Q94 14 98 28" stroke="' + K + '" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M80 16 Q94 14 98 28" stroke="' + o.bonnet + '" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="99" cy="31" r="6" fill="#ffffff"' + st(2) + '/><path d="M33 38 Q60 28 87 38 L87 44 Q60 34 33 44 Z" fill="#ffffff"' + st(2) + '/>';
+    s += '<circle cx="51" cy="48" r="2.8" fill="' + K + '"/><circle cx="69" cy="48" r="2.8" fill="' + K + '"/>';
+    if (o.lunettes) s += '<circle cx="51" cy="48" r="7.5" fill="none" stroke="' + K + '" stroke-width="2.2"/><circle cx="69" cy="48" r="7.5" fill="none" stroke="' + K + '" stroke-width="2.2"/><path d="M58.5 48 h3" stroke="' + K + '" stroke-width="2.2"/>';
+    s += '<circle cx="44" cy="58" r="4" fill="#f4a3a3" opacity=".8"/><circle cx="76" cy="58" r="4" fill="#f4a3a3" opacity=".8"/>';
+    if (o.bouche === 'o') s += '<ellipse cx="60" cy="61" rx="4" ry="5" fill="#8a2a2a"' + st(1.5) + '/>';
+    else if (o.bouche === 'rire') s += '<path d="M51 58 Q60 70 69 58 Z" fill="#8a2a2a"' + st(1.8) + '/>';
+    else if (o.bouche === 'peur') s += '<path d="M52 63 q4 -3 8 0 q4 3 8 0" stroke="' + K + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+    else if (o.bouche === 'pleine') s += '<path d="M52 60 Q60 66 68 60" stroke="' + K + '" stroke-width="2.5" fill="none" stroke-linecap="round"/><g fill="#6b3e1f"><circle cx="70" cy="66" r="1.8"/><circle cx="74" cy="62" r="1.5"/><circle cx="50" cy="66" r="1.5"/></g>';
+    else s += '<path d="M52 59 Q60 67 68 59" stroke="' + K + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+    return s;
+  }
+  function adulte(o) {
+    var s = '', pn = o.pereNoel, veste = pn ? '#c0392b' : o.veste;
+    if (pn && o.sac) s += '<path d="M96 104 q-6 -14 6 -18 q10 6 4 18 q26 10 22 52 q-4 20 -32 20 q-28 0 -30 -20 q-2 -40 30 -52 z" fill="#a8672e"' + ST + '/>' + cadeau(100, 64, 22, 18, '#2a5d8f', '#ffd23f') + cadeau(80, 74, 18, 14, '#1f7a4d', '#b8322a');
+    var bas = pn ? '#c0392b' : (o.pantalon || PEAU);
+    s += '<rect x="48" y="150" width="10" height="52" fill="' + bas + '"' + ST + '/><rect x="64" y="150" width="10" height="52" fill="' + bas + '"' + ST + '/>';
+    s += '<path d="M58 202 h-16 q-4 0 -4 -4 q0 -4 6 -4 h14 z" fill="#2b2320"' + ST + '/><path d="M64 202 h16 q4 0 4 -4 q0 -4 -6 -4 h-14 z" fill="#2b2320"' + ST + '/>';
+    if (o.robe) s += '<path d="M38 88 Q61 78 84 88 L94 160 H28 Z" fill="' + o.robe + '"' + ST + '/>';
+    else s += '<path d="M36 88 Q61 78 86 88 L88 154 H34 Z" fill="' + veste + '"' + ST + '/>' + (pn ? '<path d="M61 86 V154" stroke="#ffffff" stroke-width="7"/><rect x="35" y="128" width="52" height="9" fill="' + K + '"/><rect x="55" y="126" width="12" height="13" fill="#ffd23f"' + st(1.5) + '/><path d="M35 152 h52" stroke="#ffffff" stroke-width="6"/>' : '<path d="M54 84 l7 26 l7 -26" fill="#ffffff"' + st(2) + '/>');
+    ['M38 92 Q26 116 30 140', 'M84 92 Q96 116 92 140'].forEach(function (d) { s += '<path d="' + d + '" stroke="' + K + '" stroke-width="13" fill="none" stroke-linecap="round"/><path d="' + d + '" stroke="' + (o.robe || veste) + '" stroke-width="8" fill="none" stroke-linecap="round"/>'; });
+    s += '<circle cx="30" cy="142" r="6" fill="' + (pn ? '#ffffff' : PEAU) + '"' + st(2) + '/><circle cx="92" cy="142" r="6" fill="' + (pn ? '#ffffff' : PEAU) + '"' + st(2) + '/>';
+    if (o.livre) s += '<rect x="84" y="122" width="18" height="24" rx="2" fill="#d0433b"' + st(2) + '/>';
+    s += '<rect x="56" y="70" width="10" height="12" fill="' + PEAU + '"/>';
+    s += '<circle cx="61" cy="48" r="24" fill="' + PEAU + '"' + ST + '/>';
+    if (o.chignon) s += '<circle cx="61" cy="20" r="11" fill="' + o.chignon + '"/><path d="M37 46 Q37 24 61 24 Q85 24 85 46 Q78 32 61 32 Q44 32 37 46 Z" fill="' + o.chignon + '"/>';
+    if (pn) s += '<path d="M38 50 Q38 94 61 98 Q84 94 84 50 Q74 64 61 62 Q48 64 38 50 Z" fill="#ffffff"' + st(2) + '/>';
+    s += '<circle cx="53" cy="47" r="2.6" fill="' + K + '"/><circle cx="69" cy="47" r="2.6" fill="' + K + '"/>';
+    if (o.lunettes) s += '<rect x="45" y="42" width="14" height="10" rx="3" fill="none" stroke="' + K + '" stroke-width="2"/><rect x="63" y="42" width="14" height="10" rx="3" fill="none" stroke="' + K + '" stroke-width="2"/><path d="M59 46 h4" stroke="' + K + '" stroke-width="2"/>';
+    if (o.moustache) s += '<path d="M50 58 q11 -7 22 0 q-11 5 -22 0 z" fill="#6f6f6f"' + st(1.2) + '/>';
+    if (!pn) s += '<path d="M54 61 Q61 67 68 61" stroke="' + K + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+    if (pn) s += '<path d="M37 36 Q40 12 62 12 Q80 12 88 30 L85 38 Z" fill="#c0392b"' + ST + '/><path d="M82 18 Q100 16 102 34" stroke="' + K + '" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M82 18 Q100 16 102 34" stroke="#c0392b" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="103" cy="37" r="6" fill="#ffffff"' + st(2) + '/><path d="M34 38 Q61 28 88 38 L88 45 Q61 35 34 45 Z" fill="#ffffff"' + st(2) + '/>';
+    return s;
+  }
+  var P = {
+    nicolas: { nom: 'Nicolas', d: { haut: '#2f6fb0', bas: '#3b3b55', echarpe: '#1f7a4d', cheveux: { style: 'epi', col: '#6b3e1f' } }, t: 'C’est moi ! Je raconte les histoires. J’ai un épi sur la tête.' },
+    alceste: { nom: 'Alceste', d: { haut: '#b8322a', bas: '#5a4a3a', rond: true, chocolat: true, bouche: 'pleine', motif: true, cheveux: { style: 'court', col: '#2b2320' } }, t: 'C’est mon copain. Il mange tout le temps… surtout des chocolats !' },
+    rufus: { nom: 'Rufus', d: { haut: '#1f7a4d', bas: '#3b3b55', sifflet: true, cheveux: { style: 'boucles', col: '#b5651d' } }, t: 'Son papa est policier. Il a un sifflet.' },
+    eudes: { nom: 'Eudes', d: { haut: '#7a4fb0', bas: '#2b2b3a', cheveux: { style: 'brosse', col: '#3b2a1a' } }, t: 'Il est très fort. Il n’a peur de rien.' },
+    agnan: { nom: 'Agnan', d: { haut: '#f0f0f0', bas: '#2f6fb0', lunettes: true, livre: true, cheveux: { style: 'raie', col: '#c8a24a' } }, t: 'C’est le premier de la classe. Il a des lunettes.' },
+    marie: { nom: 'Marie-Edwige', d: { haut: '#f08a3c', bas: '#2a5d8f', jupe: true, ruban: '#b8322a', echarpe: '#1f7a4d', cheveux: { style: 'nattes', col: '#e0b030' } }, t: 'C’est ma voisine. Elle a des nattes et elle a toujours de bonnes idées.' }
+  };
+  function perso(k, extra) { var d = {}, b = P[k].d, x; for (x in b) d[x] = b[x]; for (x in (extra || {})) d[x] = extra[x]; return enfant(d); }
+  var MAITRESSE = { robe: '#1f7a4d', chignon: '#6b3e1f', livre: true };
+  var PERE_NOEL = { pereNoel: true, moustache: true, lunettes: true, sac: true };
+  var BONNETS = { nicolas: '#b8322a', alceste: '#1f7a4d', rufus: '#b8322a', eudes: '#2a5d8f', agnan: '#b8322a', marie: '#d9a43a' };
+
+  /* ---------- La classe décorée (1000 x 520) ---------- */
+  function guirlandeD(y, creux) {
+    var d = 'M0 ' + y, pas = 125, x, n = 0;
+    for (x = 0; x < 1000; x += pas) d += ' Q' + (x + pas / 2) + ' ' + (y + creux * 2) + ' ' + (x + pas) + ' ' + y;
+    var s = '<path d="' + d + '" stroke="#1f7a4d" stroke-width="6" fill="none"/><path d="' + d + '" stroke="#d9a43a" stroke-width="2" stroke-dasharray="4 6" fill="none"/>';
+    var c = ['#b8322a', '#ffd23f', '#2a5d8f', '#f08a3c'];
+    for (x = 31.25; x < 1000; x += 62.5) { var t = (x % pas) / pas, yy = y + creux * 4 * t * (1 - t); s += '<circle class="pn-cli' + (n % 2 ? ' b' : '') + '" cx="' + x + '" cy="' + (yy + 8).toFixed(1) + '" r="6" fill="' + c[n % 4] + '"' + st(1.5) + '/>'; n++; }
+    return s;
+  }
+  function classe(avecEnfants, sansEtoile) {
+    var s = '<rect width="1000" height="520" fill="#e6efe4"/>';
+    s += '<rect y="330" width="1000" height="190" fill="#c9a06a"/>';
+    for (var y = 352; y < 520; y += 26) s += '<path d="M0 ' + y + ' H1000" stroke="#b5884f" stroke-width="2"/>';
+    s += '<rect y="318" width="1000" height="12" fill="#a8783f"/><path d="M0 330 H1000" stroke="' + K + '" stroke-width="2.5"/>';
+    /* calendrier de l'Avent au mur */
+    s += '<rect x="120" y="76" width="134" height="128" rx="6" fill="#7a2a22"' + ST + '/><text x="187" y="96" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" fill="#ffd23f">AVENT</text>';
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++) { var n = r * 6 + c + 1, ox = 128 + c * 20.5, oy = 104 + r * 24, ouvert = n < 22; s += '<rect x="' + ox + '" y="' + oy + '" width="17" height="20" rx="2" fill="' + (ouvert ? '#fffdf7' : ['#b8322a', '#1f7a4d', '#2a5d8f'][n % 3]) + '"' + st(1) + '/><text x="' + (ox + 8.5) + '" y="' + (oy + 14) + '" text-anchor="middle" font-family="Andika, sans-serif" font-size="9" font-weight="700" fill="' + (ouvert ? '#b8322a' : '#ffffff') + '">' + n + '</text>'; }
+    /* chaussettes */
+    s += '<path d="M20 214 H100" stroke="' + K + '" stroke-width="2"/><circle cx="20" cy="214" r="3" fill="' + K + '"/><circle cx="100" cy="214" r="3" fill="' + K + '"/>' + chaussette(32, 224, .8) + chaussette(70, 226, .7);
+    /* tableau */
+    s += '<rect x="300" y="64" width="330" height="160" rx="4" fill="#a8783f"' + ST + '/><rect x="310" y="74" width="310" height="140" fill="#2f4f3a"/>';
+    s += '<text x="465" y="130" text-anchor="middle" font-family="Caveat, \'Comic Sans MS\', cursive" font-size="44" font-weight="700" fill="#ffffff">Joyeux Noël !</text><text x="465" y="168" text-anchor="middle" font-family="Caveat, \'Comic Sans MS\', cursive" font-size="22" fill="#e6efe4">lundi 22 décembre</text>';
+    s += '<polygon points="' + etoileP(345, 190, 12) + '" fill="none" stroke="#ffffff" stroke-width="2"/><polygon points="' + etoileP(588, 100, 10) + '" fill="none" stroke="#ffffff" stroke-width="2"/><rect x="560" y="214" width="40" height="8" fill="#fffdf7"' + st(1) + '/>';
+    /* fenêtre sous la neige */
+    s += '<rect x="660" y="66" width="150" height="176" fill="#cfe2f2"' + ST + '/>';
+    [[684, 92], [770, 84], [790, 120], [700, 130], [776, 150], [712, 104]].forEach(function (f) { s += flocon(f[0], f[1], 8); });
+    s += '<path d="M662 214 Q700 196 736 210 Q770 196 808 208 V240 H662 Z" fill="#ffffff"/>' + bonhomme(700, 196, .7);
+    s += '<path d="M735 66 V242 M660 154 H810" stroke="#ffffff" stroke-width="7"/><rect x="660" y="66" width="150" height="176" fill="none"' + ST + '/><rect x="650" y="240" width="170" height="12" fill="#ffffff"' + ST + '/>';
+    /* guirlande lumineuse */
+    s += guirlandeD(18, 12);
+    /* sapin et cadeaux */
+    s += place(sapin(true, sansEtoile), 920, 312, .95);
+    s += cadeau(862, 296, 40, 30, '#b8322a', '#ffd23f') + cadeau(906, 302, 34, 26, '#2a5d8f', '#ffffff') + cadeau(944, 290, 44, 38, '#1f7a4d', '#b8322a');
+    /* le bureau de la maîtresse */
+    s += '<rect x="360" y="352" width="160" height="16" fill="#a8672e"' + ST + '/><rect x="372" y="368" width="20" height="70" fill="#8a5a2b"' + ST + '/><rect x="488" y="368" width="20" height="70" fill="#8a5a2b"' + ST + '/>';
+    s += '<rect x="384" y="328" width="38" height="8" fill="#d0433b"' + st(1.5) + '/><rect x="380" y="336" width="44" height="8" fill="#2f6fb0"' + st(1.5) + '/><rect x="378" y="344" width="48" height="8" fill="#1f7a4d"' + st(1.5) + '/>';
+    s += bougie(470, 322, .9);
+    if (avecEnfants) {
+      s += place(perso('agnan', { bonnet: BONNETS.agnan }), 18, 300, .86);
+      s += place(perso('alceste', { bonnet: BONNETS.alceste }), 122, 304, .86);
+      s += place(perso('nicolas', { bonnet: BONNETS.nicolas }), 226, 300, .86);
+      s += place(adulte(MAITRESSE), 530, 168, .8);
+      s += place(perso('rufus', { bonnet: BONNETS.rufus, bouche: 'rire' }), 626, 304, .86);
+      s += place(perso('eudes', { bonnet: BONNETS.eudes }), 716, 314, .86);
+      s += place(perso('marie', { bonnet: BONNETS.marie }), 790, 322, .86);
+    }
+    return s;
+  }
+  $('pn-hero').innerHTML = '<svg viewBox="0 0 1000 520" role="img" aria-label="La classe décorée pour Noël : un sapin, des cadeaux, un calendrier de l’Avent, un tableau avec Joyeux Noël, la neige à la fenêtre, Nicolas et ses copains avec des bonnets">' + classe(true) +
+    '<g><rect x="330" y="452" width="290" height="56" rx="10" fill="#ffffff"' + ST + '/><text x="475" y="478" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="21" font-weight="700" fill="#b8322a">Le petit Nicolas</text><text x="475" y="498" text-anchor="middle" font-family="Andika, sans-serif" font-size="14" fill="' + K + '">et le Noël de la classe</text></g></svg>';
+
+  /* ---------- Étoiles ---------- */
+  var NB = 12, faits = {};
+  $('pn-points').innerHTML = Array.apply(null, Array(NB)).map(function (_, i) { return '<span class="pn-point" id="pn-pt-' + (i + 1) + '" title="Mission ' + (i + 1) + '">' + svg('0 0 30 30', '<polygon points="' + etoileP(15, 16, 13) + '"/>') + '</span>'; }).join('');
+  function finir(m) {
+    if (faits[m]) return; faits[m] = true;
+    $('pn-pt-' + m).classList.add('on');
+    $('pn-m' + m).classList.add('fait');
+    var li = $('pn-plan').querySelector('[data-m="' + m + '"]'); if (li) li.classList.add('fait');
+    if (Object.keys(faits).length === NB) $('pn-bravo').hidden = false;
+  }
+
+  /* ---------- QCM ---------- */
+  function qcm(boxId, items, fini) {
+    var box = $(boxId), ok = {};
+    box.innerHTML = items.map(function (it, i) {
+      var opts = it.o.map(function (t, j) { return { t: t, j: j }; });
+      if (!it.fixe) opts = melanger(opts);
+      return '<div class="pn-q" data-i="' + i + '"><div class="t">' + hp(it.q) + '<span>' + it.q + '</span></div>' + (it.ill || '') + '<div class="pn-opts">' +
+        opts.map(function (o) { return '<button type="button" data-j="' + o.j + '">' + o.t + '</button>'; }).join('') + '</div></div>';
+    }).join('');
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.pn-opts button'); if (!b || b.disabled) return;
+      var q = b.closest('.pn-q'), i = +q.dataset.i, it = items[i];
+      if (+b.dataset.j === (it.b || 0)) {
+        b.classList.add('ok'); q.classList.add('ok'); ok[i] = true; dire('Bravo !');
+        q.querySelectorAll('.pn-opts button').forEach(function (x) { x.disabled = true; });
+        if (Object.keys(ok).length === items.length && fini) fini();
+      } else { b.classList.add('non'); b.disabled = true; }
+    });
+  }
+
+  /* ---------- 1. Personnages ---------- */
+  var ORDRE_P = ['nicolas', 'alceste', 'rufus', 'eudes', 'agnan', 'marie'];
+  $('pn-perso').innerHTML = ORDRE_P.map(function (k) {
+    return '<div class="pn-carte">' + svg('0 0 120 200', perso(k, { bonnet: BONNETS[k] })) + '<h4>' + P[k].nom + hp(P[k].nom + '. ' + P[k].t) + '</h4><p>' + P[k].t + '</p></div>';
+  }).join('') + '<div class="pn-carte">' + svg('0 0 120 210', adulte(MAITRESSE)) + '<h4>La maîtresse' + hp('La maîtresse. Elle est gentille, mais elle n’aime pas le bruit.') + '</h4><p>Elle est gentille, mais elle n’aime pas le bruit.</p></div>';
+  var QUI = melanger([
+    { q: 'Qui a des lunettes ?', k: 'agnan' },
+    { q: 'Qui mange tout le temps ?', k: 'alceste' },
+    { q: 'Qui a un sifflet ?', k: 'rufus' },
+    { q: 'Qui a des nattes ?', k: 'marie' },
+    { q: 'Qui raconte les histoires ?', k: 'nicolas' },
+    { q: 'Qui n’a peur de rien ?', k: 'eudes' }
+  ]);
+  var iq = 0;
+  function poserQui() {
+    if (iq >= QUI.length) { $('pn-qui-q').innerHTML = 'Bravo ! Tu connais tous les copains de Nicolas.'; $('pn-qui-choix').innerHTML = ''; finir(1); return; }
+    $('pn-qui-q').innerHTML = hp(QUI[iq].q) + '<span>' + QUI[iq].q + '</span><span class="prog">' + (iq + 1) + ' / ' + QUI.length + '</span>';
+    $('pn-qui-choix').innerHTML = melanger(ORDRE_P).map(function (k) { return '<button type="button" data-k="' + k + '">' + svg('0 0 120 200', perso(k)) + P[k].nom + '</button>'; }).join('');
+  }
+  $('pn-qui-choix').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || iq >= QUI.length) return;
+    if (b.dataset.k === QUI[iq].k) {
+      b.classList.add('ok'); retour('pn-retour-1', true, 'Oui ! C’est ' + P[b.dataset.k].nom + '.'); dire('Oui ! C’est ' + P[b.dataset.k].nom);
+      iq++; setTimeout(poserQui, 700);
+    } else { b.classList.add('non'); retour('pn-retour-1', false, 'Non, ce n’est pas ' + P[b.dataset.k].nom + '. Relis les cartes.'); }
+  });
+  poserQui();
+
+  /* ---------- 2-4. Lecture ---------- */
+  function chapitre(id, titre, phrases) {
+    $(id).innerHTML = '<h3>' + titre + hp(phrases.join(' ')) + '</h3>' + phrases.map(function (p) { return '<span class="pn-ph" tabindex="0" role="button">' + p + '</span>'; }).join(' ');
+  }
+  function lirePhrase(el) { R.querySelectorAll('.pn-ph.lu').forEach(function (x) { x.classList.remove('lu'); }); el.classList.add('lu'); dire(el.textContent); }
+  R.addEventListener('click', function (ev) { var p = ev.target.closest('.pn-ph'); if (p) lirePhrase(p); });
+  R.addEventListener('keydown', function (ev) { var p = ev.target.closest('.pn-ph'); if (p && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); lirePhrase(p); } });
+
+  chapitre('pn-ch1', 'Le sapin de la classe', [
+    'Ce matin, la maîtresse est arrivée avec un grand sapin.',
+    '« Les enfants, nous allons décorer la classe pour Noël ! » a dit la maîtresse.',
+    'Nous étions drôlement contents.',
+    'Rufus a apporté une longue guirlande dorée.',
+    'Marie-Edwige a apporté des boules rouges et bleues.',
+    'Alceste, lui, a apporté un calendrier de l’Avent.',
+    'Mais il avait déjà mangé tous les chocolats !'
+  ]);
+  qcm('pn-q2', [
+    { q: 'Qu’est-ce que la maîtresse apporte ?', o: ['Un grand sapin', 'Un ballon', 'Un gâteau'] },
+    { q: 'Qui apporte la guirlande ?', o: ['Rufus', 'Agnan', 'Eudes'] },
+    { q: 'Pourquoi le calendrier d’Alceste est vide ?', o: ['Il a mangé tous les chocolats.', 'Il est cassé.', 'C’est un cadeau.'] },
+    { q: 'Pourquoi les enfants sont drôlement contents ?', o: ['Ils vont décorer la classe.', 'Il n’y a pas d’école.', 'Ils vont à la piscine.'] }
+  ], function () { finir(2); });
+
+  chapitre('pn-ch2', 'L’étoile et la guirlande', [
+    'Eudes est monté sur une chaise pour mettre l’étoile en haut du sapin.',
+    'Agnan tenait la chaise. Il avait très peur.',
+    'Rufus a voulu mettre la guirlande.',
+    'Il a tourné, tourné, tourné autour du sapin…',
+    'Et il s’est emmêlé dans la guirlande ! Il ressemblait à un cadeau.',
+    'Tout le monde a rigolé, même la maîtresse.',
+    'Marie-Edwige a démêlé Rufus, et nous avons mis la guirlande ensemble.'
+  ]);
+  qcm('pn-q3', [
+    { q: 'Eudes met l’étoile en haut du sapin.', o: ['Vrai', 'Faux'], fixe: true, b: 0 },
+    { q: 'Agnan monte sur la chaise.', o: ['Vrai', 'Faux'], fixe: true, b: 1 },
+    { q: 'Rufus s’emmêle dans la guirlande.', o: ['Vrai', 'Faux'], fixe: true, b: 0 },
+    { q: 'La maîtresse est fâchée.', o: ['Vrai', 'Faux'], fixe: true, b: 1 },
+    { q: 'Pourquoi tout le monde a rigolé ?', o: ['Rufus ressemblait à un cadeau.', 'La maîtresse est tombée.', 'Agnan a chanté.'] }
+  ], function () { finir(3); });
+
+  chapitre('pn-ch3', 'Le Père Noël de l’école', [
+    'L’après-midi, quelqu’un a frappé à la porte.',
+    'C’était le Père Noël, avec un gros sac de cadeaux !',
+    'Il avait une barbe blanche, un bonnet rouge… et une moustache grise.',
+    'Alceste a dit tout bas : « Il a la même moustache que monsieur le directeur ! »',
+    'Le Père Noël a toussé très fort.',
+    'Chaque élève a eu un cadeau : un livre, des crayons et des chocolats.',
+    'Alceste a mangé ses chocolats tout de suite, bien sûr.',
+    'C’était un Noël drôlement chouette !'
+  ]);
+  qcm('pn-q4', [
+    { q: 'Qui frappe à la porte ?', o: ['Le Père Noël', 'Le facteur', 'La maman de Nicolas'] },
+    { q: 'Qu’est-ce qu’Alceste remarque ?', o: ['La moustache', 'Les chaussures', 'Le sac'] },
+    { q: 'Que fait Alceste avec ses chocolats ?', o: ['Il les mange tout de suite.', 'Il les donne à Agnan.', 'Il les garde pour demain.'] },
+    { q: 'À ton avis, qui est vraiment le Père Noël de l’école ? Relis bien !', o: ['Monsieur le directeur', 'Le papa de Rufus', 'Agnan'] }
+  ], function () { finir(4); });
+
+  /* ---------- 5. Ordre ---------- */
+  function fondV(sol) { return '<rect width="240" height="170" fill="#e6efe4"/><rect y="' + sol + '" width="240" height="' + (170 - sol) + '" fill="#c9a06a"/><path d="M0 ' + sol + ' H240" stroke="' + K + '" stroke-width="2"/>'; }
+  var V = [
+    { t: 'La maîtresse apporte un grand sapin.', s: function () { return fondV(140) + place(sapin(false), 150, 138, .55) + place(adulte(MAITRESSE), 24, 6, .62) + place(perso('nicolas', { bonnet: BONNETS.nicolas, bouche: 'o' }), 192, 70, .36); } },
+    { t: 'Eudes monte sur une chaise pour mettre l’étoile.', s: function () { return fondV(150) + place(sapin(true, true), 168, 148, .6) + '<rect x="64" y="104" width="44" height="6" fill="#a8672e"' + st(2) + '/><path d="M68 110 v40 M104 110 v40 M68 104 v-24" stroke="#8a5a2b" stroke-width="5"/>' + place(perso('eudes', { bonnet: BONNETS.eudes, deuxBras: true, tient: function (x, y) { return etoile(x + 4, y - 12, 13); } }), 48, 4, .52) + place(perso('agnan', { bouche: 'peur', livre: false }), 4, 84, .36); } },
+    { t: 'Rufus est tout emmêlé dans la guirlande !', s: function () { return fondV(150) + place(sapin(false), 196, 148, .5) + place(perso('rufus', { bouche: 'o' }), 70, 30, .62) + '<path d="M86 66 Q110 58 134 70 M82 88 Q110 78 140 92 M84 110 Q110 100 138 114 M90 132 Q110 124 130 136" stroke="#d9a43a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M134 70 Q160 90 152 120" stroke="#d9a43a" stroke-width="5" fill="none"/>' + place(perso('marie', { bouche: 'rire' }), 4, 76, .4); } },
+    { t: 'Le Père Noël arrive avec des cadeaux.', s: function () { return fondV(150) + '<rect x="24" y="18" width="78" height="132" fill="#8a5a2b"' + st(2) + '/>' + place(adulte(PERE_NOEL), 30, 18, .62) + place(perso('alceste', { bouche: 'o', chocolat: false }), 150, 76, .4) + place(perso('nicolas', { bonnet: BONNETS.nicolas, bouche: 'o' }), 190, 76, .4); } }
+  ];
+  var pos = 0;
+  $('pn-cases').innerHTML = V.map(function (_, i) { return '<div class="pn-case" id="pn-case-' + i + '">' + (i + 1) + '</div>'; }).join('');
+  $('pn-vignettes').innerHTML = melanger(V.map(function (v, i) { return i; })).map(function (i) { return '<button type="button" class="pn-vign" data-i="' + i + '">' + svg('0 0 240 170', V[i].s()) + V[i].t + '</button>'; }).join('');
+  $('pn-vignettes').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.pn-vign'); if (!b || b.classList.contains('utilise') || pos >= V.length) return;
+    var i = +b.dataset.i;
+    if (i === pos) {
+      var c = $('pn-case-' + pos); c.classList.add('pleine'); c.innerHTML = svg('0 0 240 170', V[i].s()) + (pos + 1) + '. ' + V[i].t;
+      b.classList.add('utilise'); dire(V[i].t); pos++;
+      if (pos === V.length) { $('pn-vignettes').hidden = true; retour('pn-retour-5', true, 'Bravo ! L’histoire est dans l’ordre.'); finir(5); }
+      else retour('pn-retour-5', true, 'Oui ! Et après ?');
+    } else { b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 700); retour('pn-retour-5', false, 'Non, ce n’est pas l’image ' + (pos + 1) + '. Relis l’histoire.'); }
+  });
+
+  /* ---------- 6. Cherche et trouve ---------- */
+  var ZONES = [
+    { id: 'sapin', mot: 'le sapin', x: 920, y: 200, r: 50 },
+    { id: 'etoile', mot: 'l’étoile', x: 920, y: 118, r: 20 },
+    { id: 'cadeaux', mot: 'les cadeaux', x: 958, y: 306, r: 24 },
+    { id: 'guirlande', mot: 'la guirlande', x: 562, y: 38, r: 22 },
+    { id: 'calendrier', mot: 'le calendrier de l’Avent', x: 187, y: 140, r: 54 },
+    { id: 'tableau', mot: 'le tableau', x: 440, y: 140, r: 56 },
+    { id: 'bonhomme', mot: 'le bonhomme de neige', x: 700, y: 208, r: 24 },
+    { id: 'flocons', mot: 'les flocons de neige', x: 774, y: 110, r: 30 },
+    { id: 'bougie', mot: 'la bougie', x: 470, y: 330, r: 18 },
+    { id: 'chaussettes', mot: 'les chaussettes', x: 58, y: 250, r: 30 },
+    { id: 'maitresse', mot: 'la maîtresse', x: 579, y: 232, r: 30 }
+  ];
+  var CIBLES = melanger(ZONES.map(function (z) { return z.id; })), ic = 0;
+  $('pn-classe').innerHTML = '<svg viewBox="0 0 1000 520" role="img" aria-label="La classe décorée pour Noël">' + classe(true) + ZONES.map(function (z) {
+    return '<g class="pn-zone" data-id="' + z.id + '" tabindex="0" role="button" aria-label="' + z.mot + '"><circle cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/></g>';
+  }).join('') + '</svg>';
+  function zone(id) { return ZONES.filter(function (z) { return z.id === id; })[0]; }
+  function poserCible() {
+    if (ic >= CIBLES.length) { $('pn-cible').innerHTML = 'Bravo ! Tu as tout trouvé.'; finir(6); return; }
+    var m = zone(CIBLES[ic]).mot;
+    $('pn-cible').innerHTML = hp(m) + '<span>Trouve : ' + m + '</span><span class="prog">' + (ic + 1) + ' / ' + CIBLES.length + '</span>';
+  }
+  function clicZone(g) {
+    if (ic >= CIBLES.length || g.classList.contains('trouve')) return;
+    if (g.dataset.id === CIBLES[ic]) {
+      g.classList.add('trouve'); retour('pn-retour-6', true, 'Oui ! C’est ' + zone(g.dataset.id).mot + '.'); dire(zone(g.dataset.id).mot); ic++; poserCible();
+    } else { g.classList.add('non'); setTimeout(function () { g.classList.remove('non'); }, 700); retour('pn-retour-6', false, 'Non, ça, c’est ' + zone(g.dataset.id).mot + '.'); }
+  }
+  $('pn-classe').addEventListener('click', function (ev) { var g = ev.target.closest('.pn-zone'); if (g) clicZone(g); });
+  $('pn-classe').addEventListener('keydown', function (ev) { var g = ev.target.closest('.pn-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); clicZone(g); } });
+  poserCible();
+
+  /* ---------- 7. Calendrier de l'Avent ---------- */
+  var MOTS_AVENT = [
+    { n: 3, l: 'trois', mot: 'un sapin', d: function () { return place(sapin(false), 50, 92, .4); } },
+    { n: 7, l: 'sept', mot: 'une étoile', d: function () { return etoile(50, 50, 34); } },
+    { n: 9, l: 'neuf', mot: 'un cadeau', d: function () { return cadeau(24, 36, 52, 44, '#b8322a', '#ffd23f'); } },
+    { n: 12, l: 'douze', mot: 'une boule', d: function () { return boule(50, 54, 26, '#2a5d8f'); } },
+    { n: 15, l: 'quinze', mot: 'une bougie', d: function () { return bougie(50, 44, 1.5); } },
+    { n: 18, l: 'dix-huit', mot: 'un bonhomme de neige', d: function () { return bonhomme(50, 40, 1); } },
+    { n: 20, l: 'vingt', mot: 'une chaussette', d: function () { return chaussette(32, 26, 1.1); } },
+    { n: 24, l: 'vingt-quatre', mot: 'un flocon', d: function () { return flocon(50, 50, 32, '#5b9bd5'); } }
+  ];
+  var nums = melanger(Array.apply(null, Array(24)).map(function (_, i) { return i + 1; }));
+  $('pn-avent').innerHTML = nums.map(function (n) { return '<button type="button" class="pn-porte" data-n="' + n + '" aria-label="Case ' + n + '">' + n + '</button>'; }).join('');
+  var ORDRE_A = melanger(MOTS_AVENT), ia = 0;
+  function afficherAvent(parler) {
+    if (ia >= ORDRE_A.length) { $('pn-cible-7').innerHTML = 'Bravo ! Tu connais les nombres et les mots de Noël.'; finir(7); return; }
+    var a = ORDRE_A[ia];
+    $('pn-cible-7').innerHTML = hp('Ouvre la case ' + a.l) + '<span>Ouvre la case <strong>' + a.l + '</strong></span><span class="prog">' + (ia + 1) + ' / ' + ORDRE_A.length + '</span>';
+    if (parler) dire('Ouvre la case ' + a.l);
+  }
+  $('pn-avent').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.pn-porte'); if (!b || b.classList.contains('ouverte') || ia >= ORDRE_A.length) return;
+    var a = ORDRE_A[ia];
+    if (+b.dataset.n === a.n) {
+      b.classList.add('ouverte'); b.innerHTML = '<span class="n">' + a.n + '</span>' + svg('0 0 100 100', a.d()) + '<span class="mot">' + a.mot + '</span>';
+      retour('pn-retour-7', true, a.l + ' = ' + a.n + ' ! Derrière la case : ' + a.mot + '.'); dire(a.mot); ia++;
+      setTimeout(function () { afficherAvent(true); }, 1400);
+    } else { b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 450); retour('pn-retour-7', false, 'Non, ça, c’est ' + b.dataset.n + '. Écoute encore : ' + a.l + '.'); }
+  });
+  afficherAvent(false);
+
+  /* ---------- 8. Décore le sapin ---------- */
+  var DECOS = {
+    etoile: { nom: 'l’étoile', d: function (x, y, s) { return etoile(x, y, 22 * s); } },
+    rouge: { nom: 'une boule rouge', d: function (x, y, s) { return boule(x, y, 16 * s, '#b8322a'); } },
+    bleue: { nom: 'une boule bleue', d: function (x, y, s) { return boule(x, y, 16 * s, '#2a5d8f'); } },
+    bougie: { nom: 'une bougie', d: function (x, y, s) { return bougie(x, y - 6 * s, 1.1 * s); } },
+    cadeaux: { nom: 'les cadeaux', d: function (x, y, s) { return cadeau(x - 40 * s, y - 14 * s, 38 * s, 30 * s, '#b8322a', '#ffd23f') + cadeau(x + 2 * s, y - 8 * s, 34 * s, 24 * s, '#1f7a4d', '#ffffff'); } },
+    chaussette: { nom: 'une chaussette', d: function (x, y, s) { return chaussette(x - 16 * s, y - 20 * s, .9 * s); } }
+  };
+  var POS = { haut: { x: 200, y: 52, r: 34 }, milieu: { x: 200, y: 220, r: 36 }, gauche: { x: 118, y: 300, r: 40 }, droite: { x: 282, y: 300, r: 40 }, bas: { x: 200, y: 432, r: 46 } };
+  var CONSIGNES = [
+    { t: 'Mets l’étoile en haut du sapin.', d: 'etoile', p: 'haut' },
+    { t: 'Mets une boule rouge à gauche.', d: 'rouge', p: 'gauche' },
+    { t: 'Mets une boule bleue à droite.', d: 'bleue', p: 'droite' },
+    { t: 'Mets une bougie au milieu.', d: 'bougie', p: 'milieu' },
+    { t: 'Mets les cadeaux en bas, sous le sapin.', d: 'cadeaux', p: 'bas' }
+  ];
+  var NOMS_POS = { haut: 'en haut', bas: 'en bas', gauche: 'à gauche', droite: 'à droite', milieu: 'au milieu' };
+  $('pn-arbre').innerHTML = '<svg viewBox="0 0 400 480" role="img" aria-label="Un sapin à décorer"><rect width="400" height="480" fill="#e6efe4"/><rect y="400" width="400" height="80" fill="#c9a06a"/><path d="M0 400 H400" stroke="' + K + '" stroke-width="2.5"/>' + flocon(40, 40, 10, '#9fc3dd') + flocon(360, 70, 8, '#9fc3dd') + flocon(340, 170, 6, '#9fc3dd') + flocon(56, 180, 7, '#9fc3dd') +
+    place(sapin(false), 200, 392, 1.75) + '<g id="pn-poses"></g>' +
+    Object.keys(POS).map(function (k) { var p = POS[k]; return '<g class="pn-zone" data-p="' + k + '" tabindex="0" role="button" aria-label="' + NOMS_POS[k] + '"><circle cx="' + p.x + '" cy="' + p.y + '" r="' + p.r + '"/></g>'; }).join('') + '</svg>';
+  $('pn-consignes').innerHTML = CONSIGNES.map(function (c, i) { return '<li data-i="' + i + '">' + hp(c.t) + c.t + '</li>'; }).join('');
+  $('pn-palette').innerHTML = melanger(Object.keys(DECOS)).map(function (k) { return '<button type="button" data-d="' + k + '">' + svg('0 0 80 80', DECOS[k].d(40, k === 'cadeaux' ? 50 : 44, k === 'cadeaux' ? .9 : 1.1)) + DECOS[k].nom + '</button>'; }).join('');
+  var ico = 0, choisi = null;
+  function marquerConsigne() { $('pn-consignes').querySelectorAll('li').forEach(function (li, i) { li.classList.toggle('actuel', i === ico); li.classList.toggle('fait', i < ico); }); }
+  marquerConsigne();
+  $('pn-palette').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || ico >= CONSIGNES.length) return;
+    choisi = b.dataset.d; $('pn-palette').querySelectorAll('button').forEach(function (x) { x.classList.toggle('choisi', x === b); });
+    dire(DECOS[choisi].nom);
+    if (choisi !== CONSIGNES[ico].d) retour('pn-retour-8', false, 'Relis la consigne : ce n’est pas ' + DECOS[choisi].nom + '.');
+    else retour('pn-retour-8', true, 'Oui ! Maintenant, clique au bon endroit sur le sapin.');
+  });
+  function poser(g) {
+    if (ico >= CONSIGNES.length) return;
+    var c = CONSIGNES[ico];
+    if (!choisi) { retour('pn-retour-8', false, 'D’abord, choisis une décoration.'); return; }
+    if (choisi !== c.d) { retour('pn-retour-8', false, 'Ce n’est pas la bonne décoration. Relis la consigne.'); return; }
+    if (g.dataset.p !== c.p) { g.classList.add('non'); setTimeout(function () { g.classList.remove('non'); }, 600); retour('pn-retour-8', false, 'Non, là, c’est ' + NOMS_POS[g.dataset.p] + '. Relis la consigne.'); return; }
+    var p = POS[c.p];
+    $('pn-poses').insertAdjacentHTML('beforeend', DECOS[c.d].d(p.x, p.y + (c.p === 'haut' ? -6 : 0), c.p === 'bas' ? 1.3 : 1));
+    if (c.d === 'rouge' || c.d === 'bleue') $('pn-poses').insertAdjacentHTML('beforeend', DECOS[c.d].d(p.x + (c.p === 'gauche' ? 30 : -30), p.y - 50, .8));
+    choisi = null; $('pn-palette').querySelectorAll('button').forEach(function (x) { x.classList.remove('choisi'); });
+    ico++; marquerConsigne(); dire('Bravo !');
+    if (ico >= CONSIGNES.length) { retour('pn-retour-8', true, 'Bravo ! Le sapin est drôlement beau !'); finir(8); }
+    else retour('pn-retour-8', true, 'Bravo ! Consigne suivante.');
+  }
+  $('pn-arbre').addEventListener('click', function (ev) { var g = ev.target.closest('.pn-zone'); if (g) poser(g); });
+  $('pn-arbre').addEventListener('keydown', function (ev) { var g = ev.target.closest('.pn-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); poser(g); } });
+
+  /* ---------- 9. Mots de Nicolas + phrases ---------- */
+  var ok9 = { q: false, p: 0 };
+  var PHRASES = [
+    ['La', 'maîtresse', 'apporte', 'un', 'sapin.'],
+    ['Rufus', 'est', 'dans', 'la', 'guirlande.'],
+    ['Alceste', 'mange', 'les', 'chocolats.']
+  ];
+  function fini9() { if (ok9.q && ok9.p === PHRASES.length) finir(9); }
+  qcm('pn-q9', [
+    { q: '« C’est chouette ! » veut dire…', o: ['C’est super !', 'C’est un oiseau.', 'C’est triste.'] },
+    { q: '« Nous étions drôlement contents » veut dire…', o: ['très contents', 'pas contents', 'un peu contents'] },
+    { q: '« Tout le monde a rigolé » veut dire…', o: ['Tout le monde a ri.', 'Tout le monde a pleuré.', 'Tout le monde a mangé.'] },
+    { q: 'Un copain, c’est…', o: ['un ami', 'un professeur', 'un gâteau'] }
+  ], function () { ok9.q = true; fini9(); });
+  $('pn-phrases').innerHTML = PHRASES.map(function (ph, i) {
+    var mots = melanger(ph.map(function (m, j) { return { m: m, j: j }; }));
+    return '<div class="pn-phrase" data-i="' + i + '"><div class="pn-ligne"></div><div class="pn-mots">' + mots.map(function (o) { return '<button type="button" class="pn-mot" data-j="' + o.j + '">' + o.m + '</button>'; }).join('') + '</div></div>';
+  }).join('');
+  $('pn-phrases').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.pn-mot'); if (!b) return;
+    var box = b.closest('.pn-phrase'); if (box.classList.contains('ok')) return;
+    var i = +box.dataset.i, ligne = box.querySelector('.pn-ligne');
+    if (b.parentElement === ligne) { box.querySelector('.pn-mots [data-j="' + b.dataset.j + '"]').classList.remove('cache'); b.remove(); return; }
+    b.classList.add('cache');
+    var c = b.cloneNode(true); c.classList.remove('cache'); ligne.appendChild(c);
+    var placees = Array.prototype.map.call(ligne.querySelectorAll('.pn-mot'), function (x) { return PHRASES[i][+x.dataset.j]; });
+    if (placees.length === PHRASES[i].length) {
+      if (placees.join(' ') === PHRASES[i].join(' ')) { box.classList.add('ok'); ok9.p++; dire(placees.join(' ')); retour('pn-retour-9', true, 'Bravo ! « ' + placees.join(' ') + ' »'); fini9(); }
+      else retour('pn-retour-9', false, 'Pas encore. Clique sur un mot de la ligne pour l’enlever. Une phrase commence par une majuscule.');
+    }
+  });
+
+  /* ---------- 10. Les nombres de Noël ---------- */
+  var partsN = { compte: false, q: false, suite: false, lettres: false };
+  function finiN() { if (partsN.compte && partsN.q && partsN.suite && partsN.lettres) { retour('pn-retour-10', true, 'Bravo ! Tu es drôlement fort·e avec les nombres.'); finir(10); } }
+  function rangee(n, f, w, h, col, rh) { var s = ''; for (var k = 0; k < n; k++) s += place(f(k), 10 + (k % col) * (w / col), 8 + Math.floor(k / col) * rh, 1); return '<svg viewBox="0 0 ' + (w + 20) + ' ' + h + '" aria-hidden="true">' + s + '</svg>'; }
+  var CB = ['#b8322a', '#2a5d8f', '#d9a43a', '#1f7a4d', '#7a4fb0'];
+  var COMPTE = [
+    { n: 8, t: 'Combien de boules\u00a0?', d: rangee(8, function (k) { return boule(20, 26, 15, CB[k % 5]); }, 220, 112, 4, 52) },
+    { n: 5, t: 'Combien de cadeaux\u00a0?', d: rangee(5, function (k) { return cadeau(4, 10, 34, 32, CB[k % 5], '#ffd23f'); }, 220, 112, 3, 54) },
+    { n: 10, t: 'Combien de flocons\u00a0?', d: rangee(10, function () { return flocon(20, 22, 15, '#5b9bd5'); }, 220, 112, 5, 50) },
+    { n: 6, t: 'Combien de bougies\u00a0?', d: rangee(6, function () { return bougie(20, 22, .9); }, 220, 124, 3, 56) }
+  ];
+  $('pn-compte').innerHTML = COMPTE.map(function (c) { return '<div class="pn-cpt">' + c.d + '<label>' + hp(c.t) + ' ' + c.t + '<br><input class="pn-num-in" inputmode="numeric" maxlength="2" data-n="' + c.n + '" aria-label="' + c.t + '"></label></div>'; }).join('');
+  $('pn-compte').addEventListener('input', function (ev) {
+    var inp = ev.target.closest('.pn-num-in'); if (!inp) return;
+    var v = inp.value.trim(); inp.classList.remove('ok', 'non'); inp.closest('.pn-cpt').classList.remove('ok');
+    if (v) {
+      if (+v === +inp.dataset.n) { inp.classList.add('ok'); inp.closest('.pn-cpt').classList.add('ok'); dire(String(v)); }
+      else if (v.length >= String(inp.dataset.n).length) inp.classList.add('non');
+    }
+    partsN.compte = $('pn-compte').querySelectorAll('.pn-cpt.ok').length === COMPTE.length; finiN();
+  });
+  function petits(f, n) { var s = ''; for (var k = 0; k < n; k++) s += place(f(k), k * 34, 0, .8); return '<span class="ill">' + svg('0 0 ' + (n * 34 + 4) + ' 44', s) + '</span>'; }
+  qcm('pn-q10', [
+    { q: 'Marie-Edwige a 4 boules rouges et 3 boules bleues. Combien de boules a-t-elle ?', o: ['7', '6', '1'], ill: petits(function (k) { return boule(20, 28, 14, k < 4 ? '#b8322a' : '#2a5d8f'); }, 7) },
+    { q: 'Il y a 9 chocolats dans le calendrier. Alceste en mange 5. Combien de chocolats restent ?', o: ['4', '14', '5'], ill: petits(function () { return chocolat(20, 24); }, 9) },
+    { q: 'Le Père Noël a 10 cadeaux dans son sac. Il donne 7 cadeaux. Combien de cadeaux restent dans le sac ?', o: ['3', '17', '7'], ill: petits(function (k) { return cadeau(4, 12, 30, 28, CB[k % 5], '#ffd23f'); }, 10) },
+    { q: 'Dans la classe, il y a 12 élèves. La maîtresse a 10 bonnets. Combien de bonnets manquent ?', o: ['2', '22', '10'] },
+    { q: 'Rufus a 6 boules. Marie-Edwige lui donne 5 boules, puis Rufus en casse 2. Combien de boules a-t-il maintenant ?', o: ['9', '11', '13'] },
+    { q: 'Le calendrier a 24 cases. La classe a déjà ouvert 14 cases. Combien de cases restent fermées ?', o: ['10', '38', '14'] }
+  ], function () { partsN.q = true; finiN(); });
+  var SUITE = [15, 16, 17, 18, 19, 20, 21, 22, 23, 24], TROUS = [16, 19, 21, 24];
+  $('pn-suite').innerHTML = SUITE.map(function (n) { return TROUS.indexOf(n) >= 0 ? '<div class="c"><input inputmode="numeric" maxlength="2" data-n="' + n + '" aria-label="Nombre qui manque"></div>' : '<div class="c">' + n + '</div>'; }).join('') + '<div class="c noel">🎄 Noël !</div>';
+  $('pn-suite').addEventListener('input', function (ev) {
+    var inp = ev.target; if (!inp.dataset || !inp.dataset.n) return;
+    var c = inp.parentElement, v = inp.value.trim(); c.classList.remove('ok', 'non');
+    if (v) { if (+v === +inp.dataset.n) c.classList.add('ok'); else if (v.length >= inp.dataset.n.length) c.classList.add('non'); }
+    partsN.suite = $('pn-suite').querySelectorAll('.c.ok').length === TROUS.length; finiN();
+  });
+  var LETTRES = melanger([['six', 6], ['neuf', 9], ['douze', 12], ['quinze', 15], ['vingt', 20], ['vingt-quatre', 24]]);
+  $('pn-lettres').innerHTML = LETTRES.map(function (l) {
+    return '<label><span>' + l[0] + '</span> <select data-n="' + l[1] + '" aria-label="' + l[0] + '"><option value="">?</option>' + [6, 9, 12, 15, 20, 24].map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select></label>';
+  }).join('');
+  $('pn-lettres').addEventListener('change', function (ev) {
+    var sel = ev.target; if (!sel.dataset || !sel.dataset.n) return;
+    var lab = sel.parentElement, mot = lab.querySelector('span').textContent, ok = +sel.value === +sel.dataset.n;
+    lab.classList.toggle('ok', ok);
+    if (sel.value) { if (ok) dire(mot); else retour('pn-retour-10', false, 'Non, ce n’est pas ' + sel.value + '. Écoute bien : ' + mot + '.'); }
+    partsN.lettres = $('pn-lettres').querySelectorAll('label.ok').length === LETTRES.length; finiN();
+  });
+
+  /* ---------- 11. Lettre au Père Noël + dessin ---------- */
+  var cv = $('pn-canvas'), cx = cv.getContext('2d'), coul = '#2b2b3a', trace = false;
+  cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.lineWidth = 6;
+  var COULEURS = ['#2b2b3a', '#b8322a', '#1f7a4d', '#2a5d8f', '#ffd23f', '#f08a3c', '#7a4fb0', '#8a5a2b'];
+  $('pn-couleurs').innerHTML = COULEURS.map(function (c, i) { return '<button type="button" data-c="' + c + '" style="background:' + c + '" class="' + (i ? '' : 'actif') + '" aria-label="Couleur"></button>'; }).join('');
+  $('pn-couleurs').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; coul = b.dataset.c; $('pn-couleurs').querySelectorAll('button').forEach(function (x) { x.classList.toggle('actif', x === b); }); });
+  function pt(ev) { var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]; }
+  cv.addEventListener('pointerdown', function (ev) { trace = true; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} var p = pt(ev); cx.strokeStyle = coul; cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(p[0] + .1, p[1] + .1); cx.stroke(); });
+  cv.addEventListener('pointermove', function (ev) { if (!trace) return; var p = pt(ev); cx.lineTo(p[0], p[1]); cx.stroke(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { cv.addEventListener(n, function () { trace = false; }); });
+  $('pn-effacer').addEventListener('click', function () { cx.clearRect(0, 0, cv.width, cv.height); });
+
+  var CHAMPS = ['pn-w1', 'pn-w2', 'pn-w3', 'pn-w4', 'pn-w5'];
+  try { var br = JSON.parse(localStorage.getItem('pn-lettre') || '{}'); CHAMPS.forEach(function (id) { if (br[id]) $(id).value = br[id]; }); } catch (e) {}
+  function signer() { $('pn-signe').textContent = $('pn-w1').value.trim() || '…'; }
+  function sauver() { signer(); try { var o = {}; CHAMPS.forEach(function (id) { o[id] = $(id).value; }); localStorage.setItem('pn-lettre', JSON.stringify(o)); } catch (e) {} }
+  CHAMPS.forEach(function (id) { $(id).addEventListener('input', sauver); $(id).addEventListener('change', sauver); });
+  signer();
+  R.querySelectorAll('.pn-puces').forEach(function (p) {
+    p.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; $(p.dataset.pour).value = b.textContent; sauver(); dire(b.textContent); });
+  });
+  function texte() {
+    return 'Cher Père Noël, je m’appelle ' + ($('pn-w1').value || '…') + '. Cette année, j’ai été ' + $('pn-w2').value + '. Je voudrais ' + ($('pn-w3').value || '…') + '. Pour ' + ($('pn-w4').value || '…') + ', je voudrais ' + ($('pn-w5').value || '…') + '. Merci beaucoup ! Bisous, ' + ($('pn-w1').value || '');
+  }
+  $('pn-ecouter').addEventListener('click', function () { dire(texte()); });
+  $('pn-fini').addEventListener('click', function () {
+    var vides = ['pn-w1', 'pn-w3', 'pn-w4', 'pn-w5'].filter(function (id) { return !$(id).value.trim(); });
+    if (vides.length) { retour('pn-retour-11', false, 'Il manque encore ' + vides.length + (vides.length > 1 ? ' mots.' : ' mot.') + ' Tu peux cliquer sur les mots verts.'); $(vides[0]).focus(); return; }
+    retour('pn-retour-11', true, 'Bravo ! Ta lettre part au pôle Nord. Lis-la à la classe et montre ton dessin.'); dire(texte()); finir(11);
+  });
+
+  /* ---------- 12. L'enquête ---------- */
+  chapitre('pn-ch4', 'Le mystère de l’étoile', [
+    'Le lendemain matin, la maîtresse avait l’air drôlement embêtée.',
+    '« Hier, après la fête, à 16 h 15, j’ai regardé le sapin : l’étoile était tout en haut.',
+    'Je suis allée voir monsieur le directeur.',
+    'À 16 h 45, je suis revenue… et l’étoile avait disparu ! Qui a pris l’étoile ? »',
+    'Personne n’a répondu.',
+    'Alors Agnan a dit : « Il faut mener l’enquête ! »'
+  ]);
+  var FICHE = {
+    nicolas: 'Il a un épi sur la tête. Il raconte les histoires.',
+    alceste: 'Il mange tout le temps. Il laisse des miettes partout !',
+    rufus: 'Son papa est policier. Il a toujours son sifflet.',
+    eudes: 'Il est très fort. Il adore jouer au foot.',
+    agnan: 'Il a des lunettes. Il a peur de monter sur les chaises.',
+    marie: 'Elle a des nattes. Elle adore bricoler.'
+  };
+  var INDICES = [
+    { id: 'laine', x: 862, y: 244, r: 28, t: 'Sur une branche du sapin, il y a un petit fil de laine <strong>verte</strong>. La personne portait un vêtement vert en laine.' },
+    { id: 'chaise', x: 794, y: 294, r: 32, t: 'Sur la chaise, il y a des paillettes dorées. La personne est <strong>montée sur la chaise</strong> pour attraper l’étoile.' },
+    { id: 'sol', x: 920, y: 380, r: 40, t: 'Sous le sapin, le sol est tout propre : il n’y a <strong>pas une seule miette</strong>.' },
+    { id: 'fenetre', x: 735, y: 154, r: 62, t: 'Par la fenêtre, on voit la cour. Le gardien dit : « De 16 h à 17 h, j’ai regardé le match de foot dans la cour. Le garçon au <strong>sifflet</strong> était là. Il sifflait tout le temps ! »' },
+    { id: 'mot', x: 440, y: 342, r: 26, t: 'Sur le bureau, il y a un mot d’une maman : « Le garçon à l’<strong>épi</strong> part à <strong>16 h</strong> chez le dentiste. »' }
+  ];
+  var ELIM = { eudes: ['laine'], agnan: ['laine', 'chaise'], alceste: ['sol'], rufus: ['fenetre'], nicolas: ['mot'], marie: [] };
+  var POURQUOI = {
+    eudes: { laine: 'Eudes ne porte rien de vert.' },
+    agnan: { laine: 'Agnan ne porte rien de vert.', chaise: 'Agnan a peur de monter sur les chaises.' },
+    alceste: { sol: 'Alceste laisse des miettes partout, et sous le sapin, c’est tout propre.' },
+    rufus: { fenetre: 'Le garçon au sifflet, c’est Rufus : il était dans la cour avec le gardien.' },
+    nicolas: { mot: 'Le garçon à l’épi, c’est Nicolas : il est parti à 16 h, et l’étoile était encore là à 16 h 15.' }
+  };
+  var trouves = {}, innocents = {}, resolu = false;
+  function sansBalises(h) { return h.replace(/<[^>]+>/g, ''); }
+  var extras = '<path d="M772 250 v80" stroke="' + K + '" stroke-width="9" stroke-linecap="round"/><path d="M772 250 v80" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><path d="M776 295 v35 M812 295 v35" stroke="#8a5a2b" stroke-width="5"/><rect x="768" y="287" width="48" height="8" fill="#a8672e"' + st(2) + '/>' +
+    [778, 786, 795, 803, 810, 790].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (i === 5 ? 281 : 284) + '" r="2" fill="#ffd23f" stroke="#b5884f" stroke-width=".8"/>'; }).join('') +
+    '<path d="M861 234 q-7 8 1 15 q7 7 -1 15" stroke="' + K + '" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M861 234 q-7 8 1 15 q7 7 -1 15" stroke="#8be36b" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+    '<g transform="rotate(-6 440 344)"><rect x="428" y="334" width="25" height="19" fill="#ffffff"' + st(1.5) + '/><path d="M432 340 h17 M432 345 h13 M432 349 h15" stroke="#9aa3ad" stroke-width="1.5"/></g>';
+  $('pn-enq-scene').innerHTML = '<svg viewBox="0 0 1000 520" role="img" aria-label="La classe : l’étoile du sapin a disparu">' + classe(false, true) + extras +
+    INDICES.map(function (z) { return '<g class="pn-zone" data-ind="' + z.id + '" tabindex="0" role="button" aria-label="Chercher un indice"><circle cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/></g>'; }).join('') + '</svg>';
+  $('pn-carnet').innerHTML = '';
+  function indice(id) { return INDICES.filter(function (z) { return z.id === id; })[0]; }
+  function clicIndice(g) {
+    var id = g.dataset.ind; if (trouves[id]) return;
+    trouves[id] = true; g.classList.add('trouve');
+    var z = indice(id);
+    $('pn-carnet').insertAdjacentHTML('beforeend', '<li>' + hp(sansBalises(z.t)) + ' ' + z.t + '</li>');
+    var n = Object.keys(trouves).length;
+    retour('pn-retour-12a', true, n < INDICES.length ? 'Un indice ! (' + n + ' / ' + INDICES.length + ') Réfléchis : qui est innocent ?' : 'Tu as trouvé les 5 indices. Maintenant, réfléchis bien !');
+    dire(sansBalises(z.t));
+  }
+  $('pn-enq-scene').addEventListener('click', function (ev) { var g = ev.target.closest('.pn-zone'); if (g) clicIndice(g); });
+  $('pn-enq-scene').addEventListener('keydown', function (ev) { var g = ev.target.closest('.pn-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); clicIndice(g); } });
+  function inno(k) { return k === 'marie' ? 'innocente' : 'innocent'; }
+  $('pn-suspects').innerHTML = melanger(ORDRE_P).map(function (k) {
+    return '<div class="pn-sus" data-k="' + k + '">' + svg('0 0 120 200', perso(k, { bonnet: BONNETS[k] })) + '<h4>' + P[k].nom + '</h4><p>' + FICHE[k] + '</p><div class="pn-sus-b"><button type="button" class="pn-btn sec" data-a="inno">' + (k === 'marie' ? 'Innocente' : 'Innocent') + '</button><button type="button" class="pn-btn" data-a="acc">Coupable !</button></div></div>';
+  }).join('');
+  $('pn-suspects').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-a]'); if (!b || resolu) return;
+    var carte = b.closest('.pn-sus'), k = carte.dataset.k, nom = P[k].nom, nbInno = Object.keys(innocents).length;
+    if (b.dataset.a === 'inno') {
+      if (innocents[k]) return;
+      var preuves = ELIM[k].filter(function (i) { return trouves[i]; });
+      if (!preuves.length) { retour('pn-retour-12', false, 'Pas encore ! Aucun indice de ton carnet ne prouve que ' + nom + ' est ' + inno(k) + '.'); return; }
+      innocents[k] = true; carte.classList.add('barre');
+      var msg = 'Oui ! ' + POURQUOI[k][preuves[0]] + ' ' + nom + ' est ' + inno(k) + '.';
+      if (nbInno + 1 === 5) msg += ' Il ne reste qu’une personne…';
+      retour('pn-retour-12', true, msg); dire(msg);
+    } else {
+      if (innocents[k]) { retour('pn-retour-12', false, nom + ' est ' + inno(k) + ' !'); return; }
+      if (nbInno < 5) { retour('pn-retour-12', false, 'Attention, il faut des preuves ! Il reste ' + (6 - nbInno) + ' suspects. Innocente d’abord les autres.'); return; }
+      resolu = true; carte.classList.add('coupable');
+      retour('pn-retour-12', true, 'Bravo, détective ! C’est Marie-Edwige qui a pris l’étoile. Mais pourquoi ?');
+      $('pn-revele-img').innerHTML = svg('0 0 120 200', perso('marie', { bonnet: BONNETS.marie, bouche: 'rire', deuxBras: true, tient: function (x, y) { return etoile(x + 2, y - 14, 15) + '<g fill="#ffd23f"><circle cx="' + (x - 14) + '" cy="' + (y - 30) + '" r="2"/><circle cx="' + (x + 16) + '" cy="' + (y - 34) + '" r="2"/><circle cx="' + (x + 20) + '" cy="' + (y - 6) + '" r="2"/></g>'; } }));
+      chapitre('pn-ch5', 'Le secret de Marie-Edwige', [
+        'Marie-Edwige est devenue toute rouge.',
+        'Elle a sorti l’étoile de son cartable : elle était toute belle, avec des paillettes dorées !',
+        '« Une branche de l’étoile était cassée. Je l’ai emportée pour la réparer avec de la colle et des paillettes.',
+        'C’était une surprise pour la maîtresse ! »',
+        'La maîtresse a rigolé et elle a fait un bisou à Marie-Edwige.',
+        'Et Eudes est remonté sur la chaise pour remettre l’étoile en haut du sapin.'
+      ]);
+      $('pn-fin-enq').hidden = false;
+      qcm('pn-q12', [
+        { q: 'Pourquoi Marie-Edwige a pris l’étoile ?', o: ['Pour la réparer et faire une surprise.', 'Pour la garder chez elle.', 'Pour la donner au Père Noël.'] },
+        { q: 'Quelle phrase de la fiche de Marie-Edwige pouvait t’aider ?', o: ['Elle adore bricoler.', 'Elle a des nattes.', 'Elle mange tout le temps.'] },
+        { q: 'Quel indice parlait des paillettes de la réparation ?', o: ['La chaise', 'Le mot sur le bureau', 'La fenêtre'] }
+      ], function () { finir(12); });
+    }
+  });
+})();
+</script>
+```

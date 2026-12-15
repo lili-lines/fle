@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+<rect width="1200" height="400" fill="#fffdf7"/>
+<g stroke="#e9eef7" stroke-width="2"><path d="M0 60 H1200 M0 100 H1200 M0 140 H1200 M0 180 H1200 M0 220 H1200 M0 260 H1200 M0 300 H1200 M0 340 H1200"/></g>
+<path d="M90 0 V400" stroke="#e8a3a3" stroke-width="3"/>
+<path d="M0 22 Q75 52 150 22 T300 22 T450 22 T600 22 T750 22 T900 22 T1050 22 T1200 22" stroke="#1f7a4d" stroke-width="6" fill="none"/>
+<g stroke="#2b2b3a" stroke-width="1.5"><circle cx="75" cy="44" r="7" fill="#b8322a"/><circle cx="225" cy="44" r="7" fill="#ffd23f"/><circle cx="375" cy="44" r="7" fill="#2a5d8f"/><circle cx="525" cy="44" r="7" fill="#b8322a"/><circle cx="675" cy="44" r="7" fill="#ffd23f"/><circle cx="825" cy="44" r="7" fill="#2a5d8f"/><circle cx="975" cy="44" r="7" fill="#b8322a"/><circle cx="1125" cy="44" r="7" fill="#ffd23f"/></g>
+<text x="130" y="170" font-family="Fraunces, Georgia, serif" font-size="64" font-weight="700" fill="#b8322a">Le petit Nicolas</text>
+<text x="130" y="236" font-family="Fraunces, Georgia, serif" font-size="44" fill="#2b2b3a">et le Noël de la classe</text>
+<text x="130" y="300" font-family="Andika, sans-serif" font-size="26" fill="#1f7a4d">Lecture CP-CE1 · à lire, écouter et jouer</text>
+<g stroke="#2b2b3a" stroke-width="3" stroke-linejoin="round">
+<rect x="955" y="330" width="30" height="34" fill="#8a5a2b"/>
+<path d="M970 90 L1030 180 H1003 L1063 268 H1030 L1096 340 H844 L910 268 H877 L937 180 H910 Z" fill="#2e8b57"/>
+<polygon points="970,62 978,80 997,82 983,95 987,114 970,104 953,114 957,95 943,82 962,80" fill="#ffd23f"/>
+<circle cx="950" cy="170" r="11" fill="#b8322a"/><circle cx="1000" cy="230" r="11" fill="#2a5d8f"/><circle cx="930" cy="290" r="11" fill="#d9a43a"/><circle cx="1040" cy="310" r="11" fill="#b8322a"/><circle cx="975" cy="270" r="11" fill="#7a4fb0"/>
+<rect x="830" y="330" width="60" height="44" fill="#b8322a"/><rect x="1060" y="320" width="66" height="54" fill="#2a5d8f"/>
+</g>
+<path d="M860 330 v44 M830 352 h60 M1093 320 v54 M1060 347 h66" stroke="#ffd23f" stroke-width="7"/>
+<g stroke="#9fc3dd" stroke-width="3" stroke-linecap="round"><path d="M760 110 l20 0 M770 100 l0 20 M763 103 l14 14 M777 103 l-14 14"/><path d="M1140 120 l16 0 M1148 112 l0 16"/><path d="M720 300 l16 0 M728 292 l0 16"/></g>
+</svg>

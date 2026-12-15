@@ -1,0 +1,1023 @@
+---
+title: "Énigme au village de Noël : qui a volé la clochette d'argent ? (CM1)"
+description: "Une grande enquête par élimination chez les animaux du village de Sapinou. Huit suspects, sept exercices variés (lecture d'un article, conjugaison, grammaire, interprétation d'un poème, recherche dans une grande image du village, homophones, écriture) : chaque exercice réussi donne un indice qui innocente un suspect. Les indices ne donnent jamais de nom : il faut les croiser avec les fiches des suspects."
+categories: [cm1, enquête, noël, lecture, conjugaison, grammaire, écriture]
+image: img/couverture.svg
+order: 26
+html-table-processing: none
+resources:
+  - img/*
+---
+
+```{=html}
+<style>
+/* Une colonne ; thème nuit de Noël ; chaque indice résolu barre un suspect dans le tableau de l'inspectrice */
+.av {
+  --encre: #2b2b3a;
+  --doux: #66667a;
+  --nuit: #1b2a4a;
+  --nuit-pale: #e8edf6;
+  --rouge: #b8322a;
+  --rouge-pale: #fbe8e6;
+  --vert: #1f7a4d;
+  --vert-pale: #e2f3ea;
+  --or: #d9a43a;
+  --or-pale: #fff4d8;
+  --papier: #fffdf7;
+  --trait: #e0dccf;
+  --ok: #2e8b57;
+  --ok-pale: #e3f4ea;
+  --faux: #d0433b;
+  --faux-pale: #fbe8e6;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.av * { box-sizing: border-box; }
+.av h2, .av h3, .av h4 { font-family: var(--titre); color: var(--encre); text-wrap: balance; }
+.av h2 { font-size: 1.45rem; margin: 0; padding: 0; border: 0; }
+.av h3 { font-size: 1.12rem; margin: 1.2rem 0 .5rem; }
+.av p { margin: 0 0 .8rem; }
+.av button { font-family: var(--texte); cursor: pointer; }
+
+.av-hero, .av-scene { border-radius: 18px; overflow: hidden; border: 3px solid var(--encre); }
+.av-hero { margin: 0 0 1rem; }
+.av-hero svg, .av-scene svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.av-intro { background: var(--nuit-pale); border-radius: 14px; padding: 1rem 1.2rem; margin: 0 0 1.2rem; }
+.av-intro p:last-child { margin: 0; }
+
+.av-barre { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; background: var(--nuit); color: #ffffff; border-radius: 14px; padding: .35rem .9rem; margin: 0 0 1.2rem; }
+.av-barre .lbl { font-size: .88rem; font-weight: 700; }
+.av-tetes { display: flex; flex-wrap: wrap; gap: .1rem; }
+.av-tete-s { position: relative; width: 38px; height: 34px; }
+.av-tete-s svg { width: 100%; height: 100%; display: block; }
+.av-tete-s.elim { opacity: .35; }
+.av-tete-s.elim::after { content: "✗"; position: absolute; inset: 0; display: grid; place-items: center; color: #ff7a6e; font-size: 1.7rem; font-weight: 700; }
+.av-barre .cpt { margin-left: auto; font-size: .9rem; }
+
+.av-plan { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .2rem 1.4rem; font-size: 1rem; }
+.av-plan li { border-bottom: 1px dotted var(--trait); padding: .15rem 0; }
+.av-plan li.fait::after { content: " 🔔"; }
+
+/* tableau des suspects */
+.av-tableau { background: #3b2a22; border-radius: 16px; padding: .8rem; margin: 0 0 1rem; border: 3px solid var(--encre); }
+.av-tableau h2 { color: #fff4d8; margin: 0 0 .6rem .2rem; font-size: 1.25rem; }
+.av-sus-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .55rem; }
+.av-sus { position: relative; background: var(--papier); border-radius: 10px; padding: .35rem .5rem .6rem; text-align: center; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.av-sus::before { content: ""; position: absolute; top: 4px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--rouge); border: 2px solid var(--encre); }
+.av-sus svg { width: 100%; max-width: 104px; height: auto; display: block; margin: .3rem auto 0; }
+.av-sus h4 { margin: .1rem 0 0; font-size: 1.05rem; }
+.av-sus .esp { margin: 0 0 .25rem; font-size: .85rem; color: var(--doux); font-style: italic; }
+.av-sus p { font-size: .88rem; line-height: 1.35; margin: 0; }
+.av-sus .tampon { display: none; position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%) rotate(-16deg); border: 3px solid var(--faux); color: var(--faux); font-weight: 700; font-size: 1.05rem; padding: .1rem .4rem; border-radius: 6px; background: rgba(255,255,255,.85); letter-spacing: .05em; }
+.av-sus.elim svg, .av-sus.elim h4, .av-sus.elim p { opacity: .4; }
+.av-sus.elim .tampon { display: block; }
+.av-sus.coupable { outline: 4px solid var(--or); }
+.av-carnet { background: var(--papier); border: 2px solid var(--or); border-radius: 12px; padding: .6rem .9rem .6rem 2.1rem; margin: 0 0 1.5rem; font-size: .98rem; line-height: 1.45; }
+.av-carnet li { margin-bottom: .4rem; }
+.av-carnet:empty::before { content: "Ton carnet est vide : réussis les exercices pour obtenir des indices."; color: var(--doux); margin-left: -1.2rem; }
+.av-carnet-t { font-family: var(--titre); font-weight: 700; margin: 0 0 .3rem; }
+
+.av-mission { border-top: 4px solid var(--nuit-pale); padding-top: 1.3rem; margin: 2.2rem 0 0; }
+.av-tete { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.av-num { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--nuit); color: #ffffff; display: grid; place-items: center; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; }
+.av-mission.fait .av-num { background: var(--ok); }
+.av-ico { margin-left: auto; flex: 0 0 auto; width: 74px; }
+.av-ico svg { width: 100%; height: auto; display: block; }
+.av-consigne { font-weight: 700; color: var(--vert); }
+
+.av-hp { flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--nuit); background: #ffffff; color: var(--nuit); display: inline-grid; place-items: center; padding: 0; vertical-align: middle; }
+.av-hp svg { width: 1.05rem; height: 1.05rem; }
+.av-btn { border: 2px solid var(--nuit); background: var(--nuit); color: #ffffff; border-radius: 999px; padding: .4rem 1.1rem; font-weight: 700; font-size: 1rem; }
+.av-btn.sec { background: #ffffff; color: var(--nuit); }
+.av-btn:disabled { opacity: .45; cursor: default; }
+.av-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+
+/* journal */
+.av-journal { background: var(--papier); border: 2px solid var(--encre); border-radius: 6px; padding: .9rem 1.1rem; margin: 0 0 1rem; box-shadow: 4px 4px 0 var(--nuit-pale); }
+.av-journal .nom { font-family: var(--titre); font-weight: 700; font-size: 1.5rem; text-align: center; border-bottom: 3px double var(--encre); padding-bottom: .2rem; margin: 0 0 .1rem; letter-spacing: .04em; }
+.av-journal .date { text-align: center; font-size: .85rem; color: var(--doux); border-bottom: 1px solid var(--encre); margin: 0 0 .6rem; padding-bottom: .2rem; }
+.av-journal h3 { margin: 0 0 .5rem; font-size: 1.25rem; display: flex; gap: .5rem; align-items: center; }
+.av-journal .cols { columns: 2 280px; column-gap: 1.6rem; column-rule: 1px solid var(--trait); }
+.av-journal .cols p { break-inside: avoid; text-align: justify; hyphens: auto; }
+.av-journal .sig { font-style: italic; text-align: right; color: var(--doux); margin: 0; }
+
+/* poème */
+.av-poeme { background: linear-gradient(#eaf4fb, #ffffff); border: 2px solid #9cc7e0; border-radius: 14px; padding: .9rem 1.2rem; margin: 0 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 1rem; align-items: center; }
+@media (max-width: 600px) { .av-poeme { grid-template-columns: minmax(0, 1fr); } }
+.av-poeme h3 { margin: 0 0 .4rem; display: flex; gap: .5rem; align-items: center; }
+.av-poeme p { font-style: italic; line-height: 1.75; margin: 0; }
+.av-poeme svg { width: 100%; height: auto; }
+
+/* QCM */
+.av-qs { display: grid; gap: .6rem; }
+.av-q { background: #ffffff; border: 2px solid var(--trait); border-radius: 14px; padding: .6rem .8rem; }
+.av-q.ok { border-color: var(--ok); }
+.av-q .t { display: flex; align-items: center; gap: .5rem; font-weight: 700; margin-bottom: .45rem; }
+.av-opts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.av-opts button { border: 2px solid var(--trait); background: #ffffff; border-radius: 999px; padding: .3rem .9rem; font-size: 1rem; color: var(--encre); text-align: left; }
+.av-opts button:hover:not(:disabled) { border-color: var(--nuit); }
+.av-opts button.ok { border-color: var(--ok); background: var(--ok-pale); font-weight: 700; }
+.av-opts button.non { border-color: var(--faux); background: var(--faux-pale); text-decoration: line-through; }
+.av-opts button:disabled { cursor: default; }
+
+/* textes à trous */
+.av-texte { background: #ffffff; border: 2px solid var(--trait); border-radius: 14px; padding: .8rem 1rem; line-height: 2.6; }
+.av-trou { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; margin: 0 .1rem; }
+.av-trou small { font-size: .7rem; color: var(--doux); margin-top: .1rem; }
+.av-texte select { font-family: var(--texte); font-size: 1rem; border: 2px solid var(--nuit); border-radius: 8px; background: var(--or-pale); color: var(--encre); padding: .05rem .2rem; }
+.av-texte select.ok { border-color: var(--ok); background: var(--ok-pale); }
+.av-texte select.non { border-color: var(--faux); background: var(--faux-pale); }
+.av-temoin { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: .8rem; align-items: start; }
+.av-temoin svg { width: 100%; height: auto; }
+@media (max-width: 560px) { .av-temoin { grid-template-columns: minmax(0, 1fr); } .av-temoin > div:first-child { max-width: 90px; } }
+
+/* grammaire */
+.av-phr { background: #ffffff; border: 2px solid var(--trait); border-radius: 12px; padding: .45rem .7rem; margin: 0 0 .45rem; display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.av-phr.ok { border-color: var(--ok); background: var(--ok-pale); }
+.av-gr { border: 2px dashed #b9c3d6; background: #ffffff; border-radius: 8px; padding: .1rem .5rem; font-size: 1.05rem; color: var(--encre); }
+.av-gr.v { border: 0; font-weight: 700; color: var(--rouge); text-decoration: underline; padding: .1rem .2rem; cursor: default; background: transparent; }
+.av-gr.non { border-color: var(--faux); background: var(--faux-pale); }
+.av-gr.ok { border-style: solid; border-color: var(--ok); background: #ffffff; font-weight: 700; }
+.av-nat { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; margin: 0 .15rem .3rem; line-height: 1.3; }
+.av-nat u { text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
+.av-nat select { font-size: .88rem; margin-top: .2rem; }
+.av-nat-box { line-height: 1.5; }
+
+/* recherche */
+.av-cible { display: flex; align-items: center; gap: .6rem; background: var(--or-pale); border-radius: 12px; padding: .5rem .8rem; margin: 0 0 .6rem; font-size: 1.15rem; font-weight: 700; }
+.av-cible .prog { margin-left: auto; font-weight: 400; color: var(--doux); font-size: .95rem; }
+.av-zone { cursor: pointer; }
+.av-zone circle { fill: transparent; stroke: transparent; }
+.av-zone:focus { outline: none; }
+.av-zone:focus-visible circle { stroke: #ffd23f; stroke-width: 4; stroke-dasharray: 8 6; }
+.av-zone.trouve circle { stroke: #6ee39a; stroke-width: 5; fill: rgba(110, 227, 154, .18); }
+.av-zone.non circle { stroke: #ff7a6e; stroke-width: 5; }
+
+/* écriture */
+.av-ecrire { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 760px) { .av-ecrire { grid-template-columns: minmax(0, 1fr); } }
+.av-ecrire textarea { width: 100%; min-height: 12rem; font-family: var(--texte); font-size: 1.05rem; line-height: 1.7; border: 2px solid var(--nuit); border-radius: 12px; padding: .6rem .8rem; background: var(--papier) repeating-linear-gradient(transparent 0 1.75rem, #e3e9f3 1.75rem 1.8rem); color: var(--encre); resize: vertical; }
+.av-checks { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .25rem; font-size: .98rem; }
+.av-checks li::before { content: "○ "; color: var(--doux); font-weight: 700; }
+.av-checks li.ok { color: var(--ok); font-weight: 700; }
+.av-checks li.ok::before { content: "✓ "; color: var(--ok); }
+.av-boite { background: var(--nuit-pale); border-radius: 12px; padding: .6rem .8rem; font-size: .95rem; }
+.av-boite b { display: block; margin: .3rem 0 .2rem; color: var(--nuit); }
+.av-puces { display: flex; flex-wrap: wrap; gap: .3rem; }
+.av-puces button { border: 1.5px solid var(--nuit); background: #ffffff; color: var(--encre); border-radius: 999px; padding: .05rem .6rem; font-size: .9rem; line-height: 1.6; }
+
+/* indice */
+.av-indice { margin-top: 1rem; background: var(--or-pale); border: 3px solid var(--or); border-radius: 14px; padding: .8rem 1rem; }
+.av-indice .tt { font-family: var(--titre); font-weight: 700; font-size: 1.15rem; color: #8a5a10; margin: 0 0 .3rem; display: flex; align-items: center; gap: .5rem; }
+.av-indice .txt { background: #ffffff; border-left: 4px solid var(--or); border-radius: 6px; padding: .5rem .7rem; font-size: 1.05rem; }
+.av-indice .q { font-weight: 700; margin: .6rem 0 .4rem; }
+.av-choix { display: flex; flex-wrap: wrap; gap: .4rem; }
+.av-choix button { border: 3px solid var(--trait); background: #ffffff; border-radius: 12px; padding: .15rem .3rem .25rem; width: 84px; font-size: .82rem; color: var(--encre); line-height: 1.2; }
+.av-choix button svg { width: 100%; height: auto; display: block; }
+.av-choix button.non { border-color: var(--faux); background: var(--faux-pale); }
+.av-choix button.ok { border-color: var(--ok); background: var(--ok-pale); }
+.av-choix button.elim { display: none; }
+.av-indice.resolu .av-choix button:not(.ok) { display: none; }
+
+.av-retour { min-height: 1.5rem; font-weight: 700; margin: .5rem 0 0; }
+.av-retour.ok { color: var(--ok); }
+.av-retour.faux { color: var(--faux); }
+
+/* final */
+.av-accuse { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .5rem; }
+.av-accuse button { border: 3px solid var(--trait); background: #ffffff; border-radius: 12px; padding: .3rem; font-size: .95rem; font-weight: 700; color: var(--encre); }
+.av-accuse button svg { width: 100%; max-width: 90px; height: auto; display: block; margin: 0 auto; }
+.av-accuse button.elim { display: none; }
+.av-accuse button.non { border-color: var(--faux); }
+.av-recit { background: var(--papier); border: 2px solid var(--or); border-radius: 14px; padding: .9rem 1.1rem; margin: 1rem 0; }
+.av-recit h3 { margin: 0 0 .4rem; color: var(--rouge); display: flex; gap: .5rem; align-items: center; }
+.av-bravo { background: var(--ok-pale); border: 2px solid var(--ok); border-radius: 14px; padding: .8rem 1rem; margin-top: 1rem; font-weight: 700; }
+
+.av-prof { margin-top: 2.5rem; border: 2px solid var(--trait); border-radius: 14px; padding: .8rem 1rem; background: #ffffff; font-size: .98rem; }
+.av-prof summary { cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; }
+.av-prof li { margin-bottom: .35rem; }
+
+@media (prefers-reduced-motion: reduce) { .av *, .av *::before, .av *::after { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="av" id="av">
+
+<div class="av-hero" id="av-hero"></div>
+
+<div class="av-intro">
+  <p>Au village de <strong>Sapinou</strong>, tout en haut du grand sapin, brille la <strong>clochette d'argent</strong>. À minuit, elle sonne pour guider le Père Noël jusqu'au village. Mais ce soir, la clochette a disparu ! Huit animaux étaient près de la place. L'inspectrice <strong>Mirabelle</strong> a besoin de toi.</p>
+  <p><strong>Comment jouer :</strong> chaque exercice réussi te donne un <strong>indice</strong>. Attention, l'indice ne donne jamais de nom ! Relis bien les <strong>fiches des suspects</strong> pour trouver qui est innocenté. À la fin, il ne restera qu'un seul suspect…</p>
+</div>
+
+<div class="av-barre">
+  <span class="lbl">Suspects :</span>
+  <div class="av-tetes" id="av-tetes"></div>
+  <span class="cpt" id="av-cpt">Indices : 0 / 7</span>
+</div>
+
+<div class="av-tableau">
+  <h2>📌 Le tableau de l'inspectrice</h2>
+  <div class="av-sus-grille" id="av-sus"></div>
+</div>
+<p class="av-carnet-t">🔍 Le carnet d'indices</p>
+<ol class="av-carnet" id="av-carnet"></ol>
+
+<ol class="av-plan" id="av-plan">
+  <li data-m="1">1. La Gazette : lecture</li>
+  <li data-m="2">2. La déposition du boulanger : conjugaison</li>
+  <li data-m="3">3. Au bureau de poste : grammaire</li>
+  <li data-m="4">4. Le poème de l'étang : interprétation</li>
+  <li data-m="5">5. La photo de 18 h 30 : cherche dans l'image</li>
+  <li data-m="6">6. Le stand de marrons : homophones</li>
+  <li data-m="7">7. Ma déposition : écriture</li>
+  <li data-m="8">8. L'heure de vérité</li>
+</ol>
+
+<!-- 1 -->
+<section class="av-mission" id="av-m1">
+  <div class="av-tete"><span class="av-num">1</span><h2>La Gazette : lecture</h2><span class="av-ico" data-ico="gazette"></span></div>
+  <p class="av-consigne">Lis l'article du journal, puis réponds aux questions.</p>
+  <div class="av-journal">
+    <p class="nom">La Gazette des Sapins</p>
+    <p class="date">Mercredi 24 décembre · Édition spéciale</p>
+    <h3 id="av-art-t">La clochette d'argent a disparu !</h3>
+    <div class="cols" id="av-article"></div>
+    <p class="sig">Firmin Plume, envoyé spécial</p>
+  </div>
+  <div class="av-qs" id="av-q1"></div>
+  <div class="av-indice" id="av-ind-1" hidden></div>
+</section>
+
+<!-- 2 -->
+<section class="av-mission" id="av-m2">
+  <div class="av-tete"><span class="av-num">2</span><h2>La déposition du boulanger : conjugaison</h2><span class="av-ico" data-ico="pain"></span></div>
+  <p class="av-consigne">Bruno l'ours raconte sa soirée à l'inspectrice. Choisis la bonne forme du verbe : l'infinitif et le temps sont écrits sous chaque case.</p>
+  <div class="av-temoin"><div id="av-img-bruno"></div><div class="av-texte" id="av-t2"></div></div>
+  <div class="av-actions"><button type="button" class="av-btn" id="av-v2">Vérifier</button></div>
+  <p class="av-retour" id="av-retour-2" aria-live="polite"></p>
+  <div class="av-indice" id="av-ind-2" hidden></div>
+</section>
+
+<!-- 3 -->
+<section class="av-mission" id="av-m3">
+  <div class="av-tete"><span class="av-num">3</span><h2>Au bureau de poste : grammaire</h2><span class="av-ico" data-ico="lettres"></span></div>
+  <h3>a. Le sujet du verbe</h3>
+  <p class="av-consigne">Clique sur le groupe sujet du verbe souligné en rouge. Attention : le sujet n'est pas toujours avant le verbe !</p>
+  <div id="av-sujets"></div>
+  <h3>b. La nature des mots</h3>
+  <p class="av-consigne">Choisis la nature de chaque mot souligné. Attention au petit mot « les » : il n'a pas la même nature dans les deux phrases !</p>
+  <div class="av-texte av-nat-box" id="av-natures"></div>
+  <div class="av-actions"><button type="button" class="av-btn" id="av-v3">Vérifier</button></div>
+  <p class="av-retour" id="av-retour-3" aria-live="polite"></p>
+  <div class="av-indice" id="av-ind-3" hidden></div>
+</section>
+
+<!-- 4 -->
+<section class="av-mission" id="av-m4">
+  <div class="av-tete"><span class="av-num">4</span><h2>Le poème de l'étang : interprétation</h2><span class="av-ico" data-ico="patin"></span></div>
+  <p class="av-consigne">Un habitant a écrit un poème sur le concours de patinage. Lis-le bien : chaque mot compte !</p>
+  <div class="av-poeme"><div id="av-poeme"></div><div id="av-img-etang"></div></div>
+  <div class="av-qs" id="av-q4"></div>
+  <div class="av-indice" id="av-ind-4" hidden></div>
+</section>
+
+<!-- 5 -->
+<section class="av-mission" id="av-m5">
+  <div class="av-tete"><span class="av-num">5</span><h2>La photo de 18 h 30 : cherche dans l'image</h2><span class="av-ico" data-ico="photo"></span></div>
+  <p class="av-consigne">Voici la photo de la place prise par la Gazette à 18 h 30. Écoute ou lis le mot, puis clique sur le détail dans l'image.</p>
+  <div class="av-cible" id="av-cible"></div>
+  <div class="av-scene" id="av-village"></div>
+  <p class="av-retour" id="av-retour-5" aria-live="polite"></p>
+  <div class="av-indice" id="av-ind-5" hidden></div>
+</section>
+
+<!-- 6 -->
+<section class="av-mission" id="av-m6">
+  <div class="av-tete"><span class="av-num">6</span><h2>Le stand de marrons : homophones</h2><span class="av-ico" data-ico="marrons"></span></div>
+  <p class="av-consigne">Choisis le bon homophone : a ou à, et ou est, son ou sont, se ou ce, ou ou où, on ou ont.</p>
+  <div class="av-texte" id="av-t6"></div>
+  <div class="av-actions"><button type="button" class="av-btn" id="av-v6">Vérifier</button></div>
+  <p class="av-retour" id="av-retour-6" aria-live="polite"></p>
+  <div class="av-indice" id="av-ind-6" hidden></div>
+</section>
+
+<!-- 7 -->
+<section class="av-mission" id="av-m7">
+  <div class="av-tete"><span class="av-num">7</span><h2>Ma déposition : écriture</h2><span class="av-ico" data-ico="carnet"></span></div>
+  <p>Le journaliste de la Gazette a besoin de témoins. Regarde encore la photo de 18 h 30 et <strong>raconte ce qu'on voyait sur la place</strong>, comme si tu y étais.</p>
+  <div class="av-ecrire">
+    <div>
+      <textarea id="av-depo" aria-label="Ta déposition" placeholder="Hier soir, sur la place, il faisait nuit…"></textarea>
+      <ul class="av-checks" id="av-checks7">
+        <li data-c="phrases">Au moins 4 phrases</li>
+        <li data-c="imparfait">Au moins 3 verbes à l'imparfait (-ait, -aient)</li>
+        <li data-c="liaison">Au moins 1 mot de liaison</li>
+        <li data-c="details">Au moins 2 détails de la photo</li>
+      </ul>
+      <div class="av-actions"><button type="button" class="av-btn" id="av-v7" disabled>Remettre ma déposition</button></div>
+      <p class="av-retour" id="av-retour-7" aria-live="polite"></p>
+    </div>
+    <div class="av-boite" id="av-boite7">
+      <strong>Boîte à mots</strong> <span style="color:var(--doux)">(clique pour ajouter)</span>
+      <b>Pour commencer</b>
+      <div class="av-puces"><button type="button">Il faisait nuit.</button><button type="button">La neige tombait doucement.</button><button type="button">La lune brillait.</button></div>
+      <b>Mots de liaison</b>
+      <div class="av-puces"><button type="button">D'abord,</button><button type="button">Ensuite,</button><button type="button">Pendant que</button><button type="button">Plus loin,</button><button type="button">Soudain,</button><button type="button">Enfin,</button></div>
+      <b>Détails de la photo</b>
+      <div class="av-puces"><button type="button">le sapin</button><button type="button">le bonhomme de neige</button><button type="button">les pingouins</button><button type="button">le traîneau</button><button type="button">l'étang</button><button type="button">l'horloge</button><button type="button">le chat</button></div>
+    </div>
+  </div>
+  <div class="av-indice" id="av-ind-7" hidden></div>
+</section>
+
+<!-- 8 -->
+<section class="av-mission" id="av-m8">
+  <div class="av-tete"><span class="av-num">8</span><h2>L'heure de vérité</h2><span class="av-ico" data-ico="clochette"></span></div>
+  <p>Minuit approche ! Quand il ne reste qu'<strong>un seul suspect</strong> sur le tableau, clique sur lui pour l'accuser. Si tu accuses trop tôt, l'inspectrice refusera : il faut des preuves !</p>
+  <div class="av-accuse" id="av-accuse"></div>
+  <p class="av-retour" id="av-retour-8" aria-live="polite"></p>
+  <div id="av-fin" hidden>
+    <div class="av-scene" id="av-finale"></div>
+    <div class="av-recit" id="av-recit"></div>
+    <h3>As-tu bien compris ?</h3>
+    <div class="av-qs" id="av-q8"></div>
+    <h3>La lettre de Rosalie</h3>
+    <p class="av-consigne">Écris la lettre d'excuse de Rosalie aux habitants de Sapinou.</p>
+    <div class="av-ecrire">
+      <div>
+        <textarea id="av-lettre" aria-label="La lettre de Rosalie" placeholder="Chers habitants de Sapinou,"></textarea>
+        <ul class="av-checks" id="av-checks8">
+          <li data-c="phrases">Au moins 4 phrases</li>
+          <li data-c="excuse">Rosalie s'excuse (pardon, excuses, désolée…)</li>
+          <li data-c="futur">Au moins 1 verbe au futur (je ferai, je serai, je promets que je…)</li>
+        </ul>
+        <div class="av-actions"><button type="button" class="av-btn" id="av-v8" disabled>Envoyer la lettre</button></div>
+        <p class="av-retour" id="av-retour-8b" aria-live="polite"></p>
+      </div>
+      <div class="av-boite">
+        <strong>Idées</strong>
+        <b>Expliquer</b>
+        <div class="av-puces"><button type="button">Je voulais que le Père Noël me remarque.</button><button type="button">Je n'aurais pas dû…</button></div>
+        <b>Promettre (au futur)</b>
+        <div class="av-puces"><button type="button">Je ne recommencerai plus.</button><button type="button">Je serai plus patiente.</button><button type="button">J'aiderai le maire à décorer le sapin.</button></div>
+        <b>Terminer</b>
+        <div class="av-puces"><button type="button">Joyeux Noël à tous !</button><button type="button">Votre petite Rosalie</button></div>
+      </div>
+    </div>
+    <div class="av-bravo" id="av-bravo" hidden>Bravo, détective ! Tu as résolu l'énigme de Sapinou. Grâce à toi, la clochette d'argent sonnera à minuit. Joyeux Noël ! 🔔🎄</div>
+  </div>
+</section>
+
+<details class="av-prof">
+  <summary>Pour l'enseignant : corrigé et pistes</summary>
+  <ul>
+    <li><strong>Principe :</strong> chaque exercice donne un indice, et l'élève doit trouver lui-même quel suspect cet indice innocente, en le croisant avec les fiches (métier, habitudes, détails des dessins). Le jeu refuse une mauvaise élimination. La coupable est <strong>Rosalie la renne</strong> : on ne peut pas l'innocenter. Indice caché dans son portrait : parmi les grelots dorés de son harnais, une clochette argentée.</li>
+    <li><strong>1. Lecture :</strong> elle aide le Père Noël à retrouver le village · entre 18 h et 18 h 30 · elle avait disparu · le voleur savait grimper ou voler · elle est sûre d'elle · passé composé. <em>Indice</em> : la chorale chantait de 18 h à 18 h 45, « même la plus petite » → <strong>Margot</strong> (choriste, la plus petite habitante).</li>
+    <li><strong>2. Conjugaison :</strong> pétrissais · ont sonné · finissaient · envahit · suis allé · étaient · ferai · vendrons · pouvez. <em>Indice</em> : pas un grain de farine dans la neige → <strong>Bruno</strong> (pattes pleines de farine).</li>
+    <li><strong>3. Grammaire :</strong> sujets : des centaines de lettres · Le facteur et son chat · il · Les enfants du village · des secrets bien gardés. Natures : petit (adjectif), hérisson (nom), trie (verbe), lentement (adverbe), les (déterminant), colorées (adjectif) · Il (pronom), les (pronom), sa (déterminant). <em>Indice</em> : celui qui distribue le courrier n'est pas sorti de la poste → <strong>Gaston</strong>.</li>
+    <li><strong>4. Interprétation :</strong> la glace qui reflète la lune · une comparaison · rose ou rouge · les patins font un joli bruit sur la glace · 18 h 30 · elle a gagné. <em>Indice</em> : la gagnante a patiné de 18 h à 18 h 40 avec le bonnet qu'elle a tricoté elle-même → <strong>Lili</strong>.</li>
+    <li><strong>5. Image :</strong> 10 détails, puis la silhouette à la fenêtre de la tour. <em>Indice</em> : grands yeux ronds et lunettes, elle répare l'horloge de 17 h à 19 h → <strong>Capucine</strong> (horlogère).</li>
+    <li><strong>6. Homophones :</strong> a · à · est · et · sont · se · Où · est · a · ont · on · ou. <em>Indice</em> : le marchand de marrons n'a pas quitté son stand → <strong>Hector</strong>. (Piège : la fiche dit qu'il est « rusé et farceur », mais ce n'est pas une preuve !)</li>
+    <li><strong>7. Écriture :</strong> déposition à l'imparfait (au moins 4 phrases, 3 verbes à l'imparfait, un mot de liaison, 2 détails de la photo), vérifiés automatiquement. <em>Indice</em> : celui qui fabrique les jouets a la patte dans le plâtre et ne peut pas grimper → <strong>Pépin</strong>. (Piège : sa fiche dit « d'habitude, il grimpe partout ».)</li>
+    <li><strong>8. Fin :</strong> pour que le Père Noël la remarque · on ne se fait pas remarquer en prenant ce qui appartient aux autres · elle a été choisie pour guider le traîneau. Puis la lettre d'excuse (vérifiée : 4 phrases, une excuse, un verbe au futur).</li>
+    <li><strong>Pistes :</strong> faire justifier chaque élimination à l'oral ou à l'écrit (« Margot est innocente parce que… ») ; lire la Gazette à voix haute comme un journal télévisé ; écrire la une de la Gazette du 25 décembre ; inventer un nouvel habitant suspect avec sa fiche et un indice qui l'innocente.</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('av');
+  if (!R) return;
+  function $(id) { return document.getElementById(id); }
+
+  /* DESSINS */
+  var K = '#2b2b3a';
+  function st(w) { return ' stroke="' + K + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"'; }
+  var ST = st(2.5);
+  function svg(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>'; }
+  function place(f, x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + f + '</g>'; }
+  function hasard(graine) { var r = graine; return function () { r = (r * 9301 + 49297) % 233280; return r / 233280; }; }
+
+  /* --- objets --- */
+  function etoileP(cx, cy, r) { var p = []; for (var k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); } return p.join(' '); }
+  function boule(cx, cy, r, c) { return '<rect x="' + (cx - r * .3) + '" y="' + (cy - r - 4) + '" width="' + (r * .6) + '" height="5" fill="#d9a43a"' + st(1.2) + '/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c + '"' + st(2) + '/><circle cx="' + (cx - r * .35) + '" cy="' + (cy - r * .35) + '" r="' + (r * .25) + '" fill="#ffffff" opacity=".7"/>'; }
+  function cadeau(x, y, w, h, c, rb) {
+    var n = w / 3.5;
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"' + st(2) + '/><path d="M' + (x + w / 2) + ' ' + y + ' v' + h + ' M' + x + ' ' + (y + h / 2) + ' h' + w + '" stroke="' + rb + '" stroke-width="' + Math.max(3, w / 9).toFixed(1) + '"/>' +
+      '<ellipse cx="' + (x + w / 2 - n / 2) + '" cy="' + (y - n / 4) + '" rx="' + (n / 2) + '" ry="' + (n / 3.2) + '" fill="' + rb + '"' + st(1.2) + '/><ellipse cx="' + (x + w / 2 + n / 2) + '" cy="' + (y - n / 4) + '" rx="' + (n / 2) + '" ry="' + (n / 3.2) + '" fill="' + rb + '"' + st(1.2) + '/>';
+  }
+  function flocon(cx, cy, r, c) { c = c || '#ffffff'; var s = '<g stroke="' + c + '" stroke-width="' + Math.max(1.4, r / 7).toFixed(1) + '" stroke-linecap="round" fill="none">'; for (var k = 0; k < 3; k++) { var a = k * Math.PI / 3, dx = r * Math.cos(a), dy = r * Math.sin(a); s += '<path d="M' + (cx - dx).toFixed(1) + ' ' + (cy - dy).toFixed(1) + ' L' + (cx + dx).toFixed(1) + ' ' + (cy + dy).toFixed(1) + '"/>'; } return s + '</g>'; }
+  function bonhomme(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><circle cx="0" cy="30" r="22" fill="#ffffff"' + st(2) + '/><circle cx="0" cy="0" r="15" fill="#ffffff"' + st(2) + '/><circle cx="-5" cy="-3" r="2" fill="' + K + '"/><circle cx="5" cy="-3" r="2" fill="' + K + '"/><path d="M0 1 l11 3 l-11 2 z" fill="#f08a3c"' + st(1) + '/><path d="M-5 7 q5 3 10 0" stroke="' + K + '" stroke-width="1.5" fill="none"/><path d="M-13 12 Q0 18 13 12" stroke="#1f7a4d" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M8 14 l3 12" stroke="#1f7a4d" stroke-width="5" stroke-linecap="round"/><rect x="-14" y="-14" width="28" height="4" fill="' + K + '"/><rect x="-9" y="-28" width="18" height="15" fill="' + K + '"/><rect x="-9" y="-18" width="18" height="3" fill="#b8322a"/><circle cx="0" cy="26" r="2" fill="' + K + '"/><circle cx="0" cy="36" r="2" fill="' + K + '"/><path d="M-20 24 l-14 -10 M-30 17 l-4 -6 M20 24 l14 -10 M30 17 l4 -6" stroke="#7a4a2a" stroke-width="2.5" stroke-linecap="round"/></g>'; }
+  function sapin(decor) {
+    var s = '<rect x="-10" y="-20" width="20" height="24" fill="#8a5a2b"' + st(2) + '/><path d="M-22 2 h44 l-5 22 h-34 z" fill="#b8322a"' + st(2) + '/>';
+    s += '<path d="M0 -200 L40 -140 H22 L62 -82 H40 L84 -20 H-84 L-40 -82 H-62 L-22 -140 H-40 Z" fill="#2e8b57"' + st(2.5) + '/>';
+    s += '<path d="M-26 -36 Q0 -24 26 -36 M-50 -26 l12 -8 M40 -30 l12 -8 M20 -92 l10 -6 M-30 -146 l8 -6" stroke="#1f6b43" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    if (decor) {
+      s += '<path d="M-30 -150 Q0 -128 30 -148 M-50 -94 Q0 -66 52 -92 M-70 -34 Q0 -2 72 -34" stroke="#d9a43a" stroke-width="4" fill="none" stroke-dasharray="2 5" stroke-linecap="round"/>';
+      [[-14, -160, '#b8322a'], [18, -120, '#2a5d8f'], [-34, -104, '#d9a43a'], [30, -74, '#b8322a'], [-12, -60, '#7a4fb0'], [-58, -40, '#2a5d8f'], [56, -42, '#d9a43a'], [6, -30, '#b8322a']].forEach(function (b) { s += boule(b[0], b[1], 7, b[2]); });
+      var rnd = hasard(11), c = ['#ffe36b', '#ff9e9e', '#9fe0ff', '#ffffff'];
+      for (var i = 0; i < 26; i++) { var y = -190 + rnd() * 165, w = (y + 200) * .42; s += '<circle cx="' + ((rnd() * 2 - 1) * w).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.4" fill="' + c[i % 4] + '"/>'; }
+    }
+    return s;
+  }
+  function clochette(x, y, s, c) {
+    c = c || '#d5dce4';
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><circle cx="0" cy="32" r="6" fill="#9aa3ad"' + st(2) + '/><path d="M0 -26 Q-22 -24 -24 6 Q-25 22 -34 28 H34 Q25 22 24 6 Q22 -24 0 -26 Z" fill="' + c + '"' + st(2.5) + '/><path d="M-12 -14 Q-16 0 -16 16" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><path d="M0 -26 q-16 -14 -20 -2 q6 8 20 2 q16 -14 20 -2 q-6 8 -20 2" fill="#b8322a"' + st(2) + '/><circle cx="0" cy="-26" r="4" fill="#b8322a"' + st(1.5) + '/></g>';
+  }
+  function pingouin(c, o) {
+    o = o || {}; var s = '';
+    if (o.patine) s += '<path d="M5 60 h17 M22 60 q3 0 3 -3 M24 60 h14 M38 60 q3 0 3 -3" stroke="#9aa3ad" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M13 56 v4 M30 56 v4" stroke="#9aa3ad" stroke-width="2"/>';
+    s += '<ellipse cx="13" cy="56" rx="7" ry="3.5" fill="#f2a33a"' + st(1.5) + '/><ellipse cx="29" cy="56" rx="7" ry="3.5" fill="#f2a33a"' + st(1.5) + '/>';
+    var fl = o.patine ? 'M8 30 q-12 0 -14 -8 M32 30 q12 0 14 -8' : 'M8 30 q-6 10 -2 18 M32 30 q6 10 2 18';
+    s += '<path d="' + fl + '" stroke="' + K + '" stroke-width="6" stroke-linecap="round" fill="none"/>';
+    s += '<ellipse cx="20" cy="36" rx="14" ry="18" fill="' + K + '"/><ellipse cx="20" cy="40" rx="9" ry="13" fill="#ffffff"/>';
+    s += '<circle cx="20" cy="16" r="11" fill="' + K + '"/><ellipse cx="20" cy="19" rx="7.5" ry="6" fill="#ffffff"/><circle cx="17" cy="17" r="1.6" fill="' + K + '"/><circle cx="23" cy="17" r="1.6" fill="' + K + '"/><path d="M17.5 20 h5 l-2.5 3.5 z" fill="#f2a33a"/><circle cx="14.5" cy="21" r="1.6" fill="#f4a3a3"/><circle cx="25.5" cy="21" r="1.6" fill="#f4a3a3"/>';
+    s += '<path d="M10 26 Q20 31 30 26 L30 30 Q20 35 10 30 Z" fill="' + c + '"/><path d="M24 31 l2 9 l4 -1 l-2 -8" fill="' + c + '"/>';
+    if (o.bonnet) s += '<path d="M9.5 13 Q20 -4 30.5 13 Z" fill="' + o.bonnet + '"/><circle cx="20" cy="3" r="3" fill="#ffffff"/>';
+    return s;
+  }
+  function chatDort() {
+    return '<path d="M14 -6 q18 2 10 14 q-6 6 -24 4" stroke="' + K + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M14 -6 q18 2 10 14 q-6 6 -24 4" stroke="#f08a3c" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="0" rx="18" ry="10" fill="#f08a3c"' + st(2) + '/><path d="M-24 -8 L-22 -18 L-16 -12 L-11 -18 L-8 -8 Z" fill="#f08a3c"' + st(1.5) + '/><circle cx="-16" cy="-4" r="9" fill="#f08a3c"' + st(2) + '/>' +
+      '<path d="M-21 -4 q2 2 4 0 M-14 -4 q2 2 4 0" stroke="' + K + '" stroke-width="1.4" fill="none"/><path d="M-6 -8 q4 6 0 12" stroke="#d8702a" stroke-width="2" fill="none"/>' +
+      '<text x="-4" y="-18" font-family="Andika, sans-serif" font-size="10" font-weight="700" fill="#ffffff">z</text><text x="4" y="-28" font-family="Andika, sans-serif" font-size="13" font-weight="700" fill="#ffffff">z</text>';
+  }
+  function painEpice(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><circle cx="0" cy="-14" r="8" fill="#b5713a"' + st(1.5) + '/><path d="M-6 -7 h12 l10 4 q3 4 -1 6 l-8 -2 l1 8 l6 10 q1 4 -3 4 l-7 -8 l-7 8 q-4 0 -3 -4 l6 -10 l1 -8 l-8 2 q-4 -2 -1 -6 z" fill="#b5713a"' + st(1.5) + '/><circle cx="-3" cy="-15" r="1.3" fill="#ffffff"/><circle cx="3" cy="-15" r="1.3" fill="#ffffff"/><path d="M-3 -11 q3 2 6 0" stroke="#ffffff" stroke-width="1.2" fill="none"/><circle cx="0" cy="0" r="1.6" fill="#d0433b"/><circle cx="0" cy="6" r="1.6" fill="#1f7a4d"/></g>'; }
+  function chevalBascule(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M-26 16 Q0 28 26 16" stroke="#a8672e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-12 4 l-4 15 M12 4 l4 15" stroke="#a8672e" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M-20 -2 q-8 -2 -10 6" stroke="#b8322a" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="18" ry="7" fill="#f2c94c"' + st(1.8) + '/><path d="M10 -4 L16 -16" stroke="' + K + '" stroke-width="10" stroke-linecap="round"/><path d="M10 -4 L16 -16" stroke="#f2c94c" stroke-width="6.5" stroke-linecap="round"/><ellipse cx="21" cy="-18" rx="8" ry="5" fill="#f2c94c"' + st(1.8) + '/><path d="M13 -22 q-4 6 -2 14" stroke="#b8322a" stroke-width="3" fill="none"/><circle cx="23" cy="-19" r="1.3" fill="' + K + '"/><rect x="-6" y="-8" width="10" height="4" fill="#b8322a"/></g>';
+  }
+  function traineau() {
+    return '<path d="M-30 -44 Q-40 -82 -10 -86 Q22 -88 14 -44 Z" fill="#a8672e"' + ST + '/>' + cadeau(-28, -64, 16, 14, '#2a5d8f', '#ffd23f') + cadeau(-6, -70, 14, 12, '#1f7a4d', '#ffffff') +
+      '<path d="M-60 0 Q-66 -42 -42 -46 L30 -46 Q52 -46 54 -20 L54 0 Z" fill="#b8322a"' + ST + '/><path d="M-56 -10 H50" stroke="#d9a43a" stroke-width="4"/><path d="M-48 -30 q8 -8 16 0 q8 -8 16 0" stroke="#d9a43a" stroke-width="2.5" fill="none"/>' +
+      '<path d="M-44 0 v14 M30 0 v14" stroke="#d9a43a" stroke-width="4"/><path d="M-70 14 H56 Q74 14 72 -2" stroke="' + K + '" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-70 14 H56 Q74 14 72 -2" stroke="#d9a43a" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+  }
+
+  /* --- animaux (boîte 120 x 160, tête en 60,58) --- */
+  function yeuxRonds(o) {
+    if (o.fermes) return '<path d="M44 58 q5 4 10 0 M66 58 q5 4 10 0" stroke="' + K + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+    return '<circle cx="49" cy="58" r="4.6" fill="' + K + '"/><circle cx="71" cy="58" r="4.6" fill="' + K + '"/><circle cx="50.5" cy="56.4" r="1.5" fill="#ffffff"/><circle cx="72.5" cy="56.4" r="1.5" fill="#ffffff"/>';
+  }
+  function joues() { return '<circle cx="41" cy="68" r="5" fill="#f4a3a3" opacity=".75"/><circle cx="79" cy="68" r="5" fill="#f4a3a3" opacity=".75"/>'; }
+  function bouche(o) {
+    if (o.bouche === 'o') return '<ellipse cx="60" cy="78" rx="3.5" ry="4.5" fill="#8a2a2a"' + st(1.5) + '/>';
+    if (o.bouche === 'triste') return '<path d="M55 79 q5 -4 10 0" stroke="' + K + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    return '<path d="M55 75 q2.5 3 5 0 q2.5 3 5 0" stroke="' + K + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  }
+  function echarpe(c, r2) {
+    var s = '<path d="M33 86 Q60 100 87 86 L88 95 Q60 110 32 95 Z" fill="' + c + '"' + st(2) + '/><path d="M70 98 L73 122 L83 120 L80 96" fill="' + c + '"' + st(2) + '/>';
+    if (r2) s += '<path d="M44 92 v9 M56 95 v10 M68 95 v10 M80 90 v8 M73 109 l9 -1" stroke="' + r2 + '" stroke-width="3"/>';
+    return s;
+  }
+  function animal(o) {
+    var s = '', f = o.fur, p = o.pied || f, cb = o.brasCol || f;
+    if (o.queue) s += o.queue;
+    s += '<ellipse cx="60" cy="118" rx="28" ry="30" fill="' + f + '"' + ST + '/><ellipse cx="60" cy="125" rx="17" ry="20" fill="' + o.belly + '"/>';
+    s += '<ellipse cx="46" cy="149" rx="11" ry="6.5" fill="' + p + '"' + ST + '/><ellipse cx="74" cy="149" rx="11" ry="6.5" fill="' + p + '"' + ST + '/>';
+    if (o.surCorps) s += o.surCorps;
+    s += '<ellipse cx="35" cy="114" rx="8" ry="15" transform="rotate(28 35 114)" fill="' + cb + '"' + ST + '/><ellipse cx="85" cy="114" rx="8" ry="15" transform="rotate(-28 85 114)" fill="' + cb + '"' + ST + '/>';
+    if (o.tient) s += o.tient;
+    if (o.oreilles) s += o.oreilles;
+    s += '<circle cx="60" cy="58" r="32" fill="' + (o.tete || f) + '"' + ST + '/>';
+    if (o.visage) s += o.visage;
+    s += o.yeux || yeuxRonds(o);
+    s += joues();
+    if (o.nez !== false) s += '<ellipse cx="60" cy="69" rx="' + (o.nezR || 4.5) + '" ry="3.4" fill="' + (o.nez || K) + '"/>';
+    if (o.bec) s += o.bec;
+    if (!o.sansBouche) s += bouche(o);
+    if (o.cou) s += o.cou;
+    if (o.dessus) s += o.dessus;
+    return s;
+  }
+  function piquants() { var p = [], N = 22; for (var i = 0; i <= N; i++) { var a = (200 - i * 220 / N) * Math.PI / 180, r = i % 2 ? 31 : 46; p.push((60 + r * Math.cos(a)).toFixed(1) + ',' + (58 - r * Math.sin(a)).toFixed(1)); } return '<polygon points="' + p.join(' ') + '" fill="#6b4a33"' + ST + '/>'; }
+  var BOIS = 'M46 32 Q38 16 42 2 M41 14 Q32 10 28 2 M43 22 Q52 16 52 6 M74 32 Q82 16 78 2 M79 14 Q88 10 92 2 M77 22 Q68 16 68 6';
+  var MOUST = '<path d="M50 70 L32 66 M50 73 L32 76 M70 70 L88 66 M70 73 L88 76" stroke="' + K + '" stroke-width="1.4"/>';
+  var A = {
+    hector: { fur: '#e8792b', belly: '#fff3e6', pied: '#3b2a22',
+      queue: '<path d="M80 136 Q120 138 114 98 Q110 80 100 88 Q104 116 80 122 Z" fill="#e8792b"' + ST + '/><path d="M114 98 Q111 82 101 88 Q103 96 108 101 Z" fill="#ffffff"' + st(1.5) + '/>',
+      oreilles: '<path d="M34 46 L28 10 L56 32 Z" fill="#e8792b"' + ST + '/><path d="M86 46 L92 10 L64 32 Z" fill="#e8792b"' + ST + '/><path d="M31 27 L29 14 L41 23 Z" fill="#3b2a22"/><path d="M89 27 L91 14 L79 23 Z" fill="#3b2a22"/>',
+      visage: '<path d="M30 62 Q60 52 90 62 Q84 90 60 90 Q36 90 30 62 Z" fill="#fff3e6"/>',
+      cou: echarpe('#b8322a', '#ffffff'),
+      tient: '<path d="M86 112 L104 112 L95 136 Z" fill="#f3e2b8"' + st(2) + '/><circle cx="90" cy="110" r="3.6" fill="#7a4a2a"/><circle cx="97" cy="109" r="3.6" fill="#7a4a2a"/><circle cx="94" cy="104" r="3.6" fill="#7a4a2a"/><path d="M92 98 q-3 -6 1 -10 M99 99 q3 -6 -1 -10" stroke="#ffffff" stroke-width="2" fill="none" opacity=".8"/>' },
+    capucine: { fur: '#9b6b43', belly: '#f3dfc1', brasCol: '#7d5434', pied: '#f2a33a',
+      surCorps: '<path d="M50 112 l5 5 l5 -5 M60 122 l5 5 l5 -5 M48 131 l5 5 l5 -5 M62 137 l4 4 l4 -4" stroke="#b08a5f" stroke-width="2" fill="none"/>',
+      oreilles: '<path d="M36 36 L30 12 L50 28 Z" fill="#9b6b43"' + ST + '/><path d="M84 36 L90 12 L70 28 Z" fill="#9b6b43"' + ST + '/>',
+      visage: '<path d="M60 42 Q34 34 31 58 Q33 84 60 86 Q87 84 89 58 Q86 34 60 42 Z" fill="#f3dfc1"/>',
+      yeux: '<circle cx="47" cy="57" r="10" fill="#ffffff"' + st(2) + '/><circle cx="73" cy="57" r="10" fill="#ffffff"' + st(2) + '/><circle cx="48" cy="58" r="5.5" fill="' + K + '"/><circle cx="72" cy="58" r="5.5" fill="' + K + '"/><circle cx="50" cy="56" r="1.8" fill="#ffffff"/><circle cx="74" cy="56" r="1.8" fill="#ffffff"/><circle cx="47" cy="57" r="12.5" fill="none" stroke="#7a4fb0" stroke-width="2.8"/><circle cx="73" cy="57" r="12.5" fill="none" stroke="#7a4fb0" stroke-width="2.8"/>',
+      nez: false, sansBouche: true,
+      bec: '<path d="M55 68 L65 68 L60 78 Z" fill="#f2a33a"' + st(1.8) + '/>',
+      tient: '<path d="M90 130 L100 110" stroke="#9aa3ad" stroke-width="4" stroke-linecap="round"/><circle cx="101" cy="107" r="4.5" fill="none" stroke="#9aa3ad" stroke-width="3"/>' },
+    bruno: { fur: '#8a5a3c', belly: '#d9b48f', nezR: 6,
+      oreilles: '<circle cx="31" cy="38" r="11" fill="#8a5a3c"' + ST + '/><circle cx="31" cy="38" r="5" fill="#d9b48f"/><circle cx="89" cy="38" r="11" fill="#8a5a3c"' + ST + '/><circle cx="89" cy="38" r="5" fill="#d9b48f"/>',
+      visage: '<ellipse cx="60" cy="72" rx="15" ry="11" fill="#d9b48f"/>',
+      surCorps: '<path d="M42 102 H78 V136 Q60 144 42 136 Z" fill="#ffffff"' + st(2) + '/><g fill="#f3e9da"><circle cx="50" cy="116" r="2.2"/><circle cx="66" cy="124" r="2"/><circle cx="56" cy="132" r="1.8"/></g>',
+      tient: '<rect x="82" y="118" width="28" height="8" rx="4" fill="#d9a86b"' + st(2) + '/><g fill="#ffffff"><circle cx="26" cy="128" r="2.4"/><circle cx="31" cy="124" r="1.8"/><circle cx="24" cy="122" r="1.6"/><circle cx="94" cy="130" r="2"/></g>',
+      dessus: '<path d="M40 34 Q30 16 44 12 Q50 0 62 5 Q76 -2 80 12 Q94 14 82 34 Z" fill="#ffffff"' + ST + '/><rect x="40" y="28" width="42" height="10" rx="2" fill="#ffffff"' + ST + '/>' },
+    lili: { fur: '#f3efe9', belly: '#ffffff', nez: '#e57a93', nezR: 3.6,
+      queue: '<circle cx="88" cy="136" r="9" fill="#ffffff"' + ST + '/>',
+      oreilles: '<ellipse cx="46" cy="14" rx="9" ry="26" transform="rotate(-12 46 14)" fill="#f3efe9"' + ST + '/><ellipse cx="46" cy="16" rx="4.5" ry="18" transform="rotate(-12 46 16)" fill="#f4b6c2"/><ellipse cx="74" cy="14" rx="9" ry="26" transform="rotate(12 74 14)" fill="#f3efe9"' + ST + '/><ellipse cx="74" cy="16" rx="4.5" ry="18" transform="rotate(12 74 16)" fill="#f4b6c2"/>',
+      cou: echarpe('#e05d8a', '#ffffff'),
+      tient: '<path d="M90 112 L104 134 M102 110 L94 134" stroke="#9aa3ad" stroke-width="2.2" stroke-linecap="round"/><circle cx="97" cy="124" r="9" fill="#e05d8a"' + st(2) + '/><path d="M90 120 q7 4 14 0 M90 127 q7 -4 14 0" stroke="#b03a66" stroke-width="1.5" fill="none"/>' },
+    gaston: { fur: '#c89b6d', belly: '#f3e0c4', tete: '#ecd3ad',
+      oreilles: piquants(),
+      visage: '<circle cx="35" cy="44" r="6" fill="#ecd3ad"' + st(2) + '/><circle cx="85" cy="44" r="6" fill="#ecd3ad"' + st(2) + '/>',
+      surCorps: '<path d="M38 92 L86 134" stroke="#7a4a2a" stroke-width="5"/><rect x="78" y="114" width="16" height="11" fill="#ffffff"' + st(1.2) + '/><path d="M78 114 l8 6 l8 -6" fill="none"' + st(1) + '/><rect x="72" y="122" width="28" height="22" rx="3" fill="#a8672e"' + st(2) + '/>',
+      dessus: '<path d="M30 42 Q30 18 60 18 Q90 18 90 42 Z" fill="#2a5d8f"' + ST + '/><path d="M86 40 Q104 38 106 46 L86 46 Z" fill="#1d4268"' + st(2) + '/><circle cx="60" cy="28" r="4" fill="#ffd23f"' + st(1.2) + '/>' },
+    rosalie: { fur: '#a86b3c', belly: '#f0d6b0', nez: '#5a3420', nezR: 6,
+      queue: '<circle cx="88" cy="132" r="6" fill="#ffffff"' + st(2) + '/>',
+      oreilles: '<path d="' + BOIS + '" stroke="' + K + '" stroke-width="8" fill="none" stroke-linecap="round"/><path d="' + BOIS + '" stroke="#d9a86b" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="48" rx="13" ry="6" transform="rotate(-28 28 48)" fill="#a86b3c"' + ST + '/><ellipse cx="92" cy="48" rx="13" ry="6" transform="rotate(28 92 48)" fill="#a86b3c"' + ST + '/>',
+      visage: '<ellipse cx="60" cy="72" rx="15" ry="12" fill="#e3b98a"/>',
+      surCorps: '<path d="M33 100 Q60 116 87 100" stroke="' + K + '" stroke-width="10" fill="none"/><path d="M33 100 Q60 116 87 100" stroke="#b8322a" stroke-width="6" fill="none"/><circle cx="44" cy="109" r="4" fill="#ffd23f"' + st(1.5) + '/><circle cx="76" cy="109" r="4" fill="#ffd23f"' + st(1.5) + '/><path d="M60 108 q-6 0 -6 7 q0 3 -2 4 h16 q-2 -1 -2 -4 q0 -7 -6 -7 z" fill="#dfe5ec"' + st(1.5) + '/>',
+      dessus: '<path d="M62 30 q6 -8 12 0 q-6 4 -12 0 z" fill="#1f7a4d"/><path d="M70 27 q8 -3 10 5 q-6 1 -10 -5 z" fill="#1f7a4d"/><circle cx="69" cy="30" r="2.6" fill="#d0433b"/><circle cx="73.5" cy="31" r="2.6" fill="#d0433b"/>' },
+    pepin: { fur: '#d4652a', belly: '#fbe3c7',
+      queue: '<path d="M78 140 Q122 142 116 96 Q112 58 86 62 Q100 72 98 94 Q96 120 78 122 Z" fill="#d4652a"' + ST + '/><path d="M108 76 q5 10 3 24" stroke="#e98a4f" stroke-width="3" fill="none" stroke-linecap="round"/>',
+      oreilles: '<path d="M38 38 L33 12 L54 30 Z" fill="#d4652a"' + ST + '/><path d="M82 38 L87 12 L66 30 Z" fill="#d4652a"' + ST + '/><path d="M33 12 l-4 -7 M33 12 l1 -8 M87 12 l4 -7 M87 12 l-1 -8" stroke="' + K + '" stroke-width="2" stroke-linecap="round"/>',
+      visage: '<ellipse cx="60" cy="72" rx="13" ry="10" fill="#fbe3c7"/>',
+      surCorps: '<path d="M44 100 H76 V138 Q60 144 44 138 Z" fill="#1f7a4d"' + st(2) + '/><rect x="52" y="116" width="16" height="10" fill="#2e9a63"' + st(1.5) + '/><path d="M64 113 l4 -10" stroke="#ffd23f" stroke-width="3"/>',
+      tient: '<path d="M92 132 L100 108" stroke="#a8672e" stroke-width="5" stroke-linecap="round"/><rect x="92" y="100" width="18" height="9" rx="2" fill="#9aa3ad"' + st(2) + ' transform="rotate(20 101 104)"/>' },
+    margot: { fur: '#a3acb7', belly: '#eceff2', nez: '#e57a93', nezR: 3.4,
+      queue: '<path d="M84 138 Q114 142 108 118 Q104 102 116 94" stroke="' + K + '" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M84 138 Q114 142 108 118 Q104 102 116 94" stroke="#e7a6b4" stroke-width="3" fill="none" stroke-linecap="round"/>',
+      oreilles: '<circle cx="30" cy="32" r="17" fill="#a3acb7"' + ST + '/><circle cx="30" cy="32" r="10" fill="#f4b6c2"/><circle cx="90" cy="32" r="17" fill="#a3acb7"' + ST + '/><circle cx="90" cy="32" r="10" fill="#f4b6c2"/>',
+      visage: MOUST,
+      tient: '<g transform="rotate(12 96 118)"><rect x="84" y="102" width="24" height="30" rx="2" fill="#ffffff"' + st(1.8) + '/><path d="M88 110 h16 M88 116 h16 M88 122 h16" stroke="#9aa3ad" stroke-width="1"/><circle cx="93" cy="116" r="2.2" fill="' + K + '"/><path d="M95 116 v-8" stroke="' + K + '" stroke-width="1.4"/><circle cx="101" cy="122" r="2.2" fill="' + K + '"/><path d="M103 122 v-8" stroke="' + K + '" stroke-width="1.4"/></g>',
+      dessus: '<path d="M80 18 l8 5 l-8 5 z M96 18 l-8 5 l8 5 z" fill="#d0433b"' + st(1.5) + '/><circle cx="88" cy="23" r="2.5" fill="#d0433b"' + st(1.2) + '/>' },
+    mirabelle: { fur: '#6d6d7d', belly: '#f3f3f3', nez: '#e57a93', nezR: 3.6,
+      queue: '<path d="M82 140 Q112 146 110 118 Q108 100 98 98" stroke="' + K + '" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M82 140 Q112 146 110 118 Q108 100 98 98" stroke="#6d6d7d" stroke-width="7.5" fill="none" stroke-linecap="round"/>',
+      oreilles: '<path d="M34 44 L30 12 L56 32 Z" fill="#6d6d7d"' + ST + '/><path d="M86 44 L90 12 L64 32 Z" fill="#6d6d7d"' + ST + '/><path d="M36 34 L34 20 L46 30 Z" fill="#f4b6c2"/><path d="M84 34 L86 20 L74 30 Z" fill="#f4b6c2"/>',
+      visage: '<ellipse cx="60" cy="73" rx="13" ry="9" fill="#f3f3f3"/>' + MOUST,
+      surCorps: '<path d="M34 104 Q60 92 86 104 L90 146 H30 Z" fill="#d8b874"' + ST + '/><path d="M60 98 V146" stroke="' + K + '" stroke-width="1.5"/><rect x="31" y="122" width="58" height="6" fill="#a88a4a"/><circle cx="54" cy="110" r="2" fill="' + K + '"/><circle cx="54" cy="136" r="2" fill="' + K + '"/>',
+      tient: '<path d="M92 130 L100 116" stroke="#7a4a2a" stroke-width="5" stroke-linecap="round"/><circle cx="104" cy="108" r="10" fill="#cfe8f7" fill-opacity=".6" stroke="' + K + '" stroke-width="3"/>',
+      dessus: '<path d="M30 40 Q32 16 60 16 Q88 16 90 40 Z" fill="#8a6a4a"' + ST + '/><path d="M26 40 Q60 30 94 40 Q60 48 26 40 Z" fill="#6b4f35"' + st(2) + '/><path d="M40 26 h40 M36 33 h48" stroke="#6b4f35" stroke-width="1.5"/>' }
+  };
+  function perso(k, extra) { var o = {}, x; for (x in A[k]) o[x] = A[k][x]; for (x in (extra || {})) o[x] = extra[x]; return animal(o); }
+
+  /* --- grandes images --- */
+  function ciel(id, w, h, graine, nb) {
+    var s = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a33"/><stop offset="1" stop-color="#3a5585"/></linearGradient><radialGradient id="' + id + 'h"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs><rect width="' + w + '" height="' + h + '" fill="url(#' + id + ')"/>';
+    var rnd = hasard(graine);
+    for (var i = 0; i < nb; i++) s += '<circle cx="' + (rnd() * w).toFixed(0) + '" cy="' + (rnd() * h * .55).toFixed(0) + '" r="' + (.7 + rnd() * 1.5).toFixed(1) + '" fill="#ffffff" opacity="' + (.45 + rnd() * .55).toFixed(2) + '"/>';
+    return s;
+  }
+  function neigeQuiTombe(w, h, graine, nb) { var rnd = hasard(graine), s = ''; for (var i = 0; i < nb; i++) s += '<circle cx="' + (rnd() * w).toFixed(0) + '" cy="' + (rnd() * h).toFixed(0) + '" r="' + (1.2 + rnd() * 2).toFixed(1) + '" fill="#ffffff" opacity=".85"/>'; return s; }
+  function toitNeige(x, y, w, ht) {
+    return '<path d="M' + (x - 14) + ' ' + (y + 2) + ' L' + (x + w / 2) + ' ' + (y - ht - 5) + ' L' + (x + w + 14) + ' ' + (y + 2) + ' Q' + (x + w + 6) + ' ' + (y + 11) + ' ' + (x + w - 2) + ' ' + (y + 3) + ' L' + (x + w / 2) + ' ' + (y - ht + 11) + ' L' + (x + 2) + ' ' + (y + 3) + ' Q' + (x - 6) + ' ' + (y + 11) + ' ' + (x - 14) + ' ' + (y + 2) + ' Z" fill="#ffffff"' + st(2) + '/>';
+  }
+  function maison(x, y, w, h, mur, toit, ht) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + mur + '"' + ST + '/><path d="M' + (x - 12) + ' ' + y + ' L' + (x + w / 2) + ' ' + (y - ht) + ' L' + (x + w + 12) + ' ' + y + ' Z" fill="' + toit + '"' + ST + '/>' + toitNeige(x, y, w, ht);
+  }
+  function fenetre(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#ffd36b"' + st(2.5) + '/><path d="M' + (x + w / 2) + ' ' + y + ' v' + h + ' M' + x + ' ' + (y + h / 2) + ' h' + w + '" stroke="#a8672e" stroke-width="2.5"/>'; }
+  function couronne(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="none" stroke="#1f7a4d" stroke-width="5"/><circle cx="' + (x - 5) + '" cy="' + (y - 6) + '" r="1.8" fill="#d0433b"/><circle cx="' + (x + 6) + '" cy="' + (y + 4) + '" r="1.8" fill="#d0433b"/><path d="M' + (x - 4) + ' ' + (y + 9) + ' l4 -3 l4 3" fill="#b8322a" stroke="#b8322a" stroke-width="3"/>'; }
+  function oiseau(x, y, d) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (d ? -1 : 1) + ' 1)"><ellipse cx="0" cy="0" rx="7" ry="6" fill="#8a5a3c"' + st(1.3) + '/><circle cx="4" cy="-4" r="4" fill="#8a5a3c"' + st(1.3) + '/><path d="M-1 0 a5 5 0 0 0 8 1" fill="#e2552f"/><circle cx="5" cy="-5" r="1" fill="' + K + '"/><path d="M8 -4 l3 1 l-3 1" fill="#f2a33a"/><path d="M-6 1 l-6 -2" stroke="' + K + '" stroke-width="2"/></g>'; }
+
+  function village() {
+    var s = ciel('avC', 1200, 640, 7, 70);
+    s += '<circle cx="1110" cy="70" r="60" fill="url(#avCh)"/><circle cx="1110" cy="70" r="28" fill="#fff6d0"/><circle cx="1101" cy="62" r="5" fill="#efe2b0"/><circle cx="1119" cy="80" r="4" fill="#efe2b0"/><circle cx="1118" cy="60" r="2.5" fill="#efe2b0"/>';
+    s += '<path d="M0 360 Q150 300 320 350 T640 340 T960 330 T1200 345 V640 H0 Z" fill="#2c4470"/>';
+    for (var x = 8; x < 1200; x += 34) { var y = 352 + 10 * Math.sin(x / 70), h = 24 + (x * 7 % 13); s += '<path d="M' + x + ' ' + (y - h) + ' L' + (x + 10) + ' ' + y + ' H' + (x - 10) + ' Z" fill="#1d3155"/><path d="M' + x + ' ' + (y - h) + ' L' + (x + 4) + ' ' + (y - h + 8) + ' H' + (x - 4) + ' Z" fill="#dfe8f5"/>'; }
+    s += '<path d="M0 455 Q300 440 600 452 T1200 448 V640 H0 Z" fill="#eef4fb"/><path d="M0 470 Q200 462 420 474 T900 470 T1200 476" stroke="#d6e2f0" stroke-width="10" fill="none"/>';
+    /* tour de l'horloge */
+    s += '<rect x="70" y="130" width="100" height="330" fill="#c9a47a"' + ST + '/>';
+    [[80, 330, 26], [120, 352, 30], [84, 392, 22], [132, 420, 24], [96, 236, 20], [140, 318, 18]].forEach(function (b) { s += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="10" fill="none" stroke="#a8835a" stroke-width="2"/>'; });
+    s += '<path d="M58 132 L120 56 L182 132 Z" fill="#7a3b2e"' + ST + '/>' + toitNeige(70, 132, 100, 76);
+    s += '<circle cx="120" cy="190" r="30" fill="#fffdf0"' + ST + '/>';
+    for (var k = 0; k < 12; k++) { var a = k * Math.PI / 6; s += '<path d="M' + (120 + 24 * Math.sin(a)).toFixed(1) + ' ' + (190 - 24 * Math.cos(a)).toFixed(1) + ' L' + (120 + 27 * Math.sin(a)).toFixed(1) + ' ' + (190 - 27 * Math.cos(a)).toFixed(1) + '" stroke="' + K + '" stroke-width="2"/>'; }
+    s += '<path d="M120 190 L116 205" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/><path d="M120 190 L120 214" stroke="' + K + '" stroke-width="2.5" stroke-linecap="round"/><circle cx="120" cy="190" r="3" fill="' + K + '"/>';
+    s += '<path d="M96 304 V272 Q96 250 120 250 Q144 250 144 272 V304 Z" fill="#ffd36b"' + ST + '/>' + place(perso('capucine'), 103, 258, .28);
+    s += '<path d="M104 460 V428 Q104 412 120 412 Q136 412 136 428 V460 Z" fill="#7a4a2a"' + ST + '/>' + couronne(120, 426);
+    /* boulangerie */
+    s += '<rect x="286" y="256" width="20" height="44" fill="#9a5a3a"' + ST + '/><circle cx="298" cy="240" r="9" fill="#dfe6f0" opacity=".75"/><circle cx="306" cy="222" r="11" fill="#dfe6f0" opacity=".6"/><circle cx="297" cy="204" r="13" fill="#dfe6f0" opacity=".45"/>';
+    s += maison(190, 320, 140, 140, '#f2c9a0', '#b8322a', 70);
+    s += '<g transform="translate(226 272) rotate(-40)">' + chatDort() + '</g>';
+    s += '<rect x="205" y="331" width="110" height="20" rx="3" fill="#fff3d6"' + st(2) + '/><text x="260" y="346" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" fill="#b8322a">BOULANGERIE</text>';
+    s += '<rect x="206" y="360" width="76" height="54" fill="#ffe6a8"' + st(2.5) + '/>' + painEpice(232, 392, .95) + painEpice(260, 394, .8) + '<path d="M206 414 h76" stroke="#a8672e" stroke-width="5"/>';
+    s += '<rect x="292" y="400" width="28" height="60" fill="#7a4a2a"' + st(2) + '/><circle cx="314" cy="432" r="2" fill="#ffd23f"/>' + couronne(306, 414);
+    /* atelier de jouets */
+    s += maison(345, 335, 120, 125, '#d7ead9', '#2a5d8f', 58);
+    s += '<rect x="365" y="345" width="80" height="18" rx="3" fill="#ffffff"' + st(2) + '/><text x="405" y="359" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" fill="#2a5d8f">JOUETS</text>';
+    s += '<rect x="358" y="372" width="94" height="58" fill="#ffe6a8"' + st(2.5) + '/>' + chevalBascule(392, 404, .95) + cadeau(422, 404, 18, 16, '#b8322a', '#ffd23f') + '<path d="M358 430 h94" stroke="#a8672e" stroke-width="5"/>';
+    /* poste */
+    s += maison(780, 320, 150, 140, '#f6e7b8', '#5b6b7d', 66);
+    s += '<rect x="815" y="331" width="80" height="20" rx="3" fill="#2a5d8f"' + st(2) + '/><text x="855" y="346" text-anchor="middle" font-family="Andika, sans-serif" font-size="13" font-weight="700" fill="#ffffff">POSTE</text>';
+    s += fenetre(795, 362, 46, 40) + fenetre(869, 362, 46, 40) + '<rect x="838" y="410" width="34" height="50" fill="#2a5d8f"' + st(2) + '/>' + couronne(855, 424);
+    s += '<rect x="947" y="470" width="6" height="38" fill="#555c66"/><rect x="934" y="448" width="32" height="26" rx="5" fill="#ffd23f"' + ST + '/><rect x="941" y="456" width="18" height="3" fill="' + K + '"/><path d="M934 451 q16 -8 32 0" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    /* église */
+    s += '<rect x="1027" y="170" width="46" height="134" fill="#e8e1d4"' + ST + '/><path d="M1050 186 q-10 0 -10 12 v14 h20 v-14 q0 -12 -10 -12 z" fill="#ffd36b"' + st(2) + '/>';
+    s += '<path d="M1018 172 L1050 96 L1082 172 Z" fill="#6b3e2e"' + ST + '/>' + toitNeige(1030, 172, 40, 76) + '<path d="M1050 96 v-22 M1042 82 h16" stroke="#d9a43a" stroke-width="4" stroke-linecap="round"/>';
+    s += maison(980, 300, 140, 160, '#e8e1d4', '#6b3e2e', 50);
+    s += '<circle cx="1050" cy="352" r="18" fill="#ffd36b"' + ST + '/><path d="M1050 334 v36 M1032 352 h36 M1037 339 l26 26 M1063 339 l-26 26" stroke="#b8322a" stroke-width="2"/>';
+    s += '<path d="M1034 460 V424 Q1034 408 1050 408 Q1066 408 1066 424 V460 Z" fill="#7a4a2a"' + ST + '/>' + couronne(1050, 422);
+    /* guirlandes lumineuses entre les toits */
+    [[262, 252, 404, 280], [856, 256, 1050, 252]].forEach(function (g, j) {
+      var mx = (g[0] + g[2]) / 2, my = Math.max(g[1], g[3]) + 34;
+      s += '<path d="M' + g[0] + ' ' + g[1] + ' Q' + mx + ' ' + (my + 20) + ' ' + g[2] + ' ' + g[3] + '" stroke="' + K + '" stroke-width="1.5" fill="none"/>';
+      for (var q = 1; q < 9; q++) { var tt = q / 9, bx = (1 - tt) * (1 - tt) * g[0] + 2 * (1 - tt) * tt * mx + tt * tt * g[2], by = (1 - tt) * (1 - tt) * g[1] + 2 * (1 - tt) * tt * (my + 20) + tt * tt * g[3]; s += '<circle cx="' + bx.toFixed(1) + '" cy="' + (by + 4).toFixed(1) + '" r="4" fill="' + ['#ff6b6b', '#ffd23f', '#6ec3ff', '#7be08a'][(q + j) % 4] + '"' + st(1) + '/>'; }
+    });
+    /* chat à la fenêtre de la poste */
+    s += '<g transform="translate(818 392)"><path d="M-9 -4 L-8 -14 L-3 -8 L3 -8 L8 -14 L9 -4 Z" fill="#5b5b6b"/><ellipse cx="0" cy="0" rx="10" ry="8" fill="#5b5b6b"/><circle cx="-3.5" cy="-1" r="1.6" fill="#ffd23f"/><circle cx="3.5" cy="-1" r="1.6" fill="#ffd23f"/><path d="M-12 8 h24" stroke="#5b5b6b" stroke-width="4" stroke-linecap="round"/></g>';
+    /* réverbère et oiseaux */
+    s += '<circle cx="760" cy="362" r="44" fill="url(#avCh)"/><rect x="757" y="372" width="6" height="100" fill="' + K + '"/><path d="M748 372 h24 l-4 -18 h-16 z" fill="#ffd36b"' + st(2) + '/><path d="M750 354 h20" stroke="' + K + '" stroke-width="4"/>' + oiseau(752, 346) + oiseau(770, 346, true);
+    /* grand sapin */
+    s += place(sapin(true), 600, 470, 1.75) + '<path d="M600 121 v-8 q0 -9 8 -9 q8 0 8 8" stroke="#d9a43a" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+    s += cadeau(518, 500, 38, 32, '#2a5d8f', '#ffd23f') + cadeau(648, 498, 44, 36, '#b8322a', '#ffffff') + cadeau(694, 512, 28, 22, '#7a4fb0', '#ffd23f');
+    s += place(pingouin('#ffd23f', { bonnet: '#b8322a' }), 456, 410, .85);
+    /* étang gelé */
+    s += '<ellipse cx="170" cy="585" rx="150" ry="42" fill="#bfe0f2"' + ST + '/><path d="M70 580 q40 -18 80 0 t80 0 M120 600 q30 12 70 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M100 592 c20 -20 50 10 70 -8 c14 -12 30 -4 40 4" stroke="#8fbfdc" stroke-width="2" fill="none" stroke-dasharray="5 4"/>';
+    s += '<g transform="translate(150 528) rotate(-10)">' + pingouin('#b8322a', { patine: true }) + '</g>';
+    s += '<rect x="292" y="532" width="4" height="40" fill="#7a4a2a"/><rect x="262" y="520" width="64" height="18" rx="3" fill="#ffffff"' + st(2) + '/><text x="294" y="533" text-anchor="middle" font-family="Andika, sans-serif" font-size="10" font-weight="700" fill="#2a5d8f">PATINOIRE</text>';
+    /* stand de marrons */
+    s += '<rect x="384" y="486" width="6" height="80" fill="#7a4a2a"/><rect x="500" y="486" width="6" height="80" fill="#7a4a2a"/><rect x="390" y="506" width="110" height="32" fill="#7a4a2a"/>';
+    for (var i = 0; i < 7; i++) s += '<path d="M' + (378 + i * 19.4) + ' 486 h19.4 v18 q-9.7 8 -19.4 0 z" fill="' + (i % 2 ? '#ffffff' : '#b8322a') + '"' + st(1.5) + '/>';
+    s += '<rect x="376" y="466" width="138" height="20" rx="3" fill="#fff3d6"' + st(2) + '/><text x="445" y="480" text-anchor="middle" font-family="Andika, sans-serif" font-size="11" font-weight="700" fill="#b8322a">MARRONS CHAUDS</text>';
+    s += '<g fill="#ffffff" opacity=".93"><circle cx="420" cy="520" r="15"/><circle cx="442" cy="512" r="18"/><circle cx="466" cy="520" r="15"/><circle cx="444" cy="528" r="14"/><circle cx="484" cy="526" r="10"/></g>';
+    s += '<rect x="382" y="536" width="126" height="30" fill="#c98a4b"' + ST + '/><path d="M382 551 h126" stroke="#a8672e" stroke-width="2"/><ellipse cx="418" cy="536" rx="16" ry="5" fill="' + K + '"/><circle cx="412" cy="533" r="3" fill="#7a4a2a"/><circle cx="419" cy="532" r="3" fill="#7a4a2a"/><circle cx="425" cy="534" r="3" fill="#7a4a2a"/><path d="M478 536 l8 -14 l8 14 z" fill="#f3e2b8"' + st(1.5) + '/>';
+    [['#2a5d8f', 0], ['#1f7a4d', 34], ['#d9a43a', 68], ['#7a4fb0', 102]].forEach(function (p, j) { s += place(pingouin(p[0], j === 2 ? { bonnet: '#2a5d8f' } : {}), 520 + p[1], 538, 1); });
+    /* petit pingouin sur sa luge */
+    s += '<g transform="translate(690 596) rotate(-6)"><path d="M-30 14 H26 q10 0 10 -8" stroke="#a8672e" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-28" y="0" width="52" height="9" rx="3" fill="#b8322a"' + st(2) + '/><path d="M-18 9 v5 M14 9 v5" stroke="#a8672e" stroke-width="3"/>' + place(pingouin('#7be08a', { bonnet: '#ffd23f' }), -18, -46, .85) + '</g>';
+    s += '<circle cx="740" cy="612" r="6" fill="#ffffff"' + st(1.5) + '/><circle cx="752" cy="616" r="5" fill="#ffffff"' + st(1.5) + '/><circle cx="746" cy="606" r="4.5" fill="#ffffff"' + st(1.5) + '/>';
+    /* bonhomme de neige */
+    s += bonhomme(800, 540, 1.4);
+    /* traîneau */
+    s += place(traineau(), 1060, 592, 1);
+    [[930, 600], [950, 590], [972, 602], [992, 592]].forEach(function (p) { s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="4" ry="2.5" fill="#c9d6e6"/>'; });
+    s += place(sapin(false), 30, 630, .32) + place(sapin(false), 1180, 636, .36);
+    s += neigeQuiTombe(1200, 640, 23, 90);
+    return s;
+  }
+  function hero() {
+    var s = ciel('avH', 1000, 430, 3, 50);
+    s += '<circle cx="80" cy="70" r="46" fill="url(#avHh)"/><circle cx="80" cy="70" r="22" fill="#fff6d0"/>';
+    var rnd = hasard(5);
+    for (var x = 0; x < 1000; x += 92) { var h = 60 + rnd() * 40, w = 70; s += '<rect x="' + x + '" y="' + (300 - h) + '" width="' + w + '" height="' + (h + 60) + '" fill="#16213d"/><path d="M' + (x - 6) + ' ' + (300 - h) + ' L' + (x + w / 2) + ' ' + (262 - h) + ' L' + (x + w + 6) + ' ' + (300 - h) + ' Z" fill="#5a2e2a"/><path d="M' + (x - 8) + ' ' + (301 - h) + ' L' + (x + w / 2) + ' ' + (259 - h) + ' L' + (x + w + 8) + ' ' + (301 - h) + ' L' + (x + w - 4) + ' ' + (303 - h) + ' L' + (x + w / 2) + ' ' + (270 - h) + ' L' + (x + 4) + ' ' + (303 - h) + ' Z" fill="#ffffff"/><rect x="' + (x + 14) + '" y="' + (318 - h) + '" width="14" height="14" fill="#ffd36b"/><rect x="' + (x + 42) + '" y="' + (318 - h) + '" width="14" height="14" fill="#ffd36b" opacity="' + (rnd() > .4 ? 1 : .3) + '"/>'; }
+    s += '<path d="M0 352 Q500 336 1000 352 V430 H0 Z" fill="#eef4fb"/>';
+    s += place(perso('mirabelle'), 8, 196, .98);
+    var O = ['hector', 'capucine', 'bruno', 'lili', 'gaston', 'rosalie', 'pepin', 'margot'];
+    O.forEach(function (k, i) {
+      var x = 150 + i * 104;
+      s += place(perso(k), x, 238, .7);
+      s += '<rect x="' + (x + 6) + '" y="368" width="72" height="22" rx="5" fill="#fffdf7"' + st(2) + '/><text x="' + (x + 42) + '" y="384" text-anchor="middle" font-family="Andika, sans-serif" font-size="13" font-weight="700" fill="' + K + '">' + S[k].nom + '</text>';
+    });
+    s += '<rect x="250" y="24" width="560" height="78" rx="14" fill="#fffdf7"' + ST + '/><text x="530" y="62" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="700" fill="#b8322a">Qui a volé la clochette d’argent ?</text><text x="530" y="88" text-anchor="middle" font-family="Andika, sans-serif" font-size="16" fill="' + K + '">Une énigme au village de Noël</text>';
+    s += clochette(900, 70, .9) + '<text x="936" y="56" font-family="Fraunces, Georgia, serif" font-size="40" font-weight="700" fill="#ffd23f">?</text>';
+    return s + neigeQuiTombe(1000, 430, 9, 50);
+  }
+  function finale() {
+    var s = ciel('avF', 700, 360, 13, 40);
+    s += '<circle cx="470" cy="80" r="64" fill="url(#avFh)"/><circle cx="470" cy="80" r="36" fill="#fff6d0"/>';
+    [[150, 280, 70], [240, 296, 60], [330, 270, 80], [430, 292, 64]].forEach(function (m) { var x = m[0], y = m[1], w = m[2]; s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (340 - y) + '" fill="#16213d"/><path d="M' + (x - 8) + ' ' + (y + 1) + ' L' + (x + w / 2) + ' ' + (y - 30) + ' L' + (x + w + 8) + ' ' + (y + 1) + ' Z" fill="#ffffff"/><rect x="' + (x + 12) + '" y="' + (y + 12) + '" width="12" height="12" fill="#ffd36b"/><rect x="' + (x + w - 24) + '" y="' + (y + 12) + '" width="12" height="12" fill="#ffd36b" opacity=".5"/>'; });
+    s += '<path d="M0 330 Q350 316 700 330 V360 H0 Z" fill="#eef4fb"/>';
+    s += place(sapin(true), 590, 330, 1.15) + '<circle cx="590" cy="74" r="26" fill="url(#avFh)"/>' + clochette(590, 82, .42);
+    s += '<path d="M60 150 q60 -30 140 -10" stroke="#ffd23f" stroke-width="2" stroke-dasharray="3 7" fill="none"/>';
+    [[70, 146], [110, 136], [150, 134], [190, 140]].forEach(function (p, i) { s += '<polygon points="' + etoileP(p[0], p[1], 5 + i) + '" fill="#ffd23f"/>'; });
+    s += '<g transform="translate(220 70) rotate(-12) scale(.95)">' + perso('rosalie', { bouche: 'o' }) + '</g>';
+    s += '<path d="M214 150 h-26 M214 166 h-36 M218 182 h-24" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/>';
+    s += place(perso('mirabelle'), 26, 202, .8);
+    return s + neigeQuiTombe(700, 360, 31, 40);
+  }
+  /* icônes de mission (100 x 80) */
+  var ICO = {
+    gazette: function () { return '<rect x="12" y="10" width="76" height="60" rx="3" fill="#ffffff"' + ST + '/><rect x="18" y="16" width="64" height="9" fill="' + K + '"/><text x="50" y="23.5" text-anchor="middle" font-size="7" fill="#ffffff" font-family="Andika, sans-serif" font-weight="700">LA GAZETTE</text><rect x="18" y="30" width="26" height="26" fill="#cfe2f2"' + st(1.5) + '/>' + clochette(31, 43, .28) + '<path d="M50 32 h30 M50 38 h30 M50 44 h30 M50 50 h22 M18 62 h62" stroke="#9aa3ad" stroke-width="2.5" stroke-linecap="round"/>'; },
+    pain: function () { return painEpice(36, 46, 1.7) + painEpice(70, 50, 1.3); },
+    lettres: function () { return '<g transform="rotate(-10 40 44)"><rect x="12" y="24" width="52" height="36" rx="3" fill="#ffffff"' + ST + '/><path d="M12 24 l26 20 l26 -20" fill="none"' + ST + '/></g><g transform="rotate(8 64 40)"><rect x="40" y="18" width="50" height="34" rx="3" fill="#fff3d6"' + ST + '/><path d="M40 18 l25 18 l25 -18" fill="none"' + ST + '/><rect x="76" y="22" width="10" height="12" fill="#d0433b"/></g>'; },
+    patin: function () { return '<path d="M22 14 h22 v26 q20 0 32 10 q6 6 0 10 H22 Z" fill="#ffffff"' + ST + '/><path d="M28 22 h10 M28 30 h10" stroke="#e05d8a" stroke-width="3"/><path d="M14 70 H82 q8 0 8 -6" stroke="#9aa3ad" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 60 v10 M70 60 v10" stroke="#9aa3ad" stroke-width="4"/>'; },
+    photo: function () { return '<rect x="14" y="24" width="72" height="46" rx="8" fill="#5b6b7d"' + ST + '/><rect x="30" y="16" width="20" height="10" rx="2" fill="#5b6b7d"' + ST + '/><circle cx="50" cy="47" r="16" fill="#cfe2f2"' + ST + '/><circle cx="50" cy="47" r="8" fill="' + K + '"/><circle cx="46" cy="43" r="3" fill="#ffffff"/><rect x="70" y="30" width="10" height="6" fill="#ffd23f"' + st(1.5) + '/>'; },
+    marrons: function () { return '<path d="M30 30 L70 30 L50 76 Z" fill="#f3e2b8"' + ST + '/><circle cx="40" cy="28" r="7" fill="#7a4a2a"' + st(1.5) + '/><circle cx="54" cy="24" r="7" fill="#7a4a2a"' + st(1.5) + '/><circle cx="64" cy="30" r="6" fill="#7a4a2a"' + st(1.5) + '/><path d="M42 14 q-4 -6 1 -12 M58 12 q4 -6 -1 -10" stroke="#9aa3ad" stroke-width="2.5" fill="none" stroke-linecap="round"/>'; },
+    carnet: function () { return '<rect x="18" y="10" width="54" height="64" rx="4" fill="#fffdf7"' + ST + '/><path d="M18 16 h-4 M18 28 h-4 M18 40 h-4 M18 52 h-4 M18 64 h-4" stroke="' + K + '" stroke-width="3" stroke-linecap="round"/><path d="M28 26 h34 M28 36 h34 M28 46 h26" stroke="#9aa3ad" stroke-width="2.5" stroke-linecap="round"/><path d="M64 72 L88 30 L94 34 L70 76 L62 78 Z" fill="#ffd23f"' + st(2) + '/><path d="M88 30 L94 34" stroke="#e57a93" stroke-width="5"/>'; },
+    clochette: function () { return clochette(50, 42, 1); }
+  };
+  /* FIN DESSINS */
+
+  /* ---------- Outils ---------- */
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function voix() { try { return speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; } catch (e) { return null; } }
+  function dire(t) {
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t.replace(/[«»]/g, ''));
+      u.lang = 'fr-FR'; u.rate = .9; var v = voix(); if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5q2 3.5 0 7M18.5 6q4 6 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  function sansBalises(h) { return h.replace(/<[^>]+>/g, ''); }
+  function hp(t) { return '<button type="button" class="av-hp" data-dire="' + sansBalises(t).replace(/"/g, '&quot;') + '" aria-label="Écouter">' + HP + '</button>'; }
+  R.addEventListener('click', function (ev) { var b = ev.target.closest('[data-dire]'); if (b) dire(b.getAttribute('data-dire')); });
+  function retour(id, ok, t) { var r = $(id); r.textContent = t; r.className = 'av-retour ' + (ok ? 'ok' : 'faux'); }
+
+  /* ---------- Suspects ---------- */
+  var S = {
+    hector: { nom: 'Hector', esp: 'le renard', f: false, fiche: 'Il vend des marrons chauds sur la place. Rusé et farceur, il adore faire des blagues.' },
+    capucine: { nom: 'Capucine', esp: 'la chouette', f: true, fiche: 'L’horlogère du village. Elle porte de grandes lunettes et vole sans bruit.' },
+    bruno: { nom: 'Bruno', esp: 'l’ours', f: false, fiche: 'Le boulanger. Ses pattes sont toujours pleines de farine. Il grimpe aux arbres comme personne.' },
+    lili: { nom: 'Lili', esp: 'la lapine', f: true, fiche: 'Elle tricote elle-même ses bonnets. C’est la meilleure patineuse du village.' },
+    gaston: { nom: 'Gaston', esp: 'le hérisson', f: false, fiche: 'Le facteur. Il distribue le courrier et connaît tous les secrets du village.' },
+    rosalie: { nom: 'Rosalie', esp: 'la renne', f: true, fiche: 'La plus jeune renne du village. Tous les soirs, elle s’entraîne à voler pour tirer un jour le traîneau du Père Noël.' },
+    pepin: { nom: 'Pépin', esp: 'l’écureuil', f: false, fiche: 'Il fabrique des jouets en bois. D’habitude, il grimpe partout, même sur les toits.' },
+    margot: { nom: 'Margot', esp: 'la souris', f: true, fiche: 'La plus petite habitante du village. Elle chante dans la chorale.' }
+  };
+  var ORDRE = ['hector', 'capucine', 'bruno', 'lili', 'gaston', 'rosalie', 'pepin', 'margot'];
+  var INDICES = {
+    1: { k: 'margot', t: 'Relis la fin de l’article : « De 18 h à 18 h 45, la chorale donnait son concert devant l’église, de l’autre côté de la rivière. Toutes les choristes étaient présentes, même la plus petite. »', p: 'Margot chante dans la chorale et c’est la plus petite habitante : pendant le vol, elle chantait de l’autre côté de la rivière.' },
+    2: { k: 'bruno', t: 'Le maire a examiné la neige tout autour du sapin : elle est parfaitement blanche. Pas un seul grain de farine !', p: 'Bruno a toujours les pattes pleines de farine. S’il avait grimpé dans le sapin, il en aurait laissé partout.' },
+    3: { k: 'gaston', t: 'Le bureau de poste est resté éclairé de 17 h à 19 h. Celui qui distribue le courrier n’en est pas sorti : il a trié trois énormes sacs de lettres pour le Père Noël.', p: 'Celui qui distribue le courrier, c’est le facteur : Gaston était à la poste.' },
+    4: { k: 'lili', t: 'Résultats du concours de patinage (de 18 h à 18 h 40) : la gagnante a patiné sans s’arrêter pendant tout le concours. Elle portait un bonnet qu’elle avait tricoté elle-même.', p: 'Lili tricote ses bonnets et c’est la meilleure patineuse : elle était sur la glace pendant le vol.' },
+    5: { k: 'capucine', t: 'Sur la photo de 18 h 30, quelqu’un répare l’horloge à la fenêtre de la tour : on reconnaît ses grands yeux ronds et ses lunettes. Le maire le confirme : la réparation a duré de 17 h à 19 h, sans une seule pause.', p: 'C’est l’horlogère aux grandes lunettes : Capucine réparait l’horloge pendant tout ce temps.' },
+    6: { k: 'hector', t: 'Plusieurs clients l’affirment : de 17 h à 19 h, le marchand de marrons n’a pas quitté son stand une seule seconde. La file d’attente était bien trop longue !', p: 'Le marchand de marrons, c’est Hector. Il est farceur, mais il n’a pas quitté son stand.' },
+    7: { k: 'pepin', t: 'Le docteur Blaireau a laissé un mot : « Hier, celui qui fabrique les jouets est tombé de son échelle. Sa patte est dans le plâtre : impossible de grimper, et même de marcher sans béquille ! »', p: 'Celui qui fabrique les jouets, c’est Pépin. D’habitude il grimpe partout… mais pas avec une patte dans le plâtre !' }
+  };
+  var elimines = {}, faits = {};
+  function inno(k) { return S[k].f ? 'innocente' : 'innocent'; }
+  $('av-hero').innerHTML = '<svg viewBox="0 0 1000 430" role="img" aria-label="L’inspectrice Mirabelle, une chatte avec une loupe, devant les huit suspects du village de Noël : Hector le renard, Capucine la chouette, Bruno l’ours, Lili la lapine, Gaston le hérisson, Rosalie la renne, Pépin l’écureuil et Margot la souris">' + hero() + '</svg>';
+  $('av-sus').innerHTML = ORDRE.map(function (k) {
+    return '<div class="av-sus" id="av-sus-' + k + '">' + svg('0 -14 120 176', perso(k)) + '<h4>' + S[k].nom + '</h4><p class="esp">' + S[k].esp + '</p><p>' + S[k].fiche + '</p><span class="tampon">' + inno(k).toUpperCase() + '</span></div>';
+  }).join('');
+  $('av-tetes').innerHTML = ORDRE.map(function (k) { return '<span class="av-tete-s" id="av-ts-' + k + '" title="' + S[k].nom + '">' + svg('0 -14 120 104', perso(k)) + '</span>'; }).join('');
+  $('av-carnet').innerHTML = '';
+  R.querySelectorAll('.av-ico').forEach(function (el) { el.innerHTML = svg('0 0 100 80', ICO[el.dataset.ico]()); });
+  $('av-img-bruno').innerHTML = svg('0 -14 120 176', perso('bruno'));
+
+  var NB = 8;
+  function finir(m) {
+    if (faits[m]) return; faits[m] = true;
+    $('av-m' + m).classList.add('fait');
+    var li = $('av-plan').querySelector('[data-m="' + m + '"]'); if (li) li.classList.add('fait');
+  }
+  function majElim() {
+    var n = Object.keys(elimines).length;
+    ORDRE.forEach(function (k) {
+      var e = !!elimines[k];
+      $('av-sus-' + k).classList.toggle('elim', e);
+      $('av-ts-' + k).classList.toggle('elim', e);
+      R.querySelectorAll('[data-sus="' + k + '"]').forEach(function (b) { if (!b.classList.contains('ok')) b.classList.toggle('elim', e); });
+    });
+    $('av-cpt').textContent = 'Indices : ' + n + ' / 7';
+  }
+  function boutonsSuspects(m) { return ORDRE.map(function (k) { return '<button type="button" data-sus="' + k + '" data-m="' + m + '">' + svg('0 -14 120 176', perso(k)) + S[k].nom + '</button>'; }).join(''); }
+  function reveler(m) {
+    var b = $('av-ind-' + m); if (!b.hidden) return;
+    var I = INDICES[m];
+    b.innerHTML = '<p class="tt">🔍 Indice n° ' + m + ' ' + hp(I.t) + '</p><div class="txt">' + I.t + '</div><p class="q">Qui cet indice innocente-t-il ? Relis les fiches du tableau !</p><div class="av-choix">' + boutonsSuspects(m) + '</div><p class="av-retour" id="av-retour-ind-' + m + '" aria-live="polite"></p>';
+    b.hidden = false; majElim();
+  }
+  R.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.av-choix button[data-sus]'); if (!b) return;
+    var m = +b.dataset.m, k = b.dataset.sus, I = INDICES[m], box = $('av-ind-' + m);
+    if (box.classList.contains('resolu')) return;
+    if (k === I.k) {
+      b.classList.add('ok'); box.classList.add('resolu'); elimines[k] = true;
+      retour('av-retour-ind-' + m, true, 'Oui ! ' + I.p + ' ' + S[k].nom + ' est ' + inno(k) + '.');
+      dire(S[k].nom + ' est ' + inno(k));
+      $('av-carnet').insertAdjacentHTML('beforeend', '<li><strong>Indice ' + m + ' :</strong> ' + I.t + ' → <strong>' + S[k].nom + '</strong> est ' + inno(k) + '.</li>');
+      majElim(); finir(m);
+    } else {
+      b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 900);
+      retour('av-retour-ind-' + m, false, 'Non : rien dans cet indice ne prouve que ' + S[k].nom + ' est ' + inno(k) + '. Relis l’indice, puis la fiche de chaque suspect.');
+    }
+  });
+
+  /* ---------- QCM et textes à trous ---------- */
+  function qcm(boxId, items, fini) {
+    var box = $(boxId), ok = {};
+    box.innerHTML = items.map(function (it, i) {
+      var opts = melanger(it.o.map(function (t, j) { return { t: t, j: j }; }));
+      return '<div class="av-q" data-i="' + i + '"><div class="t">' + hp(it.q) + '<span>' + it.q + '</span></div><div class="av-opts">' +
+        opts.map(function (o) { return '<button type="button" data-j="' + o.j + '">' + o.t + '</button>'; }).join('') + '</div></div>';
+    }).join('');
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.av-opts button'); if (!b || b.disabled) return;
+      var q = b.closest('.av-q'), i = +q.dataset.i;
+      if (+b.dataset.j === 0) {
+        b.classList.add('ok'); q.classList.add('ok'); ok[i] = true;
+        q.querySelectorAll('.av-opts button').forEach(function (x) { x.disabled = true; });
+        if (Object.keys(ok).length === items.length && fini) fini();
+      } else { b.classList.add('non'); b.disabled = true; }
+    });
+  }
+  function trous(boxId, parts, btnId, retourId, fini) {
+    var box = $(boxId), n = 0;
+    box.innerHTML = parts.map(function (p) {
+      if (typeof p === 'string') return p;
+      n++;
+      var opts = melanger(p.o.map(function (t, j) { return { t: t, j: j }; }));
+      return '<span class="av-trou"><select aria-label="' + (p.h || 'Choisis le bon mot') + '"><option value="">…</option>' + opts.map(function (o) { return '<option value="' + o.j + '">' + o.t + '</option>'; }).join('') + '</select>' + (p.h ? '<small>' + p.h + '</small>' : '') + '</span>';
+    }).join('');
+    box.addEventListener('change', function (ev) { if (ev.target.tagName === 'SELECT') ev.target.classList.remove('ok', 'non'); });
+    $(btnId).addEventListener('click', function () {
+      var err = 0, vide = 0;
+      box.querySelectorAll('select').forEach(function (s) {
+        s.classList.remove('ok', 'non');
+        if (s.value === '') { vide++; return; }
+        if (s.value === '0') s.classList.add('ok'); else { s.classList.add('non'); err++; }
+      });
+      if (vide) { retour(retourId, false, 'Il reste ' + vide + (vide > 1 ? ' cases vides.' : ' case vide.')); return; }
+      if (err) { retour(retourId, false, err + (err > 1 ? ' erreurs' : ' erreur') + ' : corrige les cases en rouge.'); return; }
+      retour(retourId, true, 'Parfait, tout est juste ! Un indice apparaît…');
+      box.querySelectorAll('select').forEach(function (s) { s.disabled = true; }); $(btnId).disabled = true; fini();
+    });
+  }
+
+  /* ---------- 1. Lecture ---------- */
+  var ART = [
+    'Chaque année, le soir de Noël, la clochette d’argent accrochée au sommet du grand sapin sonne douze coups à minuit. Selon la légende, c’est grâce à ce tintement que le Père Noël retrouve notre petit village, perdu au cœur de la forêt.',
+    'Hier soir, à 18 heures précises, monsieur Barnabé, notre maire, a vérifié la clochette, comme il le fait chaque soir depuis trente ans. Tout était en ordre. Mais à 18 h 30, lorsque notre photographe a pris un cliché de la place, le crochet était vide ! La précieuse clochette s’était volatilisée.',
+    'Le grand sapin mesure douze mètres. Pour atteindre son sommet, il faut donc savoir grimper… ou voler. Or, huit habitants se trouvaient près de la place au moment des faits. L’inspectrice Mirabelle a aussitôt ouvert une enquête. « Je démasquerai le coupable avant minuit », a-t-elle déclaré en lissant ses moustaches.',
+    'Pendant ce temps, de 18 h à 18 h 45, la chorale donnait son concert devant l’église, de l’autre côté de la rivière. Toutes les choristes étaient présentes, même la plus petite.'
+  ];
+  $('av-art-t').insertAdjacentHTML('beforeend', ' ' + hp('La clochette d’argent a disparu ! ' + ART.join(' ')));
+  $('av-article').innerHTML = ART.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+  qcm('av-q1', [
+    { q: 'Pourquoi la clochette est-elle si précieuse pour le village ?', o: ['Elle aide le Père Noël à retrouver le village.', 'Elle est en or massif.', 'Elle annonce l’ouverture du marché.'] },
+    { q: 'Entre quelles heures le vol a-t-il eu lieu ?', o: ['Entre 18 h et 18 h 30', 'Entre 18 h 30 et 19 h', 'Vers minuit'] },
+    { q: '« La clochette s’était volatilisée » signifie…', o: ['qu’elle avait disparu.', 'qu’elle s’était envolée comme un oiseau.', 'qu’elle était cassée.'] },
+    { q: 'Pourquoi le journaliste précise-t-il la hauteur du sapin ?', o: ['Pour montrer que le voleur savait grimper ou voler.', 'Pour dire que c’est le plus beau sapin.', 'Parce que le sapin risque de tomber.'] },
+    { q: 'Que nous apprend le geste de l’inspectrice, « en lissant ses moustaches » ?', o: ['Elle est sûre d’elle.', 'Elle a très peur.', 'Elle a froid.'] },
+    { q: 'Dans « monsieur Barnabé a vérifié la clochette », à quel temps est le verbe ?', o: ['au passé composé', 'à l’imparfait', 'au passé simple'] }
+  ], function () { reveler(1); });
+
+  /* ---------- 2. Conjugaison ---------- */
+  trous('av-t2', [
+    '« Hier soir, je ', { o: ['pétrissais', 'pétrisais', 'pétrissait'], h: 'pétrir · imparfait' }, ' ma pâte à pain d’épices quand les cloches de l’église ',
+    { o: ['ont sonné', 'on sonné', 'ont sonnées'], h: 'sonner · passé composé' }, ' six heures. Mes apprentis ',
+    { o: ['finissaient', 'finissait', 'finisaient'], h: 'finir · imparfait' }, ' de glacer les biscuits. Soudain, une odeur de brûlé ',
+    { o: ['envahit', 'envahi', 'envahie'], h: 'envahir · passé simple' }, ' la boutique ! Je ',
+    { o: ['suis allé', 'ai allé', 'suis allés'], h: 'aller · passé composé' }, ' ouvrir le four en courant. Ouf, les biscuits ',
+    { o: ['étaient', 'était', 'étais'], h: 'être · imparfait' }, ' sauvés ! Je n’ai pas quitté ma boutique de la soirée. Demain, je ',
+    { o: ['ferai', 'fairai', 'ferais'], h: 'faire · futur' }, ' encore des biscuits et nous les ',
+    { o: ['vendrons', 'vendront', 'venderons'], h: 'vendre · futur' }, ' au marché. Vous ',
+    { o: ['pouvez', 'pouvé', 'peuvez'], h: 'pouvoir · présent' }, ' demander à mes apprentis ! »'
+  ], 'av-v2', 'av-retour-2', function () { reveler(2); });
+
+  /* ---------- 3. Grammaire ---------- */
+  var SUJETS = [
+    [['Sur le comptoir', 0], ['s’entassent', 'v'], ['des centaines de lettres.', 1]],
+    [['Le facteur et son chat', 1], ['trient', 'v'], ['le courrier', 0], ['avant l’aube.', 0]],
+    [['Chaque soir,', 0], ['il', 1], ['range', 'v'], ['les colis', 0], ['sur les étagères.', 0]],
+    [['Les enfants du village', 1], ['ont écrit', 'v'], ['au Père Noël.', 0]],
+    [['Dans la boîte aux lettres', 0], ['dorment', 'v'], ['des secrets bien gardés.', 1]]
+  ];
+  var okSujets = 0, okNat = false;
+  $('av-sujets').innerHTML = SUJETS.map(function (ph, i) {
+    return '<div class="av-phr" data-i="' + i + '">' + ph.map(function (g) { return g[1] === 'v' ? '<span class="av-gr v">' + g[0] + '</span>' : '<button type="button" class="av-gr" data-s="' + g[1] + '">' + g[0] + '</button>'; }).join('') + '</div>';
+  }).join('');
+  $('av-sujets').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button.av-gr'); if (!b) return;
+    var ph = b.closest('.av-phr'); if (ph.classList.contains('ok')) return;
+    if (b.dataset.s === '1') { b.classList.add('ok'); ph.classList.add('ok'); okSujets++; fini3(); }
+    else { b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 800); retour('av-retour-3', false, '« ' + b.textContent + ' » n’est pas le sujet. Pose la question : qui est-ce qui… ? ou qu’est-ce qui… ?'); }
+  });
+  var NATS = ['nom', 'verbe', 'adjectif', 'déterminant', 'pronom', 'adverbe'];
+  var PH_NAT = [
+    ['Le ', ['petit', 'adjectif'], ' ', ['hérisson', 'nom'], ' ', ['trie', 'verbe'], ' ', ['lentement', 'adverbe'], ' ', ['les', 'déterminant'], ' lettres ', ['colorées', 'adjectif'], '.'],
+    [['Il', 'pronom'], ' ', ['les', 'pronom'], ' range dans ', ['sa', 'déterminant'], ' sacoche.']
+  ];
+  $('av-natures').innerHTML = PH_NAT.map(function (ph) {
+    return '<p>' + ph.map(function (m) { return typeof m === 'string' ? m : '<span class="av-nat"><u>' + m[0] + '</u><select data-r="' + m[1] + '" aria-label="Nature de ' + m[0] + '"><option value="">nature ?</option>' + NATS.map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select></span>'; }).join('') + '</p>';
+  }).join('');
+  $('av-v3').addEventListener('click', function () {
+    var err = 0, vide = 0;
+    $('av-natures').querySelectorAll('select').forEach(function (s) {
+      s.classList.remove('ok', 'non');
+      if (!s.value) { vide++; return; }
+      if (s.value === s.dataset.r) s.classList.add('ok'); else { s.classList.add('non'); err++; }
+    });
+    if (vide) { retour('av-retour-3', false, 'Il reste ' + vide + ' mot(s) sans nature.'); return; }
+    if (err) { retour('av-retour-3', false, err + ' erreur(s) dans la nature des mots : corrige les cases en rouge.'); return; }
+    okNat = true; $('av-v3').disabled = true; $('av-natures').querySelectorAll('select').forEach(function (s) { s.disabled = true; });
+    fini3();
+  });
+  function fini3() {
+    if (okSujets === SUJETS.length && okNat) { retour('av-retour-3', true, 'Bravo, tout est juste ! Un indice apparaît…'); reveler(3); }
+    else if (okSujets === SUJETS.length) retour('av-retour-3', true, 'Les sujets sont trouvés ! Termine la partie b.');
+    else if (okNat) retour('av-retour-3', true, 'Les natures sont justes ! Termine la partie a.');
+  }
+
+  /* ---------- 4. Poème ---------- */
+  var POEME = ['Sur l’étang, miroir de lune,', 'glisse une danseuse aux longues oreilles.', 'Son écharpe, ruban de framboise,', 'vole derrière elle comme une flamme.', 'Elle trace des huit et des étoiles,', 'la glace chante sous ses patins.', 'Le jury retient son souffle…', 'Quand l’horloge sonne la demie de six heures,', 'toute la foule applaudit la reine de l’hiver.'];
+  $('av-poeme').innerHTML = '<h3>La reine de l’étang ' + hp('La reine de l’étang. ' + POEME.join(' ')) + '</h3><p>' + POEME.join('<br>') + '</p>';
+  $('av-img-etang').innerHTML = svg('0 0 150 120', '<rect width="150" height="120" rx="10" fill="#1b2a4a"/><circle cx="118" cy="26" r="13" fill="#fff6d0"/><ellipse cx="75" cy="96" rx="68" ry="20" fill="#bfe0f2"' + st(2) + '/><ellipse cx="110" cy="92" rx="10" ry="4" fill="#fff6d0" opacity=".8"/><path d="M30 98 c14 -14 34 6 48 -6 c10 -8 22 -2 30 4" stroke="#8fbfdc" stroke-width="2" fill="none" stroke-dasharray="4 3"/>' + flocon(24, 22, 7) + flocon(60, 14, 5) + '<path d="M30 70 q16 -6 30 -2" stroke="#e05d8a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 76 q8 -2 14 0" stroke="#e05d8a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/><path d="M62 92 L86 92" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/>' + '<path d="M66 54 q2 -26 -2 -36 M80 54 q4 -24 10 -32" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><path d="M66 50 q2 -20 -1 -28 M80 50 q3 -18 8 -26" stroke="#f4b6c2" stroke-width="2.5" stroke-linecap="round"/>' + '<text x="75" y="80" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="26" fill="#ffd23f">?</text>');
+  qcm('av-q4', [
+    { q: '« miroir de lune » désigne…', o: ['la glace de l’étang, qui reflète la lune', 'un miroir posé sur la glace', 'la lune elle-même'] },
+    { q: '« Son écharpe vole derrière elle comme une flamme » : c’est…', o: ['une comparaison', 'une rime', 'une question'] },
+    { q: '« ruban de framboise » : de quelle couleur est l’écharpe ?', o: ['rose ou rouge', 'verte', 'blanche'] },
+    { q: '« la glace chante sous ses patins » signifie…', o: ['que les patins font un joli bruit sur la glace', 'que la glace commence à fondre', 'que quelqu’un chante sur l’étang'] },
+    { q: 'Quelle heure est-il quand l’horloge sonne « la demie de six heures » ?', o: ['18 h 30', '18 h 06', '16 h 30'] },
+    { q: 'Pourquoi la danseuse est-elle appelée « la reine de l’hiver » ?', o: ['Elle a gagné le concours.', 'Elle porte une couronne.', 'Elle est la maire du village.'] }
+  ], function () { reveler(4); });
+
+  /* ---------- 5. La photo ---------- */
+  var ZONES = [
+    { id: 'crochet', mot: 'le crochet vide en haut du sapin', x: 606, y: 110, r: 22 },
+    { id: 'horloge', mot: 'l’horloge de la tour', x: 120, y: 190, r: 34 },
+    { id: 'chat', mot: 'le chat qui dort sur un toit', x: 226, y: 268, r: 26 },
+    { id: 'bonhomme', mot: 'le bonhomme de neige', x: 800, y: 566, r: 44 },
+    { id: 'patineur', mot: 'le pingouin qui patine', x: 172, y: 560, r: 32 },
+    { id: 'traineau', mot: 'le traîneau', x: 1060, y: 568, r: 50 },
+    { id: 'boite', mot: 'la boîte aux lettres', x: 950, y: 462, r: 22 },
+    { id: 'cheval', mot: 'le cheval à bascule', x: 394, y: 402, r: 26 },
+    { id: 'painepice', mot: 'le bonhomme en pain d’épices', x: 244, y: 390, r: 28 },
+    { id: 'lune', mot: 'la lune', x: 1110, y: 70, r: 36 },
+    { id: 'oiseaux', mot: 'les deux oiseaux sur le réverbère', x: 761, y: 344, r: 22 },
+    { id: 'marrons', mot: 'le stand de marrons chauds', x: 445, y: 520, r: 44 },
+    { id: 'luge', mot: 'le pingouin sur sa luge', x: 686, y: 582, r: 34 },
+    { id: 'chatposte', mot: 'le chat gris à la fenêtre de la poste', x: 818, y: 384, r: 20 },
+    { id: 'guirlande', mot: 'la guirlande lumineuse entre la poste et l’église', x: 952, y: 300, r: 30 },
+    { id: 'chouette', mot: 'la silhouette à la fenêtre de la tour', x: 120, y: 278, r: 28 }
+  ];
+  var CIBLES = melanger(ZONES.filter(function (z) { return z.id !== 'chouette'; }).map(function (z) { return z.id; })).slice(0, 10).concat(['chouette']), ic = 0;
+  $('av-village').innerHTML = '<svg viewBox="0 0 1200 640" role="img" aria-label="La photo de la place du village de Noël à 18 h 30 : la tour de l’horloge, la boulangerie, l’atelier de jouets, le grand sapin, la poste, l’église, l’étang gelé, le stand de marrons, un bonhomme de neige et un traîneau">' + village() +
+    ZONES.map(function (z) { return '<g class="av-zone" data-id="' + z.id + '" tabindex="0" role="button" aria-label="' + z.mot + '"><circle cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/></g>'; }).join('') + '</svg>';
+  function zone(id) { return ZONES.filter(function (z) { return z.id === id; })[0]; }
+  function poserCible() {
+    if (ic >= CIBLES.length) { $('av-cible').innerHTML = 'Bravo, œil de lynx ! Un indice apparaît…'; reveler(5); return; }
+    var z = zone(CIBLES[ic]), t = z.id === 'chouette' ? 'Dernière question : qui est à la fenêtre de la tour, à 18 h 30 ? Clique dessus !' : 'Trouve : ' + z.mot;
+    $('av-cible').innerHTML = hp(t) + '<span>' + t + '</span><span class="prog">' + (ic + 1) + ' / ' + CIBLES.length + '</span>';
+  }
+  function clicZone(g) {
+    if (ic >= CIBLES.length || g.classList.contains('trouve')) return;
+    if (g.dataset.id === CIBLES[ic]) { g.classList.add('trouve'); retour('av-retour-5', true, 'Oui ! C’est ' + zone(g.dataset.id).mot + '.'); ic++; poserCible(); }
+    else { g.classList.add('non'); setTimeout(function () { g.classList.remove('non'); }, 700); retour('av-retour-5', false, 'Non, ça, c’est ' + zone(g.dataset.id).mot + '.'); }
+  }
+  $('av-village').addEventListener('click', function (ev) { var g = ev.target.closest('.av-zone'); if (g) clicZone(g); });
+  $('av-village').addEventListener('keydown', function (ev) { var g = ev.target.closest('.av-zone'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); clicZone(g); } });
+  poserCible();
+
+  /* ---------- 6. Homophones ---------- */
+  trous('av-t6', [
+    'Sur la place, le marchand de marrons ', { o: ['a', 'à'] }, ' installé son stand ', { o: ['à', 'a'] }, ' côté de la fontaine. Il ', { o: ['est', 'et'] }, ' six heures ',
+    { o: ['et', 'est'] }, ' la file d’attente ne cesse de s’allonger. Les marrons ', { o: ['sont', 'son'] }, ' brûlants et le marchand ne ', { o: ['se', 'ce'] }, ' repose pas une seconde. « ',
+    { o: ['Où', 'Ou'] }, ' ', { o: ['est', 'et'] }, ' passée ma monnaie ? » s’inquiète un petit pingouin. « Elle ', { o: ['a', 'à'] }, ' roulé sous le stand ! » Les enfants ',
+    { o: ['ont', 'on'] }, ' froid, alors ', { o: ['on', 'ont'] }, ' leur offre un chocolat chaud. « Une ', { o: ['ou', 'où'] }, ' deux cuillères de sucre ? »'
+  ], 'av-v6', 'av-retour-6', function () { reveler(6); });
+
+  /* ---------- 7. Écriture ---------- */
+  var LIAISONS = ['d’abord', 'd\'abord', 'ensuite', 'puis', 'pendant que', 'tandis que', 'plus loin', 'soudain', 'tout à coup', 'enfin', 'alors', 'au même moment', 'à côté'];
+  var DETAILS = ['sapin', 'bonhomme', 'pingouin', 'traîneau', 'traineau', 'étang', 'etang', 'horloge', 'chat', 'lune', 'boulangerie', 'poste', 'église', 'marrons', 'oiseau', 'cheval', 'pain d’épices', 'pain d\'épices', 'neige', 'patin', 'tour', 'réverbère', 'cadeau', 'boîte aux lettres', 'chouette'];
+  var NON_IMP = ['parfait', 'souhait', 'extrait', 'portrait', 'attrait', 'satisfait', 'refait', 'plait'];
+  function phrases(t) { return t.split(/[.!?…]+/).filter(function (p) { return p.trim().split(/\s+/).filter(Boolean).length >= 3; }).length; }
+  function nbImparfait(t) { return (t.toLowerCase().match(/[a-zàâçéèêëîïôûùüÿœ’']+/g) || []).filter(function (w) { w = w.replace(/^.*['’]/, ''); return w.length >= 5 && /(ait|aient)$/.test(w) && NON_IMP.indexOf(w) < 0; }).length; }
+  function nbDetails(t) { t = t.toLowerCase(); return DETAILS.filter(function (d) { return t.indexOf(d) >= 0; }).filter(function (d, i, a) { return !(d === 'traineau' && a.indexOf('traîneau') >= 0) && !(d === 'etang' && a.indexOf('étang') >= 0); }).length; }
+  function aLiaison(t) { t = t.toLowerCase(); return LIAISONS.some(function (l) { return t.indexOf(l) >= 0; }); }
+  function verif7() {
+    var t = $('av-depo').value, c = { phrases: phrases(t) >= 4, imparfait: nbImparfait(t) >= 3, liaison: aLiaison(t), details: nbDetails(t) >= 2 }, tout = true;
+    $('av-checks7').querySelectorAll('li').forEach(function (li) { li.classList.toggle('ok', c[li.dataset.c]); if (!c[li.dataset.c]) tout = false; });
+    $('av-v7').disabled = !tout || !$('av-ind-7').hidden;
+    try { localStorage.setItem('av-depo', t); } catch (e) {}
+  }
+  try { $('av-depo').value = localStorage.getItem('av-depo') || ''; } catch (e) {}
+  $('av-depo').addEventListener('input', verif7);
+  function ajouter(ta, txt) { var v = ta.value; ta.value = v + (v && !/\s$/.test(v) ? ' ' : '') + txt; ta.dispatchEvent(new Event('input')); ta.focus(); }
+  $('av-boite7').addEventListener('click', function (ev) { var b = ev.target.closest('.av-puces button'); if (b) ajouter($('av-depo'), b.textContent); });
+  $('av-v7').addEventListener('click', function () { retour('av-retour-7', true, 'Merci pour ta déposition, détective ! En échange, le journaliste te donne un indice…'); $('av-v7').disabled = true; reveler(7); });
+  verif7();
+
+  /* ---------- 8. L'heure de vérité ---------- */
+  $('av-accuse').innerHTML = ORDRE.map(function (k) { return '<button type="button" data-sus="' + k + '">' + svg('0 -14 120 176', perso(k)) + 'J’accuse ' + S[k].nom + ' !</button>'; }).join('');
+  var resolu = false;
+  $('av-accuse').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-sus]'); if (!b || resolu) return;
+    var k = b.dataset.sus, reste = ORDRE.filter(function (x) { return !elimines[x]; });
+    if (reste.length > 1) { b.classList.add('non'); setTimeout(function () { b.classList.remove('non'); }, 900); retour('av-retour-8', false, 'L’inspectrice secoue la tête : « Il reste encore ' + reste.length + ' suspects. Sans preuves, on ne peut accuser personne ! » Résous d’abord les autres exercices.'); return; }
+    resolu = true; b.classList.add('ok'); $('av-sus-' + k).classList.add('coupable');
+    retour('av-retour-8', true, 'C’est Rosalie ! Regarde bien son portrait : parmi les grelots dorés de son harnais, il y a une clochette d’argent…');
+    $('av-finale').innerHTML = '<svg viewBox="0 0 700 360" role="img" aria-label="Rosalie la petite renne vole dans la nuit vers le grand sapin ; la clochette d’argent brille de nouveau au sommet ; l’inspectrice Mirabelle la regarde">' + finale() + '</svg>';
+    var REC = [
+      'L’inspectrice Mirabelle s’approche de Rosalie. La petite renne baisse la tête : parmi les grelots dorés de son harnais, une clochette d’argent brille plus fort que les autres…',
+      '« Pardon, murmure Rosalie. Chaque année, le Père Noël choisit les rennes qui tireront son traîneau. Moi, je suis trop petite : il ne me remarque jamais. Alors j’ai pensé qu’avec la clochette, il m’entendrait arriver… »',
+      'Elle avait volé jusqu’en haut du sapin, comme on le lui avait appris à l’entraînement.',
+      'L’inspectrice sourit dans ses moustaches. « Tu sais, Rosalie, on ne se fait pas remarquer en prenant ce qui appartient aux autres. »',
+      'À minuit, la clochette d’argent sonna de nouveau au sommet du grand sapin. Et cette nuit-là, devant le traîneau du Père Noël, une toute petite renne ouvrait la route.'
+    ];
+    $('av-recit').innerHTML = '<h3>Le secret de Rosalie ' + hp(REC.join(' ')) + '</h3>' + REC.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+    $('av-fin').hidden = false;
+    qcm('av-q8', [
+      { q: 'Pourquoi Rosalie a-t-elle pris la clochette ?', o: ['Pour que le Père Noël la remarque.', 'Pour la vendre au marché.', 'Pour faire une farce à Hector.'] },
+      { q: 'Que veut dire l’inspectrice avec sa phrase ?', o: ['Qu’il ne faut pas prendre ce qui appartient aux autres pour se faire remarquer.', 'Qu’il faut être plus grande pour tirer le traîneau.', 'Que Rosalie doit quitter le village.'] },
+      { q: 'Comment comprends-tu la dernière phrase du récit ?', o: ['Rosalie a finalement été choisie pour guider le traîneau.', 'Rosalie est rentrée dormir chez elle.', 'Le traîneau est tombé en panne.'] }
+    ]);
+  });
+  var FUTUR = /\b([a-zàâçéèêëîïôûùüÿœ]{2,}(erai|eras|era|erons|erez|eront|irai|iras|ira|irons|irez|iront|rai|ras|rons|rez|ront)|serai|seras|sera|serons|serez|seront|aurai|auras|aura|aurons|aurez|auront|ferai|feras|fera|ferons|ferez|feront|irai|ira)\b/i;
+  var PAS_FUTUR = ['vrai', 'vraiment', 'bras', 'gras', 'draps'];
+  function aFutur(t) { return (t.toLowerCase().match(/[a-zàâçéèêëîïôûùüÿœ]+/g) || []).some(function (w) { return PAS_FUTUR.indexOf(w) < 0 && FUTUR.test(w); }); }
+  function verif8() {
+    var t = $('av-lettre').value, c = { phrases: phrases(t) >= 4, excuse: /pardon|excuse|désolée|desolee|désolé|regrette/i.test(t), futur: aFutur(t) }, tout = true;
+    $('av-checks8').querySelectorAll('li').forEach(function (li) { li.classList.toggle('ok', c[li.dataset.c]); if (!c[li.dataset.c]) tout = false; });
+    $('av-v8').disabled = !tout || faits[8];
+    try { localStorage.setItem('av-lettre', t); } catch (e) {}
+  }
+  try { $('av-lettre').value = localStorage.getItem('av-lettre') || ''; } catch (e) {}
+  $('av-lettre').addEventListener('input', verif8);
+  $('av-fin').addEventListener('click', function (ev) { var b = ev.target.closest('.av-boite .av-puces button'); if (b) ajouter($('av-lettre'), b.textContent); });
+  $('av-v8').addEventListener('click', function () {
+    retour('av-retour-8b', true, 'Ta lettre est affichée sur la place du village. Les habitants ont pardonné à Rosalie !');
+    finir(8); $('av-v8').disabled = true;
+    $('av-bravo').hidden = false;
+  });
+  verif8();
+})();
+</script>
+```

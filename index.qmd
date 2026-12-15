@@ -19,6 +19,9 @@ Pendant le cours : <br>
 
 ## Fiches d'activité {#fiches}
 
+- [Le royaume des chats : qui est le chat robot ? (A1, Les Loustics 2)](activites/royaume-des-chats/index.qmd) — une enquête gothique au château de Griffelune : un des neuf chats est un robot qui ressemble à un vrai chat ; lecture, conjugaison et grammaire avec rappels, petit bac, texte à trous, dictée à dessiner, analyse d'illustration, grille des directions et écriture créative ; chaque activité élimine un chat
+- [Énigme au village de Noël : qui a volé la clochette d'argent ? (CM1)](activites/enigme-animaux-noel/index.qmd) — une enquête par élimination chez les animaux de Noël : lecture d'un article, conjugaison, grammaire, interprétation d'un poème, recherche dans une grande image du village, homophones et écriture ; chaque exercice donne un indice qui innocente un suspect
+- [Le petit Nicolas et le Noël de la classe (CP-CE1)](activites/petit-nicolas/index.qmd) — une histoire de Noël à lire et à écouter à la manière du Petit Nicolas : personnages, trois petits chapitres, l'histoire dans l'ordre, cherche et trouve dans la classe, calendrier de l'Avent des nombres, décore le sapin, mots de Nicolas, nombres de Noël, lettre au Père Noël et une enquête à résoudre par élimination : qui a pris l'étoile du sapin ?
 - [Cap sur Glacia (CE2)](activites/cap-sur-glacia/index.qmd) — science-fiction et voyage : lecture, énigme, grammaire, futur, texte à trous, enquête illustrée et écriture créative, sur une seule page
 - [Les couleurs de Kolora (A1)](activites/couleurs-de-kolora/index.qmd) — enquête d'1 h sur une exoplanète : couleurs, formes, date, objets de la classe, ville ; jeux, dessin les yeux bandés et portrait-robot
 - [Panique au Petit Bistrot](activites/enquete-en-cuisine/index.qmd) — enquête autour de la cuisine française : spécialités en photos, ingrédients, analyse d'image, recette mystère, partitifs, impératif, recette en désordre, fouille de la cuisine, dessin et écriture
