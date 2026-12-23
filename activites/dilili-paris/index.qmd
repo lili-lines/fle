@@ -1,0 +1,831 @@
+---
+title: "Dilili à Paris : promenade dans le Paris de 1900 (A1, Les Loustics 2)"
+description: "Pour mieux comprendre le film Dilili à Paris de Michel Ocelot : les personnages, le Paris de la Belle Époque et ses personnes célèbres. Lecture, qui suis-je ?, analyse d'image, conjugaison, prépositions de lieu, texte à trous, Paris en 1900 et aujourd'hui, carte postale à écrire. Chaque activité réussie remplit l'album de cartes postales."
+categories: [a1, loustics, cinéma, paris, lecture, conjugaison, grammaire, écriture]
+image: img/couverture.svg
+order: 29
+html-table-processing: none
+resources:
+  - img/*
+---
+
+```{=html}
+<style>
+/* Dilili à Paris : ambiance Belle Époque (crème, vert Guimard, or). Chaque activité réussie débloque une carte postale. */
+.dl {
+  --encre: #2a2a35;
+  --doux: #6a6672;
+  --guimard: #2e6b4f;
+  --guimard-pale: #e4f1ea;
+  --or: #c8963e;
+  --or-pale: #fbf1dc;
+  --rose: #b8506f;
+  --rose-pale: #f9e6ec;
+  --nuit: #24324a;
+  --creme: #fbf6ea;
+  --trait: #e2dccd;
+  --ok: #2e8b57;
+  --ok-pale: #e3f4ea;
+  --faux: #c8374b;
+  --faux-pale: #fbe6ea;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Andika", "Segoe UI", sans-serif;
+  font-family: var(--texte);
+  color: var(--encre);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.dl * { box-sizing: border-box; }
+.dl h2, .dl h3, .dl h4 { font-family: var(--titre); color: var(--nuit); text-wrap: balance; }
+.dl h2 { font-size: 1.45rem; margin: 0; padding: 0; border: 0; }
+.dl h3 { font-size: 1.12rem; margin: 1.2rem 0 .5rem; }
+.dl p { margin: 0 0 .8rem; }
+.dl button { font-family: var(--texte); cursor: pointer; }
+
+.dl-scene { border-radius: 18px; overflow: hidden; border: 3px solid var(--nuit); background: var(--creme); }
+.dl-scene svg { display: block; width: 100%; height: auto; }
+.dl-note { font-size: .88rem; color: var(--doux); margin: .4rem 0 0; }
+.dl-intro { background: var(--or-pale); border: 2px solid var(--or); border-radius: 14px; padding: 1rem 1.2rem; margin: 1rem 0 1.2rem; }
+.dl-intro p:last-child { margin: 0; }
+
+.dl-persos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 0 0 1.4rem; }
+@media (max-width: 640px) { .dl-persos { grid-template-columns: minmax(0, 1fr); } }
+.dl-perso { display: flex; gap: .7rem; align-items: center; background: #fff; border: 2px solid var(--trait); border-left: 6px solid var(--c, var(--guimard)); border-radius: 12px; padding: .55rem .8rem; }
+.dl-perso svg { width: 72px; flex: none; height: auto; }
+.dl-perso h4 { margin: 0 0 .15rem; color: var(--c, var(--guimard)); font-size: 1.12rem; }
+.dl-perso p { margin: 0; font-size: .96rem; line-height: 1.4; }
+
+.dl-barre { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; background: var(--nuit); color: #fff; border-radius: 14px; padding: .4rem .9rem; margin: 0 0 1.2rem; box-shadow: 0 3px 0 var(--or); }
+.dl-barre .lbl { font-size: .88rem; font-weight: 700; }
+.dl-timbres { display: flex; flex-wrap: wrap; gap: .2rem; }
+.dl-timbre { width: 30px; height: 24px; border-radius: 3px; background: rgba(255,255,255,.14); border: 2px dashed rgba(255,255,255,.4); }
+.dl-timbre.ok { background: var(--or); border: 2px solid #fff; }
+.dl-barre .cpt { margin-left: auto; font-size: .9rem; }
+
+.dl-album { background: linear-gradient(#f6ecd6, #efe0bf); border: 3px solid var(--or); border-radius: 16px; padding: .8rem; margin: 0 0 1.4rem; }
+.dl-album h2 { font-size: 1.25rem; margin: 0 0 .2rem .2rem; }
+.dl-album > p { margin: 0 0 .6rem .2rem; font-size: .96rem; color: var(--doux); }
+.dl-cartes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+@media (max-width: 700px) { .dl-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dl-carte { background: #fff; border-radius: 8px; padding: .35rem .35rem .3rem; box-shadow: 0 2px 0 rgba(0,0,0,.12); text-align: center; transform: rotate(var(--r, 0deg)); }
+.dl-carte .img { aspect-ratio: 16 / 11; border-radius: 4px; overflow: hidden; background: repeating-linear-gradient(45deg, #efe7d6 0 8px, #e6dcc6 8px 16px); display: grid; place-items: center; color: var(--doux); font-size: 1.6rem; font-weight: 700; }
+.dl-carte .img svg { width: 100%; height: 100%; display: block; }
+.dl-carte p { margin: .25rem 0 0; font-size: .86rem; line-height: 1.25; font-weight: 700; color: var(--nuit); }
+.dl-carte:not(.ok) p { color: var(--doux); font-weight: 400; }
+
+.dl-plan { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .2rem 1.4rem; font-size: 1rem; }
+.dl-plan li { border-bottom: 1px dotted var(--trait); padding: .15rem 0; }
+.dl-plan li.fait::after { content: " 📮"; }
+
+.dl-mission { border-top: 4px solid var(--or-pale); padding-top: 1.3rem; margin: 2.2rem 0 0; }
+.dl-tete { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.dl-num { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--guimard); color: #fff; display: grid; place-items: center; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; border: 2px solid var(--or); }
+.dl-mission.fait .dl-num { background: var(--ok); }
+.dl-ico { margin-left: auto; flex: 0 0 auto; width: 70px; }
+.dl-ico svg { width: 100%; height: auto; display: block; }
+.dl-consigne { font-weight: 700; color: var(--guimard); }
+
+.dl-rappel { background: var(--or-pale); border: 2px solid var(--or); border-radius: 14px; padding: .7rem 1rem; margin: 0 0 1rem; font-size: 1rem; }
+.dl-rappel summary { cursor: pointer; font-weight: 700; color: #7a5410; font-family: var(--titre); font-size: 1.1rem; }
+.dl-rappel table { border-collapse: collapse; margin: .5rem 0; font-size: .98rem; }
+.dl-rappel th, .dl-rappel td { border: 1px solid #ead7ae; padding: .15rem .55rem; text-align: left; }
+.dl-rappel th { background: #f5e4bd; }
+.dl-rappel .term { color: var(--rose); font-weight: 700; }
+.dl-tables { display: flex; flex-wrap: wrap; gap: .6rem; }
+.dl-prep { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: .4rem; margin: .5rem 0 0; }
+.dl-prep div { background: #fff; border-radius: 10px; padding: .3rem; text-align: center; font-weight: 700; font-size: .92rem; color: var(--rose); }
+.dl-prep svg { width: 100%; height: auto; display: block; }
+
+.dl-btn { border: 2px solid var(--guimard); background: var(--guimard); color: #fff; border-radius: 999px; padding: .4rem 1.1rem; font-weight: 700; font-size: 1rem; }
+.dl-btn.sec { background: #fff; color: var(--guimard); }
+.dl-btn:disabled { opacity: .45; cursor: default; }
+.dl-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; align-items: center; }
+
+.dl-texte { background: #fff; border: 2px solid var(--trait); border-radius: 14px; padding: .8rem 1.1rem; line-height: 2.4; margin: 0 0 .8rem; }
+.dl-texte p { margin: 0 0 .5rem; }
+.dl-lecture p { line-height: 1.8; }
+.dl-trou { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; margin: 0 .1rem; }
+.dl-trou small { font-size: .72rem; color: var(--doux); margin-top: .1rem; }
+.dl-trou input { font-family: var(--texte); font-size: 1.05rem; width: 7rem; text-align: center; border: 0; border-bottom: 2px solid var(--guimard); background: var(--guimard-pale); border-radius: 6px 6px 0 0; padding: .05rem .2rem; color: var(--encre); }
+.dl-texte select, .dl-qui select { font-family: var(--texte); font-size: 1rem; border: 2px solid var(--guimard); border-radius: 8px; background: #fff; color: var(--encre); padding: .05rem .2rem; }
+.dl .ok-c { border-color: var(--ok) !important; background: var(--ok-pale) !important; }
+.dl .non-c { border-color: var(--faux) !important; background: var(--faux-pale) !important; }
+
+.dl-qs { display: grid; gap: .6rem; }
+.dl-q { background: #fff; border: 2px solid var(--trait); border-radius: 14px; padding: .6rem .8rem; }
+.dl-q.ok { border-color: var(--ok); }
+.dl-q .t { font-weight: 700; margin-bottom: .45rem; }
+.dl-opts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.dl-opts button { border: 2px solid var(--trait); background: #fff; border-radius: 999px; padding: .3rem .9rem; font-size: 1rem; color: var(--encre); text-align: left; }
+.dl-opts button:hover:not(:disabled) { border-color: var(--guimard); }
+.dl-opts button.ok { border-color: var(--ok); background: var(--ok-pale); font-weight: 700; }
+.dl-opts button.non { border-color: var(--faux); background: var(--faux-pale); text-decoration: line-through; }
+.dl-opts button:disabled { cursor: default; }
+.dl-q input.nb { width: 4rem; font-size: 1.2rem; text-align: center; font-family: var(--texte); border: 2px solid var(--guimard); border-radius: 8px; }
+
+/* qui suis-je */
+.dl-qui { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6rem; }
+.dl-qui > div { background: #fff; border: 2px solid var(--trait); border-radius: 14px; padding: .6rem .7rem; display: grid; grid-template-columns: 64px 1fr; gap: .2rem .6rem; align-items: start; }
+.dl-qui svg { width: 64px; height: auto; }
+.dl-qui p { margin: 0; font-size: .98rem; line-height: 1.4; }
+.dl-qui select { width: 100%; grid-column: 1 / -1; margin-top: .3rem; }
+
+/* recherche dans l'image */
+.dl-cherche { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0; }
+.dl-cherche span { border: 2px solid var(--trait); background: #fff; border-radius: 999px; padding: .1rem .7rem; font-size: .98rem; }
+.dl-cherche span.trouve { border-color: var(--ok); background: var(--ok-pale); font-weight: 700; }
+.dl-cherche span.trouve::before { content: "✓ "; color: var(--ok); }
+.dl-zone { fill: transparent; cursor: pointer; }
+.dl-zone.trouve { fill: rgba(255,255,255,.15); stroke: var(--ok); stroke-width: 5; stroke-dasharray: 10 6; }
+.dl-film { background: var(--creme); border: 2px dashed var(--nuit); border-radius: 14px; padding: .8rem 1rem; margin-top: 1rem; }
+.dl-film h3 { margin-top: 0; }
+.dl-film img { max-width: 100%; border-radius: 10px; display: block; margin: .6rem 0; }
+.dl-film textarea { width: 100%; min-height: 3.2rem; font-family: var(--texte); font-size: 1.02rem; border: 2px solid var(--trait); border-radius: 10px; padding: .4rem .6rem; }
+.dl-film label { font-weight: 700; display: block; margin: .5rem 0 .2rem; }
+
+/* paniers et banque */
+.dl-banque { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 2.6rem; margin: 0 0 .7rem; padding: .5rem; background: var(--guimard-pale); border-radius: 12px; }
+.dl-puce { border: 2px solid var(--guimard); background: #fff; border-radius: 10px; padding: .1rem .7rem; font-size: 1.05rem; color: var(--encre); }
+.dl-puce.actif { box-shadow: 0 0 0 3px var(--or); }
+.dl-puce:disabled { cursor: default; border-color: var(--ok); background: var(--ok-pale); }
+.dl-banque button.utilise { opacity: .3; }
+.dl-paniers { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; }
+.dl-panier { border: 3px dashed var(--c, var(--guimard)); border-radius: 14px; padding: .5rem; min-height: 7rem; background: #fff; cursor: pointer; }
+.dl-panier h4 { margin: 0 0 .35rem; font-size: 1.05rem; color: var(--c, var(--guimard)); }
+.dl-panier .contenu { display: flex; flex-wrap: wrap; gap: .3rem; }
+.dl-case { display: inline-block; min-width: 6.5rem; border: 2px dashed var(--guimard); border-radius: 8px; padding: 0 .4rem; text-align: center; background: #fff; color: var(--encre); font-size: 1.02rem; line-height: 1.6; vertical-align: middle; }
+.dl-case.actif { border-style: solid; box-shadow: 0 0 0 3px var(--or); }
+.dl-case:empty::before { content: "…"; color: var(--doux); }
+
+/* carte postale */
+.dl-postale { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); background: #fffdf7; border: 2px solid #d8cdb2; border-radius: 10px; box-shadow: 0 4px 0 rgba(0,0,0,.08); padding: .8rem; gap: .8rem; }
+@media (max-width: 760px) { .dl-postale { grid-template-columns: minmax(0, 1fr); } }
+.dl-postale textarea { width: 100%; min-height: 13rem; font-family: var(--texte); font-size: 1.08rem; line-height: 1.75; border: 0; border-right: 2px dashed #d8cdb2; padding: .3rem .8rem .3rem .2rem; background: transparent repeating-linear-gradient(transparent 0 1.85rem, #ece3cd 1.85rem 1.9rem); color: var(--encre); resize: vertical; }
+@media (max-width: 760px) { .dl-postale textarea { border-right: 0; border-bottom: 2px dashed #d8cdb2; } }
+.dl-postale .droite { display: flex; flex-direction: column; gap: .5rem; }
+.dl-postale .timbre { align-self: flex-end; width: 82px; border: 3px dotted #c8b88f; padding: 3px; background: #fff; }
+.dl-postale .timbre svg { display: block; width: 100%; height: auto; }
+.dl-postale .adr { border-bottom: 1.5px solid #cfc3a5; height: 1.8rem; font-size: .95rem; color: var(--doux); padding-top: .3rem; }
+.dl-checks { list-style: none; padding: 0; margin: .6rem 0; display: grid; gap: .25rem; font-size: .98rem; }
+.dl-checks li::before { content: "○ "; color: var(--doux); font-weight: 700; }
+.dl-checks li.ok { color: var(--ok); font-weight: 700; }
+.dl-checks li.ok::before { content: "✓ "; }
+.dl-boite { background: var(--guimard-pale); border-radius: 12px; padding: .6rem .8rem; font-size: .95rem; margin-top: .8rem; }
+.dl-boite b { display: block; margin: .35rem 0 .2rem; color: var(--guimard); }
+.dl-boite .puces { display: flex; flex-wrap: wrap; gap: .3rem; }
+.dl-boite .puces button { border: 1.5px solid var(--guimard); background: #fff; color: var(--encre); border-radius: 999px; padding: .05rem .6rem; font-size: .92rem; line-height: 1.6; }
+
+/* récompense */
+.dl-gagne { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; background: var(--or-pale); border: 3px solid var(--or); border-radius: 14px; padding: .7rem 1rem; }
+.dl-gagne .carte { width: 170px; flex: none; background: #fff; padding: 5px; border-radius: 6px; transform: rotate(-3deg); box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+.dl-gagne .carte svg { width: 100%; height: auto; display: block; }
+.dl-gagne p { margin: 0; }
+.dl-gagne .tt { font-family: var(--titre); font-weight: 700; font-size: 1.15rem; color: var(--rose); margin-bottom: .2rem; }
+@media (max-width: 560px) { .dl-gagne { flex-direction: column; align-items: flex-start; } }
+
+.dl-retour { min-height: 1.5rem; font-weight: 700; margin: .5rem 0 0; }
+.dl-retour.ok { color: var(--ok); }
+.dl-retour.faux { color: var(--faux); }
+.dl-bravo { background: var(--ok-pale); border: 2px solid var(--ok); border-radius: 14px; padding: .8rem 1rem; margin-top: 1.4rem; font-weight: 700; }
+
+.dl-prof { margin-top: 2.5rem; border: 2px solid var(--trait); border-radius: 14px; padding: .8rem 1rem; background: #fff; font-size: .98rem; }
+.dl-prof summary { cursor: pointer; font-family: var(--titre); font-weight: 700; font-size: 1.15rem; }
+.dl-prof li { margin-bottom: .35rem; }
+</style>
+
+<div class="dl" id="dl">
+
+<div class="dl-scene" id="dl-hero"></div>
+<p class="dl-note">Activités autour du film d'animation <em>Dilili à Paris</em> de Michel Ocelot (2018). Les illustrations de cette page sont originales : elles ne sont pas tirées du film.</p>
+
+<div class="dl-intro">
+  <p>Bienvenue dans le <strong>Paris de 1900</strong>, à la <strong>Belle Époque</strong> ! C'est là que se passe le film <em>Dilili à Paris</em>.</p>
+  <p><strong>Ta mission :</strong> découvre les personnages du film et la ville de Paris. Chaque activité réussie te donne une <strong>carte postale</strong> pour ton album. Peux-tu remplir les 8 cartes ?</p>
+</div>
+
+<h2 style="margin-bottom:.6rem">🎬 Les personnages du film</h2>
+<div class="dl-persos" id="dl-persos"></div>
+
+<div class="dl-barre">
+  <span class="lbl">Mon album :</span>
+  <div class="dl-timbres" id="dl-timbres"></div>
+  <span class="cpt" id="dl-cpt">Cartes postales : 0 / 8</span>
+</div>
+
+<div class="dl-album">
+  <h2>📮 L'album de cartes postales</h2>
+  <p>Réussis les activités pour découvrir les monuments de Paris.</p>
+  <div class="dl-cartes" id="dl-cartes"></div>
+</div>
+
+<ol class="dl-plan" id="dl-plan">
+  <li data-m="1">1. Lecture : Dilili arrive à Paris</li>
+  <li data-m="2">2. Qui suis-je ? Les personnes célèbres</li>
+  <li data-m="3">3. Analyse d'image : Paris en 1900</li>
+  <li data-m="4">4. Conjugaison : le présent</li>
+  <li data-m="5">5. Grammaire : où est-ce ?</li>
+  <li data-m="6">6. Texte à trous : la Belle Époque</li>
+  <li data-m="7">7. Paris en 1900 et aujourd'hui</li>
+  <li data-m="8">8. Écriture : une carte postale de Paris</li>
+</ol>
+
+<!-- 1 -->
+<section class="dl-mission" id="dl-m1">
+  <div class="dl-tete"><span class="dl-num">1</span><h2>Lecture : Dilili arrive à Paris</h2><span class="dl-ico" data-ico="livre"></span></div>
+  <p class="dl-consigne">Lis le début de l'histoire du film, puis réponds aux questions.</p>
+  <div class="dl-texte dl-lecture" id="dl-lecture"></div>
+  <div class="dl-qs" id="dl-q1"></div>
+  <div id="dl-gagne-1"></div>
+</section>
+
+<!-- 2 -->
+<section class="dl-mission" id="dl-m2">
+  <div class="dl-tete"><span class="dl-num">2</span><h2>Qui suis-je ? Les personnes célèbres</h2><span class="dl-ico" data-ico="chapeau"></span></div>
+  <p>Dans le film, Dilili et Orel rencontrent beaucoup de personnes célèbres de la Belle Époque. Ces personnes ont vraiment existé !</p>
+  <p class="dl-consigne">Lis chaque devinette et choisis le bon nom.</p>
+  <div class="dl-qui" id="dl-qui"></div>
+  <div class="dl-actions"><button type="button" class="dl-btn" id="dl-v2">Vérifier</button></div>
+  <p class="dl-retour" id="dl-retour-2" aria-live="polite"></p>
+  <div id="dl-gagne-2"></div>
+</section>
+
+<!-- 3 -->
+<section class="dl-mission" id="dl-m3">
+  <div class="dl-tete"><span class="dl-num">3</span><h2>Analyse d'image : Paris en 1900</h2><span class="dl-ico" data-ico="loupe"></span></div>
+  <p class="dl-consigne">a. Observe cette rue de Paris en 1900. Clique sur les 8 choses à trouver.</p>
+  <div class="dl-cherche" id="dl-liste"></div>
+  <div class="dl-scene" id="dl-image"></div>
+  <p class="dl-retour" id="dl-retour-3a" aria-live="polite"></p>
+  <p class="dl-consigne">b. Réponds aux questions.</p>
+  <div class="dl-qs" id="dl-q3"></div>
+  <div id="dl-gagne-3"></div>
+  <div class="dl-film">
+    <h3>🎞️ Bonus : une image du film</h3>
+    <p>Ton professeur choisit une image du film (une capture d'écran, une affiche…). Charge-la ici : elle reste sur ton ordinateur, elle n'est envoyée nulle part. Puis décris-la.</p>
+    <input type="file" id="dl-fichier" accept="image/*" aria-label="Choisir une image du film">
+    <img id="dl-apercu" alt="L'image du film choisie par le professeur" hidden>
+    <label for="dl-f1">1. Qui vois-tu ? <span style="font-weight:400;color:var(--doux)">(Je vois… / Il y a…)</span></label><textarea id="dl-f1"></textarea>
+    <label for="dl-f2">2. Où sont les personnages ? <span style="font-weight:400;color:var(--doux)">(Ils sont à… / dans… / devant…)</span></label><textarea id="dl-f2"></textarea>
+    <label for="dl-f3">3. Qu'est-ce qu'ils font ? <span style="font-weight:400;color:var(--doux)">(Dilili regarde… / Orel conduit…)</span></label><textarea id="dl-f3"></textarea>
+    <label for="dl-f4">4. Quelles couleurs vois-tu ? C'est le jour ou la nuit ?</label><textarea id="dl-f4"></textarea>
+    <label for="dl-f5">5. Qu'est-ce que tu ressens ? <span style="font-weight:400;color:var(--doux)">(J'aime… parce que… / J'ai peur… / C'est beau…)</span></label><textarea id="dl-f5"></textarea>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="dl-mission" id="dl-m4">
+  <div class="dl-tete"><span class="dl-num">4</span><h2>Conjugaison : le présent</h2><span class="dl-ico" data-ico="crayon"></span></div>
+  <details class="dl-rappel" open>
+    <summary>📖 Rappel : le présent</summary>
+    <p style="margin:.4rem 0">Les verbes en <strong>-ER</strong> (visiter, parler, chanter…) : on enlève <strong>-er</strong> et on ajoute la terminaison.</p>
+    <div class="dl-tables">
+      <table><tr><th colspan="2">visiter</th></tr>
+        <tr><td>je</td><td>visit<span class="term">e</span></td></tr><tr><td>tu</td><td>visit<span class="term">es</span></td></tr><tr><td>il / elle</td><td>visit<span class="term">e</span></td></tr>
+        <tr><td>nous</td><td>visit<span class="term">ons</span></td></tr><tr><td>vous</td><td>visit<span class="term">ez</span></td></tr><tr><td>ils / elles</td><td>visit<span class="term">ent</span></td></tr></table>
+      <table><tr><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr>
+        <tr><td>je suis</td><td>j'ai</td><td>je vais</td><td>je fais</td></tr><tr><td>tu es</td><td>tu as</td><td>tu vas</td><td>tu fais</td></tr>
+        <tr><td>il est</td><td>il a</td><td>il va</td><td>il fait</td></tr><tr><td>nous sommes</td><td>nous avons</td><td>nous allons</td><td>nous faisons</td></tr>
+        <tr><td>vous êtes</td><td>vous avez</td><td>vous allez</td><td>vous faites</td></tr><tr><td>ils sont</td><td>ils ont</td><td>ils vont</td><td>ils font</td></tr></table>
+    </div>
+  </details>
+  <p class="dl-consigne">Orel se présente. Écris le verbe au présent.</p>
+  <div class="dl-texte" id="dl-t4"></div>
+  <div class="dl-actions"><button type="button" class="dl-btn" id="dl-v4">Vérifier</button></div>
+  <p class="dl-retour" id="dl-retour-4" aria-live="polite"></p>
+  <div id="dl-gagne-4"></div>
+</section>
+
+<!-- 5 -->
+<section class="dl-mission" id="dl-m5">
+  <div class="dl-tete"><span class="dl-num">5</span><h2>Grammaire : où est-ce ?</h2><span class="dl-ico" data-ico="boussole"></span></div>
+  <details class="dl-rappel" open>
+    <summary>📖 Rappel : les prépositions de lieu</summary>
+    <div class="dl-prep" id="dl-prep"></div>
+  </details>
+  <p class="dl-consigne">Regarde bien l'image de Paris (activité 3) et choisis le bon mot.</p>
+  <div class="dl-scene" id="dl-image2" style="margin-bottom:.8rem"></div>
+  <div class="dl-texte" id="dl-t5"></div>
+  <div class="dl-actions"><button type="button" class="dl-btn" id="dl-v5">Vérifier</button></div>
+  <p class="dl-retour" id="dl-retour-5" aria-live="polite"></p>
+  <div id="dl-gagne-5"></div>
+</section>
+
+<!-- 6 -->
+<section class="dl-mission" id="dl-m6">
+  <div class="dl-tete"><span class="dl-num">6</span><h2>Texte à trous : la Belle Époque</h2><span class="dl-ico" data-ico="lampadaire"></span></div>
+  <p class="dl-consigne">Clique sur une case vide, puis sur le bon mot. Attention : deux mots ne servent à rien !</p>
+  <div class="dl-banque" id="dl-b6"></div>
+  <div class="dl-texte" id="dl-t6"></div>
+  <div class="dl-actions"><button type="button" class="dl-btn" id="dl-v6">Vérifier</button><button type="button" class="dl-btn sec" id="dl-r6">Effacer</button></div>
+  <p class="dl-retour" id="dl-retour-6" aria-live="polite"></p>
+  <div id="dl-gagne-6"></div>
+</section>
+
+<!-- 7 -->
+<section class="dl-mission" id="dl-m7">
+  <div class="dl-tete"><span class="dl-num">7</span><h2>Paris en 1900 et aujourd'hui</h2><span class="dl-ico" data-ico="horloge"></span></div>
+  <p>Dans le film, on voit Paris en 1900. Qu'est-ce qui existait à l'époque de Dilili ? Qu'est-ce qui existe seulement aujourd'hui ?</p>
+  <p class="dl-consigne">Clique sur une étiquette, puis sur le bon panier.</p>
+  <div class="dl-banque" id="dl-b7"></div>
+  <div class="dl-paniers" id="dl-p7"></div>
+  <div class="dl-actions"><button type="button" class="dl-btn" id="dl-v7">Vérifier</button></div>
+  <p class="dl-retour" id="dl-retour-7" aria-live="polite"></p>
+  <div id="dl-gagne-7"></div>
+</section>
+
+<!-- 8 -->
+<section class="dl-mission" id="dl-m8">
+  <div class="dl-tete"><span class="dl-num">8</span><h2>Écriture : une carte postale de Paris</h2><span class="dl-ico" data-ico="plume"></span></div>
+  <p class="dl-consigne">Imagine : tu es Dilili. Tu écris une carte postale à tes amis de Nouvelle-Calédonie. Raconte Paris : ce que tu vois, ce que tu aimes, qui tu rencontres.</p>
+  <div class="dl-postale">
+    <textarea id="dl-texte8" aria-label="Ta carte postale" placeholder="Chers amis,&#10;Je suis à Paris…"></textarea>
+    <div class="droite">
+      <div class="timbre" id="dl-timbre-carte"></div>
+      <div class="adr">Mes amis de l'école</div>
+      <div class="adr">Nouméa</div>
+      <div class="adr">Nouvelle-Calédonie</div>
+    </div>
+  </div>
+  <ul class="dl-checks" id="dl-checks">
+    <li data-c="phrases">Au moins 4 phrases</li>
+    <li data-c="lieu">Au moins un lieu de Paris (la tour Eiffel, la Seine, l'Opéra, Montmartre…)</li>
+    <li data-c="voir">« je vois » ou « il y a »</li>
+    <li data-c="aimer">« j'aime » ou « j'adore »</li>
+    <li data-c="fin">Une formule pour finir (« Bisous », « À bientôt »…) et ta signature</li>
+  </ul>
+  <div class="dl-actions"><button type="button" class="dl-btn" id="dl-v8" disabled>J'ai fini !</button><button type="button" class="dl-btn sec" id="dl-p8">✔ Le professeur valide</button></div>
+  <p class="dl-retour" id="dl-retour-8" aria-live="polite"></p>
+  <div class="dl-boite" id="dl-boite8">
+    <strong>Boîte à idées</strong> <span style="color:var(--doux)">(clique pour ajouter)</span>
+    <b>Pour commencer</b>
+    <div class="puces"><button type="button">Chers amis,</button><button type="button">Je suis à Paris avec Orel.</button><button type="button">Paris est une très grande ville.</button></div>
+    <b>Ce que je vois</b>
+    <div class="puces"><button type="button">Je vois la tour Eiffel.</button><button type="button">Il y a des fiacres dans les rues.</button><button type="button">Je visite Montmartre.</button><button type="button">Nous faisons une promenade sur la Seine.</button></div>
+    <b>Ce que j'aime</b>
+    <div class="puces"><button type="button">J'aime le triporteur d'Orel.</button><button type="button">J'adore l'Opéra.</button><button type="button">Je rencontre Emma Calvé : elle chante très bien !</button></div>
+    <b>Pour finir</b>
+    <div class="puces"><button type="button">Vous me manquez !</button><button type="button">Bisous,</button><button type="button">À bientôt,</button><button type="button">Dilili</button></div>
+  </div>
+  <div id="dl-gagne-8"></div>
+</section>
+
+<div class="dl-bravo" id="dl-bravo" hidden>Bravo ! Ton album est complet : tu connais maintenant le Paris de Dilili. Bonne séance de cinéma ! 🎬🗼</div>
+
+<details class="dl-prof">
+  <summary>Pour l'enseignant : corrigé et pistes</summary>
+  <ul>
+    <li><strong>Le film :</strong> <em>Dilili à Paris</em>, de Michel Ocelot (2018), César du meilleur film d'animation. Il se passe à Paris à la Belle Époque (vers 1900). Les activités peuvent se faire avant le film (pour découvrir le contexte) ou après (pour en parler). La lecture raconte seulement le début de l'histoire : elle ne dévoile pas la fin.</li>
+    <li><strong>Les illustrations</strong> sont originales et ne reproduisent pas le film. Pour travailler sur une vraie image du film, utilisez le bonus de l'activité 3 : l'image est chargée seulement dans votre navigateur.</li>
+    <li><strong>1. Lecture :</strong> de Nouvelle-Calédonie · vers 1900 · Louise Michel · un vélo à trois roues avec une caisse · livreur · faux · ils enlèvent des petites filles.</li>
+    <li><strong>2. Qui suis-je ?</strong> Marie Curie · Gustave Eiffel · Sarah Bernhardt · Emma Calvé · Henri de Toulouse-Lautrec · Auguste Rodin · Alberto Santos-Dumont · Louise Michel. Piste : pendant le film, levez la main quand vous reconnaissez une de ces personnes.</li>
+    <li><strong>3. Image :</strong> le dirigeable, le fiacre, le triporteur, la colonne Morris, la bouche de métro, le bateau, les bouquinistes, le chien ; 4 lampadaires ; la tour Eiffel ; un pigeon ; la Seine ; autrefois (fiacre, dirigeable, vêtements).</li>
+    <li><strong>4. Conjugaison :</strong> suis · ai · visitons · allons · parle · regardent · aimes · faites · chante.</li>
+    <li><strong>5. Prépositions :</strong> au-dessus de · sur · sous · derrière · entre · sur · devant · dans.</li>
+    <li><strong>6. Texte à trous :</strong> tour · Seine · fiacres · chevaux · métro · lampadaires · dirigeable · peintres · chante (intrus : avion, téléphone).</li>
+    <li><strong>7. 1900 / aujourd'hui :</strong> en 1900 : le fiacre, le chapeau haut-de-forme, la lampe à gaz · aujourd'hui : la trottinette électrique, le téléphone portable, l'ordinateur · les deux : la tour Eiffel, le métro, la baguette.</li>
+    <li><strong>8. Écriture :</strong> carte postale de Dilili (au moins 4 phrases, un lieu, « je vois / il y a », « j'aime », une formule finale). Prolongement : écrire la réponse des amis de Dilili, ou une carte postale de sa propre ville.</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+(function () {
+  var R = document.getElementById('dl');
+  if (!R) return;
+  function $(id) { return document.getElementById(id); }
+
+  /* DESSINS */
+  var K = '#2a2a35';
+  function st(w) { return ' stroke="' + K + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"'; }
+  var ST = st(3);
+  function svg(vb, inner) { return '<svg viewBox="' + vb + '" aria-hidden="true">' + inner + '</svg>'; }
+  function place(f, x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + f + '</g>'; }
+  function hasard(g) { var r = g; return function () { r = (r * 9301 + 49297) % 233280; return r / 233280; }; }
+  var FER = '#6e5238';
+
+  function tourEiffel(x, y, h) {
+    /* x = centre, y = sol, h = hauteur */
+    var w = h * .5, s = '';
+    var p1 = y - h * .3, p2 = y - h * .58, top = y - h;
+    s += '<path d="M' + (x - w / 2) + ' ' + y + ' Q' + (x - w * .3) + ' ' + (p1 + h * .08) + ' ' + (x - w * .26) + ' ' + p1 + ' L' + (x - w * .12) + ' ' + p2 + ' L' + (x - w * .03) + ' ' + (top + h * .08) + ' L' + x + ' ' + top + ' L' + (x + w * .03) + ' ' + (top + h * .08) + ' L' + (x + w * .12) + ' ' + p2 + ' L' + (x + w * .26) + ' ' + p1 + ' Q' + (x + w * .3) + ' ' + (p1 + h * .08) + ' ' + (x + w / 2) + ' ' + y + ' L' + (x + w * .3) + ' ' + y + ' Q' + x + ' ' + (y - h * .2) + ' ' + (x - w * .3) + ' ' + y + ' Z" fill="' + FER + '"' + st(2.5) + '/>';
+    /* croisillons */
+    var c = '';
+    for (var i = 0; i < 6; i++) { var yy = y - h * .04 - i * h * .045; var dx = w * (.48 - i * .04); c += '<path d="M' + (x - dx) + ' ' + yy + ' l' + (w * .08) + ' ' + (-h * .04) + ' M' + (x + dx) + ' ' + yy + ' l' + (-w * .08) + ' ' + (-h * .04) + '" stroke="#c9a77c" stroke-width="1.4"/>'; }
+    for (var j = 0; j < 7; j++) { var y2 = p1 - j * (p1 - p2) / 7; var d2 = w * (.25 - j * .018); c += '<path d="M' + (x - d2) + ' ' + y2 + ' L' + (x + d2) + ' ' + (y2 - (p1 - p2) / 7) + ' M' + (x + d2) + ' ' + y2 + ' L' + (x - d2) + ' ' + (y2 - (p1 - p2) / 7) + '" stroke="#c9a77c" stroke-width="1.1" opacity=".8"/>'; }
+    for (var k = 0; k < 9; k++) { var y3 = p2 - k * (p2 - top) / 10; var d3 = w * (.11 - k * .011); c += '<path d="M' + (x - d3) + ' ' + y3 + ' L' + (x + d3) + ' ' + (y3 - 8) + '" stroke="#c9a77c" stroke-width="1"/>'; }
+    s += c;
+    s += '<rect x="' + (x - w * .3) + '" y="' + (p1 - 5) + '" width="' + (w * .6) + '" height="9" fill="' + FER + '"' + st(2) + '/>';
+    s += '<rect x="' + (x - w * .15) + '" y="' + (p2 - 4) + '" width="' + (w * .3) + '" height="7" fill="' + FER + '"' + st(2) + '/>';
+    s += '<path d="M' + x + ' ' + top + ' v-' + (h * .05) + '" stroke="' + K + '" stroke-width="2"/><path d="M' + x + ' ' + (top - h * .05) + ' l10 3 l-10 3 z" fill="#c8374b"/>';
+    return s;
+  }
+  function immeuble(x, y, w, h, mur, seed) {
+    var r = hasard(seed), s = '';
+    s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + mur + '"' + st(2.5) + '/>';
+    s += '<path d="M' + (x - 4) + ' ' + y + ' L' + (x + 10) + ' ' + (y - 34) + ' L' + (x + w - 10) + ' ' + (y - 34) + ' L' + (x + w + 4) + ' ' + y + ' Z" fill="#7d8a99"' + st(2.5) + '/>';
+    for (var c = 0; c < Math.floor(w / 34); c++) { var cx = x + 18 + c * 34; s += '<rect x="' + (cx - 6) + '" y="' + (y - 28) + '" width="12" height="14" rx="5" fill="#cfd8e0"' + st(1.5) + '/>'; }
+    s += '<rect x="' + (x + w * .2) + '" y="' + (y - 50) + '" width="12" height="18" fill="#b5654a"' + st(2) + '/><rect x="' + (x + w * .7) + '" y="' + (y - 46) + '" width="10" height="14" fill="#b5654a"' + st(2) + '/>';
+    var nf = Math.floor(w / 34);
+    for (var e = 0; e < 3; e++) {
+      var yy = y + 14 + e * (h - 30) / 3.3;
+      for (var f = 0; f < nf; f++) { var fx = x + 10 + f * 34; s += '<rect x="' + fx + '" y="' + yy + '" width="16" height="24" rx="2" fill="' + (r() < .3 ? '#ffe3a3' : '#9fb6c8') + '"' + st(1.5) + '/>'; }
+      if (e === 0) s += '<path d="M' + (x + 4) + ' ' + (yy + 24) + ' H' + (x + w - 4) + '" stroke="' + K + '" stroke-width="3"/><path d="M' + (x + 4) + ' ' + (yy + 24) + ' H' + (x + w - 4) + '" stroke="' + K + '" stroke-width="1" stroke-dasharray="2 3" transform="translate(0 -5)"/>';
+    }
+    s += '<rect x="' + x + '" y="' + (y + h - 22) + '" width="' + w + '" height="22" fill="#e8dcc0"' + st(2) + '/>';
+    return s;
+  }
+  function lampadaire(x, y) { return '<path d="M' + x + ' ' + y + ' V' + (y - 92) + '" stroke="#24324a" stroke-width="5"/><path d="M' + (x - 9) + ' ' + y + ' h18" stroke="#24324a" stroke-width="6" stroke-linecap="round"/><path d="M' + (x - 10) + ' ' + (y - 92) + ' h20 l-4 -20 h-12 z" fill="#ffe7a0"' + st(2.5) + '/><path d="M' + (x - 12) + ' ' + (y - 112) + ' h24 l-12 -8 z" fill="#24324a"' + st(2) + '/>'; }
+  function dirigeable(x, y, s) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cx="0" cy="0" rx="110" ry="30" fill="#f2d16b"' + ST + '/><path d="M-90 -14 Q0 -26 90 -14 M-104 0 H104 M-90 14 Q0 26 90 14" stroke="#c8a040" stroke-width="2" fill="none"/>' +
+      '<path d="M100 -6 l22 -18 v48 l-22 -18" fill="#c8374b"' + st(2.5) + '/><path d="M-60 26 L-30 52 M60 26 L30 52 M0 30 V52" stroke="' + K + '" stroke-width="1.5"/><rect x="-36" y="50" width="72" height="14" rx="4" fill="#8a5a2b"' + st(2.5) + '/><path d="M-36 57 h-10 M-48 48 v18" stroke="' + K + '" stroke-width="3"/></g>';
+  }
+  function bateau(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-70 0 H70 L56 20 H-58 Z" fill="#24324a"' + ST + '/><rect x="-50" y="-22" width="90" height="22" fill="#f4efe2"' + st(2.5) + '/>' +
+      [-40, -24, -8, 8, 24].map(function (wx) { return '<rect x="' + wx + '" y="-17" width="10" height="10" rx="2" fill="#9fb6c8"' + st(1.2) + '/>'; }).join('') +
+      '<rect x="-6" y="-48" width="14" height="26" fill="#c8374b"' + st(2.5) + '/><path d="M-6 -42 h14" stroke="' + K + '" stroke-width="3"/><circle cx="6" cy="-60" r="9" fill="#d8d4cc" opacity=".85"/><circle cx="-6" cy="-76" r="12" fill="#e4e0d8" opacity=".7"/><circle cx="-24" cy="-90" r="14" fill="#ece8e0" opacity=".55"/><path d="M-70 0 l-8 -10" stroke="' + K + '" stroke-width="2.5"/><path d="M-78 -10 l10 4 l-8 4" fill="#2e6b4f"/></g>';
+  }
+  function triporteur(x, y, enfants) {
+    var s = '<g transform="translate(' + x + ' ' + y + ')">';
+    s += '<circle cx="-48" cy="0" r="18" fill="none"' + st(4) + '/><circle cx="34" cy="0" r="18" fill="none"' + st(4) + '/><circle cx="-48" cy="0" r="2.5" fill="' + K + '"/><circle cx="34" cy="0" r="2.5" fill="' + K + '"/>';
+    s += '<path d="M-48 0 L-24 -26 L6 -26 M-24 -26 L-14 0 L6 -26 M-14 0 L-48 0 M6 -26 L18 -30" stroke="#2e6b4f" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M-30 -32 h14" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/>';
+    s += '<path d="M8 -50 H62 L58 -14 H12 Z" fill="#c8963e"' + ST + '/><path d="M14 -40 H58 M14 -28 H58" stroke="#8a5a2b" stroke-width="2"/><text x="35" y="-31" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="9" font-weight="700" fill="#fff">LIVRAISONS</text>';
+    if (enfants) {
+      /* le garçon qui pédale (casquette) */
+      s += '<path d="M-22 -32 L-26 -10 L-16 0" stroke="#24324a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-30 -62 Q-22 -70 -12 -62 L-14 -34 L-30 -34 Z" fill="#b8506f"' + st(2.5) + '/><path d="M-14 -56 L4 -48" stroke="#b8506f" stroke-width="6" stroke-linecap="round"/>';
+      s += '<circle cx="-20" cy="-74" r="11" fill="#e8b48a"' + st(2.5) + '/><path d="M-32 -78 Q-20 -92 -8 -78 Z" fill="#24324a"' + st(2) + '/><path d="M-10 -79 h8" stroke="#24324a" stroke-width="3" stroke-linecap="round"/><circle cx="-16" cy="-74" r="1.6" fill="' + K + '"/>';
+      /* la petite fille assise dans la caisse */
+      s += '<path d="M24 -50 Q36 -72 48 -50 Z" fill="#fff"' + st(2.5) + '/><circle cx="36" cy="-80" r="11" fill="#7a4a2a"' + st(2.5) + '/><circle cx="27" cy="-84" r="6" fill="#2a1e1a"/><circle cx="36" cy="-90" r="7" fill="#2a1e1a"/><circle cx="45" cy="-84" r="6" fill="#2a1e1a"/><circle cx="40" cy="-79" r="1.6" fill="#fff"/><path d="M36 -74 q3 2 6 0" stroke="#fff" stroke-width="1.5" fill="none"/>';
+    }
+    return s + '</g>';
+  }
+  function fiacre(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><circle cx="-60" cy="0" r="20" fill="#e8dcc0"' + st(3) + '/><circle cx="-8" cy="4" r="16" fill="#e8dcc0"' + st(3) + '/><path d="M-60 -20 V20 M-80 0 H-40 M-8 -12 V20 M-24 4 H8" stroke="' + K + '" stroke-width="1.5"/>' +
+      '<path d="M-86 -16 H0 L-6 -66 Q-46 -76 -86 -66 Z" fill="#24324a"' + ST + '/><rect x="-70" y="-58" width="24" height="22" rx="3" fill="#9fb6c8"' + st(2) + '/><path d="M0 -24 L40 -30" stroke="' + K + '" stroke-width="3"/>' +
+      '<path d="M-96 -66 h14 v-10 h-14 z" fill="#24324a"/><circle cx="-6" cy="-80" r="8" fill="#e8b48a"' + st(2) + '/><path d="M-14 -84 h16 v-12 h-16 z M-18 -84 h24" fill="#24324a" stroke="' + K + '" stroke-width="2"/><path d="M-12 -72 L0 -70 L0 -54 L-14 -54 Z" fill="#24324a"' + st(2) + '/>' +
+      /* le cheval */
+      '<path d="M38 -36 Q60 -46 96 -40 L104 -36 L98 -2 L92 -2 L90 -24 L50 -22 L48 -2 L42 -2 Z" fill="#8a5a2b"' + ST + '/><path d="M94 -40 L112 -72 Q122 -76 126 -68 L118 -46 L104 -36 Z" fill="#8a5a2b"' + ST + '/><path d="M110 -72 l2 -10 l5 8" fill="#8a5a2b"' + st(2) + '/><path d="M98 -54 Q104 -66 112 -72" stroke="#3a2a1a" stroke-width="5" fill="none"/><circle cx="117" cy="-64" r="1.8" fill="' + K + '"/>' +
+      '<path d="M40 -32 Q30 -26 32 -12" stroke="#3a2a1a" stroke-width="4" fill="none"/><path d="M42 -2 v12 M48 -2 v12 M92 -2 v12 M98 -2 v12" stroke="#8a5a2b" stroke-width="6"/></g>';
+  }
+  function colonneMorris(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-30" y="-110" width="60" height="110" fill="#2e6b4f"' + ST + '/><rect x="-27" y="-96" width="27" height="34" fill="#f3d27a"' + st(1.5) + '/><rect x="2" y="-90" width="22" height="30" fill="#e8a0b4"' + st(1.5) + '/><rect x="-22" y="-56" width="44" height="30" fill="#fbf6ea"' + st(1.5) + '/>' +
+      '<text x="-13.5" y="-76" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="6.5" font-weight="700" fill="#b8506f">OPÉRA</text><text x="0" y="-38" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="7" font-weight="700" fill="#24324a">CIRQUE</text>' +
+      '<path d="M-34 -110 H34 Q30 -136 0 -146 Q-30 -136 -34 -110 Z" fill="#2e6b4f"' + ST + '/><circle cx="0" cy="-150" r="5" fill="#c8963e"' + st(2) + '/><rect x="-34" y="-6" width="68" height="8" fill="#245a42"' + st(2) + '/></g>';
+  }
+  function metro(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-44 0 V-80 Q-44 -98 -30 -100 M44 0 V-80 Q44 -98 30 -100" stroke="#2e6b4f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-30 -100 Q0 -112 30 -100" stroke="#2e6b4f" stroke-width="5" fill="none"/>' +
+      '<rect x="-46" y="-104" width="92" height="16" rx="4" fill="#f3d27a"' + st(2) + '/><text x="0" y="-92.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="8.5" font-weight="700" fill="#2e6b4f">MÉTROPOLITAIN</text>' +
+      '<ellipse cx="-53" cy="-104" rx="6" ry="9" fill="#f0a35a"' + st(2) + '/><ellipse cx="53" cy="-104" rx="6" ry="9" fill="#f0a35a"' + st(2) + '/><path d="M-44 -88 Q-53 -90 -53 -96 M44 -88 Q53 -90 53 -96" stroke="#2e6b4f" stroke-width="4" fill="none"/>' +
+      '<path d="M-40 -20 H40 M-40 -40 H40" stroke="#2e6b4f" stroke-width="3"/><path d="M-36 0 H36 L28 -14 H-28 Z" fill="#3a3a45" opacity=".6"/></g>';
+  }
+  function dame(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-26 0 Q-24 -50 -10 -70 L10 -70 Q24 -50 26 0 Z" fill="#b8506f"' + ST + '/><path d="M-10 -70 L-8 -96 Q0 -102 8 -96 L10 -70 Z" fill="#b8506f"' + st(2.5) + '/><path d="M-2 -96 L-6 -70" stroke="#fff" stroke-width="2"/>' +
+      '<circle cx="0" cy="-108" r="11" fill="#f0c9a8"' + st(2.5) + '/><circle cx="4" cy="-109" r="1.6" fill="' + K + '"/>' +
+      '<ellipse cx="0" cy="-118" rx="28" ry="6" fill="#24324a"' + st(2.5) + '/><path d="M-12 -120 Q-10 -134 2 -134 Q14 -134 14 -120 Z" fill="#24324a"' + st(2) + '/><path d="M-20 -122 q-8 -10 -2 -16 q4 8 8 12" fill="#e8a0b4"' + st(1.5) + '/>' +
+      /* pigeon sur le chapeau */
+      '<g transform="translate(6 -136)"><ellipse cx="0" cy="0" rx="9" ry="6" fill="#9aa3ad"' + st(1.8) + '/><circle cx="8" cy="-5" r="4.5" fill="#9aa3ad"' + st(1.8) + '/><path d="M12 -5 l4 1 l-4 1.5" fill="#e0a040"/><circle cx="9" cy="-6" r="1" fill="' + K + '"/><path d="M-8 0 l-6 -3 l1 5 z" fill="#6e7882"/></g>' +
+      /* ombrelle */
+      '<path d="M18 -60 L36 -132" stroke="' + K + '" stroke-width="2.5"/><path d="M6 -132 Q36 -160 66 -132 Q56 -136 51 -128 Q44 -136 36 -128 Q28 -136 21 -128 Q16 -136 6 -132 Z" fill="#fbf6ea"' + st(2.5) + '/></g>';
+  }
+  function chien(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><ellipse cx="0" cy="-16" rx="22" ry="11" fill="#e8dcc0"' + st(2.5) + '/><path d="M-14 -8 v14 M-6 -8 v14 M8 -8 v14 M16 -8 v14" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="-28" r="10" fill="#e8dcc0"' + st(2.5) + '/><path d="M18 -36 q-6 4 -4 14" fill="#8a5a2b"' + st(2) + '/><circle cx="25" cy="-30" r="1.6" fill="' + K + '"/><circle cx="31" cy="-26" r="2.2" fill="' + K + '"/><path d="M-22 -18 q-10 -10 -6 -20" stroke="' + K + '" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-4" cy="-18" r="5" fill="#8a5a2b"/></g>';
+  }
+  function bouquinistes(x, y) {
+    var s = '<g transform="translate(' + x + ' ' + y + ')">';
+    [0, 70, 140].forEach(function (dx, i) {
+      s += '<rect x="' + dx + '" y="-24" width="62" height="24" fill="#2e6b4f"' + st(2.5) + '/><path d="M' + dx + ' -24 L' + (dx + 6) + ' -52 L' + (dx + 68) + ' -52 L' + (dx + 62) + ' -24 Z" fill="#3c8460"' + st(2.5) + '/>';
+      var cs = ['#c8374b', '#f3d27a', '#24324a', '#e8a0b4', '#9fb6c8', '#c8963e'];
+      for (var b = 0; b < 6; b++) s += '<rect x="' + (dx + 6 + b * 9) + '" y="' + (-34 + (b % 2) * 3) + '" width="7" height="12" fill="' + cs[(b + i) % 6] + '"' + st(1) + '/>';
+      for (var c = 0; c < 3; c++) s += '<rect x="' + (dx + 12 + c * 18) + '" y="-48" width="12" height="16" fill="#fbf6ea"' + st(1) + '/>';
+    });
+    return s + '</g>';
+  }
+  function paris(id) {
+    var s = '<defs><linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc9e4"/><stop offset="1" stop-color="#f6e9d2"/></linearGradient></defs>';
+    s += '<rect width="1200" height="720" fill="url(#' + id + 'c)"/>';
+    s += '<path d="M280 110 q20 -24 50 -10 q20 -20 46 -2 q24 -2 26 16 Z" fill="#fff" opacity=".9"/><path d="M880 80 q16 -18 40 -8 q18 -16 38 0 q18 0 20 12 Z" fill="#fff" opacity=".9"/>';
+    /* Sacré-Cœur sur la butte, au loin */
+    s += '<path d="M900 300 Q980 230 1060 232 Q1140 240 1200 290 V320 H900 Z" fill="#b9c9a8"' + st(2) + '/>';
+    s += '<g transform="translate(1040 236)" fill="#fbf8f0" stroke="' + K + '" stroke-width="2"><rect x="-44" y="-20" width="88" height="22"/><path d="M-20 -20 Q-20 -54 0 -60 Q20 -54 20 -20 Z"/><path d="M0 -60 v-10"/><path d="M-44 -20 Q-44 -38 -34 -40 Q-24 -38 -24 -20 Z M24 -20 Q24 -38 34 -40 Q44 -38 44 -20 Z"/><rect x="50" y="-46" width="12" height="48"/><path d="M50 -46 Q56 -60 62 -46 Z"/></g>';
+    /* immeubles du quai d'en face */
+    s += immeuble(330, 330, 150, 150, '#f1e6cf', 3) + immeuble(486, 320, 170, 160, '#ece0c4', 5) + immeuble(662, 336, 140, 144, '#f3e9d6', 7) + immeuble(808, 326, 160, 154, '#eadcbd', 9) + immeuble(974, 338, 226, 142, '#f1e6cf', 11);
+    /* tour Eiffel */
+    s += tourEiffel(200, 470, 390);
+    /* arbres du quai d'en face */
+    [[300, 470], [460, 474], [620, 470], [960, 474], [1130, 470]].forEach(function (a) { s += '<path d="M' + a[0] + ' ' + a[1] + ' v-30" stroke="#6b4a2a" stroke-width="6"/><circle cx="' + a[0] + '" cy="' + (a[1] - 46) + '" r="24" fill="#7fae5a"' + st(2) + '/><circle cx="' + (a[0] - 16) + '" cy="' + (a[1] - 34) + '" r="16" fill="#7fae5a"' + st(2) + '/><circle cx="' + (a[0] + 16) + '" cy="' + (a[1] - 34) + '" r="16" fill="#7fae5a"' + st(2) + '/>'; });
+    s += '<rect x="0" y="476" width="1200" height="26" fill="#d9ccae"' + st(2.5) + '/>';
+    /* la Seine */
+    s += '<rect x="0" y="502" width="1200" height="108" fill="#5f97a8"/>';
+    var r = hasard(4); for (var w = 0; w < 26; w++) { var wx = r() * 1180, wy = 516 + r() * 84; s += '<path d="M' + wx.toFixed(0) + ' ' + wy.toFixed(0) + ' q8 -5 16 0 q8 5 16 0" stroke="#bfe0ea" stroke-width="2" fill="none" opacity=".8"/>'; }
+    /* le pont */
+    s += place(bateau(0, 0), 800, 594, .8);
+    s += '<path d="M700 488 H1010 V610 H960 Q960 540 905 540 Q850 540 850 610 Q850 548 800 548 Q750 548 750 610 H700 Z" fill="#cbbf9f"' + ST + '/><rect x="694" y="478" width="322" height="12" fill="#b5a882"' + st(2.5) + '/>';
+    for (var b = 0; b < 15; b++) s += '<path d="M' + (708 + b * 20) + ' 478 v-12" stroke="' + K + '" stroke-width="2"/>';
+    s += '<path d="M700 466 H1010" stroke="' + K + '" stroke-width="2.5"/><path d="M700 610 H1010" stroke="#5f97a8" stroke-width="6"/>';
+    s += '<g><circle cx="855" cy="440" r="7" fill="#c8963e"' + st(2) + '/><path d="M855 448 v18" stroke="' + K + '" stroke-width="4"/></g>';
+    /* le dirigeable au-dessus de la Seine */
+    s += dirigeable(560, 170, .9);
+    /* quai du premier plan */
+    s += '<rect x="0" y="606" width="1200" height="114" fill="#d8c9a6"' + st(2.5) + '/><rect x="0" y="600" width="1200" height="10" fill="#bfae86"' + st(2) + '/>';
+    var r2 = hasard(8); for (var p = 0; p < 60; p++) { var px = r2() * 1200, py = 622 + r2() * 94; s += '<rect x="' + px.toFixed(0) + '" y="' + py.toFixed(0) + '" width="16" height="8" rx="3" fill="#cdbd98" opacity=".9"/>'; }
+    s += bouquinistes(330, 610);
+    s += lampadaire(60, 700) + lampadaire(300, 700) + lampadaire(570, 700) + lampadaire(920, 700);
+    s += colonneMorris(1005, 704) + metro(1130, 708);
+    s += fiacre(700, 694);
+    s += chien(114, 712) + triporteur(220, 700, true);
+    s += dame(500, 712);
+    s += '<g transform="translate(640 712)"><ellipse cx="0" cy="-6" rx="8" ry="5" fill="#9aa3ad"' + st(1.5) + '/><circle cx="7" cy="-10" r="3.5" fill="#9aa3ad"' + st(1.5) + '/></g><g transform="translate(840 714)"><ellipse cx="0" cy="-6" rx="8" ry="5" fill="#9aa3ad"' + st(1.5) + '/><circle cx="-7" cy="-10" r="3.5" fill="#9aa3ad"' + st(1.5) + '/></g>';
+    return s;
+  }
+
+  /* --- cartes postales (160 x 110) --- */
+  function fond(c1, c2) { return '<defs><linearGradient id="cp' + c1.slice(1) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs><rect width="160" height="110" fill="url(#cp' + c1.slice(1) + ')"/>'; }
+  var CARTES = {
+    eiffel: { t: 'La tour Eiffel', d: function () { return fond('#9cc9e4', '#f6e9d2') + '<rect y="96" width="160" height="14" fill="#8fbf6a"/>' + tourEiffel(80, 100, 92); } },
+    opera: { t: 'L’Opéra Garnier', d: function () { return fond('#f3c9a0', '#fbefdc') + '<rect y="96" width="160" height="14" fill="#d8c9a6"/><rect x="22" y="52" width="116" height="44" fill="#efe2c2"' + st(2) + '/>' + [30, 52, 74, 96, 118].map(function (x) { return '<path d="M' + x + ' 96 V72 Q' + (x + 6) + ' 64 ' + (x + 12) + ' 72 V96 Z" fill="#9fb6c8"' + st(1.5) + '/>'; }).join('') + '<path d="M22 52 H138 L132 44 H28 Z" fill="#c8963e"' + st(2) + '/><path d="M56 44 Q80 14 104 44 Z" fill="#6fa58c"' + st(2) + '/><circle cx="80" cy="22" r="4" fill="#c8963e"' + st(1.5) + '/><path d="M30 44 l-4 -10 l8 2 z M130 44 l4 -10 l-8 2 z" fill="#c8963e"' + st(1.2) + '/>'; } },
+    sacrecoeur: { t: 'Le Sacré-Cœur (Montmartre)', d: function () { return fond('#a8d0e8', '#f6ecd8') + '<path d="M0 110 V84 Q80 60 160 84 V110 Z" fill="#9ec27a"' + st(2) + '/><g transform="translate(80 84)" fill="#fbf8f0" stroke="' + K + '" stroke-width="2"><rect x="-40" y="-20" width="80" height="22"/><path d="M-18 -20 Q-18 -56 0 -62 Q18 -56 18 -20 Z"/><path d="M0 -62 v-8"/><path d="M-40 -20 Q-40 -36 -30 -38 Q-20 -36 -20 -20 Z M20 -20 Q20 -36 30 -38 Q40 -36 40 -20 Z"/></g>'; } },
+    moulin: { t: 'Le Moulin Rouge', d: function () { return fond('#2a3354', '#5a4a7a') + '<circle cx="130" cy="22" r="10" fill="#fbf1c8"/><rect y="98" width="160" height="12" fill="#3a3a45"/><rect x="40" y="62" width="80" height="36" fill="#c8374b"' + st(2) + '/><rect x="50" y="70" width="60" height="10" fill="#ffe3a3"' + st(1) + '/><text x="80" y="78" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="7" font-weight="700" fill="#c8374b">MOULIN ROUGE</text><path d="M66 62 V40 L94 40 V62 Z" fill="#c8374b"' + st(2) + '/><g transform="translate(80 40)">' + [0, 90, 180, 270].map(function (a) { return '<rect x="-3" y="-34" width="6" height="32" fill="#e85a6a"' + st(1.5) + ' transform="rotate(' + (a + 20) + ')"/>'; }).join('') + '<circle r="4" fill="#ffe3a3"' + st(1.5) + '/></g>'; } },
+    notredame: { t: 'Notre-Dame de Paris', d: function () { return fond('#b8d6ea', '#f4ead8') + '<rect y="96" width="160" height="14" fill="#5f97a8"/><g fill="#e8dcc0" stroke="' + K + '" stroke-width="2"><rect x="36" y="26" width="28" height="70"/><rect x="96" y="26" width="28" height="70"/><rect x="64" y="46" width="32" height="50"/></g><circle cx="80" cy="62" r="10" fill="#9fb6c8"' + st(1.5) + '/><path d="M70 62 h20 M80 52 v20 M73 55 l14 14 M87 55 l-14 14" stroke="' + K + '" stroke-width="1"/><path d="M68 96 V82 Q80 72 92 82 V96 Z M40 96 V84 Q50 76 60 84 V96 Z M100 96 V84 Q110 76 120 84 V96 Z" fill="#6e5238"' + st(1.5) + '/>' + [40, 48, 56, 100, 108, 116].map(function (x) { return '<rect x="' + x + '" y="32" width="4" height="14" fill="#6e5238"/>'; }).join(''); } },
+    metro: { t: 'Une bouche de métro', d: function () { return fond('#cfe3d6', '#f6efdf') + '<rect y="96" width="160" height="14" fill="#d8c9a6"/>' + place(metro(0, 0), 80, 100, .72); } },
+    arc: { t: 'L’Arc de triomphe', d: function () { return fond('#f0c9a0', '#fbefdc') + '<rect y="96" width="160" height="14" fill="#d8c9a6"/><path d="M42 96 V30 H118 V96 H96 V62 Q80 44 64 62 V96 Z" fill="#e8dcc0"' + st(2.5) + '/><rect x="38" y="22" width="84" height="10" fill="#d8c9a6"' + st(2) + '/><path d="M44 40 H116 M46 50 H62 M98 50 H114" stroke="' + K + '" stroke-width="1.2"/><path d="M80 22 v-8 M80 14 l10 3 l-10 3" stroke="' + K + '" stroke-width="1.5" fill="#2a5d8f"/>'; } },
+    seine: { t: 'La Seine et ses ponts', d: function () { return fond('#a8d0e8', '#f6ecd8') + '<rect y="66" width="160" height="44" fill="#5f97a8"/><path d="M0 66 H160 V92 H128 Q128 74 112 74 Q96 74 96 92 H64 Q64 74 48 74 Q32 74 32 92 H0 Z" fill="#cbbf9f"' + st(2) + '/><rect y="60" width="160" height="7" fill="#b5a882"' + st(1.5) + '/>' + [8, 80, 152].map(function (x) { return '<path d="M' + x + ' 60 V40" stroke="' + K + '" stroke-width="2"/><circle cx="' + x + '" cy="38" r="5" fill="#c8963e"' + st(1.5) + '/>'; }).join('') + '<path d="M20 100 q6 -4 12 0 M90 104 q6 -4 12 0" stroke="#bfe0ea" stroke-width="1.5" fill="none"/>'; } }
+  };
+  var ORDRE_CP = ['eiffel', 'opera', 'sacrecoeur', 'moulin', 'notredame', 'metro', 'arc', 'seine'];
+
+  /* --- emblèmes des personnages (80 x 80) --- */
+  var EMB = {
+    dilili: function () { return '<path d="M8 56 H72 L62 70 H18 Z" fill="#8a5a2b"' + st(2.5) + '/><path d="M40 56 V12" stroke="' + K + '" stroke-width="3"/><path d="M40 14 L66 50 H40 Z" fill="#fbf6ea"' + st(2.5) + '/><path d="M38 18 L16 50 H38 Z" fill="#f3d27a"' + st(2.5) + '/><path d="M4 74 q8 -5 16 0 q8 5 16 0 q8 -5 16 0 q8 5 16 0" stroke="#5f97a8" stroke-width="3" fill="none"/>'; },
+    orel: function () { return place(triporteur(0, 0, false), 44, 64, .6); },
+    calve: function () { return '<path d="M26 60 V18 L58 10 V52" stroke="' + K + '" stroke-width="4" fill="none"/><ellipse cx="20" cy="60" rx="9" ry="7" fill="#b8506f"' + st(2.5) + '/><ellipse cx="52" cy="52" rx="9" ry="7" fill="#b8506f"' + st(2.5) + '/><path d="M26 22 L58 14" stroke="' + K + '" stroke-width="6"/>'; },
+    males: function () { return '<ellipse cx="40" cy="58" rx="32" ry="8" fill="#24324a"' + st(2.5) + '/><path d="M20 58 V18 Q40 12 60 18 V58 Z" fill="#24324a"' + st(2.5) + '/><rect x="20" y="44" width="40" height="7" fill="#c8374b"/><text x="40" y="38" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="700" fill="#f3d27a">?</text>'; },
+    curie: function () { return '<path d="M32 10 H48 V30 L64 64 Q66 72 58 72 H22 Q14 72 16 64 L32 30 Z" fill="#e8f6ee"' + st(2.5) + '/><path d="M24 54 H56 L62 66 Q62 70 58 70 H22 Q18 70 18 66 Z" fill="#7be08a"/><circle cx="32" cy="60" r="3" fill="#d6ffd8"/><circle cx="46" cy="56" r="2" fill="#d6ffd8"/><path d="M68 30 l4 -4 M70 40 h6 M12 30 l-4 -4" stroke="#5cbf6a" stroke-width="2.5" stroke-linecap="round"/>'; },
+    eiffel: function () { return tourEiffel(40, 76, 70); },
+    bernhardt: function () { return '<path d="M8 18 Q22 12 36 18 Q38 38 22 44 Q6 38 8 18 Z" fill="#f3d27a"' + st(2.5) + '/><circle cx="16" cy="26" r="2.5" fill="' + K + '"/><circle cx="28" cy="26" r="2.5" fill="' + K + '"/><path d="M15 34 q7 6 14 0" stroke="' + K + '" stroke-width="2" fill="none"/><path d="M44 34 Q58 28 72 34 Q74 54 58 60 Q42 54 44 34 Z" fill="#b8506f"' + st(2.5) + '/><circle cx="52" cy="42" r="2.5" fill="' + K + '"/><circle cx="64" cy="42" r="2.5" fill="' + K + '"/><path d="M51 53 q7 -6 14 0" stroke="' + K + '" stroke-width="2" fill="none"/>'; },
+    lautrec: function () { return '<path d="M10 40 Q10 12 40 12 Q72 12 70 38 Q68 52 54 50 Q46 50 46 58 Q46 70 32 68 Q10 66 10 40 Z" fill="#f0dcb4"' + st(2.5) + '/><circle cx="26" cy="28" r="6" fill="#c8374b"/><circle cx="42" cy="22" r="6" fill="#f3d27a"/><circle cx="58" cy="30" r="6" fill="#2e6b4f"/><circle cx="24" cy="48" r="6" fill="#2a5d8f"/><path d="M50 70 L74 46" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M74 46 l4 -4" stroke="' + K + '" stroke-width="5"/>'; },
+    rodin: function () { return '<rect x="14" y="58" width="52" height="14" fill="#cfc6b8"' + st(2.5) + '/><path d="M22 58 Q20 40 30 36 Q26 26 34 20 Q44 16 46 26 Q46 34 40 36 Q52 40 56 58 Z" fill="#8a929e"' + st(2.5) + '/><path d="M40 36 Q34 40 36 28" stroke="' + K + '" stroke-width="2" fill="none"/>'; },
+    santos: function () { return place(dirigeable(0, 0, 1), 40, 34, .3); },
+    michel: function () { return '<rect x="10" y="14" width="60" height="44" rx="3" fill="#2f3a36"' + ST + '/><rect x="10" y="14" width="60" height="44" rx="3" fill="none" stroke="#8a5a2b" stroke-width="4"/><text x="40" y="42" text-anchor="middle" font-family="Andika, sans-serif" font-size="14" fill="#fff">a b c</text><path d="M48 66 l16 -4" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M48 66 l16 -4" fill="none"' + st(1) + '/>'; }
+  };
+
+  var ICO = {
+    livre: function () { return '<path d="M50 20 Q30 12 10 18 V66 Q30 60 50 68 Q70 60 90 66 V18 Q70 12 50 20 Z" fill="#fff"' + ST + '/><path d="M50 20 V68" stroke="' + K + '" stroke-width="2.5"/><path d="M18 30 h22 M18 40 h22 M60 30 h22 M60 40 h22 M18 50 h18" stroke="#c9b98f" stroke-width="2.5"/>'; },
+    chapeau: function () { return '<ellipse cx="50" cy="64" rx="38" ry="9" fill="#24324a"' + ST + '/><path d="M26 64 V20 Q50 12 74 20 V64 Z" fill="#24324a"' + ST + '/><rect x="26" y="48" width="48" height="8" fill="#c8963e"/>'; },
+    loupe: function () { return '<circle cx="42" cy="36" r="24" fill="#dbeef7" fill-opacity=".8" stroke="' + K + '" stroke-width="4"/><path d="M60 54 L86 74" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/>' + place(tourEiffel(0, 0, 36), 42, 54, 1); },
+    crayon: function () { return '<path d="M16 66 L66 16 L80 30 L30 80 L12 82 Z" fill="#c8963e"' + ST + '/><path d="M66 16 L80 30" stroke="' + K + '" stroke-width="3"/><path d="M66 16 l6 -6 l14 14 l-6 6" fill="#b8506f"' + st(2.5) + '/>'; },
+    boussole: function () { return '<circle cx="50" cy="40" r="32" fill="#fbf6ea"' + ST + '/><path d="M50 14 L58 40 L50 66 L42 40 Z" fill="#c8374b"' + st(2) + '/><path d="M50 40 L58 40 L50 66 L42 40 Z" fill="#24324a"/><circle cx="50" cy="40" r="4" fill="#c8963e"' + st(1.5) + '/>'; },
+    lampadaire: function () { return place(lampadaire(0, 0), 50, 78, .62); },
+    horloge: function () { return '<circle cx="50" cy="40" r="32" fill="#fbf6ea"' + ST + '/><path d="M50 40 V20 M50 40 L64 48" stroke="' + K + '" stroke-width="4" stroke-linecap="round"/><text x="50" y="16" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="8" font-weight="700" fill="#b8506f">1900</text><path d="M24 64 l-8 8 M76 64 l8 8" stroke="' + K + '" stroke-width="3"/>'; },
+    plume: function () { return '<rect x="8" y="16" width="84" height="56" rx="4" fill="#fffdf7"' + ST + '/><path d="M54 22 V66" stroke="#c9b98f" stroke-width="2" stroke-dasharray="4 3"/><rect x="66" y="22" width="20" height="16" fill="#c8963e"' + st(1.5) + '/><path d="M16 30 h30 M16 40 h30 M16 50 h24 M60 50 h26 M60 58 h26" stroke="#c9b98f" stroke-width="2.5"/>'; }
+  };
+  /* FIN DESSINS */
+
+  /* ---------- Outils ---------- */
+  function melanger(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nb(t) { return t.replace(/« /g, '«\u00a0').replace(/ ([!?:;»])/g, '\u00a0$1'); }
+  function fixe(el) { var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var v = nb(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+  function retour(id, ok, t) { var r = $(id); r.textContent = nb(t); r.className = 'dl-retour ' + (ok ? 'ok' : 'faux'); }
+  function norm(t) { return t.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' '); }
+  function sansAccent(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+  /* ---------- En-tête, personnages, album ---------- */
+  $('dl-hero').innerHTML = '<svg viewBox="0 0 1200 720" role="img" aria-label="Une rue de Paris en 1900, au bord de la Seine : la tour Eiffel, un dirigeable dans le ciel, un bateau à vapeur sous un pont, un fiacre, un triporteur, une dame avec une ombrelle, des bouquinistes, une colonne Morris et une bouche de métro">' + paris('dlA') +
+    '<g><rect x="680" y="40" width="460" height="70" rx="14" fill="#fbf6ea" stroke="#c8963e" stroke-width="4"/><text x="910" y="76" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="700" fill="#24324a">Dilili à Paris</text><text x="910" y="98" text-anchor="middle" font-family="Andika, sans-serif" font-size="16" fill="#b8506f">Promenade dans le Paris de 1900</text></g></svg>';
+  var PERSOS = [
+    ['dilili', 'Dilili', '#b8506f', 'Une petite fille kanake de Nouvelle-Calédonie. Elle est curieuse, polie et très courageuse. Elle parle très bien français.'],
+    ['orel', 'Orel', '#2e6b4f', 'Un jeune livreur. Il conduit un triporteur et il connaît tout Paris. Il devient l’ami de Dilili.'],
+    ['calve', 'Emma Calvé', '#c8963e', 'Une grande chanteuse d’opéra. Elle aide Dilili et Orel dans leur enquête.'],
+    ['males', 'Les Mâles-Maîtres', '#24324a', 'Une bande de méchants secrets. Ils enlèvent des petites filles à Paris.']
+  ];
+  $('dl-persos').innerHTML = PERSOS.map(function (p) { return '<div class="dl-perso" style="--c:' + p[2] + '">' + svg('0 0 80 80', EMB[p[0]]()) + '<div><h4>' + p[1] + '</h4><p>' + p[3] + '</p></div></div>'; }).join('');
+  $('dl-cartes').innerHTML = ORDRE_CP.map(function (k, i) { return '<div class="dl-carte" id="dl-cp-' + k + '" style="--r:' + [-2, 1.5, -1, 2, 1, -2, 2.5, -1.5][i] + 'deg"><div class="img">?</div><p>Carte n° ' + (i + 1) + '</p></div>'; }).join('');
+  $('dl-timbres').innerHTML = ORDRE_CP.map(function (k) { return '<span class="dl-timbre" id="dl-tb-' + k + '"></span>'; }).join('');
+  R.querySelectorAll('.dl-ico').forEach(function (el) { el.innerHTML = svg('0 0 100 80', ICO[el.dataset.ico]()); });
+  $('dl-timbre-carte').innerHTML = svg('0 0 160 110', CARTES.eiffel.d());
+
+  var faits = {};
+  function gagner(m) {
+    if (faits[m]) return; faits[m] = true;
+    var k = ORDRE_CP[m - 1], C = CARTES[k];
+    $('dl-m' + m).classList.add('fait');
+    var li = $('dl-plan').querySelector('[data-m="' + m + '"]'); if (li) li.classList.add('fait');
+    var cp = $('dl-cp-' + k); cp.classList.add('ok'); cp.innerHTML = '<div class="img">' + svg('0 0 160 110', C.d()) + '</div><p>' + C.t + '</p>';
+    $('dl-tb-' + k).classList.add('ok');
+    $('dl-gagne-' + m).innerHTML = '<div class="dl-gagne"><div class="carte">' + svg('0 0 160 110', C.d()) + '</div><div><p class="tt">📮 Tu gagnes une carte postale !</p><p><strong>' + C.t + '</strong> rejoint ton album.</p></div></div>';
+    var n = Object.keys(faits).length;
+    $('dl-cpt').textContent = 'Cartes postales : ' + n + ' / 8';
+    if (n === 8) $('dl-bravo').hidden = false;
+  }
+
+  function qcm(boxId, items, fini) {
+    var box = $(boxId), ok = {};
+    box.innerHTML = items.map(function (it, i) {
+      var corps = it.nb !== undefined ? '<input class="nb" inputmode="numeric" maxlength="2" data-nb="' + it.nb + '" aria-label="' + it.q + '">' :
+        '<div class="dl-opts">' + (it.fixe ? it.o.map(function (t, j) { return { t: t, j: j }; }) : melanger(it.o.map(function (t, j) { return { t: t, j: j }; }))).map(function (o) { return '<button type="button" data-j="' + o.j + '">' + o.t + '</button>'; }).join('') + '</div>';
+      return '<div class="dl-q" data-i="' + i + '"><div class="t">' + it.q + '</div>' + corps + '</div>';
+    }).join('');
+    function verif() { if (Object.keys(ok).length === items.length && fini) fini(); }
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.dl-opts button'); if (!b || b.disabled) return;
+      var q = b.closest('.dl-q'), i = +q.dataset.i, bonne = items[i].b || 0;
+      if (+b.dataset.j === bonne) { b.classList.add('ok'); q.classList.add('ok'); ok[i] = true; q.querySelectorAll('.dl-opts button').forEach(function (x) { x.disabled = true; }); verif(); }
+      else { b.classList.add('non'); b.disabled = true; }
+    });
+    box.addEventListener('input', function (ev) {
+      var inp = ev.target; if (!inp.dataset || inp.dataset.nb === undefined) return;
+      var q = inp.closest('.dl-q'), i = +q.dataset.i;
+      inp.classList.remove('ok-c', 'non-c');
+      if (inp.value.trim() === inp.dataset.nb) { inp.classList.add('ok-c'); q.classList.add('ok'); ok[i] = true; inp.disabled = true; verif(); }
+      else if (inp.value.trim()) inp.classList.add('non-c');
+    });
+  }
+  function selects(boxId, parts) {
+    $(boxId).innerHTML = parts.map(function (ph, n) { return '<p>' + (n + 1) + '. ' + ph.map(function (p) { return typeof p === 'string' ? p : '<select aria-label="Choisis le bon mot"><option value="">…</option>' + melanger(p.map(function (t, j) { return { t: t, j: j }; })).map(function (o) { return '<option value="' + o.j + '">' + o.t + '</option>'; }).join('') + '</select>'; }).join('') + '</p>'; }).join('');
+  }
+  function verifSelects(boxId, btnId, retourId, aide, fini) {
+    $(btnId).addEventListener('click', function () {
+      var err = 0, vide = 0;
+      $(boxId).querySelectorAll('select').forEach(function (s) { s.classList.remove('ok-c', 'non-c'); if (!s.value) { vide++; return; } if (s.value === '0') s.classList.add('ok-c'); else { s.classList.add('non-c'); err++; } });
+      if (vide) { retour(retourId, false, 'Il reste ' + vide + ' réponse(s) à choisir.'); return; }
+      if (err) { retour(retourId, false, err + ' erreur(s). ' + aide); return; }
+      $(boxId).querySelectorAll('select').forEach(function (s) { s.disabled = true; }); $(btnId).disabled = true;
+      retour(retourId, true, 'Bravo, tout est juste !'); fini();
+    });
+  }
+
+  /* ---------- 1. Lecture ---------- */
+  var LEC = [
+    'Dilili est une petite fille kanake. Elle vient de Nouvelle-Calédonie, une île très loin de la France, dans l’océan Pacifique. Elle arrive à Paris en bateau, vers 1900. C’est la Belle Époque.',
+    'Dilili parle très bien français : en Nouvelle-Calédonie, sa maîtresse était Louise Michel. Elle est curieuse, polie et très courageuse.',
+    'À Paris, elle rencontre Orel, un jeune livreur. Orel a un triporteur : c’est un vélo à trois roues avec une grande caisse devant. Orel connaît tout Paris et beaucoup de personnes célèbres. Il emmène Dilili partout dans la ville.',
+    'Mais il y a un grand problème : des petites filles disparaissent ! Une bande de méchants, les Mâles-Maîtres, les enlève. Dilili et Orel décident de mener l’enquête…'
+  ];
+  $('dl-lecture').innerHTML = '<h3 style="margin:0 0 .3rem">Dilili arrive à Paris</h3>' + LEC.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+  qcm('dl-q1', [
+    { q: 'D’où vient Dilili ?', o: ['de Nouvelle-Calédonie', 'du Canada', 'de Paris'] },
+    { q: 'En quelle année se passe l’histoire ?', o: ['vers 1900', 'vers 2020', 'vers 1500'] },
+    { q: 'Qui était la maîtresse de Dilili ?', o: ['Louise Michel', 'Emma Calvé', 'Marie Curie'] },
+    { q: 'Qu’est-ce qu’un triporteur ?', o: ['un vélo à trois roues avec une caisse', 'une petite voiture', 'un bateau'] },
+    { q: 'Quel est le métier d’Orel ?', o: ['livreur', 'policier', 'boulanger'] },
+    { q: 'Vrai ou faux : Dilili parle mal français.', o: ['Vrai', 'Faux'], fixe: true, b: 1 },
+    { q: 'Que font les Mâles-Maîtres ?', o: ['Ils enlèvent des petites filles.', 'Ils chantent à l’Opéra.', 'Ils vendent des livres.'] }
+  ], function () { gagner(1); });
+
+  /* ---------- 2. Qui suis-je ? ---------- */
+  var QUI = [
+    ['curie', 'Je suis une scientifique. J’ai découvert le radium. J’ai gagné deux prix Nobel.', 'Marie Curie'],
+    ['eiffel', 'Je suis ingénieur. J’ai construit une grande tour en fer pour l’Exposition universelle de 1889.', 'Gustave Eiffel'],
+    ['bernhardt', 'Je suis une actrice très célèbre. Je joue au théâtre.', 'Sarah Bernhardt'],
+    ['calve', 'Je suis chanteuse d’opéra. J’aide Dilili et Orel.', 'Emma Calvé'],
+    ['lautrec', 'Je suis peintre. Je fais des affiches pour le Moulin Rouge.', 'Toulouse-Lautrec'],
+    ['rodin', 'Je suis sculpteur. Ma statue la plus connue s’appelle Le Penseur.', 'Auguste Rodin'],
+    ['santos', 'Je suis aviateur. Je vole dans mon dirigeable au-dessus de Paris.', 'Alberto Santos-Dumont'],
+    ['michel', 'J’étais institutrice en Nouvelle-Calédonie. J’ai appris le français à Dilili.', 'Louise Michel']
+  ];
+  var NOMS = QUI.map(function (q) { return q[2]; });
+  $('dl-qui').innerHTML = QUI.map(function (q) { return '<div>' + svg('0 0 80 80', EMB[q[0]]()) + '<p>« ' + q[1] + ' »</p><select data-r="' + q[2] + '" aria-label="Qui suis-je ?"><option value="">Qui suis-je ?</option>' + melanger(NOMS).map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select></div>'; }).join('');
+  $('dl-v2').addEventListener('click', function () {
+    var err = 0, vide = 0;
+    $('dl-qui').querySelectorAll('select').forEach(function (s) { s.classList.remove('ok-c', 'non-c'); if (!s.value) { vide++; return; } if (s.value === s.dataset.r) s.classList.add('ok-c'); else { s.classList.add('non-c'); err++; } });
+    if (vide) { retour('dl-retour-2', false, 'Il reste ' + vide + ' devinette(s).'); return; }
+    if (err) { retour('dl-retour-2', false, err + ' erreur(s). Regarde bien le dessin : il t’aide !'); return; }
+    $('dl-qui').querySelectorAll('select').forEach(function (s) { s.disabled = true; }); $('dl-v2').disabled = true;
+    retour('dl-retour-2', true, 'Bravo, tu connais toutes les personnes célèbres !'); gagner(2);
+  });
+
+  /* ---------- 3. Analyse d'image ---------- */
+  var ZONES = [
+    { k: 'dirigeable', t: 'le dirigeable', x: 560, y: 186, r: 100 },
+    { k: 'fiacre', t: 'le fiacre', x: 720, y: 664, r: 70 },
+    { k: 'triporteur', t: 'le triporteur', x: 222, y: 662, r: 62 },
+    { k: 'colonne', t: 'la colonne Morris', x: 1005, y: 640, r: 48 },
+    { k: 'metro', t: 'la bouche de métro', x: 1130, y: 650, r: 54 },
+    { k: 'bateau', t: 'le bateau', x: 800, y: 576, r: 50 },
+    { k: 'bouquinistes', t: 'les bouquinistes', x: 405, y: 584, r: 58 },
+    { k: 'chien', t: 'le chien', x: 118, y: 694, r: 32 }
+  ];
+  var trouves = {}, q3fini = false;
+  $('dl-liste').innerHTML = ZONES.map(function (z) { return '<span data-k="' + z.k + '">' + z.t + '</span>'; }).join('');
+  $('dl-image').innerHTML = '<svg viewBox="0 0 1200 720" role="img" aria-label="Une rue de Paris en 1900 : retrouve les éléments">' + paris('dlB') + ZONES.map(function (z) { return '<circle class="dl-zone" data-k="' + z.k + '" cx="' + z.x + '" cy="' + z.y + '" r="' + z.r + '"/>'; }).join('') + '</svg>';
+  $('dl-image2').innerHTML = '<svg viewBox="0 0 1200 720" role="img" aria-label="La même rue de Paris en 1900">' + paris('dlC') + '</svg>';
+  function fini3() { if (Object.keys(trouves).length === ZONES.length && q3fini) gagner(3); }
+  $('dl-image').addEventListener('click', function (ev) {
+    var z = ev.target.closest('.dl-zone');
+    if (!z) { retour('dl-retour-3a', false, 'Il n’y a rien à trouver ici. Cherche encore !'); return; }
+    var k = z.dataset.k; if (trouves[k]) return;
+    trouves[k] = true; z.classList.add('trouve');
+    var sp = $('dl-liste').querySelector('[data-k="' + k + '"]'); sp.classList.add('trouve');
+    var n = Object.keys(trouves).length;
+    retour('dl-retour-3a', true, n < ZONES.length ? 'Bien vu : ' + sp.textContent + ' ! (' + n + ' / ' + ZONES.length + ')' : 'Bravo, tu as tout trouvé !');
+    fini3();
+  });
+  qcm('dl-q3', [
+    { q: 'Combien de lampadaires vois-tu sur le quai ? Écris le nombre.', nb: '4' },
+    { q: 'Quel monument vois-tu à gauche ?', o: ['la tour Eiffel', 'l’Arc de triomphe', 'Notre-Dame'] },
+    { q: 'Qu’est-ce qu’il y a sur le chapeau de la dame ?', o: ['un pigeon', 'un chat', 'une fleur'] },
+    { q: 'Comment s’appelle le fleuve de Paris ?', o: ['la Seine', 'la Loire', 'le Rhône'] },
+    { q: 'C’est Paris aujourd’hui ou autrefois ? Pourquoi ?', o: ['autrefois : il y a un fiacre et un dirigeable', 'aujourd’hui : il y a des voitures', 'aujourd’hui : il y a des téléphones'] }
+  ], function () { q3fini = true; fini3(); });
+  $('dl-fichier').addEventListener('change', function () { var f = this.files && this.files[0]; if (!f) return; var img = $('dl-apercu'); img.src = URL.createObjectURL(f); img.hidden = false; });
+
+  /* ---------- 4. Conjugaison ---------- */
+  var CONJ = ['« Bonjour ! Je m’appelle Orel. Je ', ['suis', 'être'], ' livreur à Paris. J’', ['ai', 'avoir'], ' un triporteur. Avec Dilili, nous ', ['visitons', 'visiter'], ' toute la ville. Ce soir, nous ', ['allons', 'aller'], ' à l’Opéra. Dilili ', ['parle', 'parler'], ' très bien français. Dans la rue, les gens ', ['regardent', 'regarder'], ' mon triporteur. Et toi, tu ', ['aimes', 'aimer'], ' Paris ? Vous ', ['faites', 'faire'], ' une promenade sur la Seine ? Écoutez : Emma Calvé ', ['chante', 'chanter'], ' ! »'];
+  $('dl-t4').innerHTML = CONJ.map(function (p) { return typeof p === 'string' ? p : '<span class="dl-trou"><input data-r="' + p[0] + '" aria-label="' + p[1] + ' au présent" autocomplete="off" spellcheck="false"><small>(' + p[1] + ')</small></span>'; }).join('');
+  $('dl-v4').addEventListener('click', function () {
+    var err = 0, vide = 0;
+    $('dl-t4').querySelectorAll('input').forEach(function (i) {
+      i.classList.remove('ok-c', 'non-c'); var v = norm(i.value);
+      if (!v) { vide++; return; }
+      if (v === i.dataset.r || sansAccent(v) === sansAccent(i.dataset.r)) i.classList.add('ok-c'); else { i.classList.add('non-c'); err++; }
+    });
+    if (vide) { retour('dl-retour-4', false, 'Il reste ' + vide + (vide > 1 ? ' verbes à écrire.' : ' verbe à écrire.')); return; }
+    if (err) { retour('dl-retour-4', false, err + (err > 1 ? ' erreurs' : ' erreur') + '. Regarde le rappel et corrige les cases rouges.'); return; }
+    $('dl-t4').querySelectorAll('input').forEach(function (i) { i.disabled = true; i.value = i.dataset.r; }); $('dl-v4').disabled = true;
+    retour('dl-retour-4', true, 'Bravo, tous les verbes sont justes !'); gagner(4);
+  });
+
+  /* ---------- 5. Prépositions ---------- */
+  var BOITE = '<rect x="30" y="34" width="40" height="30" fill="#c8963e"' + st(2) + '/>';
+  var BALLE = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#b8506f"' + st(2) + '/>'; };
+  var PREP = [
+    ['sur', BOITE + BALLE(50, 25)], ['sous', '<rect x="30" y="20" width="40" height="8" fill="#c8963e"' + st(2) + '/><path d="M34 28 V60 M66 28 V60" stroke="' + K + '" stroke-width="3"/>' + BALLE(50, 52)], ['dans', BOITE + BALLE(50, 50) + '<path d="M30 34 H70" stroke="' + K + '" stroke-width="2"/>'],
+    ['devant', BOITE + BALLE(50, 58)], ['derrière', BALLE(50, 34) + BOITE], ['à côté de', BOITE + BALLE(84, 54)], ['entre', '<rect x="8" y="34" width="26" height="30" fill="#c8963e"' + st(2) + '/><rect x="66" y="34" width="26" height="30" fill="#c8963e"' + st(2) + '/>' + BALLE(50, 54)], ['au-dessus de', BOITE + BALLE(50, 12)]
+  ];
+  $('dl-prep').innerHTML = PREP.map(function (p) { return '<div>' + svg('0 0 100 70', p[1]) + p[0] + '</div>'; }).join('');
+  selects('dl-t5', [
+    ['Le dirigeable vole ', ['au-dessus de', 'sous', 'dans'], ' la Seine.'],
+    ['Le bateau est ', ['sur', 'sous', 'entre'], ' la Seine.'],
+    ['Le bateau passe ', ['sous', 'sur', 'derrière'], ' le pont.'],
+    ['Le chien court ', ['derrière', 'sur', 'dans'], ' le triporteur.'],
+    ['La colonne Morris est ', ['entre', 'sous', 'sur'], ' le lampadaire et la bouche de métro.'],
+    ['Le pigeon est ', ['sur', 'sous', 'entre'], ' le chapeau de la dame.'],
+    ['Le cheval est ', ['devant', 'derrière', 'dans'], ' le fiacre.'],
+    ['Les livres sont ', ['dans', 'sous', 'au-dessus de'], ' les boîtes des bouquinistes.']
+  ]);
+  verifSelects('dl-t5', 'dl-v5', 'dl-retour-5', 'Regarde encore l’image et le rappel !', function () { gagner(5); });
+
+  /* ---------- 6. Texte à trous ---------- */
+  var T6 = ['En 1900, Paris est une ville très moderne. La grande ', 'tour', ' de Gustave Eiffel a seulement onze ans. Sur la ', 'Seine', ', les bateaux transportent les passagers. Dans les rues, il y a des ', 'fiacres', ' tirés par des ', 'chevaux', '. Sous la terre, on construit le ', 'métro', '. Le soir, les ', 'lampadaires', ' éclairent les rues. Dans le ciel, on voit parfois un ', 'dirigeable', '. À Montmartre, les ', 'peintres', ' font des tableaux. Et à l’Opéra, Emma Calvé ', 'chante', '.'];
+  var MOTS6 = melanger(['tour', 'Seine', 'fiacres', 'chevaux', 'métro', 'lampadaires', 'dirigeable', 'peintres', 'chante', 'avion', 'téléphone']);
+  var actif6 = null;
+  $('dl-b6').innerHTML = MOTS6.map(function (m) { return '<button type="button" class="dl-puce" data-mot="' + m + '">' + m + '</button>'; }).join('');
+  $('dl-t6').innerHTML = '<p>' + T6.map(function (p, i) { return i % 2 ? '<button type="button" class="dl-case" data-r="' + p + '" aria-label="Case vide"></button>' : p; }).join('') + '</p>';
+  function cases6() { return Array.prototype.slice.call($('dl-t6').querySelectorAll('.dl-case')); }
+  function activer(c) { cases6().forEach(function (x) { x.classList.toggle('actif', x === c); }); actif6 = c; }
+  function majBanque() { var pris = cases6().map(function (c) { return c.textContent; }); $('dl-b6').querySelectorAll('button').forEach(function (b) { b.classList.toggle('utilise', pris.indexOf(b.dataset.mot) >= 0); }); }
+  activer(cases6()[0]);
+  $('dl-t6').addEventListener('click', function (ev) { var c = ev.target.closest('.dl-case'); if (!c || c.disabled) return; if (c.textContent) { c.textContent = ''; c.classList.remove('ok-c', 'non-c'); majBanque(); } activer(c); });
+  $('dl-b6').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b || !actif6 || b.classList.contains('utilise')) return;
+    actif6.textContent = b.dataset.mot; actif6.classList.remove('ok-c', 'non-c'); majBanque();
+    var suiv = cases6().filter(function (c) { return !c.textContent; })[0]; activer(suiv || null);
+  });
+  $('dl-r6').addEventListener('click', function () { cases6().forEach(function (c) { if (!c.disabled) { c.textContent = ''; c.classList.remove('ok-c', 'non-c'); } }); majBanque(); activer(cases6().filter(function (c) { return !c.disabled; })[0] || null); });
+  $('dl-v6').addEventListener('click', function () {
+    var err = 0, vide = 0;
+    cases6().forEach(function (c) { c.classList.remove('ok-c', 'non-c'); if (!c.textContent) { vide++; return; } if (c.textContent === c.dataset.r) c.classList.add('ok-c'); else { c.classList.add('non-c'); err++; } });
+    if (vide) { retour('dl-retour-6', false, 'Il reste ' + vide + ' case(s) vide(s).'); return; }
+    if (err) { retour('dl-retour-6', false, err + ' erreur(s). Clique sur une case rouge pour la vider.'); return; }
+    cases6().forEach(function (c) { c.disabled = true; }); $('dl-v6').disabled = true; $('dl-r6').disabled = true; activer(null);
+    retour('dl-retour-6', true, 'Bravo, le texte est complet !'); gagner(6);
+  });
+
+  /* ---------- 7. 1900 / aujourd'hui ---------- */
+  (function () {
+    var actif = null, banque = $('dl-b7'), zone = $('dl-p7');
+    var ITEMS = [['🐴 le fiacre', 'avant'], ['🎩 le chapeau haut-de-forme', 'avant'], ['🔥 la lampe à gaz', 'avant'], ['🛴 la trottinette électrique', 'auj'], ['📱 le téléphone portable', 'auj'], ['💻 l’ordinateur', 'auj'], ['🗼 la tour Eiffel', 'deux'], ['🚇 le métro', 'deux'], ['🥖 la baguette', 'deux']];
+    banque.innerHTML = melanger(ITEMS).map(function (it) { return '<button type="button" class="dl-puce" data-k="' + it[1] + '">' + it[0] + '</button>'; }).join('');
+    zone.innerHTML = [['avant', 'En 1900 (à l’époque de Dilili)', '#c8963e'], ['auj', 'Seulement aujourd’hui', '#2a5d8f'], ['deux', 'En 1900 et aujourd’hui', '#2e6b4f']].map(function (p) { return '<div class="dl-panier" data-k="' + p[0] + '" style="--c:' + p[2] + '" role="button" tabindex="0"><h4>' + p[1] + '</h4><div class="contenu"></div></div>'; }).join('');
+    function choisir(b) { R.querySelectorAll('#dl-b7 .dl-puce, #dl-p7 .dl-puce').forEach(function (x) { x.classList.toggle('actif', x === b); }); actif = b; }
+    banque.addEventListener('click', function (ev) { var b = ev.target.closest('.dl-puce'); if (b) { if (!b.disabled) choisir(b === actif ? null : b); return; } if (actif && actif.parentNode !== banque) { banque.appendChild(actif); choisir(null); } });
+    zone.addEventListener('click', function (ev) { var b = ev.target.closest('.dl-puce'); if (b) { if (!b.disabled) choisir(b === actif ? null : b); return; } var p = ev.target.closest('.dl-panier'); if (p && actif) { p.querySelector('.contenu').appendChild(actif); choisir(null); } });
+    $('dl-v7').addEventListener('click', function () {
+      if (banque.querySelector('.dl-puce')) { retour('dl-retour-7', false, 'Il reste des étiquettes à ranger.'); return; }
+      var err = 0;
+      zone.querySelectorAll('.dl-panier').forEach(function (p) { p.querySelectorAll('.dl-puce').forEach(function (b) { if (b.dataset.k === p.dataset.k) b.disabled = true; else { err++; banque.appendChild(b); } }); });
+      if (err) retour('dl-retour-7', false, err + ' étiquette(s) mal rangée(s) : elles sont revenues en haut. Essaie encore !');
+      else { $('dl-v7').disabled = true; retour('dl-retour-7', true, 'Bravo ! Tu sais faire la différence entre 1900 et aujourd’hui.'); gagner(7); }
+    });
+  })();
+
+  /* ---------- 8. Carte postale ---------- */
+  var LIEUX = ['tour eiffel', 'seine', 'opéra', 'opera', 'montmartre', 'moulin rouge', 'notre-dame', 'arc de triomphe', 'métro', 'metro', 'sacré-cœur', 'sacre-coeur', 'louvre', 'pont'];
+  function nbPhrases(t) { return t.split(/[.!?…]+/).filter(function (p) { return p.trim().split(/\s+/).filter(Boolean).length >= 2; }).length; }
+  function verif8() {
+    var t = $('dl-texte8').value, tl = norm(t);
+    var c = { phrases: nbPhrases(t) >= 4, lieu: LIEUX.some(function (l) { return tl.indexOf(l) >= 0; }), voir: /je vois|il y a/.test(tl), aimer: /j'aime|j'adore/.test(tl), fin: /(bisous|à bientôt|a bientot|grosses bises|je vous embrasse)/.test(tl) && /dilili/.test(tl) }, tout = true;
+    $('dl-checks').querySelectorAll('li').forEach(function (li) { li.classList.toggle('ok', c[li.dataset.c]); if (!c[li.dataset.c]) tout = false; });
+    $('dl-v8').disabled = !tout || faits[8];
+    try { localStorage.setItem('dl-texte8', t); } catch (e) {}
+  }
+  try { $('dl-texte8').value = localStorage.getItem('dl-texte8') || ''; } catch (e) {}
+  $('dl-texte8').addEventListener('input', verif8);
+  $('dl-boite8').addEventListener('click', function (ev) { var b = ev.target.closest('.puces button'); if (!b) return; var ta = $('dl-texte8'), v = ta.value, txt = b.textContent; var sep = !v ? '' : /,$/.test(txt) || txt === 'Dilili' ? '\n' : (/\s$/.test(v) ? '' : ' '); if (/,$/.test(v.trim())) sep = '\n'; ta.value = v + sep + txt; verif8(); ta.focus(); });
+  function fin8(t) { $('dl-v8').disabled = true; retour('dl-retour-8', true, t); gagner(8); }
+  $('dl-v8').addEventListener('click', function () { fin8('Magnifique carte postale ! Lis-la à ton professeur.'); });
+  $('dl-p8').addEventListener('click', function () { fin8('Le professeur a validé ta carte postale !'); });
+  verif8();
+
+  fixe(R);
+})();
+</script>
+```
